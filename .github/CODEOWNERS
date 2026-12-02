@@ -7,6 +7,7 @@
 
 # Automation and ownership
 /.github/ @TLS-sys
+/.claude/ @TLS-sys
 /.gitignore @TLS-sys
 
 # Boundary enforcement: check_public_data.py is the export-control and
