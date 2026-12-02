@@ -1,8 +1,8 @@
 Handling: Unclassified — public
 
-# OpenPosture
+# PHAROS Alpha by Element Ventures: open tier
 
-The open shell of an evidence-posture prototype: a public user interface and adapter layer that reads an [OpenChokepoint](https://github.com/Element-Ventures-Canada-Ltd/openchokepoint) registry and shows a supply chain's evidence posture.
+The open tier of PHAROS Alpha, an evidence-posture prototype: a public user interface and adapter layer that reads an [OpenChokepoint](https://github.com/Element-Ventures-Canada-Ltd/openchokepoint) registry and shows a supply chain's evidence posture.
 
 First use case: the rocket turbopump supply chain, built for customer and partner validation. The turbopump module ([docs/TURBOPUMP.md](docs/TURBOPUMP.md)) maps 41 part categories to public-record supplier candidates, their ownership and the gaps. Its data is real and public, with a source on every record; the serial-traceability example is synthetic.
 
