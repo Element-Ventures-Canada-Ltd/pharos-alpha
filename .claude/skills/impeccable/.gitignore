@@ -1,0 +1,5 @@
+# Engine binaries are fetched per platform on first run and verified against
+# scripts/engine-checksums.txt. Never commit them.
+scripts/bin/
+scripts/config.json
+scripts/.impeccable/
