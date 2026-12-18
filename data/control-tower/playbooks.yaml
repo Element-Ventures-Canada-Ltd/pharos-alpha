@@ -1,0 +1,71 @@
+# Handling: Unclassified — public
+# SPDX-License-Identifier: Apache-2.0
+# PHAROS Open playbooks: saved questions, each opening a view with a filter. Users copy, edit and save their own in
+# the browser. The launch-company playbook started as the questions built for one launch company (6.18.1) and is
+# written here for any launch company. Every playbook is a use case, not a lock-in.
+synthetic: false
+as_of: '2026-12-18'
+playbooks:
+- id: blank
+  title: Blank canvas
+  persona: Anyone
+  summary: Start from the whole registry and build your own questions.
+  questions: []
+- id: launch-company
+  title: Launch company
+  persona: A launch-vehicle developer, its board or its investors
+  summary: Five questions a launch company asks of its supply chain before it commits capital.
+  questions:
+  - q: Which parts of the vehicle can we not source from a supplier we can act with?
+    view: graph
+    filter: {clusters: ['Worked example (CRC)'], types: [subsystem, search_frame, organisation]}
+  - q: Who controls our critical suppliers, and from which jurisdiction?
+    view: registry
+    filter: {types: [organisation, company], has_jurisdiction: true}
+    group_by: jurisdiction
+  - q: When do we need each gate, and what capital is due before it?
+    view: gantt
+    filter: {types: [milestone]}
+  - q: Where does our workforce come from, and when does the engineer gap bite?
+    view: workforce
+  - q: Which imported inputs depend on countries of concern?
+    view: trade
+- id: government-buyer
+  title: Government buyer (DND, DRDC, 3 CSD, ISED)
+  persona: A defence or industry department deciding where to act
+  summary: Where Canada cannot act alone, who decides, and what is on the table.
+  questions:
+  - q: Who are the government stakeholders, and what does each control?
+    view: registry
+    filter: {tags: [GoC]}
+    group_by: type
+  - q: Which Rocks to Rockets 50 organisations sit at each tier of the chain?
+    view: graph
+    filter: {tags: [R2R50]}
+  - q: Which value-chain segments are chokepoints, and what posture does each call for?
+    view: chain
+  - q: Where are the tier 1 to tier 4 dependencies we have not seen yet?
+    view: deps
+  - q: What does the timeline to medium lift look like, and what gates it?
+    view: gantt
+    filter: {types: [milestone]}
+  - q: Which partners and funds outside the United States could carry the load?
+    view: registry
+    filter: {tags: [MiddlePower, SWF]}
+- id: mlv-2030-stress
+  title: 'Stress test: MLV to orbit by 2030, 75% Canadian content, zero US'
+  persona: Anyone testing whether a sovereign launch chain is possible
+  summary: A scenario, not a recommendation. Can each step of a Canadian medium-lift vehicle carrying a Canadian ISR payload be sourced from Canada or other middle powers, with zero United States involvement, in time for 2030?
+  questions:
+  - q: Run the stress test. Which steps fail on Canadian content, on time, or on a US dependency?
+    view: stress
+  - q: What is the financing gap per objective, year by year?
+    view: gantt
+    filter: {types: [milestone, funding]}
+  - q: Which middle powers, agreements and funds could fill the gaps?
+    view: registry
+    filter: {tags: [MiddlePower, SWF, Trade]}
+  - q: Do we have the engineers by 2030?
+    view: workforce
+  - q: What does it buy the customer? See the alpha.
+    view: alpha

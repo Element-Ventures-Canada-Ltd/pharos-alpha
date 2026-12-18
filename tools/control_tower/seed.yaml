@@ -1,0 +1,214 @@
+# Handling: Unclassified — public
+# SPDX-License-Identifier: Apache-2.0
+# Hand-authored records for PHAROS Open that no earlier dataset held. import_sources.py merges them into
+# data/control-tower/registry.yaml. Every record cites an https source; analyst readings say so in their layer.
+
+objects:
+- id: gov-caf
+  name: Canadian Armed Forces (CAF)
+  type: government
+  country: Canada
+  control: Government of Canada
+  tags: [GoC, DND]
+  description: The armed forces of Canada under the Department of National Defence; 3 Canadian Space Division is a formation of the Royal Canadian Air Force within the CAF.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Government of Canada, Canadian Armed Forces', url: 'https://www.canada.ca/en/department-national-defence/corporate/organizational-structure/canadian-armed-forces.html'}
+  as_of: '2026-12-18'
+- id: mp-singapore
+  name: Singapore
+  type: middle_power
+  country: Singapore
+  control: Singapore
+  tags: [MiddlePower]
+  description: Middle-power partner. Prime Minister Lawrence Wong visited Canada on 16 and 17 December 2026. The leaders set out to advance a Canada-Singapore Economic Partnership Framework and build on the substantial conclusion of ASEAN-Canada free trade negotiations, with signature expected in 2027. The visit also covered investment partnerships, resilient supply chains, artificial intelligence and quantum technologies.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Prime Minister of Canada, "Prime Minister Carney to welcome Prime Minister of Singapore Lawrence Wong to Canada", 9 Dec 2026', url: 'https://www.pm.gc.ca/en/node/54749'}
+  - {title: 'Ministry of Foreign Affairs Singapore, working visit by Prime Minister Carney, 28 to 29 Oct 2025', url: 'https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/working-visit-by-prime-minister-of-canada-mark-carney--28-to-29-october-2025/'}
+  as_of: '2026-12-18'
+- id: ag-ca-sg-epf
+  name: Canada-Singapore Economic Partnership Framework (in discussion)
+  type: agreement
+  country: Canada
+  control: Canada and Singapore
+  tags: [MiddlePower, Trade]
+  description: Framework the two prime ministers set out to advance during the 16 to 17 December 2026 visit. Status In discussion; nothing signed.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Prime Minister of Canada, 9 Dec 2026', url: 'https://www.pm.gc.ca/en/node/54749'}
+  as_of: '2026-12-18'
+- id: ag-acafta
+  name: ASEAN-Canada Free Trade Agreement (ACAFTA)
+  type: agreement
+  country: Canada
+  control: Canada and ASEAN members
+  tags: [MiddlePower, Trade]
+  description: Negotiations substantially concluded; signature expected in 2027.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Prime Minister of Canada, 9 Dec 2026', url: 'https://www.pm.gc.ca/en/node/54749'}
+  as_of: '2026-12-18'
+  due: '2027-12-31'
+- id: fund-gic
+  name: GIC (Singapore)
+  type: fund
+  country: Singapore
+  control: Government of Singapore
+  tags: [MiddlePower, SWF]
+  description: Sovereign wealth fund that manages Singapore's foreign reserves. Listed as a potential long-horizon capital partner; no engagement on record.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'GIC, about us', url: 'https://www.gic.com.sg/'}
+  as_of: '2026-12-18'
+- id: fund-temasek
+  name: Temasek (Singapore)
+  type: fund
+  country: Singapore
+  control: Government of Singapore (owner)
+  tags: [MiddlePower, SWF]
+  description: Singapore state investment company. Listed as a potential long-horizon capital partner; no engagement on record.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Temasek, about us', url: 'https://www.temasek.com.sg/'}
+  as_of: '2026-12-18'
+- id: grp-middle-powers
+  name: Middle Powers (trade and cooperation group)
+  type: middle_power
+  country: Multilateral
+  control: Multilateral
+  tags: [MiddlePower]
+  description: EV's working group of middle-power partners for a sovereign Canadian launch chain without United States involvement. Membership is EV analysis, not a treaty.
+  layer: ev-analysis
+  evidence: I
+  sources:
+  - {title: 'Prime Minister of Canada, 9 Dec 2026', url: 'https://www.pm.gc.ca/en/node/54749'}
+  as_of: '2026-12-18'
+- id: obj-mlv-2030
+  name: 'Objective: Canadian MLV to orbit by 2030, 75% Canadian content, Canadian ISR payload, zero US involvement'
+  type: objective
+  country: Canada
+  control: Canada
+  tags: [StressTest]
+  description: The PHAROS Open stress test. A scenario, not a recommendation and not a government objective. The stated medium-lift goal has no official date; late 2030s is reported.
+  layer: ev-analysis
+  evidence: S
+  sources:
+  - {title: 'DND, Launch the North space proposal applicant guide, s.1.2', url: 'https://www.canada.ca/content/dam/dnd-mdn/documents/ideas/2025/launch-north-space-proposal-applicant-guide.pdf'}
+  as_of: '2026-12-18'
+  due: '2030-12-31'
+- id: src-baci
+  name: CEPII BACI world trade database
+  type: data_source
+  country: France
+  control: CEPII
+  tags: [Trade]
+  description: Harmonised bilateral trade flows at HS6, built from UN Comtrade. Etalab Open Licence 2.0; cite BACI and CEPII.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'CEPII, the BACI dataset', url: 'https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html'}
+  as_of: '2026-12-18'
+- id: src-atlas
+  name: Harvard Growth Lab, Atlas of Economic Complexity
+  type: data_source
+  country: United States
+  control: Harvard University
+  tags: [Trade]
+  description: Product complexity and trade data, CC0 on Harvard Dataverse.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Atlas of Economic Complexity', url: 'https://atlas.hks.harvard.edu/'}
+  as_of: '2026-12-18'
+- id: src-oec
+  name: Observatory of Economic Complexity (link only)
+  type: data_source
+  country: United States
+  control: Datawheel
+  tags: [Trade]
+  description: OEC's terms do not allow redistribution, so PHAROS Open links to OEC pages and carries none of its figures. Attribution to the Observatory of Economic Complexity where linked.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'OEC, terms and conditions', url: 'https://oec.world/en/resources/terms'}
+  as_of: '2026-12-18'
+
+- id: prog-escp-p
+  name: ESCP-P, Enhanced Satellite Communication Project (Polar)
+  type: programme
+  country: Canada
+  control: Government of Canada (DND, 3 Canadian Space Division)
+  tags: [GoC, DND, Mission]
+  description: Polar military satellite communications; named the flagship of the defence space push. The payload mission in the 2030 stress test. Reference satellite SAT-LEO-REF in the EV model (tier S).
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Royal Canadian Air Force, 3 Canadian Space Division', url: 'https://www.canada.ca/en/air-force/corporate/who-we-are/organizational-structure/3-canadian-space-division.html'}
+  as_of: '2026-12-18'
+- id: prog-launch-the-north
+  name: Launch the North challenge
+  type: programme
+  country: Canada
+  control: Government of Canada (DND, IDEaS)
+  tags: [GoC, DND, Mission]
+  description: Stream 1, responsive light lift, at least 200 kg to LEO with capability by 2028, C$105M over FY25-26 to FY27-28; three Phase 1 awardees at C$8.3M each. Stream 2 sets the 4,000 kg medium-lift goal with no official date.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'DND, Launch the North space proposal applicant guide', url: 'https://www.canada.ca/content/dam/dnd-mdn/documents/ideas/2025/launch-north-space-proposal-applicant-guide.pdf'}
+  - {title: 'DND, strategic investments in sovereign space launch, 16 Mar 2026', url: 'https://www.canada.ca/en/department-national-defence/news/2026/03/minister-mcguinty-announces-strategic-investments-in-sovereign-space-launch.html'}
+  as_of: '2026-12-18'
+- id: pol-budget-2026-ch5
+  name: 'Budget 2026, Chapter 5: A safe and sovereign Canada'
+  type: policy
+  country: Canada
+  control: Government of Canada
+  tags: [GoC]
+  description: Makes sovereign medium lift federal policy, expanding Launch the North with DND-managed launch and test infrastructure, funded from re-profiled money; no space line is costed.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Budget 2026, Chapter 5', url: 'https://budget.canada.ca/2026/report-rapport/chap5-en.html'}
+  as_of: '2026-11-05'
+- id: obj-forward-launch
+  name: 'Objective: forward-secured sovereign launch capacity, 20 to 30 years'
+  type: objective
+  country: Canada
+  control: Canada
+  tags: [StressTest]
+  description: EV framing for DND modelling first. If DND secures forward supply of launch (a committed purchase of launches over 20 to 30 years), the commitment becomes the anchor that finances the plant, the vehicle and the workforce. The size is an input the user sets, not an EV figure.
+  layer: ev-analysis
+  evidence: I
+  sources: []
+  as_of: '2026-12-18'
+- id: obj-export-2035
+  name: 'Objective: 2035 export and industrial-benefit goals, worked backwards'
+  type: objective
+  country: Canada
+  control: Canada
+  tags: [StressTest]
+  description: The Defence Industrial Strategy names space a sovereign capability and sets a 70% Canadian share of defence acquisitions as a target; its 2035 date applies to the C$125B downstream-benefit figure. PHAROS works backwards from 2035 to the 2030 MLV.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Prime Minister of Canada, Defence Industrial Strategy, 17 Feb 2026', url: 'https://www.pm.gc.ca/en/news/news-releases/2026/02/17/prime-minister-carney-launches-canadas-first-defence-industrial'}
+  as_of: '2026-12-18'
+
+links:
+- {from: mp-singapore, to: grp-middle-powers, kind: member}
+- {from: ag-ca-sg-epf, to: mp-singapore, kind: party}
+- {from: ag-acafta, to: mp-singapore, kind: party}
+- {from: fund-gic, to: mp-singapore, kind: owned_by}
+- {from: fund-temasek, to: mp-singapore, kind: owned_by}
+- {from: gov-caf, to: obj-mlv-2030, kind: interest}
+- {from: prog-escp-p, to: obj-mlv-2030, kind: payload_for}
+- {from: prog-launch-the-north, to: obj-mlv-2030, kind: feeds}
+- {from: obj-forward-launch, to: obj-mlv-2030, kind: finances}
+- {from: obj-mlv-2030, to: obj-export-2035, kind: steps_to}

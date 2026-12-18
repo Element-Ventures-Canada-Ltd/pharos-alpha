@@ -1,0 +1,124 @@
+# Handling: Unclassified — public
+# SPDX-License-Identifier: Apache-2.0
+# Stress test: a Canadian medium-lift vehicle (MLV) reaches orbit by 2030 carrying the ESCP-P class polar payload,
+# with at least 75% Canadian content and zero United States involvement.
+# A scenario for the user to test, not a recommendation and not a government objective.
+# Every number here is Element Ventures analysis (layer ev-analysis, evidence speculative): value shares, earliest
+# Canadian-ready years and options are analyst-judgment readings as at 18 Dec 2026, not determinations. Users change
+# them in the workspace; the registry records the evidence behind each step (see segment and refs).
+synthetic: false
+as_of: '2026-12-18'
+layer: ev-analysis
+target: {year: 2030, canadian_content_pct: 75, us_involvement: none}
+limit: 'Analyst-judgment ranges as at 18 Dec 2026. Not a determination. Right of correction: any named party may ask for a record to be corrected.'
+steps:
+- id: s-turbopump
+  name: Turbopumps
+  segment: turbopump
+  value_share_pct: 12
+  canada_ready: 2029
+  default: canada
+  canada_basis: One Canadian engine with a turbopump is reported for about 2028; no Canadian flight-proven turbopump yet.
+  middle_power_option: Bearings from the United Kingdom; additive parts from Germany
+  us_exposure: Hot-section additive and HIP capacity moved to US control in May 2026
+  refs: [bn-cryogenic-bearings, bn-turbopump-seals, bn-turbopump-design-and-test]
+- id: s-engine
+  name: Engines, thrust chambers and engine test
+  segment: engines
+  value_share_pct: 14
+  canada_ready: 2029
+  default: canada
+  canada_basis: Three Canadian engine programmes (methalox, storable, printed); the London test site is not operational until about 2028.
+  middle_power_option: Test time at a European site
+  us_exposure: US additive-manufacturing machines; powders from foreign-parented firms
+  refs: [bn-engine-test]
+- id: s-materials
+  name: Materials, castings, forgings and powders
+  segment: materials
+  value_share_pct: 8
+  canada_ready: 2028
+  default: middle_power
+  canada_basis: Canadian powder and forging candidates exist; superalloy castings are a gap.
+  middle_power_option: European and Japanese superalloy castings
+  us_exposure: One additive and HIP house is now US-controlled
+  refs: [bn-powders-and-forgings, bn-hot-section-metal-am]
+- id: s-structures
+  name: Structures, tanks and composites
+  segment: materials
+  value_share_pct: 12
+  canada_ready: 2028
+  default: canada
+  canada_basis: Aerospace structures and automotive-adjacent capacity exist in Canada; aluminium-lithium mill product supplier not identified.
+  middle_power_option: Aluminium-lithium plate from Europe
+  us_exposure: None recorded
+  refs: []
+- id: s-avionics
+  name: Avionics, GNC and radiation-tolerant electronics
+  segment: avionics
+  value_share_pct: 10
+  canada_ready: 2031
+  default: middle_power
+  canada_basis: Not mapped for launch; radiation-tolerant electronics and navigation sensors are a gap.
+  middle_power_option: European radiation-tolerant electronics and navigation sensors
+  us_exposure: US-dominated; ITAR and EAR flow-down
+  refs: []
+- id: s-integration
+  name: Vehicle integration and assembly
+  segment: engines
+  value_share_pct: 10
+  canada_ready: 2029
+  default: canada
+  canada_basis: Factory plans by Canadian launch companies; integration halls planned.
+  middle_power_option: none
+  us_exposure: None recorded
+  refs: []
+- id: s-spaceport
+  name: Spaceport, range and launch licence
+  segment: spaceport
+  value_share_pct: 8
+  canada_ready: 2028
+  default: canada
+  canada_basis: Spaceport Nova Scotia and a Newfoundland spaceport; Bill C-28 at second reading, Royal Assent likely 2027.
+  middle_power_option: none
+  us_exposure: The Canada-US safeguards agreement is unsigned; not needed if no US vehicle or part flies
+  refs: []
+- id: s-payload
+  name: Payload, ESCP-P class polar SATCOM (Canadian ISR and communications)
+  segment: satcom
+  value_share_pct: 10
+  canada_ready: 2030
+  default: canada
+  canada_basis: Canadian primes build satellites and polar SATCOM systems.
+  middle_power_option: Optical terminals and components from Europe
+  us_exposure: US and EU components; launch today depends on SpaceX
+  refs: [prog-escp-p]
+- id: s-ground
+  name: Ground segment, TT&C and data
+  segment: ground
+  value_share_pct: 4
+  canada_ready: 2028
+  default: canada
+  canada_basis: Canadian ground-segment firms; launch-vehicle TT&C at new spaceports being built.
+  middle_power_option: none
+  us_exposure: US cloud and data platforms
+  refs: []
+- id: s-workforce
+  name: Workforce (engineers, technologists, range safety)
+  segment: workforce
+  value_share_pct: 7
+  canada_ready: 2031
+  default: canada
+  canada_basis: Modelled 2030 engineer shortfall of 752 (p10 to p90, 262 to 1,386) in the accelerated case, tier S.
+  middle_power_option: Experienced hires from middle-power partners
+  us_exposure: Talent lost to US firms
+  refs: [bn-skilled-workforce]
+- id: s-capital
+  name: Capital to first launch
+  segment: finance
+  value_share_pct: 5
+  canada_ready: 2030
+  default: canada
+  canada_basis: Modelled peak need about C$4.3B with C$2.6B still to find (tier S); BDC, EDC and CDIR instruments exist but no launch investment disclosed.
+  middle_power_option: Sovereign wealth funds of middle-power partners (for example GIC, Temasek)
+  us_exposure: US venture and strategic investors
+  refs: [bn-capital-to-first-launch, fund-gic, fund-temasek]
