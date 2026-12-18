@@ -82,12 +82,70 @@
   const TYPE_COLOUR = { organisation: '#2251FF', company: '#051C2C', government: '#7B2232', multilateral: '#7B2232', official: '#A8823C',
     input: '#00A9F4', subsystem: '#1F8A5B', milestone: '#7A62C4', funding: '#A8823C', fund: '#A8823C', role: '#8FB0FF', search_frame: '#B3B3B3',
     middle_power: '#00A9F4', agreement: '#00A9F4', objective: '#7B2232', programme: '#7B2232', policy: '#7B2232', indicator: '#5E676D',
-    bottleneck: '#B4541A', intervention: '#1F8A5B', jurisdiction: '#3E4A52', product_family: '#3E4A52', data_source: '#5E676D', card: '#B3B3B3', risk_card: '#7B2232' };
+    bottleneck: '#B4541A', intervention: '#1F8A5B', jurisdiction: '#3E4A52', product_family: '#3E4A52', data_source: '#5E676D', card: '#B3B3B3', risk_card: '#7B2232', mission_area: '#051C2C' };
+
+  // ---------- Build/Partner/Buy readings and Annex B tags ----------
+  // An analyst reading on the record wins. Otherwise a rule reads it from ownership and control, and says so.
+  // Annex B: the 13 risk categories of DND RFI W6381-26-0024 (names shortened). Tags come from stated rules on the
+  // registry's own facts; they are a starting point for an analyst, not a finding.
+  const BPB_COLOUR = { Build: '#2251FF', Partner: '#00A9F4', Buy: '#A8823C', Gap: '#7B2232', 'Not determined': '#C3C8CC', 'Not applicable': '#E6E3DC' };
+  const ANNEX_B = { 1: 'Foreign ownership, control or influence', 2: 'Political and regulatory', 3: 'Manufacturing and supply', 4: 'Technology and cybersecurity',
+    5: 'Infrastructure', 6: 'Planning', 7: 'Transportation', 8: 'Human capital', 9: 'Environmental', 10: 'Compliance', 11: 'Economic', 12: 'Financial', 13: 'Quality' };
+  const ANNEX_COLOUR = { 1: '#7B2232', 2: '#051C2C', 3: '#B4541A', 8: '#00A9F4', 10: '#A8823C', 12: '#2251FF', none: '#D5D8DB' };
+  const ORG_TYPES = new Set(['organisation', 'company']);
+  // Exporting economies from the trade layer are stored as organisations (x-ISO3); they are countries, not firms.
+  const isEconomy = o => o.id.startsWith('x-') && (o.clusters || []).includes('Global trade');
+  const isOrg = o => ORG_TYPES.has(o.type) && !isEconomy(o);
+  const suppliersOf = id => (ADJ[id] || []).filter(n => n.dir === 'in' && (n.kind === 'supplies' || n.kind === 'input_to') && BY[n.id] && isOrg(BY[n.id])).map(n => n.id);
+  const BPB_MEMO = Object.create(null);
+  function bpb(o) {
+    if (BPB_MEMO[o.id]) return BPB_MEMO[o.id];
+    let r;
+    const m = /^(build|partner|buy)/i.exec(o.reading || '');
+    if (m) r = { v: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), basis: 'EV analyst reading: ' + o.reading };
+    else if (isEconomy(o)) r = { v: 'Not applicable', basis: 'An exporting economy in the trade layer, not a firm.' };
+    else if (isOrg(o)) {
+      const b = bloc(o.jurisdiction);
+      r = b === 'canada' ? { v: 'Build', basis: 'Rule: ownership and control in Canada, so the capability can be built at home.' }
+        : b === 'middle' ? { v: 'Partner', basis: 'Rule: control in a middle-power partner (' + o.jurisdiction + '), so partner.' }
+        : b === 'unknown' ? { v: 'Not determined', basis: 'Rule: ownership and control not yet determined on the record.' }
+        : { v: 'Buy', basis: 'Rule: control outside Canada and its middle-power partners (' + o.jurisdiction + '), so buy, with exposure.' };
+    } else if (o.type === 'search_frame') r = { v: 'Gap', basis: 'Rule: no supplier identified for this slot.' };
+    else if (['input', 'subsystem', 'product_family', 'bottleneck'].includes(o.type)) {
+      const vs = suppliersOf(o.id).map(id => bpb(BY[id]).v);
+      // Exporting economies count as sources for traded inputs, read by where they sit.
+      (ADJ[o.id] || []).forEach(n => { const e0 = BY[n.id]; if (n.dir === 'in' && e0 && isEconomy(e0)) { const b = bloc(e0.name); vs.push(b === 'canada' ? 'Build' : b === 'middle' ? 'Partner' : 'Buy'); } });
+      r = !vs.length ? { v: 'Gap', basis: 'Rule: no supplier on record.' }
+        : vs.includes('Build') ? { v: 'Build', basis: 'Rule: at least one Canadian source on record (' + vs.length + ' sources).' }
+        : vs.includes('Partner') ? { v: 'Partner', basis: 'Rule: the best source on record is a middle-power partner.' }
+        : vs.includes('Buy') ? { v: 'Buy', basis: 'Rule: every determined source sits outside Canada and its partners.' }
+        : { v: 'Not determined', basis: 'Rule: suppliers on record, control not yet determined.' };
+    } else r = { v: 'Not applicable', basis: 'Build/Partner/Buy reads capabilities, not agencies, people or plans.' };
+    return (BPB_MEMO[o.id] = r);
+  }
+  const RISKED = new Set(R.links.filter(l => l.kind === 'risk_for').map(l => l.to));
+  const ANNEX_MEMO = Object.create(null);
+  function annexB(o) {
+    if (ANNEX_MEMO[o.id]) return ANNEX_MEMO[o.id];
+    const tags = [];
+    const add = (c, why) => { if (!tags.some(x => x.c === c)) tags.push({ c, name: ANNEX_B[c], why }); };
+    const b = bloc(o.jurisdiction);
+    if (isOrg(o) && ['us', 'concern', 'other', 'middle'].includes(b)) add(1, 'controlled from ' + o.jurisdiction);
+    if (isOrg(o) && b === 'us') add(10, 'US export-control flow-down (ITAR, EAR) can reach its output');
+    if (RISKED.has(o.id)) { add(10, 'EV risk cards on record'); add(2, 'EV risk cards on record'); }
+    if (o.type === 'search_frame') add(3, 'no supplier identified');
+    if (['input', 'subsystem', 'bottleneck'].includes(o.type) && suppliersOf(o.id).length <= 1) add(3, suppliersOf(o.id).length ? 'single supplier on record' : 'no supplier on record');
+    if (isOrg(o) && (ADJ[o.id] || []).some(n => n.dir === 'out' && n.kind === 'supplies' && suppliersOf(n.id).length === 1)) add(3, 'sole supplier of a record downstream');
+    if (['role', 'indicator'].includes(o.type) || (o.clusters || []).some(c => /workforce/i.test(c))) add(8, 'workforce record');
+    if (['fund', 'funding'].includes(o.type) || (ADJ[o.id] || []).some(n => n.kind === 'funds')) add(12, 'funding link on record');
+    if (['government', 'policy', 'agreement', 'programme', 'multilateral'].includes(o.type)) add(2, 'government, policy or agreement record');
+    return (ANNEX_MEMO[o.id] = tags);
+  }
 
   // ---------- state ----------
   const BUILTIN = D.playbooks;
   const state = {
-    view: 'brief', playbook: store.get('playbook', 'government-buyer'), qi: null, filter: null, groupBy: null,
+    view: 'graph', playbook: store.get('playbook', 'government-buyer'), qi: null, filter: null, groupBy: null,
     search: '', layers: new Set(['public-record', 'ev-analysis', 'modelled']), sel: null,
     work: store.get('work', []), jur: null,
   };
@@ -136,9 +194,11 @@
   // ---------- chrome ----------
   const ICONS = {
     brief: 'M4 5h16M4 10h16M4 15h10M4 20h7',
+    mandate: 'M12 2l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 9l6-1z',
     graph: 'M6 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M18 7m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 7l8 0M7 8l4 8M17 9l-4 7',
     registry: 'M4 5h16v4H4zM4 11h16v4H4zM4 17h16v3H4z',
     gantt: 'M3 5h8M6 10h10M10 15h9M3 20h18M3 3v18',
+    plan: 'M3 19h18M5 15l4-6 4 3 6-7M5 15a1.5 1.5 0 1 0 .01 0M9 9a1.5 1.5 0 1 0 .01 0M13 12a1.5 1.5 0 1 0 .01 0M19 5a1.5 1.5 0 1 0 .01 0',
     control: 'M4 4h9v9H4zM15 4h5v5h-5zM15 11h5v9h-5zM4 15h9v5H4z',
     chain: 'M4 12h4M10 12h4M16 12h4M8 12a2 2 0 1 0 0.01 0M14 12a2 2 0 1 0 0.01 0',
     trade: 'M3 17l5-6 4 3 7-9M15 5h4v4',
@@ -149,8 +209,8 @@
     deps: 'M12 3v5M12 8l-6 5M12 8l6 5M6 13v4M18 13v4M4 21h4M16 21h4M10 21h4M12 13v8',
     method: 'M12 3a9 9 0 1 0 0.01 0M12 8v.5M11 11h1v6h1',
   };
-  const VIEWS = [['brief', 'Brief'], ['graph', 'Galaxy'], ['registry', 'Registry'], ['gantt', 'Gantt'], ['control', 'Control'],
-    ['chain', 'Chain'], ['deps', 'Ratchet'], ['trade', 'Trade'], ['workforce', 'Workforce'], ['stress', 'Stress test'], ['alpha', 'Alpha'],
+  const VIEWS = [['brief', 'Brief'], ['graph', 'Galaxy'], ['mandate', 'Mandate'], ['registry', 'Registry'], ['plan', 'Time graph'], ['gantt', 'Gantt'], ['control', 'Control'],
+    ['chain', 'Chain'], ['deps', 'Dependencies'], ['trade', 'Trade'], ['workforce', 'Workforce'], ['stress', 'Stress test'], ['alpha', 'Alpha'],
     ['playbooks', 'Playbooks'], ['method', 'Method']];
   function renderRail() {
     const rail = document.getElementById('rail');
@@ -202,7 +262,10 @@
       add('Control note', o.control);
       add('Ultimate parent', o.ultimate_parent);
       add('Office', o.role_title && (o.role_title + (o.organisation ? ', ' + o.organisation : '')));
-      add('Reading', o.reading);
+      const rd = bpb(o);
+      if (rd.v !== 'Not applicable') add('Build / Partner / Buy', rd.v + '. ' + rd.basis);
+      const ab = annexB(o);
+      if (ab.length) add('Annex B risk categories (rule tags)', ab.map(x => x.c + ' ' + x.name + ' (' + x.why + ')'));
       add('Capex', o.capex);
       add('Value', o.value_note);
       if (o.r2r50) add('Rocks to Rockets 50', o.r2r50.position_label + ' · ' + o.r2r50.groups.join(', '));
@@ -376,197 +439,99 @@
 
   // ---------- galaxy (force graph on canvas) ----------
   let GRAPH = null;
+  const GROUPS = [
+    ['Companies and suppliers', ['organisation', 'company']],
+    ['Subsystems and chokepoints', ['subsystem', 'bottleneck', 'intervention', 'milestone', 'risk_card', 'card', 'search_frame']],
+    ['Traded inputs', ['input', 'product_family', 'data_source']],
+    ['Government and policy', ['government', 'official', 'multilateral', 'programme', 'policy', 'objective', 'mission_area']],
+    ['Capital and partners', ['fund', 'funding', 'middle_power', 'agreement']],
+    ['Workforce', ['role', 'indicator']],
+    ['Exporting economies', ['jurisdiction']],
+  ];
+  const GROUP_OF = Object.create(null);
+  GROUPS.forEach(([, ts], i) => ts.forEach(x => { GROUP_OF[x] = i; }));
+  const COLOUR_MODES = {
+    bpb: { label: 'Build / Partner / Buy', of: o => { const v = bpb(o).v; return { key: v, colour: BPB_COLOUR[v] }; }, order: ['Build', 'Partner', 'Buy', 'Gap', 'Not determined', 'Not applicable'] },
+    control: { label: 'Ownership and control', of: o => { const b = bloc(o.jurisdiction); return { key: BLOC_NAME[b], colour: BLOC_COLOUR[b] }; }, order: Object.values(BLOC_NAME) },
+    annex: { label: 'Annex B risk category', of: o => { const a = annexB(o)[0]; return a ? { key: a.c + ' ' + a.name, colour: ANNEX_COLOUR[a.c] || '#5E676D' } : { key: 'No rule tag', colour: ANNEX_COLOUR.none }; }, order: null },
+    type: { label: 'Object type', of: o => ({ key: (o.type || '').replace(/_/g, ' '), colour: TYPE_COLOUR[o.type] || '#B3B3B3' }), order: null },
+  };
   RENDER.graph = c => {
-    head(c, 'Galaxy', 'Who supplies what, who controls whom, and where the chokepoints sit. Drag to pan, scroll to zoom, click a node for its evidence.');
+    const mode = COLOUR_MODES[store.get('graph.colour', 'bpb')] ? store.get('graph.colour', 'bpb') : 'bpb';
+    const withPeople = store.get('graph.people', false);
+    let rows = filtered();
+    if (!withPeople && !state.filter && !state.search) rows = rows.filter(o => o.type !== 'official');
+    const ids = new Set(rows.map(o => o.id));
+    const orgs = rows.filter(o => isOrg(o));
+    const cnt = v => orgs.filter(o => bpb(o).v === v).length;
+    const pct = v => orgs.length ? Math.round(100 * cnt(v) / orgs.length) : 0;
+    // Headline in the FT manner: the finding first, the chart second.
+    const headline = orgs.length
+      ? `Of ${fmt(orgs.length)} companies and suppliers mapped, ${pct('Build')}% are under Canadian control and ${pct('Buy')}% sit outside Canada and its partners; ${pct('Not determined')}% are not yet determined.`
+      : 'The galaxy of the Canadian space and dual-use industrial base.';
+    head(c, headline, 'Every record in the ontology, grouped into continents like an atlas of products. Links are supply, ownership, funding and office. Hover to trace a neighbourhood, click for the evidence, scroll to zoom, drag to pan.');
     filterNote(c);
-    const core = !state.filter && !state.search && !store.get('graph.all', false);
-    let rows = core ? filtered().filter(o => !['input', 'role', 'official', 'product_family', 'indicator'].includes(o.type)) : filtered();
-    const CAP = 450;
-    let capped = false;
-    if (rows.length > CAP) {
-      const deg = o => (ADJ[o.id] || []).length;
-      rows = rows.slice().sort((a, b) => deg(b) - deg(a)).slice(0, CAP);
-      capped = true;
-    }
-    c.append(el('div', { class: 'toolbar' }, el('strong', { text: fmt(rows.length) + ' nodes' }),
-      capped ? el('span', { class: 'meta', text: `The ${CAP} most connected of ${filtered().length}; filter or search to see the rest.` }) : null,
-      el('button', { type: 'button', class: 'btn small', onclick: () => GRAPH && GRAPH.reset() }, 'Re-centre'),
-      !state.filter && !state.search ? el('label', { class: 'meta' }, (() => { const cb = el('input', { type: 'checkbox', checked: !core }); cb.addEventListener('change', () => { store.set('graph.all', cb.checked); render(); }); return cb; })(), ' Include trade inputs, job roles and officials') : null));
-    const wrap = el('div', { class: 'graphwrap' });
-    const cv = el('canvas', { 'aria-label': 'Network of ' + rows.length + ' records; use the Registry view for a list', role: 'img' });
-    const legend = el('div', { class: 'legend' }, 'Colour: ',
-      ...['company', 'organisation', 'government', 'input', 'subsystem', 'milestone', 'intervention'].map(t => [el('i', {}), t]).flat());
-    legend.querySelectorAll('i').forEach((i, k) => { i.style.background = TYPE_COLOUR[['company', 'organisation', 'government', 'input', 'subsystem', 'milestone', 'intervention'][k]]; });
-    wrap.append(cv, legend);
+    const modeSel = el('select', { 'aria-label': 'Colour by', onchange: e => { store.set('graph.colour', e.target.value); render(); } },
+      ...Object.entries(COLOUR_MODES).map(([k, m]) => el('option', { value: k, selected: k === mode, text: m.label })));
+    const findBox = el('input', { type: 'search', placeholder: 'Find in galaxy', 'aria-label': 'Find a record in the galaxy', class: 'find' });
+    c.append(el('div', { class: 'toolbar' }, el('span', { class: 'meta', text: 'Colour by' }), modeSel, findBox,
+      el('button', { type: 'button', class: 'btn small', onclick: () => GRAPH && GRAPH.reset() }, 'Fit'),
+      !state.filter && !state.search ? el('label', { class: 'meta' }, (() => { const cb = el('input', { type: 'checkbox', checked: withPeople }); cb.addEventListener('change', () => { store.set('graph.people', cb.checked); render(); }); return cb; })(), ' Include people in office') : null,
+      el('span', { class: 'meta', text: fmt(rows.length) + ' records' })));
+    const wrap = el('div', { class: 'galaxy' });
+    const cv = el('canvas', { 'aria-label': 'Galaxy of ' + rows.length + ' records; the Registry view lists them', role: 'img' });
+    const tip = el('div', { class: 'tip', hidden: true });
+    // Legend with counts; click a category to light it up.
+    const M = COLOUR_MODES[mode];
+    const counts = new Map(); rows.forEach(o => { const k = M.of(o); const e0 = counts.get(k.key) || { n: 0, colour: k.colour }; e0.n++; counts.set(k.key, e0); });
+    const keys = (M.order || [...counts.keys()].sort((a, b) => counts.get(b).n - counts.get(a).n)).filter(k => counts.has(k));
+    let lit = null;
+    const legend = el('div', { class: 'glegend', role: 'group', 'aria-label': M.label });
+    legend.append(el('div', { class: 'gl-title', text: M.label }));
+    keys.slice(0, 14).forEach(k => {
+      const b = el('button', { type: 'button', class: 'gl-item', 'aria-pressed': 'false' }, el('i', {}), el('span', { text: k }), el('b', { text: fmt(counts.get(k).n) }));
+      b.querySelector('i').style.background = counts.get(k).colour;
+      b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        legend.querySelectorAll('.gl-item').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        b.setAttribute('aria-pressed', String(on));
+        lit = on ? new Set(rows.filter(o => M.of(o).key === k).map(o => o.id)) : null;
+        GRAPH && GRAPH.draw();
+      });
+      legend.append(b);
+    });
+    legend.append(el('div', { class: 'gl-note', text: mode === 'bpb' ? 'Rule readings unless an analyst reading is on the record; see each record.' : mode === 'annex' ? 'Primary rule tag per record, DND RFI W6381-26-0024 Annex B categories.' : '' }));
+    wrap.append(cv, legend, tip);
     c.append(wrap);
+    c.append(el('p', { class: 'source', text: 'Source: PHAROS Open registry (' + fmt(OBJ.length) + ' records, as at ' + R.as_of + '), public record and EV analysis. Build/Partner/Buy and Annex B tags are readings, not determinations.' }));
     if (!rows.length) { c.append(el('p', { class: 'empty', text: 'No records match.' })); return; }
-    GRAPH = makeGraph(cv, rows);
+    const index = Object.create(null); rows.forEach((o, i) => { index[o.id] = i; });
+    const deg = o => (ADJ[o.id] || []).filter(n => ids.has(n.id)).length;
+    const ranked = rows.slice().sort((a, b) => deg(b) - deg(a));
+    const rank = Object.create(null); ranked.forEach((o, i) => { rank[o.id] = i; });
+    const nodes = rows.map(o => { const k = M.of(o); return { id: o.id, name: o.name, group: isEconomy(o) ? GROUPS.length - 1 : GROUP_OF[o.type] != null ? GROUP_OF[o.type] : 1, r: Math.min(14, 2.2 + Math.sqrt(deg(o)) * 1.2), colour: k.colour,
+      ring: (o.tags || []).includes('R2R50') ? '#051C2C' : null, labelRank: rank[o.id] }; });
+    const links = [];
+    R.links.forEach(l => { if (index[l.from] != null && index[l.to] != null && l.from !== l.to) links.push({ s: index[l.from], t: index[l.to] }); });
+    GRAPH = window.PHAROS_VIZ.galaxy(cv, {
+      nodes, links, groups: GROUPS.map(([name]) => ({ name })),
+      selected: () => state.sel, highlight: () => lit,
+      onSelect: id => select(id),
+      onHover: (id, e) => {
+        if (!id) { tip.hidden = true; return; }
+        const o = BY[id]; const r = wrap.getBoundingClientRect();
+        tip.replaceChildren(el('strong', { text: o.name }), el('span', { text: (o.type || '').replace(/_/g, ' ') + ' · ' + bpb(o).v + ' · ' + (o.jurisdiction || 'control not determined') }));
+        tip.hidden = false; tip.style.left = Math.min(r.width - 240, e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px';
+      },
+    });
+    findBox.addEventListener('input', () => {
+      const q = findBox.value.trim().toLowerCase();
+      lit = q.length > 1 ? new Set(rows.filter(o => o.name.toLowerCase().includes(q)).map(o => o.id)) : null;
+      if (lit && lit.size === 1) GRAPH.focus([...lit][0]);
+      GRAPH.draw();
+    });
+    if (state.sel && index[state.sel] != null) setTimeout(() => GRAPH && GRAPH.focus(state.sel), 1600);
   };
-  function makeGraph(cv, rows) {
-    const idx = new Map(rows.map((o, i) => [o.id, i]));
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const N = rows.map(o => ({ o, x: (rnd() - .5) * 600, y: (rnd() - .5) * 600, vx: 0, vy: 0, d: (ADJ[o.id] || []).length }));
-    const E = [];
-    R.links.forEach(l => { const a = idx.get(l.from), b = idx.get(l.to); if (a != null && b != null) E.push([a, b]); });
-    let cam = { x: 0, y: 0, z: 1 }, raf = 0, iter = 0, hover = -1, alive = true;
-    const ctx = cv.getContext('2d');
-    function size() { const r = cv.getBoundingClientRect(); const dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size();
-    const onResize = () => { if (!alive) return; size(); draw(); };
-    addEventListener('resize', onResize);
-    function step() {
-      const k = 30, n = N.length;
-      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-        const a = N[i], b = N[j]; let dx = a.x - b.x, dy = a.y - b.y; let d2 = dx * dx + dy * dy + .01;
-        if (d2 > 90000) continue;
-        const f = k * k / d2; a.vx += dx * f * .05; a.vy += dy * f * .05; b.vx -= dx * f * .05; b.vy -= dy * f * .05;
-      }
-      E.forEach(([i, j]) => { const a = N[i], b = N[j]; const dx = b.x - a.x, dy = b.y - a.y; const d = Math.sqrt(dx * dx + dy * dy) + .01; const f = (d - 40) * .02; a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f; });
-      N.forEach(p => { p.vx -= p.x * .002; p.vy -= p.y * .002; p.x += p.vx = Math.max(-20, Math.min(20, p.vx * .6)); p.y += p.vy = Math.max(-20, Math.min(20, p.vy * .6)); });
-    }
-    const W = () => cv.clientWidth, H = () => cv.clientHeight;
-    const toScreen = p => [(p.x - cam.x) * cam.z + W() / 2, (p.y - cam.y) * cam.z + H() / 2];
-    const radius = p => 3 + Math.min(9, Math.sqrt(p.d));
-    function draw() {
-      ctx.clearRect(0, 0, W(), H());
-      const sel = state.sel != null ? idx.get(state.sel) : null;
-      const near = new Set();
-      if (sel != null) E.forEach(([a, b]) => { if (a === sel) near.add(b); if (b === sel) near.add(a); });
-      ctx.lineWidth = 1;
-      E.forEach(([a, b]) => {
-        const hi = sel != null && (a === sel || b === sel);
-        ctx.strokeStyle = hi ? 'rgba(34,81,255,.8)' : 'rgba(62,74,82,.13)';
-        const [x1, y1] = toScreen(N[a]), [x2, y2] = toScreen(N[b]);
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      });
-      N.forEach((p, i) => {
-        const [x, y] = toScreen(p); const r = radius(p) * Math.max(.6, Math.min(2, cam.z));
-        const dim = sel != null && i !== sel && !near.has(i);
-        ctx.globalAlpha = dim ? .25 : 1;
-        ctx.fillStyle = TYPE_COLOUR[p.o.type] || '#5E676D';
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-        if (p.o.layer !== 'public-record') { ctx.strokeStyle = p.o.layer === 'ev-analysis' ? '#2251FF' : '#7A62C4'; ctx.setLineDash([2, 2]); ctx.stroke(); ctx.setLineDash([]); }
-        if (i === sel || i === hover || (cam.z > 1.6 && !dim) || p.d > 25) {
-          ctx.fillStyle = '#1A1C1B'; ctx.font = (i === sel ? '600 ' : '') + '11px Segoe UI, Arial, sans-serif';
-          ctx.fillText(p.o.name.length > 42 ? p.o.name.slice(0, 40) + '…' : p.o.name, x + r + 3, y + 4);
-        }
-        ctx.globalAlpha = 1;
-      });
-    }
-    function loop() { if (!alive) return; if (iter < 220) { step(); iter++; draw(); raf = requestAnimationFrame(loop); } else draw(); }
-    loop();
-    function pick(ev) {
-      const r = cv.getBoundingClientRect(); const mx = ev.clientX - r.left, my = ev.clientY - r.top; let best = -1, bd = 1e9;
-      N.forEach((p, i) => { const [x, y] = toScreen(p); const d = (x - mx) ** 2 + (y - my) ** 2; if (d < bd) { bd = d; best = i; } });
-      return bd < 200 ? best : -1;
-    }
-    let drag = null;
-    cv.addEventListener('mousedown', e => { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false }; });
-    addEventListener('mouseup', function up(e) {
-      if (!alive) { removeEventListener('mouseup', up); return; }
-      if (drag && !drag.moved && e.target === cv) { const i = pick(e); if (i >= 0) select(N[i].o.id); }
-      drag = null;
-    });
-    cv.addEventListener('mousemove', e => {
-      if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; cam.x = drag.cx - dx / cam.z; cam.y = drag.cy - dy / cam.z; draw(); return; }
-      const h = pick(e); if (h !== hover) { hover = h; cv.title = h >= 0 ? N[h].o.name : ''; draw(); }
-    });
-    cv.addEventListener('wheel', e => { e.preventDefault(); cam.z = Math.max(.2, Math.min(6, cam.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); draw(); }, { passive: false });
-    cv.addEventListener('touchstart', e => { const t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, cx: cam.x, cy: cam.y, moved: false }; }, { passive: true });
-    cv.addEventListener('touchmove', e => { const t = e.touches[0]; if (drag) { cam.x = drag.cx - (t.clientX - drag.x) / cam.z; cam.y = drag.cy - (t.clientY - drag.y) / cam.z; drag.moved = true; draw(); } }, { passive: true });
-    cv.addEventListener('touchend', e => { if (drag && !drag.moved) { const t = e.changedTouches[0]; const i = pick(t); if (i >= 0) select(N[i].o.id); } drag = null; });
-    return { draw, reset() { cam = { x: 0, y: 0, z: 1 }; draw(); }, stop() { alive = false; cancelAnimationFrame(raf); removeEventListener('resize', onResize); } };
-  }
-
-  // ---------- Gantt ----------
-  RENDER.gantt = c => {
-    head(c, 'Work backwards from 2035: the gates to a 2030 orbital MLV and their capital.',
-      'Milestones from public sources (each with its as-at date), modelled capital windows (tier S) and the objectives. Click a bar for its evidence; change the window with the buttons.');
-    filterNote(c);
-    const win = store.get('gantt.win', [2026, 2036]);
-    const tb = el('div', { class: 'toolbar' }, el('span', { class: 'meta', text: 'Window:' }),
-      ...[['2026 to 2030', [2026, 2031]], ['to 2035', [2026, 2036]], ['to 2040', [2026, 2041]]].map(([t, w]) =>
-        el('button', { type: 'button', class: 'btn small' + (win[1] === w[1] ? ' primary' : ''), onclick: () => { store.set('gantt.win', w); render(); } }, t)));
-    c.append(tb);
-    const f = state.filter && state.filter.types ? state.filter : { types: ['milestone', 'funding', 'objective'] };
-    const items = OBJ.filter(o => matches(o, f) && (o.due || o.start)).map(o => {
-      const s = parseDate(o.start) || parseDate(o.due), e = parseDate(o.due) || s;
-      return s ? { o, s: yearFrac(s), e: yearFrac(e) } : null;
-    }).filter(Boolean).sort((a, b) => a.s - b.s);
-    const fin = (R.financing && R.financing.needs) || [];
-    const W = 940, rowH = 26, top = 30, left = 330, H = top + (items.length + fin.length + 2) * rowH + 20;
-    const x = y => left + (y - win[0]) / (win[1] - win[0]) * (W - left - 20);
-    const svg = sv('svg', { class: 'svgchart', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Timeline of ' + items.length + ' milestones' });
-    for (let y = win[0]; y <= win[1]; y++) {
-      svg.append(sv('line', { x1: x(y), x2: x(y), y1: top - 8, y2: H - 10, stroke: y === 2030 ? '#7B2232' : '#E2DED3', 'stroke-width': y === 2030 ? 2 : 1 }));
-      if (y < win[1]) svg.append(sv('text', { x: x(y) + 3, y: top - 12 }, String(y)));
-    }
-    svg.append(sv('text', { x: x(2030) + 4, y: H - 14, style: 'fill:#7B2232;font-weight:700' }, '2030 objective'));
-    items.forEach((it, i) => {
-      const y = top + i * rowH;
-      const s = Math.max(it.s, win[0]), e = Math.min(Math.max(it.e, it.s + .08), win[1]);
-      const label = it.o.name.length > 52 ? it.o.name.slice(0, 50) + '…' : it.o.name;
-      const g = sv('g', { tabindex: 0, role: 'button', 'aria-label': it.o.name, style: 'cursor:pointer' });
-      g.addEventListener('click', () => select(it.o.id));
-      g.addEventListener('keydown', ev => { if (ev.key === 'Enter') select(it.o.id); });
-      g.append(sv('text', { x: 4, y: y + 16 }, label));
-      if (it.e >= win[0] && it.s <= win[1]) g.append(sv('rect', { x: x(s), y: y + 5, width: Math.max(6, x(e) - x(s)), height: 15, rx: 3,
-        fill: it.o.type === 'objective' ? '#7B2232' : it.o.layer === 'public-record' ? '#051C2C' : it.o.layer === 'modelled' ? '#7A62C4' : '#2251FF', opacity: state.sel === it.o.id ? 1 : .85 }));
-      else g.append(sv('text', { x: W - 120, y: y + 16, style: 'fill:#5E676D' }, 'outside window'));
-      svg.append(g);
-    });
-    let y0 = top + items.length * rowH + 10;
-    svg.append(sv('text', { x: 4, y: y0 + 14, style: 'font-weight:700' }, 'Financing needs (EV estimate, tier S, not a forecast)'));
-    fin.forEach((n, i) => {
-      const y = y0 + (i + 1) * rowH;
-      svg.append(sv('text', { x: 4, y: y + 16 }, n.label + ': C$' + fmt(n.low_m) + 'M to C$' + fmt(n.high_m) + 'M'));
-    });
-    c.append(svg);
-    c.append(el('p', { class: 'meta', text: 'Navy: public record. Blue: EV analysis. Violet: modelled. Oxblood: objective. A marker with no dated source is not drawn.' }));
-  };
-
-  // ---------- Control (jurisdiction of ownership and control) ----------
-  RENDER.control = c => {
-    head(c, 'Jurisdiction of ownership and control, not residency.', 'Each tile is a jurisdiction; its size is the number of organisations it controls in the current filter. Click a tile to list them.');
-    const rows = OBJ.filter(o => matches(o, state.filter) && ['organisation', 'company', 'government', 'multilateral', 'fund'].includes(o.type));
-    const by = new Map();
-    rows.forEach(o => { const j = o.jurisdiction || 'Not determined'; by.set(j, (by.get(j) || 0) + 1); });
-    const tiles = [...by.entries()].sort((a, b) => b[1] - a[1]);
-    const total = rows.length || 1;
-    const sums = {};
-    tiles.forEach(([j, n]) => { const b = j === 'Not determined' ? 'unknown' : bloc(j); sums[b] = (sums[b] || 0) + n; });
-    c.append(el('div', { class: 'kpis' }, ...Object.entries(sums).map(([b, n]) => { const k = kpi(Math.round(n / total * 100) + '%', BLOC_NAME[b] + ' (' + n + ')'); k.style.borderTop = '4px solid ' + BLOC_COLOUR[b]; return k; })));
-    const g = el('div', { class: 'grid' });
-    tiles.forEach(([j, n]) => {
-      const b = j === 'Not determined' ? 'unknown' : bloc(j);
-      const t = el('div', { class: 'card', role: 'button', tabindex: '0', onclick: () => go('registry', { filter: Object.assign({}, state.filter || {}, { jurisdiction: j === 'Not determined' ? 'unknown' : j }), groupBy: 'type', qi: null }),
-        onkeydown: e => { if (e.key === 'Enter') e.currentTarget.click(); } }, el('h4', { text: j }), el('div', { class: 'meta', text: n + ' organisations · ' + BLOC_NAME[b] }));
-      t.style.borderLeft = '6px solid ' + BLOC_COLOUR[b];
-      t.style.minHeight = (60 + Math.min(120, n)) + 'px';
-      g.append(t);
-    });
-    c.append(g);
-    c.append(el('p', { class: 'limit', text: '"Not determined" is a work queue, not a low risk. Ownership and control are read from the public registry tier, GLEIF and filings; where a parent is named, the parent decides.' }));
-  };
-
-  // ---------- Chain ----------
-  RENDER.chain = c => {
-    head(c, 'Two segments are critical today: turbopumps and launch services.', 'Value-chain segments with their chokepoint, dependency and the posture EV reads for each (EV analysis). Click a segment to find its records.');
-    const order = { critical: 0, high: 1, medium: 2, unmapped: 3 };
-    const g = el('div', { class: 'grid' });
-    (R.value_chain || []).slice().sort((a, b) => (order[a.severity] ?? 9) - (order[b.severity] ?? 9)).forEach(v => {
-      g.append(el('div', { class: 'card sev-' + v.severity },
-        el('h4', { text: v.name }), el('span', { class: 'chip', text: v.severity }), ...(v.posture || []).map(p => el('span', { class: 'chip ev-analysis', text: p })),
-        el('p', { class: 'meta' }, el('strong', { text: 'Chokepoint: ' }), v.chokepoint || ''),
-        el('p', { class: 'meta' }, el('strong', { text: 'Dependency: ' }), v.dependency || ''),
-        el('p', { class: 'meta' }, el('strong', { text: 'Present in Canada: ' }), v.presence || ''),
-        v.export ? el('p', { class: 'meta' }, el('strong', { text: 'Export control: ' }), v.export) : null,
-        el('button', { type: 'button', class: 'btn small', onclick: () => { state.search = v.name.split(/[ ,]/)[0]; document.getElementById('search').value = state.search; go('registry', { filter: null, qi: null }); } }, 'Find records')));
-    });
-    c.append(g);
-  };
-
-  // ---------- Ratchet: proactive dependency scan, tiers 1 to 4 ----------
   const UP_KINDS = new Set(['supplies', 'input_to', 'funds']);
   function upstream(id) {
     const out = [];
@@ -576,7 +541,7 @@
   RENDER.deps = c => {
     const targets = OBJ.filter(o => ['company', 'subsystem', 'organisation', 'objective'].includes(o.type) && upstream(o.id).length).sort((a, b) => a.name.localeCompare(b.name));
     let tid = store.get('deps.target', 'crc'); if (!BY[tid] || !upstream(tid).length) tid = targets[0] && targets[0].id;
-    head(c, 'Ratchet: find the dependencies before they find you.', 'Walks the supply lattice upstream from any target, tier 1 to tier 4, and flags single sources, control outside Canada and its middle-power partners, undetermined control and thin evidence. Each flag is dated today so the Ratchet can score it against what happens next.');
+    head(c, 'Dependencies: find them before they find you.', 'Walks the supply lattice upstream from any target, tier 1 to tier 4, and flags single sources, control outside Canada and its middle-power partners, undetermined control and thin evidence. Each flag is dated today so the Ratchet can score it against what happens next.');
     const pick = el('select', { 'aria-label': 'Target', onchange: e => { store.set('deps.target', e.target.value); render(); } }, ...targets.map(o => el('option', { value: o.id, selected: o.id === tid, text: o.name + ' (' + o.type + ')' })));
     c.append(el('div', { class: 'toolbar' }, el('span', { class: 'meta', text: 'Target:' }), pick));
     if (!tid) { c.append(el('p', { class: 'empty', text: 'No target with upstream links in the current layers.' })); return; }
@@ -600,22 +565,29 @@
       if (['speculative', 'unrated'].includes(o.evidence)) f.push('Thin evidence (' + o.evidence + ')');
       if (f.length) flags.push({ tier: t, id, name: o.name, via: BY[via].name, flags: f, jurisdiction: o.jurisdiction || 'Not determined', flag_date: today });
     });
-    c.append(el('div', { class: 'kpis' }, ...[1, 2, 3, 4].map(t => kpi(fmt(tiers[t].length), 'tier ' + t + ' · ' + flags.filter(x => x.tier === t).length + ' flagged')),
-      kpi(fmt(flags.filter(x => x.flags.some(y => y.startsWith('Single'))).length), 'single sources')));
-    const cols = el('div', { class: 'grid' });
-    for (let t = 1; t <= 4; t++) {
-      const col = el('div', { class: 'card' }, el('h4', { text: 'Tier ' + t }));
-      if (!tiers[t].length) col.append(el('p', { class: 'meta', text: 'Nothing on record at this tier: a gap to fill, not an absence of risk.' }));
-      tiers[t].slice(0, 80).forEach(({ id }) => {
-        const o = BY[id]; const fl = flags.find(x => x.id === id);
-        const b = el('button', { type: 'button', class: 'btn small', title: fl ? fl.flags.join('; ') : 'No flag', onclick: () => select(id) }, (fl ? '⚑ ' : '') + o.name);
-        b.style.borderLeft = '4px solid ' + BLOC_COLOUR[bloc(o.jurisdiction)]; b.style.margin = '0 4px 4px 0';
-        col.append(b);
-      });
-      if (tiers[t].length > 80) col.append(el('p', { class: 'meta', text: '+' + (tiers[t].length - 80) + ' more; export to see all.' }));
-      cols.append(col);
-    }
-    c.append(cols);
+    const ss = flags.filter(x => x.flags.some(y => y.startsWith('Single'))).length;
+    c.append(el('p', { class: 'lede', text: `${BY[tid].name} rests on ${fmt(tiers[1].length + tiers[2].length + tiers[3].length + tiers[4].length)} upstream records across four tiers (${[1, 2, 3, 4].map(t => fmt(tiers[t].length)).join(' / ')}). ${fmt(ss)} are single sources.` }));
+    // The knowledge graph: target at the centre, tiers 1 to 4 as rings, each supplier drawn on the branch it feeds.
+    const serious = new Set(flags.filter(x => x.flags.some(y => /^(US ownership|Country of concern|Single source|Supplier not identified)/.test(y))).map(x => x.id));
+    const items = [];
+    for (let t = 1; t <= 4; t++) tiers[t].forEach(({ id, via }) => {
+      const o = BY[id]; const b = bloc(o.jurisdiction);
+      const colour = isOrg(o) ? BLOC_COLOUR[b] : BPB_COLOUR[bpb(o).v] || '#B3B3B3';
+      items.push({ id, via, tier: t, name: o.name, colour, colourKey: isOrg(o) ? b : 'z' + o.type, flagged: serious.has(id) });
+    });
+    const gw = el('div', { class: 'depgraph' });
+    const svg = sv('svg', { role: 'img', 'aria-label': 'Dependency graph for ' + BY[tid].name + ': ' + items.length + ' upstream records over four tiers' });
+    const dl = el('div', { class: 'glegend static' }, el('div', { class: 'gl-title', text: 'Suppliers: ownership and control' }),
+      ...['canada', 'middle', 'us', 'concern', 'other', 'unknown'].map(b => { const it = el('div', { class: 'gl-item' }, el('i', {}), el('span', { text: BLOC_NAME[b] })); it.querySelector('i').style.background = BLOC_COLOUR[b]; return it; }),
+      el('div', { class: 'gl-title', text: 'Parts and inputs: Build / Partner / Buy' }),
+      ...['Build', 'Partner', 'Buy', 'Gap'].map(v => { const it = el('div', { class: 'gl-item' }, el('i', {}), el('span', { text: v })); it.querySelector('i').style.background = BPB_COLOUR[v]; return it; }),
+      (() => { const it = el('div', { class: 'gl-item' }, el('i', { class: 'ring' }), el('span', { text: 'Flagged: US or concern control, single source, no supplier' })); return it; })(),
+      el('div', { class: 'gl-note', text: 'Hover traces a path to the target. Click for evidence; double-click to make it the target.' }));
+    gw.append(svg, dl);
+    c.append(gw);
+    window.PHAROS_VIZ.radial(svg, { root: { id: tid, name: BY[tid].name }, items, onSelect: id => select(id),
+      onRecentre: id => { if (upstream(id).length) { store.set('deps.target', id); render(); } else select(id); } });
+    c.append(el('p', { class: 'source', text: 'Source: PHAROS Open registry, supply, input and funding links, as at ' + R.as_of + '. Flags are signals, not determinations; each is stamped with the date it was raised.' }));
     c.append(el('h2', { text: 'Flags (' + flags.length + ')' }));
     const list = el('div', { class: 'list' });
     flags.slice(0, 200).forEach(x => list.append(el('div', { class: 'row', tabindex: '0', 'data-id': x.id, onclick: () => select(x.id), onkeydown: e => { if (e.key === 'Enter') select(x.id); } },
@@ -650,6 +622,108 @@
   };
 
   // ---------- Workforce ----------
+  // ---------- Mandate: 3 CSD mission areas, principles and the people who decide ----------
+  RENDER.mandate = c => {
+    head(c, 'Sense, decide, act: where Canada can manoeuvre in space on its own, and where it cannot yet.',
+      'The 3 Canadian Space Division mission areas with every public programme on record, the principles leaders have stated, and the stakeholders who decide. The principles are stated aims to test against the registry, not conclusions.');
+    // Principles as sourced quotations, one line each.
+    const pr = ['pr-sovereign-launch', 'pr-sovereign-manoeuvre', 'fact-move-it-left'].map(id => BY[id]).filter(Boolean);
+    const qs = el('div', { class: 'quotes' });
+    pr.forEach(o => qs.append(el('blockquote', { tabindex: '0', onclick: () => select(o.id), onkeydown: e => { if (e.key === 'Enter') select(o.id); } },
+      el('span', { class: 'qk', text: o.name }), el('span', { text: o.description.split(' In plain words')[0] }))));
+    c.append(qs);
+    // The loop map.
+    const areas = OBJ.filter(o => o.type === 'mission_area');
+    const W = 980, H = 560, cols = { sense: 330, decide: 590, act: 925 };
+    const svg = sv('svg', { class: 'svgchart mandate', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Mission areas by sense, decide and act, with programmes on record' });
+    svg.append(sv('defs', {}, sv('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#8FB0FF' }))));
+    [['sense', 'SENSE', 'See space and Earth'], ['decide', 'DECIDE', 'Inform commanders, choose'], ['act', 'ACT', 'Protect and move satellites']].forEach(([k, lab, sub]) => {
+      svg.append(sv('text', { x: cols[k], y: 26, 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 13, fill: '#051C2C', 'letter-spacing': '0.14em' }, lab),
+        sv('text', { x: cols[k], y: 44, 'text-anchor': 'middle', 'font-size': 11, fill: '#5E676D' }, sub));
+    });
+    svg.append(sv('path', { d: `M${cols.sense + 120},34 L${cols.decide - 120},34`, stroke: '#8FB0FF', 'stroke-width': 1.5, fill: 'none', 'marker-end': 'url(#arr)' }),
+      sv('path', { d: `M${cols.decide + 120},34 L${cols.act - 120},34`, stroke: '#8FB0FF', 'stroke-width': 1.5, fill: 'none', 'marker-end': 'url(#arr)' }));
+    const byLoop = { sense: [], decide: [], act: [] }; let launch = null;
+    areas.forEach(a => { if (a.loop === 'launch') launch = a; else if (byLoop[a.loop]) byLoop[a.loop].push(a); });
+    const progsOf = id => (ADJ[id] || []).filter(n => n.dir === 'in' && n.kind === 'serves_mission_area' && BY[n.id]).map(n => BY[n.id]);
+    const SHORT = { 'ma-satcom': ['SATCOM', 'and PNT'], 'ma-isr': ['SPACE-BASED', 'ISR'], 'ma-sda': ['SPACE DOMAIN', 'AWARENESS'], 'ma-space-control': ['SPACE', 'CONTROL'] };
+    const layer1 = sv('g'), layer2 = sv('g');
+    Object.entries(byLoop).forEach(([k, list]) => {
+      const x = cols[k]; const slot = (H - 190) / Math.max(1, list.length);
+      list.forEach((a, i) => {
+        const y = 70 + slot * i + slot / 2;
+        const ps = progsOf(a.id); const empty = !ps.length;
+        const g = sv('g', { tabindex: 0, role: 'button', 'aria-label': a.name });
+        g.addEventListener('click', () => select(a.id));
+        const lab = SHORT[a.id] || [a.name, ''];
+        g.append(sv('circle', { cx: x, cy: y, r: 42, fill: empty ? '#FFFFFF' : '#051C2C', stroke: empty ? '#7B2232' : '#051C2C', 'stroke-width': 2, 'stroke-dasharray': empty ? '4 4' : null }),
+          sv('text', { x, y: y - 2, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, 'letter-spacing': '0.04em', fill: empty ? '#7B2232' : '#FFFFFF' }, lab[0]),
+          sv('text', { x, y: y + 12, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, 'letter-spacing': '0.04em', fill: empty ? '#7B2232' : '#FFFFFF' }, lab[1]));
+        if (empty) g.append(sv('text', { x, y: y + 60, 'text-anchor': 'middle', 'font-size': 11, fill: '#7B2232' }, 'No public programme on record'));
+        layer2.append(g);
+        // Programmes in a column beside their area: left for Sense, right otherwise.
+        const left = k === 'sense', px = x + (left ? -120 : 120), step = 24;
+        ps.forEach((p, j) => {
+          const py = y + (j - (ps.length - 1) / 2) * step;
+          layer1.append(sv('path', { d: `M${x},${y} C${x + (left ? -70 : 70)},${y} ${px + (left ? 40 : -40)},${py} ${px},${py}`, stroke: '#B9B1A2', 'stroke-width': 1, fill: 'none' }));
+          const pg = sv('g', { tabindex: 0, role: 'button', 'aria-label': p.name });
+          pg.addEventListener('click', () => select(p.id));
+          pg.append(sv('circle', { cx: px, cy: py, r: 6, fill: '#2251FF', stroke: '#FFFFFF', 'stroke-width': 1.5 }),
+            sv('text', { x: px + (left ? -10 : 10), y: py + 4, 'text-anchor': left ? 'end' : 'start', 'font-size': 11, fill: '#1A1C1B', stroke: '#FFFFFF', 'stroke-width': 3, 'paint-order': 'stroke' }, p.name.split(' (')[0].slice(0, 30)));
+          layer2.append(pg);
+        });
+      });
+    });
+    svg.append(layer1, layer2);
+    if (launch) {
+      const y = H - 46;
+      const g = sv('g', { tabindex: 0, role: 'button', 'aria-label': launch.name });
+      g.addEventListener('click', () => select(launch.id));
+      g.append(sv('rect', { x: 40, y: y - 22, width: W - 80, height: 44, rx: 4, fill: '#F4F2ED', stroke: '#A8823C', 'stroke-width': 1.2 }),
+        sv('text', { x: W / 2, y: y - 3, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#051C2C', 'letter-spacing': '0.1em' }, 'GETTING TO ORBIT: EVERY MISSION AREA NEEDS A WAY TO LAUNCH A REPLACEMENT'),
+        sv('text', { x: W / 2, y: y + 14, 'text-anchor': 'middle', 'font-size': 11, fill: '#5E676D' }, 'Open the Stress test for the 2030 Canadian launch vehicle, or Dependencies for what it rests on'));
+      svg.append(g);
+      ['sense', 'decide', 'act'].forEach(k => svg.append(sv('path', { d: `M${cols[k]},${H - 132} L${cols[k]},${H - 70}`, stroke: '#A8823C', 'stroke-width': 1, 'stroke-dasharray': '2 3' })));
+    }
+    c.append(svg);
+    c.append(el('p', { class: 'source', text: 'Source: Royal Canadian Air Force, Space capabilities and 3 Canadian Space Division pages; DND Defence Capabilities Blueprint; DIA and CSA contract releases. Each programme record carries its own link. As at ' + R.as_of + '.' }));
+
+    // Power and interest, drawn as a field rather than a table.
+    c.append(el('h2', { text: 'Who decides: influence and interest of ' + OBJ.filter(o => o.stakeholder).length + ' stakeholders' }));
+    c.append(el('p', { class: 'gov', text: 'EV reading of each stakeholder\u2019s influence over the outcome and interest in it (low to high). Size shows how connected each one is in the registry. Click one for its role, signal and sources.' }));
+    const LV = { L: 1, 'L-M': 2, M: 3, 'M-H': 4, H: 5 };
+    const sh = OBJ.filter(o => o.stakeholder && LV[o.stakeholder.influence] && LV[o.stakeholder.interest] && state.layers.has(o.layer));
+    const PW = 980, PH = 520, m = { l: 70, r: 20, t: 20, b: 50 };
+    const X = v => m.l + (v - 0.5) / 5 * (PW - m.l - m.r), Y = v => PH - m.b - (v - 0.5) / 5 * (PH - m.t - m.b);
+    const ps = sv('svg', { class: 'svgchart', viewBox: `0 0 ${PW} ${PH}`, role: 'img', 'aria-label': 'Influence and interest of stakeholders' });
+    const mx = X(3), my = Y(3);
+    [[mx, m.t, PW - m.r, my, 'Manage closely', '#F3ECDD'], [m.l, m.t, mx, my, 'Keep satisfied', '#F8F7F3'], [mx, my, PW - m.r, PH - m.b, 'Keep informed', '#F8F7F3'], [m.l, my, mx, PH - m.b, 'Monitor', '#FFFFFF']].forEach(([x0, y0, x1, y1, lab, f]) => {
+      ps.append(sv('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: f }), sv('text', { x: x0 + 10, y: y0 + 20, 'font-size': 11, 'font-weight': 700, fill: '#5E676D', 'letter-spacing': '0.1em' }, lab.toUpperCase()));
+    });
+    ps.append(sv('text', { x: (m.l + PW - m.r) / 2, y: PH - 12, 'text-anchor': 'middle', 'font-size': 12, fill: '#3E4A52' }, 'Interest in the outcome \u2192'),
+      sv('text', { x: 18, y: (m.t + PH - m.b) / 2, 'text-anchor': 'middle', 'font-size': 12, fill: '#3E4A52', transform: `rotate(-90 18 ${(m.t + PH - m.b) / 2})` }, 'Influence over it \u2192'));
+    ['Low', '', 'Medium', '', 'High'].forEach((l, i) => { if (l) ps.append(sv('text', { x: X(i + 1), y: PH - m.b + 16, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#5E676D' }, l), sv('text', { x: m.l - 8, y: Y(i + 1) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#5E676D' }, l)); });
+    // Points in the same cell are packed on a small spiral so none hide another.
+    const cells = new Map();
+    sh.forEach(o => { const k = o.stakeholder.interest + '|' + o.stakeholder.influence; (cells.get(k) || cells.set(k, []).get(k)).push(o); });
+    const labelled = [];
+    cells.forEach(list => list.sort((a, b) => (ADJ[b.id] || []).length - (ADJ[a.id] || []).length).forEach((o, i) => {
+      const a = i * 2.4, rr = 9 * Math.sqrt(i);
+      const x = X(LV[o.stakeholder.interest]) + Math.cos(a) * rr, y = Y(LV[o.stakeholder.influence]) + Math.sin(a) * rr;
+      const r = 3.5 + Math.min(9, Math.sqrt((ADJ[o.id] || []).length) * 1.4);
+      const g = sv('g', { tabindex: 0, role: 'button', 'aria-label': o.name });
+      g.addEventListener('click', () => select(o.id));
+      const t0 = sv('title'); t0.textContent = o.name + ' \u2014 ' + (o.stakeholder.role || '');
+      g.append(sv('circle', { cx: x, cy: y, r, fill: TYPE_COLOUR[o.type] || '#2251FF', 'fill-opacity': 0.85, stroke: '#FFFFFF', 'stroke-width': 1.2 }), t0);
+      ps.append(g);
+      if (LV[o.stakeholder.influence] >= 4 && i < 3) labelled.push([x + r + 4, y + 4, o.name.split(' (')[0].slice(0, 28)]);
+    }));
+    labelled.forEach(([x, y, s]) => ps.append(sv('text', { x, y, 'font-size': 10.5, fill: '#1A1C1B', stroke: '#FFFFFF', 'stroke-width': 3, 'paint-order': 'stroke' }, s)));
+    c.append(ps);
+    const lg = el('div', { class: 'inline-legend' }, ...['government', 'organisation', 'company'].map(ty => { const s = el('span', {}, el('i', {}), ty); s.querySelector('i').style.background = TYPE_COLOUR[ty]; return s; }));
+    c.append(lg, el('p', { class: 'source', text: 'Source: EV stakeholder register (influence, interest, role and signal per stakeholder, each with its sources). Readings are EV analysis, not determinations.' }));
+  };
+
   RENDER.workforce = c => {
     const w = R.workforce;
     const cases = w.cases; let ck = store.get('wf.case', 'acc'); if (!cases[ck]) ck = 'acc';
@@ -750,6 +824,140 @@
       });
     }
     score();
+  };
+
+  // ---------- Time graph: the plan as a knowledge graph over time ----------
+  // Nodes are registry objects placed on a time axis; lines are dependencies. Drag a step along time, switch it between
+  // Build, Partner and Buy, and the readings update. Choices stay in this browser and are shared with the Stress test.
+  const CHOICE = { canada: 'Build', middle_power: 'Partner', us: 'Buy', gap: 'Gap' };
+  const CHOICE_COLOUR = { canada: BPB_COLOUR.Build, middle_power: BPB_COLOUR.Partner, us: BPB_COLOUR.Buy, gap: BPB_COLOUR.Gap };
+  RENDER.plan = c => {
+    const S = D.stress;
+    const saved = store.get('stress', {});
+    const years = store.get('plan.years', {});
+    const steps = S.steps.map(s => Object.assign({}, s, saved[s.id] || {}));
+    const yearOf = s => years[s.id] != null ? years[s.id] : s.default === 'canada' ? s.canada_ready : (S.as_of ? +S.as_of.slice(0, 4) + 1 : 2027);
+    head(c, 'The plan as a living graph: move a step in time or change how Canada gets it, and see what breaks.',
+      'Each node is a record from the registry; each line is a dependency. Drag a value-chain step left or right to change when it is ready. Use the strip below to switch it between Build, Partner and Buy. The target: a Canadian launch vehicle to orbit by ' + S.target.year + ', ' + S.target.canadian_content_pct + '% Canadian content, zero US.');
+    const read = el('div', { class: 'readout' });
+    c.append(read);
+    const W = 1000, H = 560, m = { l: 150, r: 30, t: 34, b: 34 }, Y0 = 2026, Y1 = 2036;
+    const X = y => m.l + (y - Y0) / (Y1 - Y0) * (W - m.l - m.r);
+    const toYear = x => Math.round(Y0 + (x - m.l) / (W - m.l - m.r) * (Y1 - Y0));
+    const lanes = [['Objective', 60], ['Value-chain steps', 210], ['Chokepoints and programmes', 390], ['Capital', 500]];
+    const svg = sv('svg', { class: 'svgchart timegraph', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Plan to ' + S.target.year + ' as a graph over time' });
+    // Time axis, lanes and the target year.
+    for (let y = Y0; y <= Y1; y++) svg.append(sv('line', { x1: X(y), x2: X(y), y1: m.t - 8, y2: H - m.b, stroke: y === S.target.year ? '#7B2232' : '#EFEDE7', 'stroke-width': y === S.target.year ? 1.5 : 1, 'stroke-dasharray': y === S.target.year ? '4 3' : null }),
+      sv('text', { x: X(y), y: m.t - 14, 'text-anchor': 'middle', 'font-size': 11, fill: y === S.target.year ? '#7B2232' : '#5E676D', 'font-weight': y === S.target.year ? 700 : 400 }, String(y)));
+    lanes.forEach(([n, y]) => svg.append(sv('text', { x: 12, y: y + 4, 'font-size': 10.5, 'font-weight': 700, fill: '#5E676D', 'letter-spacing': '0.08em' }, n.toUpperCase())));
+    const gLines = sv('g', { fill: 'none' }), gNodes = sv('g');
+    svg.append(gLines, gNodes);
+    const objective = BY['obj-mlv-2030'];
+    const objPos = { x: X(S.target.year), y: lanes[0][1] };
+    // Steps fan out in their lane so their lines stay readable.
+    const refs = [];
+    steps.forEach((s, i) => (s.refs || []).forEach(r => { if (BY[r] && !refs.some(x => x.id === r)) refs.push({ id: r, step: s.id }); }));
+    const fin = (R.financing && R.financing.needs) || [];
+    function draw() {
+      gLines.replaceChildren(); gNodes.replaceChildren();
+      const pos = Object.create(null);
+      const perYear = Object.create(null);
+      steps.slice().sort((a, b) => (+b.value_share_pct || 0) - (+a.value_share_pct || 0)).forEach(s => {
+        const yr = Math.min(Y1, Math.max(Y0, yearOf(s))); const k = perYear[yr] = (perYear[yr] || 0) + 1;
+        pos[s.id] = { x: X(yr), y: lanes[1][1] - 66 + (k - 1) * 34 };
+      });
+      // Chokepoints sit under the step they block, programmes too.
+      const perX = Object.create(null);
+      refs.forEach(r => { const p = pos[r.step]; const k = perX[p.x] = (perX[p.x] || 0) + 1; pos[r.id] = { x: p.x, y: lanes[2][1] - 40 + (k - 1) * 20 }; });
+      const late = s => s.default === 'canada' && yearOf(s) > S.target.year;
+      // Lines: step to objective, chokepoint to step, capital to objective.
+      steps.forEach(s => {
+        const p = pos[s.id], bad = late(s) || s.default === 'us' || s.default === 'gap';
+        gLines.append(sv('path', { d: `M${p.x},${p.y} C${p.x},${(p.y + objPos.y) / 2} ${objPos.x},${(p.y + objPos.y) / 2} ${objPos.x},${objPos.y}`, stroke: bad ? '#7B2232' : '#B9B1A2', 'stroke-width': bad ? 1.6 : 1, 'stroke-dasharray': late(s) ? '4 3' : null }));
+      });
+      refs.forEach(r => { const a = pos[r.id], b = pos[r.step]; gLines.append(sv('path', { d: `M${a.x},${a.y} L${b.x},${b.y}`, stroke: '#D5D1C7', 'stroke-width': 1 })); });
+      fin.forEach((f, i) => { const x = X(2027) + i * 130, y = lanes[3][1]; gLines.append(sv('path', { d: `M${x},${y} C${x},${y - 200} ${objPos.x},${objPos.y + 120} ${objPos.x},${objPos.y}`, stroke: '#E2DED3', 'stroke-width': 1 })); });
+      // Objective.
+      const og = sv('g', { tabindex: 0, role: 'button', 'aria-label': objective ? objective.name : 'Objective' });
+      og.addEventListener('click', () => objective && select(objective.id));
+      og.append(sv('circle', { cx: objPos.x, cy: objPos.y, r: 16, fill: '#051C2C' }), sv('text', { x: objPos.x + 24, y: objPos.y + 4, 'font-size': 12.5, 'font-weight': 700, fill: '#051C2C' }, 'Canadian launch vehicle to orbit, ' + S.target.year));
+      gNodes.append(og);
+      // Chokepoints and programmes.
+      refs.forEach(r => {
+        const o = BY[r.id], p = pos[r.id];
+        const g = sv('g', { tabindex: 0, role: 'button', 'aria-label': o.name });
+        g.addEventListener('click', () => select(o.id));
+        const t0 = sv('title'); t0.textContent = o.name + (o.capex ? ' · capex: ' + o.capex : '') + ' · ' + (o.layer || '');
+        g.append(sv('rect', { x: p.x - 5, y: p.y - 5, width: 10, height: 10, transform: `rotate(45 ${p.x} ${p.y})`, fill: o.type === 'bottleneck' ? '#B4541A' : '#7B2232' }), t0,
+          sv('text', { x: p.x + 9, y: p.y + 4, 'font-size': 10, fill: '#3E4A52', stroke: '#FFFFFF', 'stroke-width': 3, 'paint-order': 'stroke' }, o.name.split(' (')[0].slice(0, 13)));
+        gNodes.append(g);
+      });
+      // Capital needs on record (EV modelled ranges).
+      fin.forEach((f, i) => {
+        const x = X(2027) + i * 130, y = lanes[3][1], mid = ((+f.low_m || 0) + (+f.high_m || 0)) / 2;
+        const r = 5 + Math.sqrt(mid) / 3;
+        const g = sv('g'); const t0 = sv('title'); t0.textContent = f.label + ': C$' + f.low_m + 'M to C$' + f.high_m + 'M (modelled, tier ' + f.evidence + ')';
+        g.append(sv('circle', { cx: x, cy: y, r, fill: '#A8823C', 'fill-opacity': 0.25, stroke: '#A8823C' }), t0,
+          sv('text', { x, y: y + r + 12, 'text-anchor': 'middle', 'font-size': 10, fill: '#3E4A52' }, f.label.slice(0, 18)),
+          sv('text', { x, y: y + r + 24, 'text-anchor': 'middle', 'font-size': 10, fill: '#5E676D' }, 'C$' + f.low_m + '–' + f.high_m + 'M'));
+        gNodes.append(g);
+      });
+      // Steps: draggable along time.
+      steps.forEach(s => {
+        const p = pos[s.id];
+        const r = 6 + Math.sqrt(+s.value_share_pct || 1) * 2.2;
+        const g = sv('g', { tabindex: 0, role: 'slider', 'aria-label': s.name + ', ready ' + yearOf(s) + ', ' + CHOICE[s.default], 'aria-valuemin': Y0, 'aria-valuemax': Y1, 'aria-valuenow': yearOf(s) });
+        g.append(sv('circle', { cx: p.x, cy: p.y, r, fill: CHOICE_COLOUR[s.default] || '#B3B3B3', stroke: late(s) ? '#7B2232' : '#FFFFFF', 'stroke-width': late(s) ? 2.5 : 1.5 }),
+          sv('text', { x: p.x + r + 5, y: p.y + 4, 'font-size': 11, 'font-weight': 600, fill: '#1A1C1B', stroke: '#FFFFFF', 'stroke-width': 3, 'paint-order': 'stroke' }, s.id.replace(/^s-/, '').replace(/^./, ch => ch.toUpperCase()).slice(0, 11)));
+        const tt = sv('title'); tt.textContent = s.name + ': ready ' + yearOf(s) + ', ' + CHOICE[s.default] + ', ' + s.value_share_pct + '% of value. Drag to move in time.'; g.append(tt);
+        g.style.cursor = 'ew-resize';
+        let dragging = false;
+        g.addEventListener('pointerdown', e => { dragging = true; g.setPointerCapture(e.pointerId); });
+        g.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+          const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+          const y = Math.min(Y1, Math.max(Y0, toYear(loc.x)));
+          if (y !== yearOf(s)) { years[s.id] = y; store.set('plan.years', years); draw(); score(); }
+        });
+        g.addEventListener('pointerup', () => { if (dragging) { dragging = false; select(BY[(s.refs || [])[0]] ? s.refs[0] : 'obj-mlv-2030'); } });
+        g.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { years[s.id] = Math.min(Y1, Math.max(Y0, yearOf(s) + (e.key === 'ArrowRight' ? 1 : -1))); store.set('plan.years', years); draw(); score(); } });
+        gNodes.append(g);
+      });
+    }
+    c.append(svg);
+    // Decision strip: how Canada gets each step.
+    const strip = el('div', { class: 'strip' });
+    steps.forEach(s => {
+      const row = el('div', { class: 'srow' }, el('span', { class: 'sn', text: s.name }), el('span', { class: 'meta', text: s.value_share_pct + '% of value' }));
+      const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'How Canada gets ' + s.name });
+      Object.entries(CHOICE).forEach(([k, lab]) => {
+        const b = el('button', { type: 'button', 'aria-pressed': String(s.default === k), title: k === 'middle_power' ? (s.middle_power_option || 'No partner on record') : k === 'canada' ? s.canada_basis : k === 'us' ? s.us_exposure : 'No source' }, lab);
+        b.addEventListener('click', () => { s.default = k; saved[s.id] = Object.assign(saved[s.id] || {}, { default: k }); store.set('stress', saved); seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); score(); });
+        seg.append(b);
+      });
+      row.append(seg); strip.append(row);
+    });
+    c.append(strip, el('div', { class: 'toolbar' },
+      el('button', { type: 'button', class: 'btn small', onclick: () => { store.set('plan.years', {}); store.set('stress', {}); render(); } }, 'Reset to EV defaults'),
+      el('button', { type: 'button', class: 'btn small', onclick: () => go('stress') }, 'Open the Stress test')));
+    c.append(el('p', { class: 'source', text: 'Source: EV stress-test model for a 2030 Canadian launch vehicle (value shares and ready years are analyst judgment, as at ' + S.as_of + '); chokepoints and capital needs from the registry. Partner and Buy are placed at the first year a supplier on record could deliver unless you move them. ' + S.limit }));
+    function score() {
+      const tot = steps.reduce((a, s) => a + (+s.value_share_pct || 0), 0) || 1;
+      const share = f => steps.filter(f).reduce((a, s) => a + (+s.value_share_pct || 0), 0) / tot * 100;
+      const can = share(s => s.default === 'canada');
+      const lateS = steps.filter(s => s.default === 'canada' && yearOf(s) > S.target.year);
+      const atRisk = share(s => (s.default === 'canada' && yearOf(s) > S.target.year) || s.default === 'us' || s.default === 'gap');
+      const fl = (+fin.reduce((a, f) => a + (+f.low_m || 0), 0)), fh = (+fin.reduce((a, f) => a + (+f.high_m || 0), 0));
+      const item = (ok, v, l) => el('div', { class: 'ro ' + (ok ? 'pass' : 'fail') }, el('b', { text: v }), el('span', { text: l }));
+      read.replaceChildren(
+        item(can >= S.target.canadian_content_pct, can.toFixed(0) + '%', 'Canadian content, target ' + S.target.canadian_content_pct + '%'),
+        item(!lateS.length, lateS.length ? lateS.length + ' late' : 'On time', 'Build steps ready by ' + S.target.year),
+        item(!steps.some(s => s.default === 'us'), steps.some(s => s.default === 'us') ? 'US in plan' : 'Zero US', 'United States involvement'),
+        item(atRisk < 1, atRisk.toFixed(0) + '%', 'value at risk: late, US or gap (signal)'),
+        el('div', { class: 'ro' }, el('b', { text: 'C$' + fmt(fl) + '–' + fmt(fh) + 'M' }), el('span', { text: 'capital needs on record (modelled); opex not yet sized' })));
+    }
+    draw(); score();
   };
 
   // ---------- Alpha engine ----------

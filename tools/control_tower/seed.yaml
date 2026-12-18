@@ -270,6 +270,253 @@ objects:
   - {title: 'OCBJ, L Squared forms BTX Precision', url: 'https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/'}
   - {title: 'Airframer, BTX Precision established as group brand', url: 'https://www.airframer.com/news/release/btx-precision-established-as-group-brand'}
   as_of: '2026-12-03'
+- id: pr-sovereign-launch
+  name: 'Governing principle: sovereign launch'
+  type: policy
+  country: Canada
+  tags: [Principle, GoC]
+  description: '"Sovereign launch means Canada can replace damaged or threatened systems on our own terms and on our own timelines." The Minister of National Defence, SpaceBound 2026, Gatineau, 21 October 2026. Recorded as a stated principle the registry can test, not as a finding.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'CPAC, Defence Minister David McGuinty speech at SpaceBound 2026 (21 Oct 2026)', url: 'https://www.cpac.ca/headline-politics/episode/defence-minister-david-mcguinty-delivers-speech-at-2026-spacebound-conference?id=dd3d02fb-b296-40e3-b0ff-8f1b8ea6fa3c'}
+  as_of: '2026-12-18'
+- id: pr-sovereign-manoeuvre
+  name: 'Sovereign Manoeuvre (3 CSD)'
+  type: policy
+  country: Canada
+  tags: [Principle, DND]
+  description: '3 Canadian Space Division defines Sovereign Manoeuvre as "the ability to manoeuvre deliberately and independently in support of our Canadian national objectives" (Commander, 3 CSD, Space Canada Horizons, reported 22 May 2026). In plain words: Canada can act in space on its own, by choice, for Canadian goals, while still working with allies. Mission: 3 CSD will develop, deliver and assure joint and combined defence space capabilities and effects.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'SpaceQ, RCAF generals call for sovereign maneuver and rapid procurement (22 May 2026)', url: 'https://spaceq.ca/accelerating-space-defence-rcaf-generals-call-for-sovereign-maneuver-and-rapid-procurement/'}
+  - {title: 'Royal Canadian Air Force, 3 Canadian Space Division', url: 'https://www.canada.ca/en/air-force/corporate/who-we-are/organizational-structure/3-canadian-space-division.html'}
+  as_of: '2026-12-18'
+- id: fact-move-it-left
+  name: 'Nine military space projects, about C$26 billion, "move it left"'
+  type: indicator
+  country: Canada
+  tags: [DND, Why now]
+  description: 'Nine major military space projects worth about C$26 billion were planned over 20 years; the Forces have been told to "move it left" and do most of the spending in the next few years. The same remarks cited a warning that conflict risk could peak between 2028 and 2030, and named ESCP-P as the flagship (Director General Air and Space Force Development, reported 22 May 2026).'
+  layer: public-record
+  evidence: reported
+  sources:
+  - {title: 'SpaceQ, RCAF generals call for sovereign maneuver and rapid procurement (22 May 2026)', url: 'https://spaceq.ca/accelerating-space-defence-rcaf-generals-call-for-sovereign-maneuver-and-rapid-procurement/'}
+  as_of: '2026-12-18'
+- id: ma-satcom
+  name: 'Mission area: SATCOM and navigation'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Satellites that carry messages and tell forces where they are, including in the Arctic. Programmes on record: Protected Military SATCOM, Mercury Global, TNS-GEO, ESCP-P; navigation warfare (PNT).'
+  loop: decide
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Royal Canadian Air Force, 3 Canadian Space Division', url: 'https://www.canada.ca/en/air-force/corporate/who-we-are/organizational-structure/3-canadian-space-division.html'}
+  as_of: '2026-12-18'
+- id: ma-isr
+  name: 'Mission area: space-based ISR'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Satellites that watch the Earth, such as radar imaging of the Arctic and coasts. Programmes on record: RADARSAT Constellation Mission and its replenishment satellite, Polar Epsilon 2 ground stations, URSA, and DESSP, the planned follow-on.'
+  loop: sense
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Canadian Space Agency, C$688M RADARSAT Constellation Mission replenishment satellite (30 Jun 2026)', url: 'https://www.canada.ca/en/space-agency/news/2026/06/minister-joly-announces-688m-to-strengthen-canadas-sovereign-satellite-capacity-with-radarsat-constellation-mission-replenishment-satellite.html'}
+  as_of: '2026-12-18'
+- id: ma-sda
+  name: 'Mission area: space domain awareness'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Knowing what else is in orbit, where it is going and what it might do. Programmes on record: Sapphire (2013), NEOSSat (2013, with the CSA) and Surveillance of Space 2.'
+  loop: sense
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Defence Investment Agency, new contract for Surveillance of Space 2 (18 Mar 2026)', url: 'https://www.canada.ca/en/defence-investment-agency/news/2026/03/defence-investment-agency-announces-new-contract-for-surveillance-of-space-2-project.html'}
+  as_of: '2026-12-18'
+- id: ma-space-control
+  name: 'Mission area: space control'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Protecting and defending Canadas satellites so they keep working. No public DND programme is named for this area on the RCAF space capabilities page (checked 18 Dec 2026): a gap in the public record, not proof of absence.'
+  loop: act
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Royal Canadian Air Force, 3 Canadian Space Division', url: 'https://www.canada.ca/en/air-force/corporate/who-we-are/organizational-structure/3-canadian-space-division.html'}
+  as_of: '2026-12-18'
+- id: ma-launch
+  name: 'Getting to orbit (all mission areas)'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Every mission area needs a way to launch a replacement satellite. Without a Canadian launch vehicle, Canada waits for a seat on someone elses.'
+  loop: launch
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'CPAC, Defence Minister David McGuinty speech at SpaceBound 2026 (21 Oct 2026)', url: 'https://www.cpac.ca/headline-politics/episode/defence-minister-david-mcguinty-delivers-speech-at-2026-spacebound-conference?id=dd3d02fb-b296-40e3-b0ff-8f1b8ea6fa3c'}
+  as_of: '2026-12-18'
+- id: prog-pmsc
+  name: 'Protected Military SATCOM'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Resilient, jam-resistant SATCOM on Advanced Extremely High Frequency satellites, partnered with the US Department of Defense and allies.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'DND Defence Capabilities Blueprint, projects in the Space capability area', url: 'https://apps.forces.gc.ca/en/defence-capabilities-blueprint/project-dca.asp?dca=Space'}
+  as_of: '2026-12-18'
+- id: prog-mercury-global
+  name: 'Mercury Global'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Uses the US Wideband Global SATCOM satellites; three ground stations, all in Canada.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-tns-geo
+  name: 'Tactical Narrowband SATCOM, Geosynchronous (TNS-GEO)'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Future UHF coverage from 65 N to 65 S, with the United States.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'DND Defence Capabilities Blueprint, projects in the Space capability area', url: 'https://apps.forces.gc.ca/en/defence-capabilities-blueprint/project-dca.asp?dca=Space'}
+  as_of: '2026-12-18'
+- id: prog-navwar
+  name: 'Navigation Warfare (NAVWAR) programme'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Tools and training so commanders can use positioning, navigation and timing in peace and conflict; overseen by the Canadian Space Operations Centre.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-rcm
+  name: 'RADARSAT Constellation Mission (RCM)'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Canadian Space Agency-managed radar constellation launched in 2019 as the follow-on to RADARSAT-2; supports Arctic monitoring, sovereignty and ISR.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Canadian Space Agency, C$688M RADARSAT Constellation Mission replenishment satellite (30 Jun 2026)', url: 'https://www.canada.ca/en/space-agency/news/2026/06/minister-joly-announces-688m-to-strengthen-canadas-sovereign-satellite-capacity-with-radarsat-constellation-mission-replenishment-satellite.html'}
+  as_of: '2026-12-18'
+- id: prog-rcm-replenishment
+  name: 'RCM replenishment satellite'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'C$688 million contract to MDA Space (30 Jun 2026) to build, test and launch a replenishment satellite on its CHORUS synthetic-aperture radar design; launch targeted for the early 2030s. Part of a C$1.012 billion, 15-year investment.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Canadian Space Agency, C$688M RADARSAT Constellation Mission replenishment satellite (30 Jun 2026)', url: 'https://www.canada.ca/en/space-agency/news/2026/06/minister-joly-announces-688m-to-strengthen-canadas-sovereign-satellite-capacity-with-radarsat-constellation-mission-replenishment-satellite.html'}
+  as_of: '2026-12-18'
+- id: prog-polar-epsilon-2
+  name: 'Polar Epsilon 2'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Two DND ground stations that download RCM data; limited operations from May 2020.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-dessp
+  name: 'Defence Enhanced Surveillance from Space Project (DESSP)'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Planned follow-on to RCM for defence surveillance from space.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'DND Defence Capabilities Blueprint, projects in the Space capability area', url: 'https://apps.forces.gc.ca/en/defence-capabilities-blueprint/project-dca.asp?dca=Space'}
+  as_of: '2026-12-18'
+- id: prog-sapphire
+  name: 'Sapphire'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Canadian military space-surveillance satellite, operating since 2013; contributes to the US Space Surveillance Network.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-neossat
+  name: 'NEOSSat'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Microsatellite launched with Sapphire in 2013, a joint DND and CSA mission observing objects in orbit and deep space.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-sofs2
+  name: 'Surveillance of Space 2 (SofS 2)'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'C$32 million Defence Investment Agency contract to MDA Space (18 Mar 2026): three remotely operated telescope sites in Alberta, Manitoba and New Brunswick by June 2028, plus the Sensor Tasking and Reporting System (STARS); in-service support to June 2031.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Defence Investment Agency, new contract for Surveillance of Space 2 (18 Mar 2026)', url: 'https://www.canada.ca/en/defence-investment-agency/news/2026/03/defence-investment-agency-announces-new-contract-for-surveillance-of-space-2-project.html'}
+  - {title: 'DND Defence Capabilities Blueprint, projects in the Space capability area', url: 'https://apps.forces.gc.ca/en/defence-capabilities-blueprint/project-dca.asp?dca=Space'}
+  as_of: '2026-12-18'
+- id: pol-itb
+  name: 'Industrial and Technological Benefits (ITB) Policy'
+  type: policy
+  country: Canada
+  tags: [Industrial benefits, GoC]
+  description: 'Requires contractors on qualifying defence procurements to place economic activity in Canada equal to the contract value, measured as Canadian content value (location-based: a foreign parents subsidiary counts the same as a Canadian-owned firm). Content is measured; control is not. Key Industrial Capabilities steer where the benefits go. Policy authority moved to the Defence Investment Agency on 16 July 2026 per ISED.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'ISED, Industrial and Technological Benefits Policy', url: 'https://ised-isde.canada.ca/site/ised/en/procurement-services/defence-and-marine-procurement/industrial-and-technological-benefits-itb'}
+  - {title: 'ISED, Key Industrial Capabilities', url: 'https://ised-isde.canada.ca/site/industrial-technological-benefits/en/key-industrial-capabilities'}
+  as_of: '2026-12-18'
+- id: pe-content-vs-control
+  name: 'Political economy: Canadian content is not Canadian control'
+  type: policy
+  country: Canada
+  tags: [Political economy]
+  description: 'EV analysis: the ITB Policy rewards activity located in Canada, so a foreign-controlled subsidiary earns the same credit as a Canadian-controlled firm. A sovereign-launch or Sovereign Manoeuvre test asks a different question: who controls the capability when it is needed. The registry keeps both readings side by side so a reader can weigh them.'
+  layer: ev-analysis
+  evidence: inferred
+  sources:
+  - {title: 'ISED, Industrial and Technological Benefits Policy', url: 'https://ised-isde.canada.ca/site/ised/en/procurement-services/defence-and-marine-procurement/industrial-and-technological-benefits-itb'}
+  as_of: '2026-12-18'
 links:
 - {from: mp-singapore, to: grp-middle-powers, kind: member}
 - {from: ag-ca-sg-epf, to: mp-singapore, kind: party}
@@ -286,3 +533,27 @@ links:
 - {from: risk-burloak-regulatory, to: burloak, kind: risk_for}
 - {from: risk-burloak-policy, to: burloak, kind: risk_for}
 - {from: risk-burloak-scenarios, to: burloak, kind: risk_for}
+- {from: prog-pmsc, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-mercury-global, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-tns-geo, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-escp-p, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-navwar, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-rcm, to: ma-isr, kind: serves_mission_area}
+- {from: prog-rcm-replenishment, to: ma-isr, kind: serves_mission_area}
+- {from: prog-polar-epsilon-2, to: ma-isr, kind: serves_mission_area}
+- {from: prog-dessp, to: ma-isr, kind: serves_mission_area}
+- {from: prog-sapphire, to: ma-sda, kind: serves_mission_area}
+- {from: prog-neossat, to: ma-sda, kind: serves_mission_area}
+- {from: prog-sofs2, to: ma-sda, kind: serves_mission_area}
+- {from: obj-mlv-2030, to: ma-launch, kind: serves_mission_area}
+- {from: ma-satcom, to: sh-2, kind: mission_of}
+- {from: ma-isr, to: sh-2, kind: mission_of}
+- {from: ma-sda, to: sh-2, kind: mission_of}
+- {from: ma-space-control, to: sh-2, kind: mission_of}
+- {from: ma-launch, to: sh-2, kind: mission_of}
+- {from: r-r-007, to: prog-rcm-replenishment, kind: supplies}
+- {from: r-r-007, to: prog-sofs2, kind: supplies}
+- {from: pr-sovereign-manoeuvre, to: sh-2, kind: stated_by}
+- {from: pr-sovereign-launch, to: sh-1, kind: stated_by}
+- {from: pe-content-vs-control, to: pol-itb, kind: reads}
+- {from: fact-move-it-left, to: prog-escp-p, kind: names}
