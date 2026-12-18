@@ -82,7 +82,7 @@
   const TYPE_COLOUR = { organisation: '#2251FF', company: '#051C2C', government: '#7B2232', multilateral: '#7B2232', official: '#A8823C',
     input: '#00A9F4', subsystem: '#1F8A5B', milestone: '#7A62C4', funding: '#A8823C', fund: '#A8823C', role: '#8FB0FF', search_frame: '#B3B3B3',
     middle_power: '#00A9F4', agreement: '#00A9F4', objective: '#7B2232', programme: '#7B2232', policy: '#7B2232', indicator: '#5E676D',
-    bottleneck: '#B4541A', intervention: '#1F8A5B', jurisdiction: '#3E4A52', product_family: '#3E4A52', data_source: '#5E676D', card: '#B3B3B3' };
+    bottleneck: '#B4541A', intervention: '#1F8A5B', jurisdiction: '#3E4A52', product_family: '#3E4A52', data_source: '#5E676D', card: '#B3B3B3', risk_card: '#7B2232' };
 
   // ---------- state ----------
   const BUILTIN = D.playbooks;

@@ -22324,6 +22324,182 @@
    "jurisdiction": "United States"
   },
   {
+   "id": "risk-burloak-commercial",
+   "name": "Burloak risk card: commercial",
+   "type": "risk_card",
+   "country": "Canada",
+   "tags": [
+    "RiskCard",
+    "EV analysis"
+   ],
+   "description": "Value-at-risk signal: medium (analyst judgment). B1 Capacity and allocation: US rated orders (Defense Production Act and DPAS, 15 CFR Part 700) or parent priorities could draw capacity to US programmes; whether DPAS binds a Canadian subsidiary directly is unclear. B2 Customer concentration: Burloak is on record as a supplier into MDA AURORA and Telesat Lightspeed (reported, 28 May 2024); a shock there reaches those programmes. B3 Owner behaviour: BTX Precision, formed in 2024 by L Squared Capital Partners, is a private-equity platform that can resell or merge; a later sale to a non-US buyer would engage CFIUS (50 U.S.C. 4565). B4 Terms drift: repricing, US-style flow-downs and audit rights. B5 Funding terms: Canadian grants and contracts can carry change-of-control and benefits-in-Canada conditions (to verify). EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.",
+   "layer": "ev-analysis",
+   "evidence": "speculative",
+   "sources": [
+    {
+     "title": "Newswire, Burloak selected by MDA Space for the MDA AURORA supply chain",
+     "url": "https://www.newswire.ca/news-releases/burloak-technologies-selected-by-mda-space-as-part-of-mda-aurora-tm-supply-chain-819910523.html"
+    },
+    {
+     "title": "Mergr, L Squared Capital Partners acquires BTX Precision",
+     "url": "https://mergr.com/transaction/l-squared-capital-partners-acquires-btx-precision"
+    },
+    {
+     "title": "Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)",
+     "url": "https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing"
+    },
+    {
+     "title": "OCBJ, L Squared forms BTX Precision",
+     "url": "https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/"
+    },
+    {
+     "title": "Airframer, BTX Precision established as group brand",
+     "url": "https://www.airframer.com/news/release/btx-precision-established-as-group-brand"
+    }
+   ],
+   "as_of": "2026-12-03",
+   "clusters": [
+    "PHAROS Open seed"
+   ],
+   "jurisdiction": "Canada"
+  },
+  {
+   "id": "risk-burloak-legal",
+   "name": "Burloak risk card: legal",
+   "type": "risk_card",
+   "country": "Canada",
+   "tags": [
+    "RiskCard",
+    "EV analysis"
+   ],
+   "description": "Value-at-risk signal: medium to high (analyst judgment). A1 Export controls: US technical data or items reaching Burloak from a US parent, customer or partner stay controlled; re-transfer needs US authorisation, and release to third-country staff can be a deemed reexport (Arms Export Control Act and ITAR, 22 CFR 120-130; Export Control Reform Act and EAR, 15 CFR 730-774). A2 Exemption dependency: the ITAR 126.5 Canadian exemption holds only while Burloak stays a Canadian-registered person, so Controlled Goods Program registration must stay current; a final rule of 18 Sep 2026 removed the DSP-83 certificate for 126.5(b) and (d) (rule text read 3 Dec 2026). A3 Ownership review: an Investment Canada Act national-security review can reach a transaction for some years if it was not notified (to verify). A4 Data jurisdiction: US legal process (CLOUD Act, 18 U.S.C. 2713) can reach data held or accessible by a US parent. EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.",
+   "layer": "ev-analysis",
+   "evidence": "speculative",
+   "sources": [
+    {
+     "title": "Fortune, export-control enforcement (13 May 2026)",
+     "url": "https://fortune.com/2026/05/13/nvidia-chip-smuggling-china-russia-iran-export-controls-supermicro/"
+    },
+    {
+     "title": "Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)",
+     "url": "https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing"
+    },
+    {
+     "title": "OCBJ, L Squared forms BTX Precision",
+     "url": "https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/"
+    },
+    {
+     "title": "Airframer, BTX Precision established as group brand",
+     "url": "https://www.airframer.com/news/release/btx-precision-established-as-group-brand"
+    }
+   ],
+   "as_of": "2026-12-03",
+   "clusters": [
+    "PHAROS Open seed"
+   ],
+   "jurisdiction": "Canada"
+  },
+  {
+   "id": "risk-burloak-policy",
+   "name": "Burloak risk card: policy",
+   "type": "risk_card",
+   "country": "Canada",
+   "tags": [
+    "RiskCard",
+    "EV analysis"
+   ],
+   "description": "Value-at-risk signal: medium (analyst judgment). D1 US industrial and trade policy: tariffs (Trade Expansion Act s.232), Buy American and specialty-metals sourcing rules (10 U.S.C. 4863) bear on metal feedstock and printed parts crossing the border. D2 US export-enforcement posture: enforcement priority on any China nexus and budget growth for BIS (reported, May 2026). D3 Canadian sovereignty policy: Canadian-owned and sovereign-capacity tests in space and defence buying may add screening or conditions. D4 Alliance posture: Canada's treatment as a trusted partner under the Canadian exemption could change with US policy. EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.",
+   "layer": "ev-analysis",
+   "evidence": "speculative",
+   "sources": [
+    {
+     "title": "US Department of Justice, enforcement release (8 Dec 2025)",
+     "url": "https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network"
+    },
+    {
+     "title": "Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)",
+     "url": "https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing"
+    },
+    {
+     "title": "OCBJ, L Squared forms BTX Precision",
+     "url": "https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/"
+    },
+    {
+     "title": "Airframer, BTX Precision established as group brand",
+     "url": "https://www.airframer.com/news/release/btx-precision-established-as-group-brand"
+    }
+   ],
+   "as_of": "2026-12-03",
+   "clusters": [
+    "PHAROS Open seed"
+   ],
+   "jurisdiction": "Canada"
+  },
+  {
+   "id": "risk-burloak-regulatory",
+   "name": "Burloak risk card: regulatory",
+   "type": "risk_card",
+   "country": "Canada",
+   "tags": [
+    "RiskCard",
+    "EV analysis"
+   ],
+   "description": "Value-at-risk signal: medium (analyst judgment). C1 Canadian registrations: the Controlled Goods Program expects notice of an ownership change of 20% or more and reports of ownership changes within 10 business days (law-firm summary, 17 Nov 2026, reported); the Contract Security Program expects prompt notice of a change of control where an organisation is cleared. C2 Canadian export permits: technology moving to a US parent, and re-export of US-origin goods, may need permits under the Export and Import Permits Act. C3 US compliance flow-down: parents apply US screening, certificates and audits; recent US settlements show the cost of getting this wrong (reported, 2025 and 2026). C4 Defence cyber duties: DFARS 252.204-7012 and CMMC (32 CFR Part 170) flow down if US defence work arrives. EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.",
+   "layer": "ev-analysis",
+   "evidence": "speculative",
+   "sources": [
+    {
+     "title": "Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)",
+     "url": "https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing"
+    },
+    {
+     "title": "OCBJ, L Squared forms BTX Precision",
+     "url": "https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/"
+    },
+    {
+     "title": "Airframer, BTX Precision established as group brand",
+     "url": "https://www.airframer.com/news/release/btx-precision-established-as-group-brand"
+    }
+   ],
+   "as_of": "2026-12-03",
+   "clusters": [
+    "PHAROS Open seed"
+   ],
+   "jurisdiction": "Canada"
+  },
+  {
+   "id": "risk-burloak-scenarios",
+   "name": "Burloak scenarios: if the United States acts",
+   "type": "risk_card",
+   "country": "Canada",
+   "tags": [
+    "RiskCard",
+    "EV analysis"
+   ],
+   "description": "Illustrative chains, none a prediction; likelihood is an analyst-judgment range. S1 (low): the Canadian exemption narrows or registration lapses, so US-origin items and data need licences and releases slip by weeks; Canadian-origin-only designs are unaffected. S2 (medium): rated orders flow through the parent during a US defence ramp-up, so Canadian space lead times lengthen with no notice to Canadian buyers. S3 (medium): the US presses parents harder on foreign-subsidiary exports, so screening and refusals reach Canadian buyers with third-country staff or investors. S4 (medium): tariffs on metals and derivative goods rise, so feedstock and part costs rise and US-bound work moves to US plants. S5 (low to medium): the owner sells to a strategic or non-US buyer, so a second control change restarts Canadian review and registrations. S6 (low): US legal process reaches parent-held data, so design files and customer geometry leave Canadian control. EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.",
+   "layer": "ev-analysis",
+   "evidence": "speculative",
+   "sources": [
+    {
+     "title": "Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)",
+     "url": "https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing"
+    },
+    {
+     "title": "OCBJ, L Squared forms BTX Precision",
+     "url": "https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/"
+    },
+    {
+     "title": "Airframer, BTX Precision established as group brand",
+     "url": "https://www.airframer.com/news/release/btx-precision-established-as-group-brand"
+    }
+   ],
+   "as_of": "2026-12-03",
+   "clusters": [
+    "PHAROS Open seed"
+   ],
+   "jurisdiction": "Canada"
+  },
+  {
    "id": "rp-a",
    "name": "Example Holding A (synthetic)",
    "type": "organisation",
@@ -39551,6 +39727,31 @@
    "from": "obj-mlv-2030",
    "to": "obj-export-2035",
    "kind": "steps_to"
+  },
+  {
+   "from": "risk-burloak-legal",
+   "to": "burloak",
+   "kind": "risk_for"
+  },
+  {
+   "from": "risk-burloak-commercial",
+   "to": "burloak",
+   "kind": "risk_for"
+  },
+  {
+   "from": "risk-burloak-regulatory",
+   "to": "burloak",
+   "kind": "risk_for"
+  },
+  {
+   "from": "risk-burloak-policy",
+   "to": "burloak",
+   "kind": "risk_for"
+  },
+  {
+   "from": "risk-burloak-scenarios",
+   "to": "burloak",
+   "kind": "risk_for"
   }
  ],
  "value_chain": [

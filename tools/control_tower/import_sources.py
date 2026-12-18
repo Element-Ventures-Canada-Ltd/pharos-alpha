@@ -107,7 +107,7 @@ def main():
         if HELD.search(o["name"] + " " + o.get("description", "")):
             return None
         if o.get("type") == "card" and "risk card" in o.get("description", "").lower():
-            return None   # third-party risk cards: held until the owner rules on them (18 Dec 2026)
+            return None   # superseded by the public risk_card records in seed.yaml (owner ruling 18 Dec 2026: open the analysis)
         o["description"] = EMAIL.sub("[contact withheld]", o.get("description", ""))
         objs[o["id"]] = o
         by_norm.setdefault(norm(o["name"]), o["id"])
