@@ -212,7 +212,7 @@
       add('As of', o.as_of);
       add('Clusters', o.clusters);
       kids.push(kv);
-      kids.push(el('h3', { text: 'Show your work: sources' }));
+      kids.push(el('h3', { text: 'Sources' }));
       const src = el('ul', { class: 'src' });
       (o.sources || []).forEach(s => src.append(el('li', {}, link(s.url, s.title && s.title !== s.url ? s.title : null))));
       if (o.source_note) src.append(el('li', { text: o.source_note }));
@@ -763,7 +763,7 @@
       ['time', 'Time saved', 'for example months taken off a qualification or a procurement'],
       ['risk', 'Risk reduced, including credit risk', 'for example a lower probability of a failed delivery, priced as expected loss'],
       ['revenue', 'Revenue and opportunity opened', 'for example a Canadian supplier qualified for a programme it could not reach']];
-    const tbl = el('table', { class: 'alpha' }, el('tr', {}, el('th', { text: 'Measure' }), el('th', { text: 'Low, C$M' }), el('th', { text: 'High, C$M' }), el('th', { text: 'Basis (show your work)' })));
+    const tbl = el('table', { class: 'alpha' }, el('tr', {}, el('th', { text: 'Measure' }), el('th', { text: 'Low, C$M' }), el('th', { text: 'High, C$M' }), el('th', { text: 'Basis' })));
     const total = el('div', { class: 'kpis' });
     const inp = (k, ph) => { const i = el('input', { type: 'number', step: 'any', min: 0, placeholder: ph || '', 'aria-label': k }); i.value = a[k] ?? ''; i.addEventListener('input', () => { a[k] = i.value === '' ? null : +i.value; store.set(key, a); calc(); }); return i; };
     measures.forEach(([k, t, hint]) => {
