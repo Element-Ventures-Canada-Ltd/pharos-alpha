@@ -6,7 +6,7 @@ Version 1.0, 18 Dec 2026. This is the living source for the architecture chapter
 
 ## In one paragraph
 
-PHAROS (the lighthouse) is the optics: it looks across one registry and shows the constellations in it. The registry is a lattice of typed objects joined by typed links. Every object says which layer it is in (public record, EV analysis or modelled), how good its evidence is, when it was true and where it came from. Missions such as the rocket turbopump, ESCP-P and workforce training are modules that plug into the lattice; none of them changes it. Playbooks are saved questions that open the views; they are use cases, not lock-in.
+PHAROS (the lighthouse) is the optics: it looks across one registry and shows the constellations in it. The registry is a lattice of typed objects joined by typed links. Every object says which layer it is in (public record, EV analysis or modelled), how good its evidence is, when it was true and where it came from. Missions such as the rocket turbopump, ESCP-P and workforce training are modules that plug into the lattice; none of them changes it. Playbooks are saved questions that open the views; they are use cases, not lock-in. The reference turbopump (TP-MLV-REF, Merlin 1D class, company-neutral public draft) ships as an animated 3D exploded view and a schematic drawing set under ui/reference/tp-mlv-ref/, linked from the Brief and Stress test views.
 
 ## The vocabulary (ontology primitives)
 
@@ -44,7 +44,7 @@ PHAROS (the lighthouse) is the optics: it looks across one registry and shows th
 
 ## Rules the code enforces
 
-1. Show your work: every record carries layer, evidence grade, as-of date and sources; a missing source reads "To verify".
+1. Legible evidence: every record carries layer, evidence grade, the date it holds as at, and sources, so a reader can measure it, evaluate it and learn from it; a missing source reads "To verify". The as-at date is not an age stamp: it tells the reader which moment the judgment describes, so a later record can improve on it.
 2. Mapping only: no design, process, test or performance data (tests/test_control_tower.py and tools/check_public_data.py).
 3. Jurisdiction of ownership and control, never residency.
 4. Hostile reviewer: the page writes data only as text, keeps only https links, guards CSV export against formula injection, and makes no network calls (its content security policy forbids them).

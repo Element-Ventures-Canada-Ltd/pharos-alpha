@@ -286,6 +286,7 @@
     const pb = currentPlaybook();
     head(c, 'Four chokepoints decide whether a Canadian rocket carries ESCP-P to orbit by 2030: turbopumps, avionics, test capacity and engineers.',
       'EV analysis, as at ' + R.as_of + ', not a determination. This control tower holds every record behind that judgment, public record and EV analysis alike, so anyone can test it, change it and decide.');
+    c.append(refBox());
     const count = f => OBJ.filter(o => state.layers.has(o.layer) && f(o)).length;
     c.append(el('div', { class: 'kpis' },
       kpi(fmt(count(() => true)), 'records in the registry'),
@@ -480,7 +481,7 @@
   // ---------- Gantt ----------
   RENDER.gantt = c => {
     head(c, 'Work backwards from 2035: the gates to a 2030 orbital MLV and their capital.',
-      'Milestones from dated public sources, modelled capital windows (tier S) and the objectives. Click a bar for its evidence; change the window with the buttons.');
+      'Milestones from public sources (each with its as-at date), modelled capital windows (tier S) and the objectives. Click a bar for its evidence; change the window with the buttons.');
     filterNote(c);
     const win = store.get('gantt.win', [2026, 2036]);
     const tb = el('div', { class: 'toolbar' }, el('span', { class: 'meta', text: 'Window:' }),
@@ -691,6 +692,13 @@
     c.append(el('p', { class: 'limit', text: w.synthetic_note }));
   };
 
+  // Fixed in-repo reference pages (relative, constant paths; never built from data).
+  const REF_PAGES = { viewer: '../reference/tp-mlv-ref/tp-mlv-ref-viewer.html', drawing: '../reference/tp-mlv-ref/tp-mlv-ref-drawing-set.html' };
+  const refLink = (k, text) => el('a', { href: REF_PAGES[k], target: '_blank', rel: 'noopener', text });
+  function refBox() {
+    return el('div', { class: 'toolbar' }, el('span', { class: 'meta' }, 'Reference turbopump (TP-MLV-REF, Merlin 1D class, public draft, company-neutral): ',
+      refLink('viewer', 'animated 3D exploded view'), ' · ', refLink('drawing', 'schematic and isometric drawing set'), '. Mapping only: no dimensions, performance or test data.'));
+  }
   // ---------- Stress test ----------
   RENDER.stress = c => {
     const S = D.stress;
@@ -698,6 +706,7 @@
     const steps = S.steps.map(s => Object.assign({}, s, saved[s.id] || {}));
     head(c, 'Stress test: a Canadian MLV to orbit by ' + S.target.year + ', ' + S.target.canadian_content_pct + '% Canadian content, ESCP-P class payload, zero US.',
       'Choose where each step comes from. The test scores Canadian content, timing and US involvement as you change it. Every default is EV analysis you can overwrite.');
+    c.append(refBox());
     const res = el('div', { class: 'kpis' });
     c.append(res);
     const list = el('div', { class: 'list' });
@@ -848,7 +857,7 @@
 
   // ---------- Method ----------
   RENDER.method = c => {
-    head(c, 'Show your work: how every record is graded, dated and sourced.', R.ruling);
+    head(c, 'Legible evidence: every record shows its source, its grade and the moment it holds true, so it can be measured, evaluated and learned from.', R.ruling);
     const kv = el('dl', { class: 'kv' });
     Object.entries(R.layers).forEach(([k, v]) => kv.append(el('dt', {}, el('span', { class: 'chip ' + k, text: k.replace('-', ' ') })), el('dd', { text: v })));
     c.append(el('h2', { text: 'Layers' }), kv);
