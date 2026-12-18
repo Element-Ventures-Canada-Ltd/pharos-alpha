@@ -774,12 +774,34 @@
       refLink('viewer', 'animated 3D exploded view'), ' · ', refLink('drawing', 'schematic and isometric drawing set'), '. Mapping only: no dimensions, performance or test data.'));
   }
   // ---------- Stress test ----------
+  // Who is asking changes the question, not the registry. Each preset is a starting point the user can change.
+  const ASKERS = [
+    { id: 'csd', role: 'Commander, 3 Canadian Space Division', q: 'Can Canada replace a lost polar SATCOM or ISR satellite on its own terms and timeline, and which link breaks first?', year: 2030, content: 75, us: 'none', payload: 'ESCP-P class polar SATCOM', focus: ['s-payload', 's-spaceport', 's-integration'] },
+    { id: 'drdc', role: 'Director, DRDC science and technology programme', q: 'Which technical chokepoints must be retired first, and what test capacity and people does that take?', year: 2030, content: 75, us: 'none', payload: 'Canadian ISR payload', focus: ['s-turbopump', 's-engine', 's-workforce'] },
+    { id: 'ceo', role: 'CEO of a Canadian launch company', q: 'What must I build, partner or buy to fly by the target year, and how much capital is still to find?', year: 2030, content: 60, us: 'non-critical', payload: 'Commercial smallsat rideshare', focus: ['s-capital', 's-engine', 's-turbopump'] },
+    { id: 'mda', role: 'Procurement lead at a satellite prime (ESCP-P)', q: 'When can a Canadian vehicle carry an ESCP-P class spacecraft, and what is the fallback route until then?', year: 2032, content: 50, us: 'non-critical', payload: 'ESCP-P class polar SATCOM', focus: ['s-payload', 's-integration', 's-avionics'] },
+    { id: 'custom', role: 'Your own question', q: '', year: 2030, content: 75, us: 'none', payload: '', focus: [] },
+  ];
   RENDER.stress = c => {
-    const S = D.stress;
+    const asker = ASKERS.find(a => a.id === store.get('stress.asker', 'csd')) || ASKERS[0];
+    const T = Object.assign({ year: asker.year, content: asker.content, us: asker.us, payload: asker.payload, q: asker.q }, store.get('stress.target.' + asker.id, {}));
+    const S = Object.assign({}, D.stress, { target: Object.assign({}, D.stress.target, { year: +T.year, canadian_content_pct: +T.content, us_involvement: T.us }) });
     const saved = store.get('stress', {});
     const steps = S.steps.map(s => Object.assign({}, s, saved[s.id] || {}));
-    head(c, 'Stress test: a Canadian MLV to orbit by ' + S.target.year + ', ' + S.target.canadian_content_pct + '% Canadian content, ESCP-P class payload, zero US.',
-      'Choose where each step comes from. The test scores Canadian content, timing and US involvement as you change it. Every default is EV analysis you can overwrite.');
+    head(c, 'Stress test: ' + (T.q || 'write the question you want the registry to answer.'),
+      'Pick who is asking, or write your own question, then set the test. Every default is EV analysis you can overwrite; the registry underneath stays the same.');
+    // Composer.
+    const setT = patch => { store.set('stress.target.' + asker.id, Object.assign({}, store.get('stress.target.' + asker.id, {}), patch)); render(); };
+    const who = el('div', { class: 'seg askers', role: 'group', 'aria-label': 'Who is asking' }, ...ASKERS.map(a => el('button', { type: 'button', 'aria-pressed': String(a.id === asker.id), onclick: () => { store.set('stress.asker', a.id); render(); } }, a.role)));
+    const qbox = el('textarea', { class: 'notes qbox', 'aria-label': 'The question', placeholder: 'Write the question in your own words' }); qbox.value = T.q || '';
+    qbox.addEventListener('change', () => setT({ q: qbox.value }));
+    const num = (lab, v, min, max, key) => el('label', { class: 'meta' }, lab + ' ', (() => { const i = el('input', { type: 'number', min, max, value: v, 'aria-label': lab }); i.addEventListener('change', () => setT({ [key]: +i.value })); return i; })());
+    const usSel = el('select', { 'aria-label': 'United States involvement', onchange: e => setT({ us: e.target.value }) }, ...[['none', 'None'], ['non-critical', 'Non-critical steps only'], ['any', 'Any']].map(([v, l]) => el('option', { value: v, selected: T.us === v, text: l })));
+    const pay = el('input', { type: 'text', value: T.payload || '', placeholder: 'Payload or mission', 'aria-label': 'Payload or mission' }); pay.addEventListener('change', () => setT({ payload: pay.value }));
+    c.append(el('div', { class: 'composer' }, el('div', { class: 'gl-title', text: 'Who is asking' }), who, qbox,
+      el('div', { class: 'toolbar' }, num('Target year', T.year, 2026, 2045, 'year'), num('Canadian content %', T.content, 0, 100, 'content'), el('label', { class: 'meta' }, 'US involvement ', usSel), el('label', { class: 'meta' }, 'Payload ', pay),
+        el('button', { type: 'button', class: 'btn small', onclick: () => { store.set('stress.target.' + asker.id, {}); render(); } }, 'Reset this asker'))));
+    if (asker.focus.length) c.append(el('p', { class: 'meta', text: 'Steps this asker usually looks at first: ' + asker.focus.map(id => (S.steps.find(s => s.id === id) || {}).name).filter(Boolean).join('; ') + '.' }));
     c.append(refBox());
     const res = el('div', { class: 'kpis' });
     c.append(res);
@@ -808,13 +830,14 @@
       const tot = steps.reduce((a, s) => a + (+s.value_share_pct || 0), 0) || 1;
       const can = steps.filter(s => s.default === 'canada').reduce((a, s) => a + (+s.value_share_pct || 0), 0) / tot * 100;
       const late = steps.filter(s => s.default === 'canada' && s.canada_ready > S.target.year);
-      const us = steps.filter(s => s.default === 'us');
+      const CRITICAL = new Set(['s-turbopump', 's-engine', 's-avionics', 's-integration', 's-payload']);
+      const us = steps.filter(s => s.default === 'us' && (S.target.us_involvement === 'none' || (S.target.us_involvement === 'non-critical' && CRITICAL.has(s.id))));
       const gaps = steps.filter(s => s.default === 'gap' || (s.default === 'middle_power' && (!s.middle_power_option || s.middle_power_option === 'none')));
       const verdict = (ok, v, l) => { const k = kpi(v, l); k.querySelector('.v').className = 'v ' + (ok ? 'pass' : 'fail'); return k; };
       res.replaceChildren(
         verdict(can >= S.target.canadian_content_pct, can.toFixed(0) + '%', 'Canadian content (target ' + S.target.canadian_content_pct + '%)'),
         verdict(!late.length, late.length ? late.length + ' late' : 'On time', 'Canadian steps ready by ' + S.target.year),
-        verdict(!us.length, us.length ? us.length + ' US' : 'Zero US', 'United States involvement'),
+        verdict(!us.length, us.length ? us.length + ' US' : (S.target.us_involvement === 'none' ? 'Zero US' : 'Within limit'), 'United States involvement (' + (S.target.us_involvement === 'none' ? 'none allowed' : S.target.us_involvement === 'any' ? 'any allowed' : 'non-critical only') + ')'),
         verdict(!gaps.length, gaps.length ? gaps.length + ' gaps' : 'No gaps', 'Steps with no source'),
         kpi(Math.abs(tot - 100) < .5 ? '100%' : tot + '%', 'value shares add up to'));
       steps.forEach(s => {
