@@ -1,0 +1,62 @@
+# Handling: Unclassified — public
+# SPDX-License-Identifier: Apache-2.0
+# PHAROS Open modules ("skills"). The registry is the lattice: typed objects joined by typed links, each record with its
+# layer, evidence grade, date and sources. A module adds object types, data and views on top of the lattice and never
+# changes the core. Status words are dated: Built, In build, Planned.
+synthetic: false
+as_of: '2026-12-18'
+modules:
+- id: lattice
+  name: Registry lattice (core)
+  status: Built, 18 Dec 2026
+  adds: Objects, links, layers (public record, EV analysis, modelled), evidence grades, sources, right of correction
+  views: [registry, graph, method]
+  data: [registry.yaml]
+- id: launch-turbopump
+  name: Launch the North and the rocket turbopump
+  status: Built, 18 Dec 2026 (mapping); technical data held by export control
+  adds: Launch companies, subsystems, supplier candidates, bottlenecks, capital windows
+  views: [graph, deps, plan]
+  data: [registry.yaml]
+- id: escp-p
+  name: ESCP-P polar SATCOM (3 CSD flagship)
+  status: In build; the payload step of the stress test is Built, crew-link model Planned for the open tier
+  adds: Programme, payload step, satellite and ground segment suppliers
+  views: [stress, deps]
+  data: [registry.yaml, stress_mlv2030.yaml]
+- id: workforce-sim
+  name: Workforce training and simulation (Rocks to Rockets 50)
+  status: Built, 18 Dec 2026 (modelled, tier S)
+  adds: Demand, supply and shortfall to 2035; sensitivity; chain positions of the 50 organisations
+  views: [workforce]
+  data: [registry.yaml]
+- id: trade
+  name: Trade and complexity
+  status: Built for Atlas (CC0); BACI bilateral flows Planned
+  adds: Top exporters and product complexity per input class
+  views: [trade]
+  data: [trade_atlas.yaml]
+- id: stress-2030
+  name: 2030 MLV stress test
+  status: Built, 18 Dec 2026
+  adds: Steps, value shares, Canadian-ready years, source choices and the three tests
+  views: [stress]
+  data: [stress_mlv2030.yaml]
+- id: alpha
+  name: Alpha engine and outcome-based pricing
+  status: Built (first slice), 18 Dec 2026
+  adds: Customer alpha in four measures, fee as a share of measured alpha, forward launch commitment
+  views: [alpha]
+  data: []
+- id: interventions
+  name: Policy interventions
+  status: Built, 18 Dec 2026 (EV analysis)
+  adds: Eight interventions and ten bottlenecks with owner, timing and cost of inaction
+  views: [registry]
+  data: [registry.yaml]
+- id: ratchet
+  name: Ratchet, proactive dependency scan
+  status: Built (open scan, tiers 1 to 4), 18 Dec 2026; scoring loop In build
+  adds: Upstream walk from any target, dated flags (single source, control outside Canada and partners, undetermined control, thin evidence)
+  views: [deps]
+  data: [registry.yaml]

@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Handling: Unclassified — public -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PHAROS Open · Canada Space Supply Chain Control Tower</title>
+<link rel="icon" href="ev-mark.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top" role="banner">
+  <div class="brand">
+    <img src="ev-mark.svg" alt="Element Ventures" width="28" height="28">
+    <div>
+      <div class="product">PHAROS Open</div>
+      <div class="sub">Canada Space Supply Chain Control Tower · built on the SOI method</div>
+    </div>
+  </div>
+  <nav class="systems" id="systems" aria-label="Systems"></nav>
+  <input id="search" type="search" placeholder="Search parts, companies, agencies, people" aria-label="Search the registry" autocomplete="off">
+  <div class="layers" role="group" aria-label="Show layers">
+    <label><input type="checkbox" data-layer="public-record" checked> Public record</label>
+    <label><input type="checkbox" data-layer="ev-analysis" checked> EV analysis</label>
+    <label><input type="checkbox" data-layer="modelled" checked> Modelled</label>
+  </div>
+</header>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Navigator"></nav>
+  <section class="work">
+    <nav class="lenses" id="lenses" aria-label="Lenses"></nav>
+    <main class="canvas" id="canvas" tabindex="-1" aria-live="polite"></main>
+  </section>
+  <aside class="output" id="output" aria-label="Inspector"></aside>
+</div>
+<footer class="foot">
+  <span id="stamp"></span>
+  <span>Legible evidence: every record carries its layer, evidence grade, as-at date and sources. EV analysis is Element Ventures' judgment, not a determination. Right of correction: open an issue in this repository.</span>
+  <span>© 2026 Element Ventures (Canada) Ltd. Apache-2.0 code; data as stated per record.</span>
+</footer>
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script src="app.js"></script>
+<script src="bom.js"></script>
+</body>
+</html>

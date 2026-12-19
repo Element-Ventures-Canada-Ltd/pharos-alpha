@@ -1,0 +1,559 @@
+# Handling: Unclassified — public
+# SPDX-License-Identifier: Apache-2.0
+# Hand-authored records for PHAROS Open that no earlier dataset held. import_sources.py merges them into
+# data/control-tower/registry.yaml. Every record cites an https source; analyst readings say so in their layer.
+
+objects:
+- id: gov-caf
+  name: Canadian Armed Forces (CAF)
+  type: government
+  country: Canada
+  control: Government of Canada
+  tags: [GoC, DND]
+  description: The armed forces of Canada under the Department of National Defence; 3 Canadian Space Division is a formation of the Royal Canadian Air Force within the CAF.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Government of Canada, Canadian Armed Forces', url: 'https://www.canada.ca/en/department-national-defence/corporate/organizational-structure/canadian-armed-forces.html'}
+  as_of: '2026-12-18'
+- id: mp-singapore
+  name: Singapore
+  type: middle_power
+  country: Singapore
+  control: Singapore
+  tags: [MiddlePower]
+  description: Middle-power partner. Prime Minister Lawrence Wong visited Canada on 16 and 17 December 2026. The leaders set out to advance a Canada-Singapore Economic Partnership Framework and build on the substantial conclusion of ASEAN-Canada free trade negotiations, with signature expected in 2027. The visit also covered investment partnerships, resilient supply chains, artificial intelligence and quantum technologies.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Prime Minister of Canada, "Prime Minister Carney to welcome Prime Minister of Singapore Lawrence Wong to Canada", 9 Dec 2026', url: 'https://www.pm.gc.ca/en/node/54749'}
+  - {title: 'Ministry of Foreign Affairs Singapore, working visit by Prime Minister Carney, 28 to 29 Oct 2025', url: 'https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/working-visit-by-prime-minister-of-canada-mark-carney--28-to-29-october-2025/'}
+  as_of: '2026-12-18'
+- id: ag-ca-sg-epf
+  name: Canada-Singapore Economic Partnership Framework (in discussion)
+  type: agreement
+  country: Canada
+  control: Canada and Singapore
+  tags: [MiddlePower, Trade]
+  description: Framework the two prime ministers set out to advance during the 16 to 17 December 2026 visit. Status In discussion; nothing signed.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Prime Minister of Canada, 9 Dec 2026', url: 'https://www.pm.gc.ca/en/node/54749'}
+  as_of: '2026-12-18'
+- id: ag-acafta
+  name: ASEAN-Canada Free Trade Agreement (ACAFTA)
+  type: agreement
+  country: Canada
+  control: Canada and ASEAN members
+  tags: [MiddlePower, Trade]
+  description: Negotiations substantially concluded; signature expected in 2027.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Prime Minister of Canada, 9 Dec 2026', url: 'https://www.pm.gc.ca/en/node/54749'}
+  as_of: '2026-12-18'
+  due: '2027-12-31'
+- id: fund-gic
+  name: GIC (Singapore)
+  type: fund
+  country: Singapore
+  control: Government of Singapore
+  tags: [MiddlePower, SWF]
+  description: Sovereign wealth fund that manages Singapore's foreign reserves. Listed as a potential long-horizon capital partner; no engagement on record.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'GIC, about us', url: 'https://www.gic.com.sg/'}
+  as_of: '2026-12-18'
+- id: fund-temasek
+  name: Temasek (Singapore)
+  type: fund
+  country: Singapore
+  control: Government of Singapore (owner)
+  tags: [MiddlePower, SWF]
+  description: Singapore state investment company. Listed as a potential long-horizon capital partner; no engagement on record.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Temasek, about us', url: 'https://www.temasek.com.sg/'}
+  as_of: '2026-12-18'
+- id: grp-middle-powers
+  name: Middle Powers (trade and cooperation group)
+  type: middle_power
+  country: Multilateral
+  control: Multilateral
+  tags: [MiddlePower]
+  description: EV's working group of middle-power partners for a sovereign Canadian launch chain without United States involvement. Membership is EV analysis, not a treaty.
+  layer: ev-analysis
+  evidence: I
+  sources:
+  - {title: 'Prime Minister of Canada, 9 Dec 2026', url: 'https://www.pm.gc.ca/en/node/54749'}
+  as_of: '2026-12-18'
+- id: obj-mlv-2030
+  name: 'Objective: Canadian MLV to orbit by 2030, 75% Canadian content, Canadian ISR payload, zero US involvement'
+  type: objective
+  country: Canada
+  control: Canada
+  tags: [StressTest]
+  description: The PHAROS Open stress test. A scenario, not a recommendation and not a government objective. The stated medium-lift goal has no official date; late 2030s is reported.
+  layer: ev-analysis
+  evidence: S
+  sources:
+  - {title: 'DND, Launch the North space proposal applicant guide, s.1.2', url: 'https://www.canada.ca/content/dam/dnd-mdn/documents/ideas/2025/launch-north-space-proposal-applicant-guide.pdf'}
+  as_of: '2026-12-18'
+  due: '2030-12-31'
+- id: src-baci
+  name: CEPII BACI world trade database
+  type: data_source
+  country: France
+  control: CEPII
+  tags: [Trade]
+  description: Harmonised bilateral trade flows at HS6, built from UN Comtrade. Etalab Open Licence 2.0; cite BACI and CEPII.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'CEPII, the BACI dataset', url: 'https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html'}
+  as_of: '2026-12-18'
+- id: src-atlas
+  name: Harvard Growth Lab, Atlas of Economic Complexity
+  type: data_source
+  country: United States
+  control: Harvard University
+  tags: [Trade]
+  description: Product complexity and trade data, CC0 on Harvard Dataverse.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Atlas of Economic Complexity', url: 'https://atlas.hks.harvard.edu/'}
+  as_of: '2026-12-18'
+- id: src-oec
+  name: Observatory of Economic Complexity (link only)
+  type: data_source
+  country: United States
+  control: Datawheel
+  tags: [Trade]
+  description: OEC's terms do not allow redistribution, so PHAROS Open links to OEC pages and carries none of its figures. Attribution to the Observatory of Economic Complexity where linked.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'OEC, terms and conditions', url: 'https://oec.world/en/resources/terms'}
+  as_of: '2026-12-18'
+
+- id: prog-escp-p
+  name: ESCP-P, Enhanced Satellite Communication Project (Polar)
+  type: programme
+  country: Canada
+  control: Government of Canada (DND, 3 Canadian Space Division)
+  tags: [GoC, DND, Mission]
+  description: Polar military satellite communications; named the flagship of the defence space push. The payload mission in the 2030 stress test. Reference satellite SAT-LEO-REF in the EV model (tier S).
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Royal Canadian Air Force, 3 Canadian Space Division', url: 'https://www.canada.ca/en/air-force/corporate/who-we-are/organizational-structure/3-canadian-space-division.html'}
+  as_of: '2026-12-18'
+- id: prog-launch-the-north
+  name: Launch the North challenge
+  type: programme
+  country: Canada
+  control: Government of Canada (DND, IDEaS)
+  tags: [GoC, DND, Mission]
+  description: Stream 1, responsive light lift, at least 200 kg to LEO with capability by 2028, C$105M over FY25-26 to FY27-28; three Phase 1 awardees at C$8.3M each. Stream 2 sets the 4,000 kg medium-lift goal with no official date.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'DND, Launch the North space proposal applicant guide', url: 'https://www.canada.ca/content/dam/dnd-mdn/documents/ideas/2025/launch-north-space-proposal-applicant-guide.pdf'}
+  - {title: 'DND, strategic investments in sovereign space launch, 16 Mar 2026', url: 'https://www.canada.ca/en/department-national-defence/news/2026/03/minister-mcguinty-announces-strategic-investments-in-sovereign-space-launch.html'}
+  as_of: '2026-12-18'
+- id: pol-budget-2026-ch5
+  name: 'Budget 2026, Chapter 5: A safe and sovereign Canada'
+  type: policy
+  country: Canada
+  control: Government of Canada
+  tags: [GoC]
+  description: Makes sovereign medium lift federal policy, expanding Launch the North with DND-managed launch and test infrastructure, funded from re-profiled money; no space line is costed.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Budget 2026, Chapter 5', url: 'https://budget.canada.ca/2026/report-rapport/chap5-en.html'}
+  as_of: '2026-11-05'
+- id: obj-forward-launch
+  name: 'Objective: forward-secured sovereign launch capacity, 20 to 30 years'
+  type: objective
+  country: Canada
+  control: Canada
+  tags: [StressTest]
+  description: EV framing for DND modelling first. If DND secures forward supply of launch (a committed purchase of launches over 20 to 30 years), the commitment becomes the anchor that finances the plant, the vehicle and the workforce. The size is an input the user sets, not an EV figure.
+  layer: ev-analysis
+  evidence: I
+  sources: []
+  as_of: '2026-12-18'
+- id: obj-export-2035
+  name: 'Objective: 2035 export and industrial-benefit goals, worked backwards'
+  type: objective
+  country: Canada
+  control: Canada
+  tags: [StressTest]
+  description: The Defence Industrial Strategy names space a sovereign capability and sets a 70% Canadian share of defence acquisitions as a target; its 2035 date applies to the C$125B downstream-benefit figure. PHAROS works backwards from 2035 to the 2030 MLV.
+  layer: public-record
+  evidence: P
+  sources:
+  - {title: 'Prime Minister of Canada, Defence Industrial Strategy, 17 Feb 2026', url: 'https://www.pm.gc.ca/en/news/news-releases/2026/02/17/prime-minister-carney-launches-canadas-first-defence-industrial'}
+  as_of: '2026-12-18'
+
+- id: risk-burloak-legal
+  name: 'Burloak risk card: legal'
+  type: risk_card
+  country: Canada
+  tags: [RiskCard, EV analysis]
+  description: 'Value-at-risk signal: medium to high (analyst judgment). A1 Export controls: US technical data or items reaching Burloak from a US parent, customer or partner stay controlled; re-transfer needs US authorisation, and release to third-country staff can be a deemed reexport (Arms Export Control Act and ITAR, 22 CFR 120-130; Export Control Reform Act and EAR, 15 CFR 730-774). A2 Exemption dependency: the ITAR 126.5 Canadian exemption holds only while Burloak stays a Canadian-registered person, so Controlled Goods Program registration must stay current; a final rule of 18 Sep 2026 removed the DSP-83 certificate for 126.5(b) and (d) (rule text read 3 Dec 2026). A3 Ownership review: an Investment Canada Act national-security review can reach a transaction for some years if it was not notified (to verify). A4 Data jurisdiction: US legal process (CLOUD Act, 18 U.S.C. 2713) can reach data held or accessible by a US parent. EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.'
+  layer: ev-analysis
+  evidence: speculative
+  sources:
+  - {title: 'Fortune, export-control enforcement (13 May 2026)', url: 'https://fortune.com/2026/05/13/nvidia-chip-smuggling-china-russia-iran-export-controls-supermicro/'}
+  - {title: 'Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)', url: 'https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing'}
+  - {title: 'OCBJ, L Squared forms BTX Precision', url: 'https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/'}
+  - {title: 'Airframer, BTX Precision established as group brand', url: 'https://www.airframer.com/news/release/btx-precision-established-as-group-brand'}
+  as_of: '2026-12-03'
+- id: risk-burloak-commercial
+  name: 'Burloak risk card: commercial'
+  type: risk_card
+  country: Canada
+  tags: [RiskCard, EV analysis]
+  description: 'Value-at-risk signal: medium (analyst judgment). B1 Capacity and allocation: US rated orders (Defense Production Act and DPAS, 15 CFR Part 700) or parent priorities could draw capacity to US programmes; whether DPAS binds a Canadian subsidiary directly is unclear. B2 Customer concentration: Burloak is on record as a supplier into MDA AURORA and Telesat Lightspeed (reported, 28 May 2024); a shock there reaches those programmes. B3 Owner behaviour: BTX Precision, formed in 2024 by L Squared Capital Partners, is a private-equity platform that can resell or merge; a later sale to a non-US buyer would engage CFIUS (50 U.S.C. 4565). B4 Terms drift: repricing, US-style flow-downs and audit rights. B5 Funding terms: Canadian grants and contracts can carry change-of-control and benefits-in-Canada conditions (to verify). EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.'
+  layer: ev-analysis
+  evidence: speculative
+  sources:
+  - {title: 'Newswire, Burloak selected by MDA Space for the MDA AURORA supply chain', url: 'https://www.newswire.ca/news-releases/burloak-technologies-selected-by-mda-space-as-part-of-mda-aurora-tm-supply-chain-819910523.html'}
+  - {title: 'Mergr, L Squared Capital Partners acquires BTX Precision', url: 'https://mergr.com/transaction/l-squared-capital-partners-acquires-btx-precision'}
+  - {title: 'Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)', url: 'https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing'}
+  - {title: 'OCBJ, L Squared forms BTX Precision', url: 'https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/'}
+  - {title: 'Airframer, BTX Precision established as group brand', url: 'https://www.airframer.com/news/release/btx-precision-established-as-group-brand'}
+  as_of: '2026-12-03'
+- id: risk-burloak-regulatory
+  name: 'Burloak risk card: regulatory'
+  type: risk_card
+  country: Canada
+  tags: [RiskCard, EV analysis]
+  description: 'Value-at-risk signal: medium (analyst judgment). C1 Canadian registrations: the Controlled Goods Program expects notice of an ownership change of 20% or more and reports of ownership changes within 10 business days (law-firm summary, 17 Nov 2026, reported); the Contract Security Program expects prompt notice of a change of control where an organisation is cleared. C2 Canadian export permits: technology moving to a US parent, and re-export of US-origin goods, may need permits under the Export and Import Permits Act. C3 US compliance flow-down: parents apply US screening, certificates and audits; recent US settlements show the cost of getting this wrong (reported, 2025 and 2026). C4 Defence cyber duties: DFARS 252.204-7012 and CMMC (32 CFR Part 170) flow down if US defence work arrives. EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.'
+  layer: ev-analysis
+  evidence: speculative
+  sources:
+  - {title: 'Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)', url: 'https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing'}
+  - {title: 'OCBJ, L Squared forms BTX Precision', url: 'https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/'}
+  - {title: 'Airframer, BTX Precision established as group brand', url: 'https://www.airframer.com/news/release/btx-precision-established-as-group-brand'}
+  as_of: '2026-12-03'
+- id: risk-burloak-policy
+  name: 'Burloak risk card: policy'
+  type: risk_card
+  country: Canada
+  tags: [RiskCard, EV analysis]
+  description: 'Value-at-risk signal: medium (analyst judgment). D1 US industrial and trade policy: tariffs (Trade Expansion Act s.232), Buy American and specialty-metals sourcing rules (10 U.S.C. 4863) bear on metal feedstock and printed parts crossing the border. D2 US export-enforcement posture: enforcement priority on any China nexus and budget growth for BIS (reported, May 2026). D3 Canadian sovereignty policy: Canadian-owned and sovereign-capacity tests in space and defence buying may add screening or conditions. D4 Alliance posture: Canada''s treatment as a trusted partner under the Canadian exemption could change with US policy. EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.'
+  layer: ev-analysis
+  evidence: speculative
+  sources:
+  - {title: 'US Department of Justice, enforcement release (8 Dec 2025)', url: 'https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network'}
+  - {title: 'Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)', url: 'https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing'}
+  - {title: 'OCBJ, L Squared forms BTX Precision', url: 'https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/'}
+  - {title: 'Airframer, BTX Precision established as group brand', url: 'https://www.airframer.com/news/release/btx-precision-established-as-group-brand'}
+  as_of: '2026-12-03'
+- id: risk-burloak-scenarios
+  name: 'Burloak scenarios: if the United States acts'
+  type: risk_card
+  country: Canada
+  tags: [RiskCard, EV analysis]
+  description: 'Illustrative chains, none a prediction; likelihood is an analyst-judgment range. S1 (low): the Canadian exemption narrows or registration lapses, so US-origin items and data need licences and releases slip by weeks; Canadian-origin-only designs are unaffected. S2 (medium): rated orders flow through the parent during a US defence ramp-up, so Canadian space lead times lengthen with no notice to Canadian buyers. S3 (medium): the US presses parents harder on foreign-subsidiary exports, so screening and refusals reach Canadian buyers with third-country staff or investors. S4 (medium): tariffs on metals and derivative goods rise, so feedstock and part costs rise and US-bound work moves to US plants. S5 (low to medium): the owner sells to a strategic or non-US buyer, so a second control change restarts Canadian review and registrations. S6 (low): US legal process reaches parent-held data, so design files and customer geometry leave Canadian control. EV analysis as at 3 December 2026, from public sources. Each point is a signal of value at risk, not a finding: it is not a determination of ownership, control or compliance, asserts no violation by Burloak Technologies, i3D Manufacturing, BTX Precision or L Squared Capital Partners, and is not legal, financial or investment advice. Likelihood is an analyst-judgment range (speculative). Statute citations are from general knowledge and are marked to verify against the primary text unless stated. No supply relationship between Burloak and any launch company is asserted. Right of correction: the company concerned can correct this entry by opening an issue on this repository.'
+  layer: ev-analysis
+  evidence: speculative
+  sources:
+  - {title: 'Samuel, Samuel announces sale of Burloak Technologies to i3D Manufacturing (2026)', url: 'https://www.samuel.com/en/news/2026/samuel-announces-sale-burloak-technologies-i3d-manufacturing'}
+  - {title: 'OCBJ, L Squared forms BTX Precision', url: 'https://www.ocbj.com/manufacturing/l-squared-forms-btx-precision/'}
+  - {title: 'Airframer, BTX Precision established as group brand', url: 'https://www.airframer.com/news/release/btx-precision-established-as-group-brand'}
+  as_of: '2026-12-03'
+- id: pr-sovereign-launch
+  name: 'Governing principle: sovereign launch'
+  type: policy
+  country: Canada
+  tags: [Principle, GoC]
+  description: '"Sovereign launch means Canada can replace damaged or threatened systems on our own terms and on our own timelines." The Minister of National Defence, SpaceBound 2026, Gatineau, 21 October 2026. Recorded as a stated principle the registry can test, not as a finding.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'CPAC, Defence Minister David McGuinty speech at SpaceBound 2026 (21 Oct 2026)', url: 'https://www.cpac.ca/headline-politics/episode/defence-minister-david-mcguinty-delivers-speech-at-2026-spacebound-conference?id=dd3d02fb-b296-40e3-b0ff-8f1b8ea6fa3c'}
+  as_of: '2026-12-18'
+- id: pr-sovereign-manoeuvre
+  name: 'Sovereign Manoeuvre (3 CSD)'
+  type: policy
+  country: Canada
+  tags: [Principle, DND]
+  description: '3 Canadian Space Division defines Sovereign Manoeuvre as "the ability to manoeuvre deliberately and independently in support of our Canadian national objectives" (Commander, 3 CSD, Space Canada Horizons, reported 22 May 2026). In plain words: Canada can act in space on its own, by choice, for Canadian goals, while still working with allies. Mission: 3 CSD will develop, deliver and assure joint and combined defence space capabilities and effects.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'SpaceQ, RCAF generals call for sovereign maneuver and rapid procurement (22 May 2026)', url: 'https://spaceq.ca/accelerating-space-defence-rcaf-generals-call-for-sovereign-maneuver-and-rapid-procurement/'}
+  - {title: 'Royal Canadian Air Force, 3 Canadian Space Division', url: 'https://www.canada.ca/en/air-force/corporate/who-we-are/organizational-structure/3-canadian-space-division.html'}
+  as_of: '2026-12-18'
+- id: fact-move-it-left
+  name: 'Nine military space projects, about C$26 billion, "move it left"'
+  type: indicator
+  country: Canada
+  tags: [DND, Why now]
+  description: 'Nine major military space projects worth about C$26 billion were planned over 20 years; the Forces have been told to "move it left" and do most of the spending in the next few years. The same remarks cited a warning that conflict risk could peak between 2028 and 2030, and named ESCP-P as the flagship (Director General Air and Space Force Development, reported 22 May 2026).'
+  layer: public-record
+  evidence: reported
+  sources:
+  - {title: 'SpaceQ, RCAF generals call for sovereign maneuver and rapid procurement (22 May 2026)', url: 'https://spaceq.ca/accelerating-space-defence-rcaf-generals-call-for-sovereign-maneuver-and-rapid-procurement/'}
+  as_of: '2026-12-18'
+- id: ma-satcom
+  name: 'Mission area: SATCOM and navigation'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Satellites that carry messages and tell forces where they are, including in the Arctic. Programmes on record: Protected Military SATCOM, Mercury Global, TNS-GEO, ESCP-P; navigation warfare (PNT).'
+  loop: decide
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Royal Canadian Air Force, 3 Canadian Space Division', url: 'https://www.canada.ca/en/air-force/corporate/who-we-are/organizational-structure/3-canadian-space-division.html'}
+  as_of: '2026-12-18'
+- id: ma-isr
+  name: 'Mission area: space-based ISR'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Satellites that watch the Earth, such as radar imaging of the Arctic and coasts. Programmes on record: RADARSAT Constellation Mission and its replenishment satellite, Polar Epsilon 2 ground stations, URSA, and DESSP, the planned follow-on.'
+  loop: sense
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Canadian Space Agency, C$688M RADARSAT Constellation Mission replenishment satellite (30 Jun 2026)', url: 'https://www.canada.ca/en/space-agency/news/2026/06/minister-joly-announces-688m-to-strengthen-canadas-sovereign-satellite-capacity-with-radarsat-constellation-mission-replenishment-satellite.html'}
+  as_of: '2026-12-18'
+- id: ma-sda
+  name: 'Mission area: space domain awareness'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Knowing what else is in orbit, where it is going and what it might do. Programmes on record: Sapphire (2013), NEOSSat (2013, with the CSA) and Surveillance of Space 2.'
+  loop: sense
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Defence Investment Agency, new contract for Surveillance of Space 2 (18 Mar 2026)', url: 'https://www.canada.ca/en/defence-investment-agency/news/2026/03/defence-investment-agency-announces-new-contract-for-surveillance-of-space-2-project.html'}
+  as_of: '2026-12-18'
+- id: ma-space-control
+  name: 'Mission area: space control'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Protecting and defending Canadas satellites so they keep working. No public DND programme is named for this area on the RCAF space capabilities page (checked 18 Dec 2026): a gap in the public record, not proof of absence.'
+  loop: act
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Royal Canadian Air Force, 3 Canadian Space Division', url: 'https://www.canada.ca/en/air-force/corporate/who-we-are/organizational-structure/3-canadian-space-division.html'}
+  as_of: '2026-12-18'
+- id: ma-launch
+  name: 'Getting to orbit (all mission areas)'
+  type: mission_area
+  country: Canada
+  tags: [3 CSD, Mission area]
+  description: 'Every mission area needs a way to launch a replacement satellite. Without a Canadian launch vehicle, Canada waits for a seat on someone elses.'
+  loop: launch
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'CPAC, Defence Minister David McGuinty speech at SpaceBound 2026 (21 Oct 2026)', url: 'https://www.cpac.ca/headline-politics/episode/defence-minister-david-mcguinty-delivers-speech-at-2026-spacebound-conference?id=dd3d02fb-b296-40e3-b0ff-8f1b8ea6fa3c'}
+  as_of: '2026-12-18'
+- id: prog-pmsc
+  name: 'Protected Military SATCOM'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Resilient, jam-resistant SATCOM on Advanced Extremely High Frequency satellites, partnered with the US Department of Defense and allies.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'DND Defence Capabilities Blueprint, projects in the Space capability area', url: 'https://apps.forces.gc.ca/en/defence-capabilities-blueprint/project-dca.asp?dca=Space'}
+  as_of: '2026-12-18'
+- id: prog-mercury-global
+  name: 'Mercury Global'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Uses the US Wideband Global SATCOM satellites; three ground stations, all in Canada.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-tns-geo
+  name: 'Tactical Narrowband SATCOM, Geosynchronous (TNS-GEO)'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Future UHF coverage from 65 N to 65 S, with the United States.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'DND Defence Capabilities Blueprint, projects in the Space capability area', url: 'https://apps.forces.gc.ca/en/defence-capabilities-blueprint/project-dca.asp?dca=Space'}
+  as_of: '2026-12-18'
+- id: prog-navwar
+  name: 'Navigation Warfare (NAVWAR) programme'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Tools and training so commanders can use positioning, navigation and timing in peace and conflict; overseen by the Canadian Space Operations Centre.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-rcm
+  name: 'RADARSAT Constellation Mission (RCM)'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Canadian Space Agency-managed radar constellation launched in 2019 as the follow-on to RADARSAT-2; supports Arctic monitoring, sovereignty and ISR.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'Canadian Space Agency, C$688M RADARSAT Constellation Mission replenishment satellite (30 Jun 2026)', url: 'https://www.canada.ca/en/space-agency/news/2026/06/minister-joly-announces-688m-to-strengthen-canadas-sovereign-satellite-capacity-with-radarsat-constellation-mission-replenishment-satellite.html'}
+  as_of: '2026-12-18'
+- id: prog-rcm-replenishment
+  name: 'RCM replenishment satellite'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'C$688 million contract to MDA Space (30 Jun 2026) to build, test and launch a replenishment satellite on its CHORUS synthetic-aperture radar design; launch targeted for the early 2030s. Part of a C$1.012 billion, 15-year investment.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Canadian Space Agency, C$688M RADARSAT Constellation Mission replenishment satellite (30 Jun 2026)', url: 'https://www.canada.ca/en/space-agency/news/2026/06/minister-joly-announces-688m-to-strengthen-canadas-sovereign-satellite-capacity-with-radarsat-constellation-mission-replenishment-satellite.html'}
+  as_of: '2026-12-18'
+- id: prog-polar-epsilon-2
+  name: 'Polar Epsilon 2'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Two DND ground stations that download RCM data; limited operations from May 2020.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-dessp
+  name: 'Defence Enhanced Surveillance from Space Project (DESSP)'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Planned follow-on to RCM for defence surveillance from space.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  - {title: 'DND Defence Capabilities Blueprint, projects in the Space capability area', url: 'https://apps.forces.gc.ca/en/defence-capabilities-blueprint/project-dca.asp?dca=Space'}
+  as_of: '2026-12-18'
+- id: prog-sapphire
+  name: 'Sapphire'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Canadian military space-surveillance satellite, operating since 2013; contributes to the US Space Surveillance Network.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-neossat
+  name: 'NEOSSat'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'Microsatellite launched with Sapphire in 2013, a joint DND and CSA mission observing objects in orbit and deep space.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Royal Canadian Air Force, Space capabilities', url: 'https://www.canada.ca/en/air-force/corporate/space/capabilities.html'}
+  as_of: '2026-12-18'
+- id: prog-sofs2
+  name: 'Surveillance of Space 2 (SofS 2)'
+  type: programme
+  country: Canada
+  tags: [DND, Space programme]
+  description: 'C$32 million Defence Investment Agency contract to MDA Space (18 Mar 2026): three remotely operated telescope sites in Alberta, Manitoba and New Brunswick by June 2028, plus the Sensor Tasking and Reporting System (STARS); in-service support to June 2031.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'Defence Investment Agency, new contract for Surveillance of Space 2 (18 Mar 2026)', url: 'https://www.canada.ca/en/defence-investment-agency/news/2026/03/defence-investment-agency-announces-new-contract-for-surveillance-of-space-2-project.html'}
+  - {title: 'DND Defence Capabilities Blueprint, projects in the Space capability area', url: 'https://apps.forces.gc.ca/en/defence-capabilities-blueprint/project-dca.asp?dca=Space'}
+  as_of: '2026-12-18'
+- id: pol-itb
+  name: 'Industrial and Technological Benefits (ITB) Policy'
+  type: policy
+  country: Canada
+  tags: [Industrial benefits, GoC]
+  description: 'Requires contractors on qualifying defence procurements to place economic activity in Canada equal to the contract value, measured as Canadian content value (location-based: a foreign parents subsidiary counts the same as a Canadian-owned firm). Content is measured; control is not. Key Industrial Capabilities steer where the benefits go. Policy authority moved to the Defence Investment Agency on 16 July 2026 per ISED.'
+  layer: public-record
+  evidence: confirmed
+  sources:
+  - {title: 'ISED, Industrial and Technological Benefits Policy', url: 'https://ised-isde.canada.ca/site/ised/en/procurement-services/defence-and-marine-procurement/industrial-and-technological-benefits-itb'}
+  - {title: 'ISED, Key Industrial Capabilities', url: 'https://ised-isde.canada.ca/site/industrial-technological-benefits/en/key-industrial-capabilities'}
+  as_of: '2026-12-18'
+- id: pe-content-vs-control
+  name: 'Political economy: Canadian content is not Canadian control'
+  type: policy
+  country: Canada
+  tags: [Political economy]
+  description: 'EV analysis: the ITB Policy rewards activity located in Canada, so a foreign-controlled subsidiary earns the same credit as a Canadian-controlled firm. A sovereign-launch or Sovereign Manoeuvre test asks a different question: who controls the capability when it is needed. The registry keeps both readings side by side so a reader can weigh them.'
+  layer: ev-analysis
+  evidence: inferred
+  sources:
+  - {title: 'ISED, Industrial and Technological Benefits Policy', url: 'https://ised-isde.canada.ca/site/ised/en/procurement-services/defence-and-marine-procurement/industrial-and-technological-benefits-itb'}
+  as_of: '2026-12-18'
+links:
+- {from: mp-singapore, to: grp-middle-powers, kind: member}
+- {from: ag-ca-sg-epf, to: mp-singapore, kind: party}
+- {from: ag-acafta, to: mp-singapore, kind: party}
+- {from: fund-gic, to: mp-singapore, kind: owned_by}
+- {from: fund-temasek, to: mp-singapore, kind: owned_by}
+- {from: gov-caf, to: obj-mlv-2030, kind: interest}
+- {from: prog-escp-p, to: obj-mlv-2030, kind: payload_for}
+- {from: prog-launch-the-north, to: obj-mlv-2030, kind: feeds}
+- {from: obj-forward-launch, to: obj-mlv-2030, kind: finances}
+- {from: obj-mlv-2030, to: obj-export-2035, kind: steps_to}
+- {from: risk-burloak-legal, to: burloak, kind: risk_for}
+- {from: risk-burloak-commercial, to: burloak, kind: risk_for}
+- {from: risk-burloak-regulatory, to: burloak, kind: risk_for}
+- {from: risk-burloak-policy, to: burloak, kind: risk_for}
+- {from: risk-burloak-scenarios, to: burloak, kind: risk_for}
+- {from: prog-pmsc, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-mercury-global, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-tns-geo, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-escp-p, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-navwar, to: ma-satcom, kind: serves_mission_area}
+- {from: prog-rcm, to: ma-isr, kind: serves_mission_area}
+- {from: prog-rcm-replenishment, to: ma-isr, kind: serves_mission_area}
+- {from: prog-polar-epsilon-2, to: ma-isr, kind: serves_mission_area}
+- {from: prog-dessp, to: ma-isr, kind: serves_mission_area}
+- {from: prog-sapphire, to: ma-sda, kind: serves_mission_area}
+- {from: prog-neossat, to: ma-sda, kind: serves_mission_area}
+- {from: prog-sofs2, to: ma-sda, kind: serves_mission_area}
+- {from: obj-mlv-2030, to: ma-launch, kind: serves_mission_area}
+- {from: ma-satcom, to: sh-2, kind: mission_of}
+- {from: ma-isr, to: sh-2, kind: mission_of}
+- {from: ma-sda, to: sh-2, kind: mission_of}
+- {from: ma-space-control, to: sh-2, kind: mission_of}
+- {from: ma-launch, to: sh-2, kind: mission_of}
+- {from: r-r-007, to: prog-rcm-replenishment, kind: supplies}
+- {from: r-r-007, to: prog-sofs2, kind: supplies}
+- {from: pr-sovereign-manoeuvre, to: sh-2, kind: stated_by}
+- {from: pr-sovereign-launch, to: sh-1, kind: stated_by}
+- {from: pe-content-vs-control, to: pol-itb, kind: reads}
+- {from: fact-move-it-left, to: prog-escp-p, kind: names}
