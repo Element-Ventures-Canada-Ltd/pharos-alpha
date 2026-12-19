@@ -23,7 +23,10 @@ def bundle() -> str:
     tr = yaml.safe_load((DATA / "trade_atlas.yaml").read_text(encoding="utf-8"))
     st = yaml.safe_load((DATA / "stress_mlv2030.yaml").read_text(encoding="utf-8"))
     md = yaml.safe_load((DATA / "modules.yaml").read_text(encoding="utf-8"))
-    payload = {"registry": reg, "playbooks": pb["playbooks"], "trade": tr, "stress": st, "modules": md["modules"]}
+    bom = yaml.safe_load((DATA / "bom_systems.yaml").read_text(encoding="utf-8"))
+    rfi = yaml.safe_load((DATA / "rfi_coverage.yaml").read_text(encoding="utf-8"))
+    payload = {"registry": reg, "playbooks": pb["playbooks"], "trade": tr, "stress": st, "modules": md["modules"],
+               "bom": bom, "rfi": rfi}
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     # Stop a record from closing the script element it is embedded in.
     text = text.replace("</", "<\\/")

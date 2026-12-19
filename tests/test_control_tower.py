@@ -120,5 +120,63 @@ class AppSafety(unittest.TestCase):
         self.assertNotRegex(APP, r"fetch\(|XMLHttpRequest|WebSocket")
 
 
+class BillOfMaterials(unittest.TestCase):
+    BOM = json_bom = None
+
+    @classmethod
+    def setUpClass(cls):
+        cls.BOM = yaml.safe_load((DATA / "bom_systems.yaml").read_text(encoding="utf-8"))
+
+    def test_generated_file_is_up_to_date(self):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "control_tower" / "bom_build.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_tree_ranges_sources_and_candidates(self):
+        levers = {lv["id"] for lv in self.BOM["levers"]}
+        for s in self.BOM["systems"]:
+            ids = {ln["id"] for ln in s["lines"]}
+            self.assertIsNone(s["lines"][0]["parent"])
+            parents = {ln["parent"] for ln in s["lines"]}
+            for ln in s["lines"]:
+                self.assertTrue(ln["parent"] is None or ln["parent"] in ids, ln["id"])
+                lo, hi = ln["cost"]
+                self.assertLessEqual(lo, hi, ln["id"])
+                if ln["id"] not in parents:
+                    self.assertGreater(hi, 0, ln["id"])
+                self.assertIn(ln["kind"], {"good", "service"})
+                self.assertIn(ln["source_today"], {"canada", "middle_power", "us", "other", "gap"})
+                self.assertIn(ln["layer"], {"public-record", "ev-analysis", "modelled"})
+                self.assertTrue(set(ln["levers"]) <= levers, ln["id"])
+                for u in ln["sources"]:
+                    self.assertTrue(u.startswith("https://"), ln["id"])
+                for c in ln["candidates"]:
+                    self.assertTrue(c in IDS or c in {"mlv", "escpp"}, (ln["id"], c))
+            for b in s["benchmarks"]:
+                self.assertTrue(all(u.startswith("https://") for u in b["sources"]))
+
+    def test_no_technical_data_fields(self):
+        self.assertFalse(set(keys(self.BOM)) & TECHNICAL_KEYS)
+        self.assertIn("not a determination", self.BOM["limit"])
+
+    def test_every_lens_has_a_renderer(self):
+        bom = (ROOT / "ui" / "control-tower" / "bom.js").read_text(encoding="utf-8")
+        lenses = re.findall(r"\['([a-z]+)', '[^']+'\]", APP.split("const LENSES = ")[1].split("};")[0])
+        for k in lenses:
+            self.assertTrue(f"RENDER.{k} =" in APP or f"RENDER.{k} =" in bom, k)
+        self.assertNotIn("innerHTML", bom)
+        self.assertNotRegex(bom, r"fetch\(|XMLHttpRequest|WebSocket")
+
+
+class RfiCoverage(unittest.TestCase):
+    def test_items_have_status_basis_and_gap(self):
+        rfi = yaml.safe_load((DATA / "rfi_coverage.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(rfi["rfi"], "W6381-26-0024")
+        for it in rfi["items"]:
+            self.assertIn(it["status"], rfi["status_words"], it["key"])
+            self.assertTrue(it["basis"], it["key"])
+            if it["status"] != "Built" and it["key"].startswith("RFI-QA"):
+                self.assertTrue(it.get("gap"), it["key"])
+
+
 if __name__ == "__main__":
     unittest.main()

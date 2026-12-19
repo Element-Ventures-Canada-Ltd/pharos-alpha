@@ -19,21 +19,21 @@
       <div class="sub">Canada Space Supply Chain Control Tower · built on the SOI method</div>
     </div>
   </div>
-  <label class="pbpick">Playbook
-    <select id="playbook" aria-label="Playbook"></select>
-  </label>
-  <input id="search" type="search" placeholder="Search 1,300 records: companies, agencies, inputs, people in office" aria-label="Search the registry" autocomplete="off">
+  <nav class="systems" id="systems" aria-label="Systems"></nav>
+  <input id="search" type="search" placeholder="Search parts, companies, agencies, people" aria-label="Search the registry" autocomplete="off">
   <div class="layers" role="group" aria-label="Show layers">
     <label><input type="checkbox" data-layer="public-record" checked> Public record</label>
     <label><input type="checkbox" data-layer="ev-analysis" checked> EV analysis</label>
     <label><input type="checkbox" data-layer="modelled" checked> Modelled</label>
   </div>
 </header>
-<nav class="questions" id="questions" aria-label="Playbook questions"></nav>
 <div class="shell">
-  <nav class="rail" id="rail" aria-label="Views"></nav>
-  <main class="canvas" id="canvas" tabindex="-1" aria-live="polite"></main>
-  <aside class="output" id="output" aria-label="Output"></aside>
+  <nav class="rail" id="rail" aria-label="Navigator"></nav>
+  <section class="work">
+    <nav class="lenses" id="lenses" aria-label="Lenses"></nav>
+    <main class="canvas" id="canvas" tabindex="-1" aria-live="polite"></main>
+  </section>
+  <aside class="output" id="output" aria-label="Inspector"></aside>
 </div>
 <footer class="foot">
   <span id="stamp"></span>
@@ -43,5 +43,6 @@
 <script src="data.js"></script>
 <script src="viz.js"></script>
 <script src="app.js"></script>
+<script src="bom.js"></script>
 </body>
 </html>

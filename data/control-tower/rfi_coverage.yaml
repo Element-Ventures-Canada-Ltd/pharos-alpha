@@ -1,0 +1,324 @@
+# Handling: Unclassified — public
+# SPDX-License-Identifier: Apache-2.0
+# PHAROS coverage of DND RFI W6381-26-0024 (Annex A questions and s.2 capabilities), EV's own reading.
+# Published on the owner's instruction of 19 Dec 2026. Copied from the L1 test report (draft) of 26 Nov 2026.
+{
+ "synthetic": false,
+ "rfi": "W6381-26-0024",
+ "as_of": "2026-11-26",
+ "evidence": "S (EV judgement, modelled)",
+ "layer": "ev-analysis",
+ "source": "L1 test report (draft), s.3, 26 Nov 2026",
+ "status_words": [
+  "Built",
+  "Partial",
+  "Gap",
+  "Not testable on a seat"
+ ],
+ "limit": "EV's own reading of PHAROS against DND RFI W6381-26-0024, Annex A. Not procurement compliance; open to correction.",
+ "items": [
+  {
+   "key": "RFI-2.2a",
+   "clause": "RFI s.2.2(a)",
+   "requirement": "One cloud interface, five capabilities",
+   "status": "Partial",
+   "basis": "One seat per sponsor on CanHost; Map, Inbox, Decisions, Brief, Ledger views",
+   "gap": "Private links, not named users; no support capability; alerts are not records",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.2b",
+   "clause": "RFI s.2.2(b)",
+   "requirement": "Multi-tier mapping of entities and items",
+   "status": "Partial",
+   "basis": "Registry records, tiers 1 to 4 graded and dated; seat fields `tp_canvas`, `escpp_slice`, `neighbourhood`, `workforce`",
+   "gap": "Two missions; part-to-supplier links incomplete; no NSN or NCAGE keys",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.2c",
+   "clause": "RFI s.2.2(c)",
+   "requirement": "Continuous, real-time sensing and alerts",
+   "status": "Gap",
+   "basis": "Weekly grants and contracts feeds on a laptop runner; no alert records",
+   "gap": "Not continuous; no alert owner, status or triage",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.2d",
+   "clause": "RFI s.2.2(d)",
+   "requirement": "Predictive analytics, likelihood and impact, scenarios",
+   "status": "Gap",
+   "basis": "Reach and gap cards only; ratings off in DND seats (K65)",
+   "gap": "No forecast, scenario engine or AI or ML",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.2e",
+   "clause": "RFI s.2.2(e)",
+   "requirement": "Mitigation options and strategies",
+   "status": "Gap",
+   "basis": "Act panel is a preview; instrument types a mock-up",
+   "gap": "No mitigation library or ranking",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.2f",
+   "clause": "RFI s.2.2(f)",
+   "requirement": "Training, support, refreshes",
+   "status": "Gap",
+   "basis": "Signed release and self-install path is Built; training and support absent",
+   "gap": "No delivery organisation beyond the founder and agents",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.2g",
+   "clause": "RFI s.2.2(g)",
+   "requirement": "Give DND the data or access to it",
+   "status": "Gap",
+   "basis": "Exit terms ruled 13 Nov; first full export test Planned 15 Mar 2027",
+   "gap": "No export in the seat; no DND interface",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA01",
+   "clause": "Annex A Q1",
+   "requirement": "Overview, workflow, advantage",
+   "status": "Partial",
+   "basis": "Seat views; Canadian jurisdiction of ownership and control with dated evidence",
+   "gap": "Advantage rests on one claim",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA02",
+   "clause": "Annex A Q2",
+   "requirement": "Definition of illumination",
+   "status": "Partial",
+   "basis": "Delos grammar and validator, Built 10 Nov",
+   "gap": "Suppliers only, not DND's internal chain",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA03",
+   "clause": "Annex A Q3",
+   "requirement": "Tier depth and confidence",
+   "status": "Partial",
+   "basis": "Tiers 1 to 4, evidence grade, date on each record",
+   "gap": "Grade is a label, not measured accuracy",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA04",
+   "clause": "Annex A Q4",
+   "requirement": "Mapping by item",
+   "status": "Partial",
+   "basis": "Turbopump and satellite reference models; `tp_canvas`",
+   "gap": "Models are notional, not programme bills of material",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA05",
+   "clause": "Annex A Q5",
+   "requirement": "Coverage of all Annex B risks",
+   "status": "Partial",
+   "condition": "annex_b_served",
+   "basis": "`annex_b_tags.py` (#329) built; wiring To verify (AB-0); sub-categories read \"No record\"",
+   "gap": "If AB-0 finds it unwired, status is Gap on the seat",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA06",
+   "clause": "Annex A Q6",
+   "requirement": "Non-English sources, French",
+   "status": "Gap",
+   "basis": "French strings marked under review; no reviewer (O55)",
+   "gap": "English sources only",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA07",
+   "clause": "Annex A Q7",
+   "requirement": "Source number, provenance, refresh",
+   "status": "Partial",
+   "basis": "Source register v1.0 adopted 17 Nov; weekly feeds",
+   "gap": "No refresh commitment; small source count",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA08",
+   "clause": "Annex A Q8",
+   "requirement": "Confidence-testing, third parties",
+   "status": "Gap",
+   "basis": "Engine cross-check tests computation, not truth",
+   "gap": "No third party; reviewer unnamed (O3)",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA09",
+   "clause": "Annex A Q9",
+   "requirement": "Customisation, new feeds, DND metrics",
+   "status": "Gap",
+   "basis": "Per-seat flags; new feeds need code",
+   "gap": "No DND-defined metric path",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA10",
+   "clause": "Annex A Q10",
+   "requirement": "Dashboards, customisable",
+   "status": "Partial",
+   "basis": "Home objects and seat shell",
+   "gap": "Thin analytics; layout saved in browser only",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA11",
+   "clause": "Annex A Q11",
+   "requirement": "Automated sensing and alerts",
+   "status": "Gap",
+   "basis": "As RFI-2.2c",
+   "gap": "As RFI-2.2c",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA12",
+   "clause": "Annex A Q12",
+   "requirement": "Real-time and predictive analytics",
+   "status": "Gap",
+   "basis": "As RFI-2.2d",
+   "gap": "As RFI-2.2d",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA13",
+   "clause": "Annex A Q13",
+   "requirement": "Mitigation advice, risk register",
+   "status": "Gap",
+   "basis": "Register passes only in the off-host Workbench",
+   "gap": "Not in DND seats",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA14",
+   "clause": "Annex A Q14",
+   "requirement": "Data and digital sovereignty",
+   "status": "Partial",
+   "basis": "Seats on CanHost; host-only signed data bundle; no outside requests (14 Nov check)",
+   "gap": "Code on a US-controlled host; CanHost ownership extract not filed (O58)",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA15",
+   "clause": "Annex A Q15",
+   "requirement": "Security a to e",
+   "status": "Gap",
+   "basis": "Strict content policy, signed releases, withhold checks",
+   "gap": "No penetration test (O9); no named sign-in; no Protected B",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA16",
+   "clause": "Annex A Q16",
+   "requirement": "Trainable AI or ML",
+   "status": "Gap",
+   "basis": "No runtime model",
+   "gap": "Owner-gated",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA17",
+   "clause": "Annex A Q17",
+   "requirement": "Specialist support",
+   "status": "Gap",
+   "basis": "None",
+   "gap": "No analysts, help desk or trainers",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA18",
+   "clause": "Annex A Q18",
+   "requirement": "IP terms",
+   "status": "Gap",
+   "basis": "Position stated; exit placeholders ruled",
+   "gap": "Contract paper not filed",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA19",
+   "clause": "Annex A Q19",
+   "requirement": "Accessibility",
+   "status": "Partial",
+   "basis": "Browser only; light pages; keyboard and list twin",
+   "gap": "No screen-reader test or WCAG audit",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA20",
+   "clause": "Annex A Q20",
+   "requirement": "Import of raw data into DND systems",
+   "status": "Gap",
+   "basis": "As RFI-2.2g",
+   "gap": "As RFI-2.2g",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA21",
+   "clause": "Annex A Q21",
+   "requirement": "Pricing",
+   "status": "Not testable on a seat",
+   "basis": "Written response; no seat view. TRM ruling 26 Nov 2026",
+   "gap": "Answered in the written reply, not on a seat",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-QA22",
+   "clause": "Annex A Q22",
+   "requirement": "Anything else",
+   "status": "Not testable on a seat",
+   "basis": "Written response; no seat view. TRM ruling 26 Nov 2026",
+   "gap": "As QA21",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.1a",
+   "clause": "RFI s.2.1 Sense",
+   "requirement": "Sense",
+   "status": "Partial",
+   "basis": "Inbox, change-of-control line, weekly feeds",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.1b",
+   "clause": "RFI s.2.1 Make sense",
+   "requirement": "Make sense",
+   "status": "Partial",
+   "basis": "Supply map, chain, graph answers, neighbourhood field; sourcing function only",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.1c",
+   "clause": "RFI s.2.1 Decide",
+   "requirement": "Decide",
+   "status": "Partial",
+   "basis": "Decisions view in preview; no risk score feeds options",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.1d",
+   "clause": "RFI s.2.1 Act",
+   "requirement": "Act",
+   "status": "Gap",
+   "basis": "Act drawer is a labelled mock-up; writes go to a preview ledger",
+   "date": "2026-11-26"
+  },
+  {
+   "key": "RFI-2.3",
+   "clause": "RFI s.2.3",
+   "requirement": "Annex B risks inform analysis",
+   "status": "Partial",
+   "condition": "annex_b_served",
+   "basis": "As RFI-QA05",
+   "date": "2026-11-26"
+  }
+ ]
+}

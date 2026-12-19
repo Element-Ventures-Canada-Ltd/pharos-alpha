@@ -10,19 +10,19 @@ modules:
   name: Registry lattice (core)
   status: Built, 18 Dec 2026
   adds: Objects, links, layers (public record, EV analysis, modelled), evidence grades, sources, right of correction
-  views: [registry, graph, control, method]
+  views: [registry, graph, method]
   data: [registry.yaml]
 - id: launch-turbopump
   name: Launch the North and the rocket turbopump
   status: Built, 18 Dec 2026 (mapping); technical data held by export control
   adds: Launch companies, subsystems, supplier candidates, bottlenecks, capital windows
-  views: [graph, chain, gantt]
+  views: [graph, deps, plan]
   data: [registry.yaml]
 - id: escp-p
   name: ESCP-P polar SATCOM (3 CSD flagship)
   status: In build; the payload step of the stress test is Built, crew-link model Planned for the open tier
   adds: Programme, payload step, satellite and ground segment suppliers
-  views: [stress, chain]
+  views: [stress, deps]
   data: [registry.yaml, stress_mlv2030.yaml]
 - id: workforce-sim
   name: Workforce training and simulation (Rocks to Rockets 50)
@@ -52,7 +52,7 @@ modules:
   name: Policy interventions
   status: Built, 18 Dec 2026 (EV analysis)
   adds: Eight interventions and ten bottlenecks with owner, timing and cost of inaction
-  views: [brief, registry]
+  views: [registry]
   data: [registry.yaml]
 - id: ratchet
   name: Ratchet, proactive dependency scan

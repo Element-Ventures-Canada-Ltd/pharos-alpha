@@ -24,7 +24,7 @@ playbooks:
     filter: {types: [organisation, company], has_jurisdiction: true}
     group_by: jurisdiction
   - q: When do we need each gate, and what capital is due before it?
-    view: gantt
+    view: plan
     filter: {types: [milestone]}
   - q: Where does our workforce come from, and when does the engineer gap bite?
     view: workforce
@@ -43,11 +43,11 @@ playbooks:
     view: graph
     filter: {tags: [R2R50]}
   - q: Which value-chain segments are chokepoints, and what posture does each call for?
-    view: chain
+    view: deps
   - q: Where are the tier 1 to tier 4 dependencies we have not seen yet?
     view: deps
   - q: What does the timeline to medium lift look like, and what gates it?
-    view: gantt
+    view: plan
     filter: {types: [milestone]}
   - q: Which partners and funds outside the United States could carry the load?
     view: registry
@@ -60,7 +60,7 @@ playbooks:
   - q: Run the stress test. Which steps fail on Canadian content, on time, or on a US dependency?
     view: stress
   - q: What is the financing gap per objective, year by year?
-    view: gantt
+    view: plan
     filter: {types: [milestone, funding]}
   - q: Which middle powers, agreements and funds could fill the gaps?
     view: registry

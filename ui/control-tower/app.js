@@ -145,7 +145,7 @@
   // ---------- state ----------
   const BUILTIN = D.playbooks;
   const state = {
-    view: 'graph', playbook: store.get('playbook', 'government-buyer'), qi: null, filter: null, groupBy: null,
+    system: 'mlv', view: 'cost', playbook: store.get('playbook', 'government-buyer'), qi: null, filter: null, groupBy: null,
     search: '', layers: new Set(['public-record', 'ev-analysis', 'modelled']), sel: null,
     work: store.get('work', []), jur: null,
   };
@@ -173,24 +173,29 @@
 
   // ---------- routing ----------
   function go(view, opts = {}) {
+    if (opts.system) state.system = opts.system;
+    else if (!(LENSES[state.system] || []).some(l => l[0] === view)) state.system = Object.keys(LENSES).find(k => LENSES[k].some(l => l[0] === view)) || 'eco';
     state.view = view;
     if ('filter' in opts) state.filter = opts.filter;
     if ('groupBy' in opts) state.groupBy = opts.groupBy;
     if ('qi' in opts) state.qi = opts.qi;
     if (opts.sel !== undefined) state.sel = opts.sel;
-    const h = '#' + view + (state.sel ? '/' + encodeURIComponent(state.sel) : '');
-    if (location.hash !== h) history.replaceState(null, '', h);
+    writeHash();
     render();
   }
   function select(id) {
     state.sel = id;
-    const h = '#' + state.view + '/' + encodeURIComponent(id);
-    history.replaceState(null, '', h);
+    if (window.PHAROS_BOM) window.PHAROS_BOM.clearSel();
+    writeHash();
     renderOutput();
     if (state.view === 'graph' && GRAPH) GRAPH.draw();
     document.querySelectorAll('.row').forEach(r => r.classList.toggle('sel', r.dataset.id === id));
   }
 
+  function writeHash() {
+    const h = '#' + state.system + '/' + state.view + (state.sel ? '/' + encodeURIComponent(state.sel) : '');
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
   // ---------- chrome ----------
   const ICONS = {
     brief: 'M4 5h16M4 10h16M4 15h10M4 20h7',
@@ -209,38 +214,54 @@
     deps: 'M12 3v5M12 8l-6 5M12 8l6 5M6 13v4M18 13v4M4 21h4M16 21h4M10 21h4M12 13v8',
     method: 'M12 3a9 9 0 1 0 0.01 0M12 8v.5M11 11h1v6h1',
   };
-  const VIEWS = [['brief', 'Brief'], ['graph', 'Galaxy'], ['mandate', 'Mandate'], ['registry', 'Registry'], ['plan', 'Time graph'], ['gantt', 'Gantt'], ['control', 'Control'],
-    ['chain', 'Chain'], ['deps', 'Dependencies'], ['trade', 'Trade'], ['workforce', 'Workforce'], ['stress', 'Stress test'], ['alpha', 'Alpha'],
+  const VIEWS = [['graph', 'Galaxy'], ['mandate', 'Mandate'], ['registry', 'Registry'], ['plan', 'Time graph'],  ['deps', 'Dependencies'], ['trade', 'Trade'], ['workforce', 'Workforce'], ['stress', 'Stress test'], ['alpha', 'Alpha'],
     ['playbooks', 'Playbooks'], ['method', 'Method']];
-  function renderRail() {
-    const rail = document.getElementById('rail');
-    rail.replaceChildren(...VIEWS.map(([k, label]) => {
-      const b = el('button', { type: 'button', 'data-view': k, title: label, 'aria-current': state.view === k ? 'page' : null,
-        onclick: () => go(k, { filter: k === 'registry' || k === 'graph' ? state.filter : null, qi: null }) });
-      b.append(sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, sv('path', { d: ICONS[k] })), el('span', { text: label }));
+  // Systems are what the user works on; lenses are ways of looking at the selected system. The navigator on the left
+  // shows the system's structure: the bill of materials for a vehicle or programme, object types for the ecosystem.
+  const SYSTEMS = [['mlv', 'MLV 2030'], ['escpp', 'ESCP-P'], ['eco', 'Ecosystem']];
+  const LENSES = {
+    mlv: [['cost', 'Cost map'], ['down', 'Cost-down'], ['content', 'Canadian content'], ['suppliers', 'Suppliers'], ['plan', 'Time graph'], ['stress', 'Stress test']],
+    escpp: [['cost', 'Cost map'], ['down', 'Cost-down'], ['content', 'Canadian content'], ['suppliers', 'Suppliers']],
+    eco: [['graph', 'Galaxy'], ['deps', 'Dependencies'], ['mandate', 'Mandate'], ['rfi', 'RFI coverage'], ['registry', 'Registry'], ['trade', 'Trade'],
+      ['workforce', 'Workforce'], ['alpha', 'Alpha'], ['playbooks', 'Playbooks'], ['method', 'Method']],
+  };
+  const TYPE_LABEL = t => (t || '').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+  function renderSystems() {
+    const nav = document.getElementById('systems');
+    nav.replaceChildren(...SYSTEMS.map(([k, label]) => el('button', { type: 'button', class: 'sys', 'aria-current': state.system === k ? 'page' : null,
+      onclick: () => { if (state.system === k) return; state.system = k; store.set('system', k); const last = store.get('lens.' + k, LENSES[k][0][0]); go(LENSES[k].some(l => l[0] === last) ? last : LENSES[k][0][0], { system: k }); } }, label)));
+  }
+  function renderLenses() {
+    const nav = document.getElementById('lenses');
+    nav.replaceChildren(...LENSES[state.system].map(([k, label]) => {
+      const b = el('button', { type: 'button', class: 'lens', 'aria-current': state.view === k ? 'page' : null,
+        onclick: () => { store.set('lens.' + state.system, k); go(k, { filter: k === 'registry' || k === 'graph' ? state.filter : null, qi: null }); } });
+      if (ICONS[k]) b.append(sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, sv('path', { d: ICONS[k] })));
+      b.append(el('span', { text: label }));
       return b;
     }));
   }
-  function renderPlaybookPicker() {
-    const s = document.getElementById('playbook');
-    s.replaceChildren(...allPlaybooks().map(p => el('option', { value: p.id, selected: p.id === state.playbook, text: p.title })));
-  }
-  function renderQuestions() {
-    const pb = currentPlaybook();
-    const nav = document.getElementById('questions');
-    const kids = [el('span', { class: 'lead', text: pb.questions.length ? pb.title + ':' : 'Blank canvas: pick any view, or write your own questions' })];
-    pb.questions.forEach((q, i) => kids.push(el('button', { type: 'button', class: 'q' + (state.qi === i ? ' on' : ''),
-      onclick: () => go(q.view, { filter: q.filter || null, groupBy: q.group_by || null, qi: i, sel: null }) }, el('b', { text: String(i + 1) }), q.q)));
-    kids.push(el('button', { type: 'button', class: 'q edit', onclick: () => editPlaybook(pb) }, pb.builtin === false ? 'Edit questions' : 'Copy and edit'));
-    nav.replaceChildren(...kids);
+  function renderRail() {
+    const rail = document.getElementById('rail');
+    if (state.system !== 'eco' && window.PHAROS_BOM) { window.PHAROS_BOM.rail(rail, state.system); return; }
+    const counts = Object.create(null);
+    OBJ.forEach(o => { if (state.layers.has(o.layer)) counts[o.type] = (counts[o.type] || 0) + 1; });
+    const types = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const cur = state.filter && state.filter.types && state.filter.types.length === 1 ? state.filter.types[0] : null;
+    rail.replaceChildren(el('div', { class: 'navhead', text: 'Object types' }),
+      el('button', { type: 'button', class: 'navrow' + (!cur ? ' sel' : ''), onclick: () => go(['registry', 'graph'].includes(state.view) ? state.view : 'registry', { filter: null }) },
+        el('span', { class: 'nm', text: 'Everything' })),
+      ...types.map(t => el('button', { type: 'button', class: 'navrow' + (cur === t ? ' sel' : ''), onclick: () => go(['registry', 'graph'].includes(state.view) ? state.view : 'registry', { filter: { types: [t] } }) },
+        el('span', { class: 'dot', style: 'background:' + (TYPE_COLOUR[t] || '#B3B3B3') }), el('span', { class: 'nm', text: TYPE_LABEL(t) }), el('span', { class: 'ct', text: fmt(counts[t]) }))));
   }
   function render() {
+    renderSystems();
+    renderLenses();
     renderRail();
-    renderQuestions();
     const c = document.getElementById('canvas');
     if (GRAPH && state.view !== 'graph') { GRAPH.stop(); GRAPH = null; }
     c.replaceChildren();
-    (RENDER[state.view] || RENDER.brief)(c);
+    (RENDER[state.view] || RENDER.graph)(c);
     renderOutput();
   }
 
@@ -251,6 +272,7 @@
   }
   function renderOutput() {
     const out = document.getElementById('output');
+    if (window.PHAROS_BOM && window.PHAROS_BOM.inspector(out)) return;
     const kids = [];
     const o = state.sel && BY[state.sel];
     if (o) {
@@ -299,7 +321,7 @@
       kids.push(ta);
       kids.push(el('p', { class: 'meta', text: 'Right of correction: if this record is about you or your organisation and is wrong, open an issue in the repository and it will be corrected.' }));
     } else {
-      kids.push(el('h1', { text: 'Output' }), el('p', { class: 'meta', text: 'Select any record, node, bar or step to see its evidence, connections and your notes here.' }));
+      kids.push(el('h1', { text: 'Inspector' }), el('p', { class: 'meta', text: 'Select a part, a supplier or any record to see its cost, sources, connections and your notes.' }));
     }
     kids.push(el('h3', { text: 'Work set (' + state.work.length + ')' }));
     if (state.work.length) {
@@ -334,7 +356,8 @@
 
   // ---------- views ----------
   const RENDER = {};
-  const head = (c, title, gov) => { c.append(el('h1', { text: title })); if (gov) c.append(el('p', { class: 'gov', text: gov })); };
+  // No headline sentences: the lens tab names the view, the visual carries the content.
+  const head = () => {};
   const filterNote = c => {
     if (!state.filter && !state.search) return;
     const parts = [];
@@ -345,67 +368,7 @@
       el('button', { type: 'button', class: 'btn small', onclick: () => { state.search = ''; document.getElementById('search').value = ''; go(state.view, { filter: null, qi: null }); } }, 'Clear filter')));
   };
 
-  RENDER.brief = c => {
-    const pb = currentPlaybook();
-    head(c, 'Four chokepoints decide whether a Canadian rocket carries ESCP-P to orbit by 2030: turbopumps, avionics, test capacity and engineers.',
-      'EV analysis, as at ' + R.as_of + ', not a determination. This control tower holds every record behind that judgment, public record and EV analysis alike, so anyone can test it, change it and decide.');
-    c.append(refBox());
-    const count = f => OBJ.filter(o => state.layers.has(o.layer) && f(o)).length;
-    c.append(el('div', { class: 'kpis' },
-      kpi(fmt(count(() => true)), 'records in the registry'),
-      kpi(fmt(count(o => (o.tags || []).includes('R2R50'))), 'Rocks to Rockets 50 organisations'),
-      kpi(fmt(count(o => (o.tags || []).includes('GoC'))), 'Government of Canada stakeholders'),
-      kpi(fmt(count(o => (o.tags || []).includes('MiddlePower') || (o.tags || []).includes('SWF'))), 'middle-power partners, agreements and funds'),
-      kpi(fmt(count(o => o.type === 'intervention')), 'EV interventions')));
-    c.append(el('h2', { text: 'Three missions, one objective chain' }));
-    c.append(objectiveFlow());
-    c.append(el('h2', { text: pb.title }), el('p', { class: 'meta', text: pb.summary || '' }));
-    const g = el('div', { class: 'grid' });
-    (pb.questions.length ? pb.questions : [{ q: 'Search the registry or open any view on the left. Copy a playbook to write your own questions.', view: 'registry' }])
-      .forEach((q, i) => g.append(el('div', { class: 'card', role: 'button', tabindex: '0', onclick: () => go(q.view, { filter: q.filter || null, groupBy: q.group_by || null, qi: pb.questions.length ? i : null }),
-        onkeydown: e => { if (e.key === 'Enter') e.currentTarget.click(); } }, el('h4', { text: (pb.questions.length ? (i + 1) + '. ' : '') + q.q }), el('span', { class: 'meta', text: 'Opens ' + (VIEWS.find(v => v[0] === q.view) || ['', q.view])[1] }))));
-    c.append(g);
-    c.append(el('h2', { text: 'Modules on the lattice' }), el('p', { class: 'meta', text: 'Each mission is a module that plugs into the one registry. Add a module; the core does not change.' }));
-    const mg = el('div', { class: 'grid' });
-    (D.modules || []).forEach(m => mg.append(el('div', { class: 'card' }, el('h4', { text: m.name }), el('div', { class: 'meta', text: m.status }), el('p', { class: 'meta', text: m.adds }),
-      el('div', {}, ...m.views.filter(v => VIEW_KEYS.has(v)).map(v => el('button', { type: 'button', class: 'btn small', onclick: () => go(v, { filter: null, qi: null }) }, (VIEWS.find(x => x[0] === v) || [v, v])[1]))))));
-    c.append(mg);
-    c.append(el('h2', { text: 'EV interventions (EV analysis, tier S)' }));
-    const iv = el('div', { class: 'grid' });
-    OBJ.filter(o => o.type === 'intervention').forEach(o => iv.append(el('div', { class: 'card', role: 'button', tabindex: '0', onclick: () => select(o.id),
-      onkeydown: e => { if (e.key === 'Enter') select(o.id); } }, el('h4', { text: o.name }), el('div', { class: 'meta', text: o.description }))));
-    c.append(iv);
-  };
   function kpi(v, l) { return el('div', { class: 'kpi' }, el('div', { class: 'v', text: v }), el('div', { class: 'l', text: l })); }
-  function objectiveFlow() {
-    const nodes = [
-      ['prog-launch-the-north', 'Launch the North', 'Rocket turbopump and launch companies', 20],
-      ['prog-escp-p', 'ESCP-P', '3 CSD flagship: polar SATCOM payload', 20],
-      ['bn-skilled-workforce', 'Workforce', 'Training, simulation and employment', 20],
-      ['obj-mlv-2030', '2030 MLV to orbit', '75% Canadian content, zero US', 330],
-      ['obj-forward-launch', 'Forward launch capacity', '20 to 30 year commitment finances it', 330],
-      ['obj-export-2035', '2035 export goals', 'Defence Industrial Strategy, backwards', 640],
-    ];
-    const W = 900, H = 250, pos = {};
-    const svg = sv('svg', { class: 'svgchart', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Three missions feed the 2030 medium-lift objective, financed by forward launch capacity, stepping to 2035 export goals' });
-    const ys = { 20: [20, 95, 170], 330: [55, 140], 640: [95] };
-    const used = { 20: 0, 330: 0, 640: 0 };
-    nodes.forEach(([id, t, s, x]) => { pos[id] = [x, ys[x][used[x]++]]; });
-    const edges = [['prog-launch-the-north', 'obj-mlv-2030'], ['prog-escp-p', 'obj-mlv-2030'], ['bn-skilled-workforce', 'obj-mlv-2030'], ['obj-forward-launch', 'obj-mlv-2030'], ['obj-mlv-2030', 'obj-export-2035'], ['obj-forward-launch', 'obj-export-2035']];
-    edges.forEach(([a, b]) => { const [x1, y1] = pos[a], [x2, y2] = pos[b]; svg.append(sv('path', { d: `M${x1 + 240} ${y1 + 28} C${x1 + 270} ${y1 + 28} ${x2 - 30} ${y2 + 28} ${x2} ${y2 + 28}`, fill: 'none', stroke: '#8FB0FF', 'stroke-width': 2 })); });
-    nodes.forEach(([id, t, s]) => {
-      const [x, y] = pos[id];
-      const g = sv('g', { tabindex: 0, role: 'button', style: 'cursor:pointer' });
-      g.addEventListener('click', () => BY[id] && select(id));
-      g.addEventListener('keydown', e => { if (e.key === 'Enter' && BY[id]) select(id); });
-      g.append(sv('rect', { x, y, width: 250, height: 56, rx: 8, fill: id.startsWith('obj') ? '#051C2C' : '#F4F2ED', stroke: '#E2DED3' }),
-        sv('text', { x: x + 12, y: y + 23, style: `font-weight:700;font-size:13px;fill:${id.startsWith('obj') ? '#fff' : '#051C2C'}` }, t),
-        sv('text', { x: x + 12, y: y + 42, style: `fill:${id.startsWith('obj') ? '#8FB0FF' : '#5E676D'}` }, s));
-      svg.append(g);
-    });
-    return svg;
-  }
-
   RENDER.registry = c => {
     head(c, 'Registry', 'Every record, with its layer, evidence grade, date and sources. Filter with a playbook question, the search box or the layer switches.');
     filterNote(c);
@@ -501,8 +464,8 @@
       legend.append(b);
     });
     legend.append(el('div', { class: 'gl-note', text: mode === 'bpb' ? 'Rule readings unless an analyst reading is on the record; see each record.' : mode === 'annex' ? 'Primary rule tag per record, DND RFI W6381-26-0024 Annex B categories.' : '' }));
-    wrap.append(cv, legend, tip);
-    c.append(wrap);
+    wrap.append(cv, tip);
+    c.append(wrap, legend);
     c.append(el('p', { class: 'source', text: 'Source: PHAROS Open registry (' + fmt(OBJ.length) + ' records, as at ' + R.as_of + '), public record and EV analysis. Build/Partner/Buy and Annex B tags are readings, not determinations.' }));
     if (!rows.length) { c.append(el('p', { class: 'empty', text: 'No records match.' })); return; }
     const index = Object.create(null); rows.forEach((o, i) => { index[o.id] = i; });
@@ -566,7 +529,7 @@
       if (f.length) flags.push({ tier: t, id, name: o.name, via: BY[via].name, flags: f, jurisdiction: o.jurisdiction || 'Not determined', flag_date: today });
     });
     const ss = flags.filter(x => x.flags.some(y => y.startsWith('Single'))).length;
-    c.append(el('p', { class: 'lede', text: `${BY[tid].name} rests on ${fmt(tiers[1].length + tiers[2].length + tiers[3].length + tiers[4].length)} upstream records across four tiers (${[1, 2, 3, 4].map(t => fmt(tiers[t].length)).join(' / ')}). ${fmt(ss)} are single sources.` }));
+    // No summary sentence: the radial graph and the flags list carry the finding.
     // The knowledge graph: target at the centre, tiers 1 to 4 as rings, each supplier drawn on the branch it feeds.
     const serious = new Set(flags.filter(x => x.flags.some(y => /^(US ownership|Country of concern|Single source|Supplier not identified)/.test(y))).map(x => x.id));
     const items = [];
@@ -824,7 +787,7 @@
     c.append(list);
     c.append(el('div', { class: 'toolbar' }, el('button', { type: 'button', class: 'btn', onclick: () => { store.set('stress', {}); render(); } }, 'Reset to EV defaults'),
       el('button', { type: 'button', class: 'btn', onclick: () => download(JSON.stringify({ target: S.target, steps }, null, 1), 'pharos-stress-test.json', 'application/json') }, 'Export scenario'),
-      el('button', { type: 'button', class: 'btn', onclick: () => go('gantt', { filter: { types: ['milestone', 'funding', 'objective'] }, qi: null }) }, 'Financing gap per objective')));
+      el('button', { type: 'button', class: 'btn', onclick: () => go('plan', { system: 'mlv' }) }, 'Financing gap per objective')));
     c.append(el('p', { class: 'limit', text: S.limit }));
     function score() {
       const tot = steps.reduce((a, s) => a + (+s.value_share_pct || 0), 0) || 1;
@@ -1045,10 +1008,10 @@
       g.append(el('div', { class: 'card' }, el('h4', { text: p.title }), el('div', { class: 'meta', text: (p.persona ? p.persona + ' · ' : '') + p.questions.length + ' questions' }),
         el('p', { class: 'meta', text: p.summary || '' }),
         el('div', { class: 'toolbar' },
-          el('button', { type: 'button', class: 'btn small primary', onclick: () => { state.playbook = p.id; store.set('playbook', p.id); go('brief', { filter: null, qi: null }); renderPlaybookPicker(); } }, 'Use'),
+          el('button', { type: 'button', class: 'btn small primary', onclick: () => { state.playbook = p.id; store.set('playbook', p.id); go('playbooks', { filter: null, qi: null }); } }, 'Use'),
           el('button', { type: 'button', class: 'btn small', onclick: () => editPlaybook(p) }, custom ? 'Edit' : 'Copy and edit'),
           el('button', { type: 'button', class: 'btn small', onclick: () => download(JSON.stringify(p, null, 1), 'playbook-' + p.id + '.json', 'application/json') }, 'Export'),
-          custom ? el('button', { type: 'button', class: 'btn small', onclick: () => { store.set('custom', store.get('custom', []).filter(x => x.id !== p.id)); if (state.playbook === p.id) state.playbook = 'blank'; renderPlaybookPicker(); render(); } }, 'Delete') : null)));
+          custom ? el('button', { type: 'button', class: 'btn small', onclick: () => { store.set('custom', store.get('custom', []).filter(x => x.id !== p.id)); if (state.playbook === p.id) state.playbook = 'blank'; render(); } }, 'Delete') : null)));
     });
     c.append(g);
   };
@@ -1079,7 +1042,7 @@
           const next = sanitisePlaybook({ title: title.value, persona: persona.value, summary: p.summary, questions });
           const list = store.get('custom', []).filter(x => x.id !== p.id);
           if (custom) next.id = p.id;
-          list.push(next); store.set('custom', list); state.playbook = next.id; store.set('playbook', next.id); close(); renderPlaybookPicker(); go('brief', { filter: null, qi: null });
+          list.push(next); store.set('custom', list); state.playbook = next.id; store.set('playbook', next.id); close(); go('playbooks', { filter: null, qi: null });
         } }, 'Save'),
         el('button', { type: 'button', class: 'btn', onclick: close }, 'Cancel'))));
     dlg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -1104,13 +1067,14 @@
 
   // ---------- boot ----------
   document.getElementById('stamp').textContent = 'PHAROS Open 1.0 · registry ' + R.contract + ' · ' + OBJ.length + ' records · data as of ' + R.as_of;
-  document.getElementById('playbook').addEventListener('change', e => { state.playbook = e.target.value; store.set('playbook', state.playbook); go('brief', { filter: null, qi: null }); });
   let tmr = 0;
-  document.getElementById('search').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { state.search = e.target.value.trim(); if (!['registry', 'graph', 'gantt', 'control', 'deps'].includes(state.view)) state.view = 'registry'; render(); }, 180); });
+  document.getElementById('search').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { state.search = e.target.value.trim(); if (!['registry', 'graph', 'deps'].includes(state.view)) state.view = 'registry'; render(); }, 180); });
   document.querySelectorAll('[data-layer]').forEach(cb => cb.addEventListener('change', () => { cb.checked ? state.layers.add(cb.dataset.layer) : state.layers.delete(cb.dataset.layer); render(); }));
   const h = decodeURIComponent(location.hash.slice(1)).split('/');
-  if (VIEW_KEYS.has(h[0])) state.view = h[0];
-  if (h[1] && BY[h[1]]) state.sel = h[1];
-  renderPlaybookPicker();
-  render();
+  if (LENSES[h[0]]) { state.system = h[0]; state.view = LENSES[h[0]].some(l => l[0] === h[1]) ? h[1] : LENSES[h[0]][0][0]; if (h[2] && BY[h[2]]) state.sel = h[2]; }
+  else if (VIEW_KEYS.has(h[0])) { state.view = h[0]; state.system = Object.keys(LENSES).find(k => LENSES[k].some(l => l[0] === h[0])) || 'eco'; if (h[1] && BY[h[1]]) state.sel = h[1]; }
+  else { state.system = store.get('system', 'mlv'); const last = store.get('lens.' + state.system, LENSES[state.system][0][0]); state.view = LENSES[state.system].some(l => l[0] === last) ? last : LENSES[state.system][0][0]; }
+  window.PHAROS_APP = { el, sv, fmt, store, link, D, R, BY, ADJ, bpb, bloc, BPB_COLOUR, BLOC_COLOUR, BLOC_NAME, ANNEX_B, annexB, RENDER, state, select, render, renderOutput, go, isOrg };
+  // Lens modules (bom.js) load after this file; render once every script has run.
+  document.addEventListener('DOMContentLoaded', render);
 })();
