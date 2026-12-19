@@ -11,6 +11,7 @@ registry, the cost-down levers that apply, and its basis and sources. Ranges anc
 layer public-record or ev-analysis with that figure cited; allocations below an anchor are ev-analysis.
 Mapping and economics only: no dimensions, performance, test data or design detail (EXPORT-CONTROL.md)."""
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -408,6 +409,7 @@ REC = {
             "What flies by 2030 is a light launcher: see NordSpace Tundra.",
         ],
     },
+    "bs": None,  # filled in from the MLV call below
     "escpp": {
         "title": "Centre on the medium Earth orbit launch, 2033 to 2036",
         "target": 5000, "rate": 0,
@@ -454,6 +456,76 @@ REC = {
     },
 }
 
+REC["bs"] = {
+    "title": "Red team: lights-out only pays above about 8 flights a year; the market, not the factory, decides the case",
+    "target": 50, "rate": 12,
+    "levers": {("bs" + k[3:]): v for k, v in REC["mlv"]["levers"].items()},
+    "why": [
+        "Automating printing, machining, welding and part of test removes about a fifth of the vehicle's labour-driven cost; "
+        "the plant's depreciation, software and a small crew are added back as their own lines.",
+        "Against the conventional MLV on the same levers: at 4 flights a year lights-out costs more (about C$84M against C$77M), "
+        "it breaks even near 8, saves about C$4M at 12 (C$50M against C$54M) and about C$6M at 24 (C$40M against C$46M).",
+        "12 or more flights a year is more than Canada will buy (under 10 launches a year of every size). The rate has to come "
+        "from allied and middle-power customers under contract, so the investment case turns on demand, not on the factory.",
+        "Robots and machine tools come mostly from middle-power suppliers, so Canadian content falls to about 79%; still no US lines.",
+    ],
+}
+
+
+# ---------- Black Sheep: the same MLV built in a lights-out factory (a scenario, not a named venture) ----------
+AUTOMATION = {"printed": 0.85, "machined": 0.85, "fabricated": 0.70, "composite": 0.60, "valve": 0.50, "electronic": 0.60,
+              "software": 0.30, "feedstock": 0.0, "service": 0.40, "propellant": 0.0, "insurance": 0.0}
+HADRIAN = "https://www.hadrian.co/"
+
+
+def lights_out(mlv):
+    import copy
+    lines = []
+    for ln in copy.deepcopy(mlv["lines"]):
+        ln["id"] = "bs" + ln["id"][3:]
+        if ln["parent"]:
+            ln["parent"] = "bs" + ln["parent"][3:]
+        ln["candidates"] = [c for c in ln["candidates"]]
+        b = ln.get("build")
+        if b:
+            # restate the MLV range (set at 4 flights a year) at Black Sheep's 12, the way the workspace engine does
+            r = (4 / 12) if ln.get("spread") else ((12 / 4) ** math.log2(0.85) if ln["kind"] == "good" else 1)
+            a = AUTOMATION[b["profile"]]
+            f = (1 - b["labour"] * a) * r
+            ln["cost"] = [round(ln["cost"][0] * f, 3), round(ln["cost"][1] * f, 3)]
+            nb = {"bought_in": b["bought_in"], "labour": b["labour"] * (1 - a), "test_qa": b["test_qa"], "overhead_margin": b["overhead_margin"]}
+            tot = sum(nb.values())
+            ln["build"] = {"profile": b["profile"], **{k: round(v / tot, 4) for k, v in nb.items()}}
+            if a:
+                ln["basis"] = (ln.get("basis", "") + f" Lights-out: {round(a * 100)}% of this line's labour automated "
+                               f"(EV assumption for {b['profile']} work), cutting its cost {round(b['labour'] * a * 100)}% before the rate effect.").strip()
+        lines.append(ln)
+    lines[0]["name"] = "Black Sheep MLV, one flight"
+    lines += [
+        L("bs-5", "bs", "Lights-out factory", "service", 0, 0, "canada", levers=[]),
+        L("bs-5.1", "bs-5", "Robotic cells, printers and machine tools, per flight", "good", 4.0, 7.0, "middle_power", ["r-r-001", "fraun", "swms"],
+          levers=["second", "make_ca"], basis=("A C$500M to C$800M lights-out plant depreciated over ten years, at 12 flights a year. "
+          "EV range; Hadrian's automated Factory 3 (Mesa, Arizona) was reported at about US$200M for machining alone."),
+          sources=[HADRIAN], spread=True),
+        L("bs-5.2", "bs-5", "Automation software, sensors and cell maintenance, per flight", "service", 1.2, 2.2, "canada", [],
+          levers=["relax", "second"], basis="C$15M to C$25M a year at 12 flights a year; EV range.", spread=True),
+        L("bs-5.3", "bs-5", "Factory technicians and process engineers (small crew), per flight", "service", 0.6, 1.2, "canada",
+          ["bn-skilled-workforce", "fac-tr"], basis="A crew of about 40 to 70 at C$190k loaded, at 12 flights a year; lights-out still needs people for setup, inspection and repair. EV range.",
+          spread=True),
+    ]
+    lines[-3]["build"] = {"profile": "machined", "bought_in": 0.9, "labour": 0.0, "test_qa": 0.0, "overhead_margin": 0.1}
+    lines[-2]["build"] = {"profile": "software", "bought_in": 0.2, "labour": 0.6, "test_qa": 0.1, "overhead_margin": 0.1}
+    lines[-1]["build"] = {"profile": "service", "bought_in": 0.0, "labour": 0.9, "test_qa": 0.0, "overhead_margin": 0.1}
+    return {
+        "id": "bs", "name": "Black Sheep (lights-out MLV)", "unit": "C$ millions per flight, at 12 flights a year",
+        "description": ("A scenario: the same Falcon 9-size MLV built in a lights-out factory, where printing, machining, "
+                        "welding and much of test run with few people. Labour falls by profile; the plant's depreciation, "
+                        "software and a small crew are added back as their own lines. A planning scenario for the red team, "
+                        "not a named venture or a design."),
+        "default_target": 50, "default_rate": 12, "payload_kg": 22800, "target_label": "C$M per flight", "rate_label": "Flights a year",
+        "payload_basis": mlv["payload_basis"], "benchmarks": mlv["benchmarks"], "lines": lines,
+    }
+
 
 def rollup(sys_):
     lines = sys_["lines"]
@@ -474,6 +546,8 @@ def build() -> str:
     systems = [MLV, ESCPP, TUNDRA, WAYFINDER]
     for s in systems:
         expand(s, L)
+    systems.insert(1, lights_out(MLV))
+    for s in systems:
         rollup(s)
         s["recommendation"] = REC[s["id"]]
     for b in BENCH_GLOBAL:

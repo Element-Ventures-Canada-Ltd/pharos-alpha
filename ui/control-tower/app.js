@@ -218,9 +218,10 @@
     ['playbooks', 'Playbooks'], ['method', 'Method']];
   // Systems are what the user works on; lenses are ways of looking at the selected system. The navigator on the left
   // shows the system's structure: the bill of materials for a vehicle or programme, object types for the ecosystem.
-  const SYSTEMS = [['mlv', 'MLV'], ['escpp', 'ESCP-P'], ['tundra', 'NordSpace Tundra'], ['wayfinder', 'NordSpace Wayfinder'], ['eco', 'Ecosystem']];
+  const SYSTEMS = [['mlv', 'MLV'], ['bs', 'Black Sheep'], ['escpp', 'ESCP-P'], ['tundra', 'NordSpace Tundra'], ['wayfinder', 'NordSpace Wayfinder'], ['eco', 'Ecosystem']];
   const LENSES = {
     mlv: [['cost', 'Cost map'], ['down', 'Cost-down'], ['bench', 'Benchmarks'], ['content', 'Canadian content'], ['suppliers', 'Suppliers'], ['plan', 'Time graph'], ['stress', 'Stress test']],
+    bs: [['cost', 'Cost map'], ['down', 'Cost-down'], ['bench', 'Benchmarks'], ['content', 'Canadian content'], ['suppliers', 'Suppliers']],
     escpp: [['cost', 'Cost map'], ['down', 'Cost-down'], ['content', 'Canadian content'], ['suppliers', 'Suppliers']],
     tundra: [['cost', 'Cost map'], ['down', 'Cost-down'], ['bench', 'Benchmarks'], ['content', 'Canadian content'], ['suppliers', 'Suppliers']],
     wayfinder: [['cost', 'Cost map'], ['down', 'Cost-down'], ['content', 'Canadian content'], ['suppliers', 'Suppliers']],

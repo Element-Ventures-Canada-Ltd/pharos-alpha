@@ -5491,6 +5491,5541 @@
    }
   },
   {
+   "id": "bs",
+   "name": "Black Sheep (lights-out MLV)",
+   "unit": "C$ millions per flight, at 12 flights a year",
+   "description": "A scenario: the same Falcon 9-size MLV built in a lights-out factory, where printing, machining, welding and much of test run with few people. Labour falls by profile; the plant's depreciation, software and a small crew are added back as their own lines. A planning scenario for the red team, not a named venture or a design.",
+   "default_target": 50,
+   "default_rate": 12,
+   "payload_kg": 22800,
+   "target_label": "C$M per flight",
+   "rate_label": "Flights a year",
+   "payload_basis": "Falcon 9 class, low Earth orbit (EV vehicle reference table)",
+   "benchmarks": [
+    {
+     "name": "Falcon 9 list price",
+     "value": 88,
+     "basis": "US$62M list price (AIAA vehicle guide, 2021) at C$1.4213",
+     "sources": [
+      "https://aiaa.org/vehicle-guide/vehicles/falcon/nomenclature-cost-availability"
+     ]
+    },
+    {
+     "name": "NASA estimate, one flight unit, commercial approach",
+     "value": 204,
+     "basis": "US$99M in FY2010 dollars (stage one US$87M, stage two US$12M), at 1.45 inflation and C$1.4213",
+     "sources": [
+      "https://www.nasa.gov/wp-content/uploads/2015/01/586023main_8-3-11_NAFCOM.pdf"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "bs",
+     "parent": null,
+     "name": "Black Sheep MLV, one flight",
+     "kind": "good",
+     "cost": [
+      46.9,
+      118.1
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [],
+     "basis": "",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1",
+     "parent": "bs",
+     "name": "Launch vehicle hardware",
+     "kind": "good",
+     "cost": [
+      28.5,
+      69.1
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [],
+     "basis": "",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1",
+     "parent": "bs-1",
+     "name": "First stage",
+     "kind": "good",
+     "cost": [
+      18.9,
+      46.9
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "reuse"
+     ],
+     "basis": "NASA's commercial-approach flight unit for stage one was US$87M (FY2010); the lines below are the EV planning range for a new entrant at four flights a year.",
+     "sources": [
+      "https://www.nasa.gov/wp-content/uploads/2015/01/586023main_8-3-11_NAFCOM.pdf"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "reported",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.1",
+     "parent": "bs-1.1",
+     "name": "Main engines (nine)",
+     "kind": "good",
+     "cost": [
+      8.1,
+      19.3
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "reuse",
+      "make_ca"
+     ],
+     "basis": "Nine engines at C$1.5M to C$3.5M each, EV planning range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "qty": 9
+    },
+    {
+     "id": "bs-1.1.1.1",
+     "parent": "bs-1.1.1",
+     "name": "Turbopump assemblies",
+     "kind": "good",
+     "cost": [
+      2.3,
+      5.5
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "burloak",
+      "r-r-001",
+      "r-r-002",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the per-engine range by typical share of engine cost.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "note": "Canadian candidates are developing; Burloak is US-controlled. Reference views: TP-MLV-REF."
+    },
+    {
+     "id": "bs-1.1.1.1.1",
+     "parent": "bs-1.1.1.1",
+     "name": "Fuel inducer (TP-110)",
+     "kind": "good",
+     "cost": [
+      0.078,
+      0.185
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "4% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.2",
+     "parent": "bs-1.1.1.1",
+     "name": "Fuel impeller (TP-120)",
+     "kind": "good",
+     "cost": [
+      0.117,
+      0.277
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.3",
+     "parent": "bs-1.1.1.1",
+     "name": "Fuel volute and centre housing (TP-130)",
+     "kind": "good",
+     "cost": [
+      0.129,
+      0.306
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.4",
+     "parent": "bs-1.1.1.1",
+     "name": "Wear rings and diffuser (TP-140)",
+     "kind": "good",
+     "cost": [
+      0.019,
+      0.046
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.5",
+     "parent": "bs-1.1.1.1",
+     "name": "LOX inducer (TP-210)",
+     "kind": "good",
+     "cost": [
+      0.078,
+      0.185
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "4% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.6",
+     "parent": "bs-1.1.1.1",
+     "name": "LOX impeller (TP-220)",
+     "kind": "good",
+     "cost": [
+      0.117,
+      0.277
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.7",
+     "parent": "bs-1.1.1.1",
+     "name": "LOX volute and housing (TP-230)",
+     "kind": "good",
+     "cost": [
+      0.129,
+      0.306
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.8",
+     "parent": "bs-1.1.1.1",
+     "name": "Turbine blisk (TP-310)",
+     "kind": "good",
+     "cost": [
+      0.193,
+      0.458
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "9% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.9",
+     "parent": "bs-1.1.1.1",
+     "name": "Turbine nozzle ring (TP-320)",
+     "kind": "good",
+     "cost": [
+      0.086,
+      0.204
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "4% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.10",
+     "parent": "bs-1.1.1.1",
+     "name": "Turbine manifold and exhaust housing (TP-330)",
+     "kind": "good",
+     "cost": [
+      0.107,
+      0.254
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "5% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.11",
+     "parent": "bs-1.1.1.1",
+     "name": "Turbine heat shield (TP-760)",
+     "kind": "good",
+     "cost": [
+      0.022,
+      0.053
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.12",
+     "parent": "bs-1.1.1.1",
+     "name": "Main shaft (TP-410)",
+     "kind": "good",
+     "cost": [
+      0.058,
+      0.138
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.13",
+     "parent": "bs-1.1.1.1",
+     "name": "Cryogenic bearings (TP-420)",
+     "kind": "good",
+     "cost": [
+      0.097,
+      0.231
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "5% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.14",
+     "parent": "bs-1.1.1.1",
+     "name": "Dynamic seals (TP-430)",
+     "kind": "good",
+     "cost": [
+      0.058,
+      0.138
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.15",
+     "parent": "bs-1.1.1.1",
+     "name": "Balance piston (TP-440)",
+     "kind": "good",
+     "cost": [
+      0.019,
+      0.046
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.16",
+     "parent": "bs-1.1.1.1",
+     "name": "Inter-propellant seal package with purge (TP-460)",
+     "kind": "good",
+     "cost": [
+      0.058,
+      0.138
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.17",
+     "parent": "bs-1.1.1.1",
+     "name": "Speed sensor and accelerometers (TP-470, TP-480)",
+     "kind": "good",
+     "cost": [
+      0.052,
+      0.123
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "2% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.18",
+     "parent": "bs-1.1.1.1",
+     "name": "Gas generator injector (TP-510)",
+     "kind": "good",
+     "cost": [
+      0.064,
+      0.152
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.19",
+     "parent": "bs-1.1.1.1",
+     "name": "Gas generator chamber (TP-520)",
+     "kind": "good",
+     "cost": [
+      0.064,
+      0.152
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.20",
+     "parent": "bs-1.1.1.1",
+     "name": "Gas generator igniter (TP-530)",
+     "kind": "good",
+     "cost": [
+      0.025,
+      0.059
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.21",
+     "parent": "bs-1.1.1.1",
+     "name": "Turbine start system (TP-550)",
+     "kind": "good",
+     "cost": [
+      0.05,
+      0.119
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "2% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.22",
+     "parent": "bs-1.1.1.1",
+     "name": "Propellant and gas generator valves (TP-700)",
+     "kind": "good",
+     "cost": [
+      0.1,
+      0.238
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "4% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.23",
+     "parent": "bs-1.1.1.1",
+     "name": "Ducts, coolant line, drains, bleeds and purge interface (TP-720 to TP-790)",
+     "kind": "good",
+     "cost": [
+      0.067,
+      0.158
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.24",
+     "parent": "bs-1.1.1.1",
+     "name": "Heat exchanger and hydraulic tap-off (TP-740, TP-750)",
+     "kind": "good",
+     "cost": [
+      0.039,
+      0.092
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "2% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.25",
+     "parent": "bs-1.1.1.1",
+     "name": "Fasteners and static seals (TP-800, TP-810)",
+     "kind": "good",
+     "cost": [
+      0.019,
+      0.046
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.26",
+     "parent": "bs-1.1.1.1",
+     "name": "Nickel alloy powder (TP-910)",
+     "kind": "good",
+     "cost": [
+      0.088,
+      0.209
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "primep",
+      "pegm"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.27",
+     "parent": "bs-1.1.1.1",
+     "name": "Titanium alloy powder (TP-920)",
+     "kind": "good",
+     "cost": [
+      0.029,
+      0.07
+     ],
+     "source_today": "us",
+     "candidates": [
+      "primep",
+      "pegm"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.28",
+     "parent": "bs-1.1.1.1",
+     "name": "Nickel alloy bar and forging stock (TP-930)",
+     "kind": "good",
+     "cost": [
+      0.059,
+      0.14
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "2% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.29",
+     "parent": "bs-1.1.1.1",
+     "name": "Titanium billet and bar (TP-940)",
+     "kind": "good",
+     "cost": [
+      0.029,
+      0.07
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.30",
+     "parent": "bs-1.1.1.1",
+     "name": "Stainless and bearing steels, aluminium casting alloy (TP-950, TP-960)",
+     "kind": "good",
+     "cost": [
+      0.029,
+      0.07
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.31",
+     "parent": "bs-1.1.1.1",
+     "name": "Ceramic bearing ball blanks (TP-970)",
+     "kind": "good",
+     "cost": [
+      0.029,
+      0.07
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.32",
+     "parent": "bs-1.1.1.1",
+     "name": "High-speed rotor balancing (TP-450)",
+     "kind": "service",
+     "cost": [
+      0.028,
+      0.067
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-1.1.1.1.33",
+     "parent": "bs-1.1.1.1",
+     "name": "Turbopump test and qualification (TP-990)",
+     "kind": "service",
+     "cost": [
+      0.198,
+      0.468
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test",
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "7% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-1.1.1.2",
+     "parent": "bs-1.1.1",
+     "name": "Thrust chambers and injectors",
+     "kind": "good",
+     "cost": [
+      2.4,
+      5.8
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the per-engine range by typical share of engine cost.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.1.2.1",
+     "parent": "bs-1.1.1.2",
+     "name": "Main injector",
+     "kind": "good",
+     "cost": [
+      0.495,
+      1.176
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "22% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.2.2",
+     "parent": "bs-1.1.1.2",
+     "name": "Combustion chamber liner (regeneratively cooled)",
+     "kind": "good",
+     "cost": [
+      0.585,
+      1.39
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "26% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.2.3",
+     "parent": "bs-1.1.1.2",
+     "name": "Structural jacket and manifolds",
+     "kind": "good",
+     "cost": [
+      0.327,
+      0.776
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "14% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.1.2.4",
+     "parent": "bs-1.1.1.2",
+     "name": "Nozzle extension",
+     "kind": "good",
+     "cost": [
+      0.373,
+      0.887
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "16% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.1.2.5",
+     "parent": "bs-1.1.1.2",
+     "name": "Copper and nickel alloy feedstock",
+     "kind": "good",
+     "cost": [
+      0.247,
+      0.587
+     ],
+     "source_today": "other",
+     "candidates": [
+      "primep",
+      "pegm"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "8% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.1.1.2.6",
+     "parent": "bs-1.1.1.2",
+     "name": "Chamber CT scan, proof and flow test",
+     "kind": "service",
+     "cost": [
+      0.414,
+      0.984
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "14% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-1.1.1.3",
+     "parent": "bs-1.1.1",
+     "name": "Engine valves and actuators",
+     "kind": "good",
+     "cost": [
+      1.3,
+      3.1
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the per-engine range by typical share of engine cost.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "note": "Héroux-Devtek is US-controlled since February 2025."
+    },
+    {
+     "id": "bs-1.1.1.3.1",
+     "parent": "bs-1.1.1.3",
+     "name": "Main fuel valve",
+     "kind": "good",
+     "cost": [
+      0.368,
+      0.865
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "28% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.1.3.2",
+     "parent": "bs-1.1.1.3",
+     "name": "Main oxidiser valve",
+     "kind": "good",
+     "cost": [
+      0.394,
+      0.926
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.1.3.3",
+     "parent": "bs-1.1.1.3",
+     "name": "Purge and check valves",
+     "kind": "good",
+     "cost": [
+      0.184,
+      0.432
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "14% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.1.3.4",
+     "parent": "bs-1.1.1.3",
+     "name": "Valve actuators (pneumatic or electric)",
+     "kind": "good",
+     "cost": [
+      0.237,
+      0.556
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "18% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.1.3.5",
+     "parent": "bs-1.1.1.3",
+     "name": "Cryogenic valve acceptance testing",
+     "kind": "service",
+     "cost": [
+      0.148,
+      0.348
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "10% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-1.1.1.4",
+     "parent": "bs-1.1.1",
+     "name": "Gas generators",
+     "kind": "good",
+     "cost": [
+      0.4,
+      1.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the per-engine range by typical share of engine cost.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.1.4.1",
+     "parent": "bs-1.1.1.4",
+     "name": "Gas generator injector and chamber (shared design with TP-510, TP-520)",
+     "kind": "good",
+     "cost": [
+      0.236,
+      0.54
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.1.1.4.2",
+     "parent": "bs-1.1.1.4",
+     "name": "Gas generator hot-fire acceptance",
+     "kind": "service",
+     "cost": [
+      0.207,
+      0.474
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-1.1.1.5",
+     "parent": "bs-1.1.1",
+     "name": "Engine controllers",
+     "kind": "good",
+     "cost": [
+      0.7,
+      1.7
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the per-engine range by typical share of engine cost.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.1.5.1",
+     "parent": "bs-1.1.1.5",
+     "name": "Engine controller boards and enclosure",
+     "kind": "good",
+     "cost": [
+      0.411,
+      0.935
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.1.5.2",
+     "parent": "bs-1.1.1.5",
+     "name": "Engine sensors and harness",
+     "kind": "good",
+     "cost": [
+      0.187,
+      0.425
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.1.5.3",
+     "parent": "bs-1.1.1.5",
+     "name": "Engine control software",
+     "kind": "good",
+     "cost": [
+      0.134,
+      0.305
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis. Lights-out: 30% of this line's labour automated (EV assumption for software work), cutting its cost 21% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "software",
+      "bought_in": 0.0,
+      "labour": 0.6203,
+      "test_qa": 0.1899,
+      "overhead_margin": 0.1899
+     }
+    },
+    {
+     "id": "bs-1.1.1.6",
+     "parent": "bs-1.1.1",
+     "name": "Ignition systems",
+     "kind": "good",
+     "cost": [
+      0.2,
+      0.4
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the per-engine range by typical share of engine cost.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.1.6.1",
+     "parent": "bs-1.1.1.6",
+     "name": "Pyrophoric or torch igniters",
+     "kind": "good",
+     "cost": [
+      0.118,
+      0.237
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.1.6.2",
+     "parent": "bs-1.1.1.6",
+     "name": "Igniter fluid supply and valves",
+     "kind": "good",
+     "cost": [
+      0.079,
+      0.158
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.1.7",
+     "parent": "bs-1.1.1",
+     "name": "Feedlines, ducts and harness",
+     "kind": "good",
+     "cost": [
+      0.8,
+      1.8
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the per-engine range by typical share of engine cost.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.1.7.1",
+     "parent": "bs-1.1.1.7",
+     "name": "Propellant feedlines and bellows",
+     "kind": "good",
+     "cost": [
+      0.368,
+      0.814
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.1.7.2",
+     "parent": "bs-1.1.1.7",
+     "name": "Engine harness and connectors",
+     "kind": "good",
+     "cost": [
+      0.286,
+      0.633
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.1.7.3",
+     "parent": "bs-1.1.1.7",
+     "name": "Gimbal bearing and mounts",
+     "kind": "good",
+     "cost": [
+      0.179,
+      0.395
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.2",
+     "parent": "bs-1.1",
+     "name": "Propellant tanks and intertank",
+     "kind": "good",
+     "cost": [
+      3.9,
+      9.1
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.2.1",
+     "parent": "bs-1.1.2",
+     "name": "Aluminium-lithium sheet and plate",
+     "kind": "good",
+     "cost": [
+      1.02,
+      2.381
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "22% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.1.2.2",
+     "parent": "bs-1.1.2",
+     "name": "Barrel sections (formed, friction-stir welded)",
+     "kind": "good",
+     "cost": [
+      0.98,
+      2.288
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "28% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.2.3",
+     "parent": "bs-1.1.2",
+     "name": "Domes",
+     "kind": "good",
+     "cost": [
+      0.56,
+      1.307
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "16% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.2.4",
+     "parent": "bs-1.1.2",
+     "name": "Intertank structure",
+     "kind": "good",
+     "cost": [
+      0.42,
+      0.98
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "12% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.2.5",
+     "parent": "bs-1.1.2",
+     "name": "Cryogenic insulation and anti-slosh baffles",
+     "kind": "good",
+     "cost": [
+      0.28,
+      0.654
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "8% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.2.6",
+     "parent": "bs-1.1.2",
+     "name": "Weld inspection, proof and leak testing",
+     "kind": "service",
+     "cost": [
+      0.622,
+      1.45
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "14% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-1.1.3",
+     "parent": "bs-1.1",
+     "name": "Thrust structure",
+     "kind": "good",
+     "cost": [
+      1.1,
+      2.8
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.3.1",
+     "parent": "bs-1.1.3",
+     "name": "Thrust structure frame (machined and welded)",
+     "kind": "good",
+     "cost": [
+      0.642,
+      1.605
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.3.2",
+     "parent": "bs-1.1.3",
+     "name": "Engine mounts and fittings",
+     "kind": "good",
+     "cost": [
+      0.255,
+      0.638
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.3.3",
+     "parent": "bs-1.1.3",
+     "name": "Heat shield and base closeout",
+     "kind": "good",
+     "cost": [
+      0.233,
+      0.584
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.4",
+     "parent": "bs-1.1",
+     "name": "Interstage",
+     "kind": "good",
+     "cost": [
+      0.6,
+      1.5
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.4.1",
+     "parent": "bs-1.1.4",
+     "name": "Interstage shell (composite)",
+     "kind": "good",
+     "cost": [
+      0.411,
+      1.028
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "70% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for composite work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3947,
+      "labour": 0.2105,
+      "test_qa": 0.1316,
+      "overhead_margin": 0.2632
+     }
+    },
+    {
+     "id": "bs-1.1.4.2",
+     "parent": "bs-1.1.4",
+     "name": "Stage separation system (pushers, releases)",
+     "kind": "good",
+     "cost": [
+      0.197,
+      0.493
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.5",
+     "parent": "bs-1.1",
+     "name": "Pressurisation (tanks, regulators)",
+     "kind": "good",
+     "cost": [
+      1.0,
+      2.6
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.5.1",
+     "parent": "bs-1.1.5",
+     "name": "Composite-overwrapped pressure vessels",
+     "kind": "good",
+     "cost": [
+      0.394,
+      1.05
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.1.5.2",
+     "parent": "bs-1.1.5",
+     "name": "Pressure regulators and valves",
+     "kind": "good",
+     "cost": [
+      0.345,
+      0.92
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.5.3",
+     "parent": "bs-1.1.5",
+     "name": "Helium (pressurant, per flight)",
+     "kind": "good",
+     "cost": [
+      0.232,
+      0.618
+     ],
+     "source_today": "us",
+     "candidates": [
+      "airliq",
+      "linde"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
+    },
+    {
+     "id": "bs-1.1.6",
+     "parent": "bs-1.1",
+     "name": "Avionics, guidance and telemetry",
+     "kind": "good",
+     "cost": [
+      1.3,
+      4.0
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "note": "Radiation-tolerant parts are mostly US-sourced and export-controlled."
+    },
+    {
+     "id": "bs-1.1.6.1",
+     "parent": "bs-1.1.6",
+     "name": "Flight computer",
+     "kind": "good",
+     "cost": [
+      0.34,
+      1.02
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.6.2",
+     "parent": "bs-1.1.6",
+     "name": "Inertial measurement unit",
+     "kind": "good",
+     "cost": [
+      0.34,
+      1.02
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.6.3",
+     "parent": "bs-1.1.6",
+     "name": "GNSS receivers",
+     "kind": "good",
+     "cost": [
+      0.109,
+      0.326
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "8% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.6.4",
+     "parent": "bs-1.1.6",
+     "name": "Telemetry transmitters and antennas",
+     "kind": "good",
+     "cost": [
+      0.231,
+      0.694
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "17% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.6.5",
+     "parent": "bs-1.1.6",
+     "name": "Flight software and guidance",
+     "kind": "good",
+     "cost": [
+      0.305,
+      0.916
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis. Lights-out: 30% of this line's labour automated (EV assumption for software work), cutting its cost 21% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "software",
+      "bought_in": 0.0,
+      "labour": 0.6203,
+      "test_qa": 0.1899,
+      "overhead_margin": 0.1899
+     }
+    },
+    {
+     "id": "bs-1.1.7",
+     "parent": "bs-1.1",
+     "name": "Electrical power and harness",
+     "kind": "good",
+     "cost": [
+      0.7,
+      1.7
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.7.1",
+     "parent": "bs-1.1.7",
+     "name": "Flight batteries",
+     "kind": "good",
+     "cost": [
+      0.238,
+      0.595
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.7.2",
+     "parent": "bs-1.1.7",
+     "name": "Power distribution units",
+     "kind": "good",
+     "cost": [
+      0.204,
+      0.51
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.7.3",
+     "parent": "bs-1.1.7",
+     "name": "Vehicle harness",
+     "kind": "good",
+     "cost": [
+      0.238,
+      0.595
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.8",
+     "parent": "bs-1.1",
+     "name": "Thrust vector control actuators",
+     "kind": "good",
+     "cost": [
+      0.7,
+      2.0
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.8.1",
+     "parent": "bs-1.1.8",
+     "name": "Thrust vector control actuators",
+     "kind": "good",
+     "cost": [
+      0.46,
+      1.38
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "70% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.8.2",
+     "parent": "bs-1.1.8",
+     "name": "Actuator controllers",
+     "kind": "good",
+     "cost": [
+      0.204,
+      0.612
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.9",
+     "parent": "bs-1.1",
+     "name": "Recovery hardware (legs, fins, cold-gas thrusters)",
+     "kind": "good",
+     "cost": [
+      1.2,
+      2.9
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "eliminate",
+      "redesign",
+      "make_ca"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "note": "Only needed if the first stage is reused: remove it for an expendable first vehicle, or keep it and use Reuse."
+    },
+    {
+     "id": "bs-1.1.9.1",
+     "parent": "bs-1.1.9",
+     "name": "Landing legs",
+     "kind": "good",
+     "cost": [
+      0.47,
+      1.175
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "eliminate",
+      "redesign",
+      "make_ca"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for composite work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3947,
+      "labour": 0.2105,
+      "test_qa": 0.1316,
+      "overhead_margin": 0.2632
+     }
+    },
+    {
+     "id": "bs-1.1.9.2",
+     "parent": "bs-1.1.9",
+     "name": "Grid fins",
+     "kind": "good",
+     "cost": [
+      0.306,
+      0.765
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "eliminate",
+      "redesign",
+      "make_ca"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.1.9.3",
+     "parent": "bs-1.1.9",
+     "name": "Cold-gas thrusters and tanks",
+     "kind": "good",
+     "cost": [
+      0.394,
+      0.985
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "eliminate",
+      "redesign",
+      "make_ca"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.1.10",
+     "parent": "bs-1.1",
+     "name": "Flight termination system",
+     "kind": "good",
+     "cost": [
+      0.3,
+      1.0
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.1.10.1",
+     "parent": "bs-1.1.10",
+     "name": "Flight termination receivers and logic",
+     "kind": "good",
+     "cost": [
+      0.204,
+      0.612
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.1.10.2",
+     "parent": "bs-1.1.10",
+     "name": "Destruct charges and firing units",
+     "kind": "good",
+     "cost": [
+      0.131,
+      0.394
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.2",
+     "parent": "bs-1",
+     "name": "Second stage",
+     "kind": "good",
+     "cost": [
+      5.4,
+      14.1
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [],
+     "basis": "NASA's commercial-approach flight unit for stage two was US$12M (FY2010).",
+     "sources": [
+      "https://www.nasa.gov/wp-content/uploads/2015/01/586023main_8-3-11_NAFCOM.pdf"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "reported",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.2.1",
+     "parent": "bs-1.2",
+     "name": "Vacuum engine",
+     "kind": "good",
+     "cost": [
+      1.8,
+      4.2
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.2.1.1",
+     "parent": "bs-1.2.1",
+     "name": "Vacuum turbopump (same part family as TP-MLV-REF)",
+     "kind": "good",
+     "cost": [
+      0.591,
+      1.379
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.2.1.2",
+     "parent": "bs-1.2.1",
+     "name": "Vacuum thrust chamber and injector",
+     "kind": "good",
+     "cost": [
+      0.506,
+      1.182
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for printed work), cutting its cost 27% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2747,
+      "labour": 0.0659,
+      "test_qa": 0.3159,
+      "overhead_margin": 0.3434
+     }
+    },
+    {
+     "id": "bs-1.2.1.3",
+     "parent": "bs-1.2.1",
+     "name": "Radiatively cooled nozzle extension",
+     "kind": "good",
+     "cost": [
+      0.35,
+      0.817
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.2.1.4",
+     "parent": "bs-1.2.1",
+     "name": "Vacuum engine acceptance firing",
+     "kind": "service",
+     "cost": [
+      0.333,
+      0.777
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "15% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-1.2.2",
+     "parent": "bs-1.2",
+     "name": "Propellant tanks",
+     "kind": "good",
+     "cost": [
+      1.3,
+      3.4
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.2.2.1",
+     "parent": "bs-1.2.2",
+     "name": "Aluminium-lithium sheet and plate",
+     "kind": "good",
+     "cost": [
+      0.386,
+      0.966
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.2.2.2",
+     "parent": "bs-1.2.2",
+     "name": "Barrels and common bulkhead",
+     "kind": "good",
+     "cost": [
+      0.584,
+      1.459
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "50% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.2.2.3",
+     "parent": "bs-1.2.2",
+     "name": "Weld inspection, proof and leak testing",
+     "kind": "service",
+     "cost": [
+      0.37,
+      0.925
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-1.2.3",
+     "parent": "bs-1.2",
+     "name": "Avionics and guidance",
+     "kind": "good",
+     "cost": [
+      1.0,
+      2.7
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.2.3.1",
+     "parent": "bs-1.2.3",
+     "name": "Flight computer and IMU",
+     "kind": "good",
+     "cost": [
+      0.561,
+      1.496
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.2.3.2",
+     "parent": "bs-1.2.3",
+     "name": "Telemetry and GNSS",
+     "kind": "good",
+     "cost": [
+      0.255,
+      0.68
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.2.3.3",
+     "parent": "bs-1.2.3",
+     "name": "Second-stage flight software",
+     "kind": "good",
+     "cost": [
+      0.183,
+      0.488
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis. Lights-out: 30% of this line's labour automated (EV assumption for software work), cutting its cost 21% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "software",
+      "bought_in": 0.0,
+      "labour": 0.6203,
+      "test_qa": 0.1899,
+      "overhead_margin": 0.1899
+     }
+    },
+    {
+     "id": "bs-1.2.4",
+     "parent": "bs-1.2",
+     "name": "Pressurisation",
+     "kind": "good",
+     "cost": [
+      0.5,
+      1.2
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.2.4.1",
+     "parent": "bs-1.2.4",
+     "name": "Pressure vessels",
+     "kind": "good",
+     "cost": [
+      0.257,
+      0.642
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.2.4.2",
+     "parent": "bs-1.2.4",
+     "name": "Regulators and valves",
+     "kind": "good",
+     "cost": [
+      0.237,
+      0.591
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.2.5",
+     "parent": "bs-1.2",
+     "name": "Attitude control thrusters",
+     "kind": "good",
+     "cost": [
+      0.3,
+      0.9
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-014"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.2.5.1",
+     "parent": "bs-1.2.5",
+     "name": "Cold-gas or monopropellant thrusters",
+     "kind": "good",
+     "cost": [
+      0.214,
+      0.641
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-014"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "65% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.2.5.2",
+     "parent": "bs-1.2.5",
+     "name": "Thruster tanks and lines",
+     "kind": "good",
+     "cost": [
+      0.102,
+      0.306
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-014"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.2.6",
+     "parent": "bs-1.2",
+     "name": "Power and harness",
+     "kind": "good",
+     "cost": [
+      0.3,
+      1.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.2.6.1",
+     "parent": "bs-1.2.6",
+     "name": "Batteries",
+     "kind": "good",
+     "cost": [
+      0.153,
+      0.459
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.2.6.2",
+     "parent": "bs-1.2.6",
+     "name": "Harness and distribution",
+     "kind": "good",
+     "cost": [
+      0.187,
+      0.561
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.2.7",
+     "parent": "bs-1.2",
+     "name": "Flight termination system",
+     "kind": "good",
+     "cost": [
+      0.2,
+      0.7
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.2.7.1",
+     "parent": "bs-1.2.7",
+     "name": "Flight termination receivers and logic",
+     "kind": "good",
+     "cost": [
+      0.122,
+      0.408
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for electronic work), cutting its cost 12% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.5114,
+      "labour": 0.0909,
+      "test_qa": 0.1705,
+      "overhead_margin": 0.2273
+     }
+    },
+    {
+     "id": "bs-1.2.7.2",
+     "parent": "bs-1.2.7",
+     "name": "Destruct charges and firing units",
+     "kind": "good",
+     "cost": [
+      0.079,
+      0.263
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.3",
+     "parent": "bs-1",
+     "name": "Payload fairing",
+     "kind": "good",
+     "cost": [
+      3.9,
+      7.2
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "reuse",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "Falcon 9's fairing was reported at about US$6M (Fortune, 2017); range for a new entrant.",
+     "sources": [
+      "https://fortune.com/2017/04/01/spacex-nose-cone-falcon9/"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "reported",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.3.1",
+     "parent": "bs-1.3",
+     "name": "Carbon fibre and resin",
+     "kind": "good",
+     "cost": [
+      1.02,
+      1.87
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "22% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-1.3.2",
+     "parent": "bs-1.3",
+     "name": "Fairing halves (layup, cure, trim)",
+     "kind": "good",
+     "cost": [
+      1.692,
+      3.102
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "48% of the parent line by typical share of cost; EV analysis. Lights-out: 60% of this line's labour automated (EV assumption for composite work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3947,
+      "labour": 0.2105,
+      "test_qa": 0.1316,
+      "overhead_margin": 0.2632
+     }
+    },
+    {
+     "id": "bs-1.3.3",
+     "parent": "bs-1.3",
+     "name": "Separation and jettison system",
+     "kind": "good",
+     "cost": [
+      0.631,
+      1.156
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "16% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-1.3.4",
+     "parent": "bs-1.3",
+     "name": "Acoustic blankets and venting",
+     "kind": "good",
+     "cost": [
+      0.21,
+      0.385
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis. Lights-out: 70% of this line's labour automated (EV assumption for fabricated work), cutting its cost 24% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.4636,
+      "labour": 0.1391,
+      "test_qa": 0.1325,
+      "overhead_margin": 0.2649
+     }
+    },
+    {
+     "id": "bs-1.3.5",
+     "parent": "bs-1.3",
+     "name": "Fairing acceptance and separation test",
+     "kind": "service",
+     "cost": [
+      0.355,
+      0.651
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "8% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-1.4",
+     "parent": "bs-1",
+     "name": "Payload adapter and separation system",
+     "kind": "good",
+     "cost": [
+      0.3,
+      0.9
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV allocation of the stage anchor by typical share of stage cost; a planning range, not a quote.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-1.4.1",
+     "parent": "bs-1.4",
+     "name": "Payload adapter ring",
+     "kind": "good",
+     "cost": [
+      0.14,
+      0.421
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 85% of this line's labour automated (EV assumption for machined work), cutting its cost 34% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.3788,
+      "labour": 0.0909,
+      "test_qa": 0.2273,
+      "overhead_margin": 0.303
+     }
+    },
+    {
+     "id": "bs-1.4.2",
+     "parent": "bs-1.4",
+     "name": "Clamp band or separation system",
+     "kind": "good",
+     "cost": [
+      0.148,
+      0.443
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis. Lights-out: 50% of this line's labour automated (EV assumption for valve work), cutting its cost 15% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.4118,
+      "labour": 0.1765,
+      "test_qa": 0.1765,
+      "overhead_margin": 0.2353
+     }
+    },
+    {
+     "id": "bs-2",
+     "parent": "bs",
+     "name": "Integration and test",
+     "kind": "service",
+     "cost": [
+      5.1,
+      13.4
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [],
+     "basis": "",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-2.1",
+     "parent": "bs-2",
+     "name": "Engine and stage acceptance testing",
+     "kind": "service",
+     "cost": [
+      2.2,
+      6.0
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test",
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV planning range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "note": "No Canadian engine test stand at this class on record: see the Engine test bottleneck."
+    },
+    {
+     "id": "bs-2.1.1",
+     "parent": "bs-2.1",
+     "name": "Engine acceptance hot-fire (per flight set)",
+     "kind": "service",
+     "cost": [
+      1.221,
+      3.256
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test",
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-2.1.2",
+     "parent": "bs-2.1",
+     "name": "Stage static fire",
+     "kind": "service",
+     "cost": [
+      0.666,
+      1.776
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test",
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-2.1.3",
+     "parent": "bs-2.1",
+     "name": "Test propellants and facility time",
+     "kind": "good",
+     "cost": [
+      0.348,
+      0.927
+     ],
+     "source_today": "middle_power",
+     "candidates": [
+      "airliq",
+      "linde"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "15% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
+    },
+    {
+     "id": "bs-2.2",
+     "parent": "bs-2",
+     "name": "Vehicle integration labour",
+     "kind": "service",
+     "cost": [
+      2.2,
+      5.2
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV planning range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-2.2.1",
+     "parent": "bs-2.2",
+     "name": "Stage mating and vehicle integration crew",
+     "kind": "service",
+     "cost": [
+      1.554,
+      3.626
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "70% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-2.2.2",
+     "parent": "bs-2.2",
+     "name": "Integration tooling and handling equipment, per flight",
+     "kind": "service",
+     "cost": [
+      0.666,
+      1.554
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-2.3",
+     "parent": "bs-2",
+     "name": "Quality assurance and inspection",
+     "kind": "service",
+     "cost": [
+      0.7,
+      2.2
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV planning range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-2.3.1",
+     "parent": "bs-2.3",
+     "name": "Inspection and non-destructive testing",
+     "kind": "service",
+     "cost": [
+      0.407,
+      1.221
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-2.3.2",
+     "parent": "bs-2.3",
+     "name": "Records, traceability and certification",
+     "kind": "service",
+     "cost": [
+      0.333,
+      0.999
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-3",
+     "parent": "bs",
+     "name": "Launch operations",
+     "kind": "service",
+     "cost": [
+      3.7,
+      11.6
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [],
+     "basis": "",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-3.1",
+     "parent": "bs-3",
+     "name": "Propellants and gases",
+     "kind": "good",
+     "cost": [
+      0.4,
+      1.2
+     ],
+     "source_today": "middle_power",
+     "candidates": [
+      "airliq",
+      "linde"
+     ],
+     "levers": [
+      "second",
+      "make_ca"
+     ],
+     "basis": "EV planning range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "note": "Helium is the US-dependent input; Air Liquide is French-controlled."
+    },
+    {
+     "id": "bs-3.1.1",
+     "parent": "bs-3.1",
+     "name": "Liquid oxygen",
+     "kind": "good",
+     "cost": [
+      0.135,
+      0.406
+     ],
+     "source_today": "middle_power",
+     "candidates": [
+      "airliq",
+      "linde"
+     ],
+     "levers": [
+      "second",
+      "make_ca"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
+    },
+    {
+     "id": "bs-3.1.2",
+     "parent": "bs-3.1",
+     "name": "Rocket-grade kerosene",
+     "kind": "good",
+     "cost": [
+      0.116,
+      0.348
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "second",
+      "make_ca"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
+    },
+    {
+     "id": "bs-3.1.3",
+     "parent": "bs-3.1",
+     "name": "Helium and nitrogen (ground)",
+     "kind": "good",
+     "cost": [
+      0.135,
+      0.406
+     ],
+     "source_today": "us",
+     "candidates": [
+      "airliq",
+      "linde"
+     ],
+     "levers": [
+      "second",
+      "make_ca"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
+    },
+    {
+     "id": "bs-3.2",
+     "parent": "bs-3",
+     "name": "Range, tracking and spaceport services",
+     "kind": "service",
+     "cost": [
+      0.7,
+      3.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV planning range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-3.2.1",
+     "parent": "bs-3.2",
+     "name": "Range safety and tracking",
+     "kind": "service",
+     "cost": [
+      0.407,
+      1.628
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-3.2.2",
+     "parent": "bs-3.2",
+     "name": "Spaceport pad and services fee",
+     "kind": "service",
+     "cost": [
+      0.333,
+      1.332
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-3.3",
+     "parent": "bs-3",
+     "name": "Launch site operations labour",
+     "kind": "service",
+     "cost": [
+      1.5,
+      3.7
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV planning range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-3.3.1",
+     "parent": "bs-3.3",
+     "name": "Pad crew and propellant loading",
+     "kind": "service",
+     "cost": [
+      0.888,
+      2.22
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-3.3.2",
+     "parent": "bs-3.3",
+     "name": "Launch control team",
+     "kind": "service",
+     "cost": [
+      0.592,
+      1.48
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-3.4",
+     "parent": "bs-3",
+     "name": "Mission integration and assurance",
+     "kind": "service",
+     "cost": [
+      0.7,
+      2.2
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV planning range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-3.4.1",
+     "parent": "bs-3.4",
+     "name": "Payload integration and encapsulation",
+     "kind": "service",
+     "cost": [
+      0.407,
+      1.221
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-3.4.2",
+     "parent": "bs-3.4",
+     "name": "Mission analysis and assurance",
+     "kind": "service",
+     "cost": [
+      0.333,
+      0.999
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-3.5",
+     "parent": "bs-3",
+     "name": "Transport and logistics to the launch site",
+     "kind": "service",
+     "cost": [
+      0.4,
+      1.5
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV planning range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-3.5.1",
+     "parent": "bs-3.5",
+     "name": "Stage transport (road and sea)",
+     "kind": "service",
+     "cost": [
+      0.259,
+      1.036
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "70% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-3.5.2",
+     "parent": "bs-3.5",
+     "name": "Handling fixtures and permits",
+     "kind": "service",
+     "cost": [
+      0.111,
+      0.444
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-4",
+     "parent": "bs",
+     "name": "Programme and enterprise",
+     "kind": "service",
+     "cost": [
+      3.8,
+      13.6
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [],
+     "basis": "",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-4.1",
+     "parent": "bs-4",
+     "name": "Third-party liability insurance",
+     "kind": "service",
+     "cost": [
+      0.5,
+      2.0
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "second"
+     ],
+     "basis": "EV planning range; the standard Falcon 9 price includes it.",
+     "sources": [
+      "https://aiaa.org/vehicle-guide/vehicles/falcon/nomenclature-cost-availability"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "insurance",
+      "bought_in": 0.9,
+      "labour": 0.05,
+      "test_qa": 0.0,
+      "overhead_margin": 0.05
+     }
+    },
+    {
+     "id": "bs-4.2",
+     "parent": "bs-4",
+     "name": "Licensing and export permits",
+     "kind": "service",
+     "cost": [
+      0.222,
+      0.74
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate"
+     ],
+     "basis": "EV planning range. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-4.3",
+     "parent": "bs-4",
+     "name": "Programme management and sustaining engineering",
+     "kind": "service",
+     "cost": [
+      0.74,
+      1.973
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV planning range; spread over flights. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-4.4",
+     "parent": "bs-4",
+     "name": "Facilities and tooling, per flight",
+     "kind": "service",
+     "cost": [
+      0.74,
+      2.467
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "second"
+     ],
+     "basis": "EV planning range; fixed cost spread over flights, falls with rate. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-4.5",
+     "parent": "bs-4",
+     "name": "Development cost recovery, per flight",
+     "kind": "service",
+     "cost": [
+      1.233,
+      4.933
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "bn-capital-to-first-launch"
+     ],
+     "levers": [
+      "relax"
+     ],
+     "basis": "EV planning range; NASA put Falcon 9 development at US$443M fixed-price to US$1.4B cost-plus (FY2010), recovered over flights. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [
+      "https://www.nasa.gov/wp-content/uploads/2015/01/586023main_8-3-11_NAFCOM.pdf"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "reported",
+     "as_of": "2026-12-19",
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-4.6",
+     "parent": "bs-4",
+     "name": "Workforce training and simulation",
+     "kind": "service",
+     "cost": [
+      0.37,
+      1.48
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "bn-skilled-workforce",
+      "fac-tr"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "EV planning range. Lights-out: 40% of this line's labour automated (EV assumption for service work), cutting its cost 26% before the rate effect.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0676,
+      "labour": 0.527,
+      "test_qa": 0.1351,
+      "overhead_margin": 0.2703
+     }
+    },
+    {
+     "id": "bs-5",
+     "parent": "bs",
+     "name": "Lights-out factory",
+     "kind": "service",
+     "cost": [
+      5.8,
+      10.4
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [],
+     "basis": "",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19"
+    },
+    {
+     "id": "bs-5.1",
+     "parent": "bs-5",
+     "name": "Robotic cells, printers and machine tools, per flight",
+     "kind": "good",
+     "cost": [
+      4.0,
+      7.0
+     ],
+     "source_today": "middle_power",
+     "candidates": [
+      "r-r-001",
+      "fraun",
+      "swms"
+     ],
+     "levers": [
+      "second",
+      "make_ca"
+     ],
+     "basis": "A C$500M to C$800M lights-out plant depreciated over ten years, at 12 flights a year. EV range; Hadrian's automated Factory 3 (Mesa, Arizona) was reported at about US$200M for machining alone.",
+     "sources": [
+      "https://www.hadrian.co/"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "spread": true,
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.9,
+      "labour": 0.0,
+      "test_qa": 0.0,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-5.2",
+     "parent": "bs-5",
+     "name": "Automation software, sensors and cell maintenance, per flight",
+     "kind": "service",
+     "cost": [
+      1.2,
+      2.2
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "second"
+     ],
+     "basis": "C$15M to C$25M a year at 12 flights a year; EV range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "spread": true,
+     "build": {
+      "profile": "software",
+      "bought_in": 0.2,
+      "labour": 0.6,
+      "test_qa": 0.1,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "bs-5.3",
+     "parent": "bs-5",
+     "name": "Factory technicians and process engineers (small crew), per flight",
+     "kind": "service",
+     "cost": [
+      0.6,
+      1.2
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "bn-skilled-workforce",
+      "fac-tr"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "A crew of about 40 to 70 at C$190k loaded, at 12 flights a year; lights-out still needs people for setup, inspection and repair. EV range.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.0,
+      "labour": 0.9,
+      "test_qa": 0.0,
+      "overhead_margin": 0.1
+     }
+    }
+   ],
+   "recommendation": {
+    "title": "Red team: lights-out only pays above about 8 flights a year; the market, not the factory, decides the case",
+    "target": 50,
+    "rate": 12,
+    "levers": {
+     "bs-1.1": [
+      "reuse"
+     ],
+     "bs-1.3": [
+      "reuse"
+     ],
+     "bs-1.1.1.1": [
+      "make_ca",
+      "redesign"
+     ],
+     "bs-1.2.1": [
+      "make_ca",
+      "redesign"
+     ],
+     "bs-1.1.1.3": [
+      "make_ca"
+     ],
+     "bs-1.1.1.6": [
+      "make_ca"
+     ],
+     "bs-1.1.5": [
+      "make_ca"
+     ],
+     "bs-1.2.4": [
+      "make_ca"
+     ],
+     "bs-1.1.8": [
+      "make_ca"
+     ],
+     "bs-1.2.5": [
+      "make_ca"
+     ],
+     "bs-1.1.9": [
+      "make_ca"
+     ],
+     "bs-1.1.6": [
+      "redesign",
+      "make_ca"
+     ],
+     "bs-1.2.3": [
+      "redesign",
+      "make_ca"
+     ],
+     "bs-1.1.10": [
+      "automate",
+      "make_ca"
+     ],
+     "bs-1.2.7": [
+      "automate",
+      "make_ca"
+     ],
+     "bs-2.1": [
+      "make_ca",
+      "automate"
+     ],
+     "bs-2.2": [
+      "automate"
+     ],
+     "bs-3.3": [
+      "automate"
+     ],
+     "bs-1.1.2": [
+      "redesign"
+     ],
+     "bs-1.1.1.5.2": [
+      "make_ca"
+     ],
+     "bs-1.1.1.7.2": [
+      "make_ca"
+     ],
+     "bs-1.1.4.2": [
+      "make_ca"
+     ],
+     "bs-1.3.3": [
+      "make_ca"
+     ],
+     "bs-3.1.3": [
+      "make_ca"
+     ]
+    },
+    "why": [
+     "Automating printing, machining, welding and part of test removes about a fifth of the vehicle's labour-driven cost; the plant's depreciation, software and a small crew are added back as their own lines.",
+     "Against the conventional MLV on the same levers: at 4 flights a year lights-out costs more (about C$84M against C$77M), it breaks even near 8, saves about C$4M at 12 (C$50M against C$54M) and about C$6M at 24 (C$40M against C$46M).",
+     "12 or more flights a year is more than Canada will buy (under 10 launches a year of every size). The rate has to come from allied and middle-power customers under contract, so the investment case turns on demand, not on the factory.",
+     "Robots and machine tools come mostly from middle-power suppliers, so Canadian content falls to about 79%; still no US lines."
+    ]
+   }
+  },
+  {
    "id": "escpp",
    "name": "ESCP-P",
    "unit": "C$ millions, whole programme",
