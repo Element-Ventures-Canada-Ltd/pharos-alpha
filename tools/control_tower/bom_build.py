@@ -55,7 +55,7 @@ SVC = ["relax", "automate", "make_ca", "second"]
 
 
 def L(i, parent, name, kind, lo, hi, src, cands=(), levers=None, basis="", sources=(), layer="ev-analysis",
-      evidence="speculative", qty=None, note=None):
+      evidence="speculative", qty=None, note=None, spread=False):
     d = {"id": i, "parent": parent, "name": name, "kind": kind, "cost": [lo, hi], "source_today": src,
          "candidates": list(cands), "levers": levers if levers is not None else (HW if kind == "good" else SVC),
          "basis": basis, "sources": list(sources), "layer": layer, "evidence": evidence, "as_of": AS_OF}
@@ -63,6 +63,8 @@ def L(i, parent, name, kind, lo, hi, src, cands=(), levers=None, basis="", sourc
         d["qty"] = qty
     if note:
         d["note"] = note
+    if spread:
+        d["spread"] = True   # a fixed cost spread over flights: falls in proportion to rate
     return d
 
 
@@ -70,19 +72,22 @@ ALLOC = "EV allocation of the stage anchor by typical share of stage cost; a pla
 ENG = "EV allocation of the per-engine range by typical share of engine cost."
 
 MLV = {
-    "id": "mlv", "name": "MLV 2030", "unit": "C$ millions per flight, expendable, about 4 flights a year",
+    "id": "mlv", "name": "MLV", "unit": "C$ millions per flight, expendable at 4 flights a year",
     "description": ("A reference two-stage kerosene and liquid-oxygen medium-lift vehicle: nine engines on the first "
-                    "stage and one on the second, Merlin class. A planning reference for cost-down, not a design."),
-    "default_target": 60, "default_rate": 4,
+                    "stage and one on the second, Merlin class, Falcon 9 size. The vehicle that can carry ESCP-P's medium "
+                    "Earth orbit satellites, 2033 to 2036. A planning reference for cost-down, not a design."),
+    "default_target": 65, "default_rate": 4, "payload_kg": 22800, "target_label": "C$M per flight",
+    "rate_label": "Flights a year",
+    "payload_basis": "Falcon 9 class, low Earth orbit (EV vehicle reference table)",
     "benchmarks": [
-        {"name": "Falcon 9 standard price", "value": 85, "basis": "US$62M list price (AIAA vehicle guide, 2021) at C$1.37",
+        {"name": "Falcon 9 list price", "value": 88, "basis": "US$62M list price (AIAA vehicle guide, 2021) at C$1.4213",
          "sources": [F9PRICE]},
-        {"name": "NASA estimate, one flight unit, commercial approach", "value": 196,
-         "basis": "US$99M in FY2010 dollars (stage one US$87M, stage two US$12M), at 1.45 inflation and C$1.37",
+        {"name": "NASA estimate, one flight unit, commercial approach", "value": 204,
+         "basis": "US$99M in FY2010 dollars (stage one US$87M, stage two US$12M), at 1.45 inflation and C$1.4213",
          "sources": [NAFCOM]},
     ],
     "lines": [
-        L("mlv", None, "MLV 2030, one flight", "good", 0, 0, "gap", levers=[]),
+        L("mlv", None, "MLV, one flight", "good", 0, 0, "gap", levers=[]),
         L("mlv-1", "mlv", "Launch vehicle hardware", "good", 0, 0, "gap", levers=[]),
         L("mlv-1.1", "mlv-1", "First stage", "good", 0, 0, "gap", levers=["reuse"],
           basis="NASA's commercial-approach flight unit for stage one was US$87M (FY2010); the lines below are the "
@@ -161,13 +166,13 @@ MLV = {
         L("mlv-4.2", "mlv-4", "Licensing and export permits", "service", 0.3, 1.0, "canada", [],
           levers=["relax", "automate"], basis="EV planning range."),
         L("mlv-4.3", "mlv-4", "Programme management and sustaining engineering", "service", 3.0, 8.0, "canada", [],
-          basis="EV planning range; spread over flights."),
+          basis="EV planning range; spread over flights.", spread=True),
         L("mlv-4.4", "mlv-4", "Facilities and tooling, per flight", "service", 3.0, 10.0, "canada", [],
-          levers=["relax", "second"], basis="EV planning range; fixed cost spread over flights, falls with rate."),
+          levers=["relax", "second"], basis="EV planning range; fixed cost spread over flights, falls with rate.", spread=True),
         L("mlv-4.5", "mlv-4", "Development cost recovery, per flight", "service", 5.0, 20.0, "canada",
           ["bn-capital-to-first-launch"], levers=["relax"],
           basis="EV planning range; NASA put Falcon 9 development at US$443M fixed-price to US$1.4B cost-plus "
-                "(FY2010), recovered over flights.", sources=[NAFCOM], evidence="reported"),
+                "(FY2010), recovered over flights.", sources=[NAFCOM], evidence="reported", spread=True),
         L("mlv-4.6", "mlv-4", "Workforce training and simulation", "service", 0.5, 2.0, "canada",
           ["bn-skilled-workforce", "fac-tr"], basis="EV planning range."),
     ],
@@ -178,7 +183,7 @@ ESCPP = {
     "description": ("Enhanced Satellite Communications Project – Polar: military satellite communications from 65 to "
                     "90 degrees north. A low Earth orbit segment on Telesat Lightspeed, contracted August 2026, and a "
                     "medium Earth orbit segment still to be procured."),
-    "default_target": 4500, "default_rate": 0,
+    "default_target": 5000, "default_rate": 0, "target_label": "C$M programme",
     "benchmarks": [
         {"name": "Defence Capabilities Blueprint funding range", "value": 5000, "basis": "Listed as greater than $5 billion",
          "sources": [BLUEPRINT]},
@@ -218,7 +223,7 @@ ESCPP = {
         L("escpp-2.2", "escpp-2", "MEO launch services", "service", 250, 600, "gap", ["mlv", "l-spacex"],
           levers=["make_ca", "second"],
           basis="EV range: two to five medium-lift launches. The line a Canadian MLV could carry.",
-          note="Opens the MLV 2030 system: this is where the two missions meet."),
+          note="Opens the MLV system: this is where the two missions meet. PHAROS centres ESCP-P on this launch."),
         L("escpp-2.3", "escpp-2", "MEO ground segment and gateways", "good", 150, 400, "canada", ["r-r-007", "r-r-016"],
           basis="EV range."),
         L("escpp-2.4", "escpp-2", "UHF and X-band user terminals", "good", 200, 500, "gap", ["r2r-c-com", "r-r-016"],
@@ -232,6 +237,216 @@ ESCPP = {
         L("escpp-3.3", "escpp-3", "Workforce training and simulation", "service", 20, 60, "canada",
           ["bn-skilled-workforce", "fac-tr"], basis="EV range."),
     ],
+}
+
+# ---------- NordSpace: a named Canadian company, built line by line from its public record ----------
+NS_WIKI = "https://en.wikipedia.org/wiki/NordSpace"
+NS_SITE = "https://www.nordspace.com/"
+NS_TUNDRA = "https://en.wikipedia.org/wiki/Tundra_(rocket)"
+TUN = "EV allocation of a light-launcher planning range by typical share of vehicle cost; a planning range, not a quote."
+
+TUNDRA = {
+    "id": "tundra", "name": "NordSpace Tundra", "unit": "C$ millions per flight, at 3 flights a year",
+    "description": ("NordSpace's light orbital launcher (Markham, Ontario): about 1,100 kg to low Earth orbit, a first stage "
+                    "recovered by parachute and water landing, 3D-printed Hadfield engines and a Garneau upper-stage engine, "
+                    "flying from NordSpace's Atlantic Spaceport Complex at St. Lawrence, Newfoundland and Labrador. First "
+                    "flight no earlier than 2028. The Canadian vehicle that can fly by 2030."),
+    "default_target": 9, "default_rate": 3, "payload_kg": 1100, "target_label": "C$M per flight",
+    "rate_label": "Flights a year", "payload_basis": "About 1,100 kg to low Earth orbit (public record)",
+    "benchmarks": [
+        {"name": "NordSpace price claim", "value": 11,
+         "basis": "About $10,000 per kg at about 1,100 kg (public record)", "sources": [NS_TUNDRA]},
+        {"name": "EV launch-company model, mid price", "value": 13,
+         "basis": "Tundra price C$9M low, C$13M mid, C$17M high (EV Canada launch model v0.4, December 2026)", "sources": []},
+    ],
+    "lines": [
+        L("tundra", None, "Tundra, one flight", "good", 0, 0, "gap", levers=[]),
+        L("nt-1", "tundra", "Launch vehicle hardware", "good", 0, 0, "gap", levers=[]),
+        L("nt-1.1", "nt-1", "First stage (recoverable)", "good", 0, 0, "canada", levers=["reuse"],
+          basis="Recovered by parachute and water landing (public record); Reuse spreads it over flights.", sources=[NS_TUNDRA]),
+        L("nt-1.1.1", "nt-1.1", "Hadfield engines, 3D-printed chambers", "good", 2.0, 4.0, "canada",
+          ["r-r-001", "primep", "fraun", "swms"], basis=TUN,
+          note="Printed in-house; NRC IRAP-backed work with Fraunhofer ILT and SWMS on printing.", sources=[NS_WIKI]),
+        L("nt-1.1.2", "nt-1.1", "Hadfield turbopump parts", "good", 0.8, 1.8, "canada",
+          ["r-r-001", "miltera", "primep", "pegm", "bear", "dishon", "ngen"], basis=TUN,
+          note="NGen-funded turbopump consortium (Miltera, Prime Powders, Pegmatis, Bear Paw). Dishon is a second machining source."),
+        L("nt-1.1.3", "nt-1.1", "Valves, igniters and actuators", "good", 0.6, 1.4, "us", ["heroux"], basis=TUN,
+          note="Cryogenic valves are mostly US-sourced today."),
+        L("nt-1.1.4", "nt-1.1", "Tanks and structures", "good", 1.0, 2.2, "canada", ["r-r-001", "r-r-005"], basis=TUN),
+        L("nt-1.1.5", "nt-1.1", "Recovery system (parachutes, flotation)", "good", 0.5, 1.2, "gap", [],
+          levers=["redesign", "make_ca", "second"], basis=TUN, note="No Canadian supplier on record for orbital-class recovery parachutes."),
+        L("nt-1.1.6", "nt-1.1", "Avionics and flight termination", "good", 0.8, 1.8, "us", ["r-r-016", "r-r-011"], basis=TUN),
+        L("nt-1.2", "nt-1", "Second stage", "good", 0, 0, "canada", levers=[]),
+        L("nt-1.2.1", "nt-1.2", "Garneau upper-stage engine", "good", 0.6, 1.4, "canada", ["r-r-001", "primep"], basis=TUN,
+          sources=[NS_WIKI]),
+        L("nt-1.2.2", "nt-1.2", "Tanks, structure and pressurisation", "good", 0.4, 1.0, "canada", ["r-r-001", "r-r-005"],
+          basis=TUN),
+        L("nt-1.2.3", "nt-1.2", "Avionics and attitude control", "good", 0.4, 1.0, "us", ["r-r-014", "r-r-016"], basis=TUN),
+        L("nt-1.3", "nt-1", "Fairing and payload adapter", "good", 0.5, 1.2, "middle_power", ["r-r-005"],
+          levers=["reuse", "redesign", "make_ca", "second"], basis=TUN),
+        L("nt-2", "tundra", "Integration and test", "service", 0, 0, "canada", levers=[]),
+        L("nt-2.1", "nt-2", "Engine and stage acceptance firing", "service", 0.4, 1.0, "canada", ["r-r-001"], basis=TUN),
+        L("nt-2.2", "nt-2", "Vehicle integration labour", "service", 0.6, 1.4, "canada", ["r-r-001"], basis=TUN),
+        L("nt-3", "tundra", "Launch operations (Atlantic Spaceport Complex)", "service", 0, 0, "canada", levers=[]),
+        L("nt-3.1", "nt-3", "Propellants and gases", "good", 0.1, 0.3, "middle_power", ["airliq", "linde"],
+          levers=["second", "make_ca"], basis=TUN),
+        L("nt-3.2", "nt-3", "Range, tracking and pad operations", "service", 0.4, 1.2, "canada", ["r-r-001"], basis=TUN,
+          note="DND committed C$20M over ten years to the launch pad (public record).", sources=[NS_WIKI]),
+        L("nt-3.3", "nt-3", "Stage recovery at sea", "service", 0.2, 0.6, "canada", [], basis=TUN),
+        L("nt-4", "tundra", "Programme and enterprise", "service", 0, 0, "canada", levers=[]),
+        L("nt-4.1", "nt-4", "Third-party liability insurance", "service", 0.2, 0.6, "other", [], levers=["relax", "second"],
+          basis=TUN),
+        L("nt-4.2", "nt-4", "Licensing and export permits", "service", 0.1, 0.3, "canada", [], levers=["relax", "automate"],
+          basis=TUN),
+        L("nt-4.3", "nt-4", "Programme management and engineering", "service", 0.8, 2.0, "canada", ["r-r-001"],
+          basis=TUN + " Fixed cost spread over flights.", spread=True),
+        L("nt-4.4", "nt-4", "Facilities and tooling, per flight", "service", 0.6, 1.6, "canada", ["r-r-001"],
+          levers=["relax", "second"], basis=TUN + " Fixed cost spread over flights.", spread=True),
+        L("nt-4.5", "nt-4", "Development cost recovery, per flight", "service", 1.0, 3.0, "canada",
+          ["lc", "ngen"], levers=["relax"], basis=("Founder capital of about C$5M plus public awards (Launch the North "
+          "C$8.3M, NGen, CSA, IDEaS, NRC IRAP) on the public record; EV range for recovery over flights."),
+          sources=[NS_WIKI], spread=True),
+        L("nt-4.6", "nt-4", "Workforce training and simulation", "service", 0.1, 0.4, "canada",
+          ["bn-skilled-workforce", "fac-tr", "lc"], basis=TUN),
+    ],
+}
+
+SAT = "EV allocation of a small-satellite planning range by typical share of mission cost; a planning range, not a quote."
+WAYFINDER = {
+    "id": "wayfinder", "name": "NordSpace Wayfinder", "unit": "C$ millions per satellite, at 1 a year",
+    "description": ("NordSpace's own satellite line: Wayfinder, four satellites over three years on its Athena-16 bus, "
+                    "with imagers, deployable reflector antennas, software-defined radios, onboard AI, Zephyr electric and "
+                    "chemical thrusters, hosted payloads and Sentinel operations software. Terra Nova flew on a rideshare "
+                    "in October 2026. Alouette ground stations planned for 2027; Kestrel is the constellation concept."),
+    "default_target": 3, "default_rate": 1, "target_label": "C$M per satellite", "rate_label": "Satellites a year",
+    "benchmarks": [],
+    "lines": [
+        L("wayfinder", None, "Wayfinder, one satellite", "good", 0, 0, "gap", levers=[]),
+        L("nw-1", "wayfinder", "Athena-16 bus", "good", 0, 0, "canada", ["r-r-001"], levers=[], sources=[NS_SITE]),
+        L("nw-1.1", "nw-1", "Structure and mechanisms", "good", 0.15, 0.35, "canada", ["r-r-001", "r-r-005"], basis=SAT),
+        L("nw-1.2", "nw-1", "Solar arrays and batteries", "good", 0.2, 0.5, "other", [], basis=SAT),
+        L("nw-1.3", "nw-1", "Attitude determination and control", "good", 0.25, 0.6, "us", ["r-r-014"], basis=SAT,
+          note="Sinclair Interplanetary is in Canada but owned by Rocket Lab (US)."),
+        L("nw-1.4", "nw-1", "Onboard computer and AI processor", "good", 0.15, 0.4, "us", ["r-r-016"], basis=SAT,
+          note="Terra Nova flew an Nvidia processor (public record)."),
+        L("nw-1.5", "nw-1", "Zephyr electric and chemical thrusters", "good", 0.2, 0.5, "canada", ["r-r-001", "csa"],
+          basis=SAT, note="CSA awarded about C$1M for Zephyr-200 (public record).", sources=[NS_WIKI]),
+        L("nw-1.6", "nw-1", "Harness and thermal control", "good", 0.05, 0.15, "canada", ["r-r-001"], basis=SAT),
+        L("nw-2", "wayfinder", "Payload", "good", 0, 0, "gap", levers=[]),
+        L("nw-2.1", "nw-2", "Earth-observation imager", "good", 0.4, 1.2, "gap", [], basis=SAT,
+          note="Imager source not public: a Canadian content opening."),
+        L("nw-2.2", "nw-2", "Deployable reflector antenna", "good", 0.3, 0.9, "gap", ["r-r-007"], basis=SAT),
+        L("nw-2.3", "nw-2", "Software-defined radios", "good", 0.15, 0.4, "us", ["r-r-016", "r-r-010"], basis=SAT),
+        L("nw-3", "wayfinder", "Assembly, integration and test", "service", 0.3, 0.8, "canada", ["r-r-001"], basis=SAT),
+        L("nw-4", "wayfinder", "Launch (rideshare)", "service", 0.25, 0.6, "us", ["l-spacex", "tundra"],
+          levers=["make_ca", "second"],
+          basis="SpaceX rideshare runs about US$7,000 per kg; a Tundra flight could carry two dozen or more of these.",
+          sources=["https://www.spacex.com/rideshare/"], evidence="reported",
+          note="Make in Canada here means flying on Tundra: the two NordSpace systems meet on this line."),
+        L("nw-5", "wayfinder", "Ground segment and operations", "service", 0, 0, "canada", levers=[]),
+        L("nw-5.1", "nw-5", "Alouette ground stations, share per satellite", "good", 0.1, 0.3, "canada", ["r-r-001"],
+          basis=SAT + " Fixed cost spread over satellites.", spread=True),
+        L("nw-5.2", "nw-5", "Mission operations with Sentinel software", "service", 0.15, 0.4, "canada", ["r-r-001"],
+          basis=SAT),
+        L("nw-5.3", "nw-5", "Spectrum and remote-sensing licences", "service", 0.03, 0.1, "canada", [],
+          levers=["relax", "automate"], basis=SAT),
+        L("nw-6", "wayfinder", "Programme management, per satellite", "service", 0.2, 0.6, "canada", ["r-r-001"],
+          basis=SAT + " Fixed cost spread over satellites.", spread=True),
+    ],
+}
+
+# ---------- what each launcher charges, in one unit (C$ per kg to low Earth orbit) ----------
+EUR, JPY, USD = 1.62, 0.0093, 1.4213   # C$ per unit; USD is the project standard (Bank of Canada, 4 Dec 2026); EUR, JPY EV assumptions
+BENCH_GLOBAL = [
+    {"name": "Falcon 9", "country": "United States", "bloc": "us", "price": round(62 * USD, 1), "payload_kg": 22800,
+     "basis": "US$62M list price; expendable payload to low Earth orbit", "sources": [F9PRICE]},
+    {"name": "Falcon 9 rideshare", "country": "United States", "bloc": "us", "per_kg": round(7000 * USD), "payload_kg": None,
+     "basis": "About US$7,000 per kg on Transporter missions", "sources": ["https://www.spacex.com/rideshare/"]},
+    {"name": "Electron", "country": "United States / New Zealand", "bloc": "us", "price": round(8.5 * USD, 1), "payload_kg": 300,
+     "basis": "About US$8.5M average launch revenue", "sources": ["https://en.wikipedia.org/wiki/Rocket_Lab_Electron"]},
+    {"name": "Firefly Alpha", "country": "United States", "bloc": "us", "price": round(19 * USD, 1), "payload_kg": 1030,
+     "basis": "About US$19M per launch", "sources": ["https://en.wikipedia.org/wiki/Firefly_Alpha"]},
+    {"name": "Ariane 62", "country": "Europe (France, Germany)", "bloc": "middle_power", "price": round(100 * EUR, 1),
+     "payload_kg": 10350, "basis": "About EUR100M per launch (2024 estimate)", "sources": ["https://en.wikipedia.org/wiki/Ariane_6"]},
+    {"name": "Vega C", "country": "Europe (Italy)", "bloc": "middle_power", "price": round(51.65 * EUR, 1), "payload_kg": 2300,
+     "basis": "ESA paid EUR51.65M for one launch (Sentinel-1C); payload to sun-synchronous orbit",
+     "sources": ["https://en.wikipedia.org/wiki/Vega_C"]},
+    {"name": "H3", "country": "Japan", "bloc": "middle_power", "price": round(5000 * JPY, 1), "payload_kg": 4000,
+     "basis": "Target of about JPY5B per launch; payload to sun-synchronous orbit", "sources": ["https://en.wikipedia.org/wiki/H3_(rocket)"]},
+    {"name": "Tundra (claim)", "country": "Canada", "bloc": "canada", "price": 11.0, "payload_kg": 1100,
+     "basis": "NordSpace claim of about $10,000 per kg", "sources": [NS_TUNDRA]},
+]
+
+# ---------- PHAROS's calls: the answer each system already holds ----------
+REC = {
+    "mlv": {
+        "title": "Target C$65M a flight, reached at 8 flights a year",
+        "target": 65, "rate": 8,
+        "levers": {
+            "mlv-1.1": ["reuse"], "mlv-1.3": ["reuse"],
+            "mlv-1.1.1.1": ["make_ca", "redesign"], "mlv-1.2.1": ["make_ca", "redesign"],
+            "mlv-1.1.1.3": ["make_ca"], "mlv-1.1.1.6": ["make_ca"], "mlv-1.1.5": ["make_ca"], "mlv-1.2.4": ["make_ca"],
+            "mlv-1.1.8": ["make_ca"], "mlv-1.2.5": ["make_ca"], "mlv-1.1.9": ["make_ca"],
+            "mlv-1.1.6": ["redesign", "make_ca"], "mlv-1.2.3": ["redesign", "make_ca"],
+            "mlv-1.1.10": ["automate", "make_ca"], "mlv-1.2.7": ["automate", "make_ca"],
+            "mlv-2.1": ["make_ca", "automate"], "mlv-2.2": ["automate"], "mlv-3.3": ["automate"], "mlv-1.1.2": ["redesign"],
+        },
+        "why": [
+            "Price it at the Falcon 9 list price (about C$88M) with a 25% margin: cost C$65M a flight. That undercuts "
+            "Ariane 62 (about C$162M) and matches SpaceX on a per-launch basis, the only price a sovereign customer can defend.",
+            "Reuse of the first stage and fairing does most of the work; making the US-sourced valves, avionics, "
+            "pressurisation and flight termination in Canada does the rest, and lifts Canadian content to about 95% with no US lines.",
+            "Rate decides it. The same levers stop at about C$78M at 4 flights a year and reach about C$54M at 12. "
+            "Canadian demand alone is under 10 a year, so the vehicle needs allied and commercial flights to hold the target.",
+            "When: this is a Falcon 9-size vehicle for 2033 to 2036. No Canadian engine of this class has fired with its "
+            "turbopump, development runs C$1.6B to C$2.2B, and Falcon 9 flew eight years after SpaceX was founded. "
+            "What flies by 2030 is a light launcher: see NordSpace Tundra.",
+        ],
+    },
+    "escpp": {
+        "title": "Centre on the medium Earth orbit launch, 2033 to 2036",
+        "target": 5000, "rate": 0,
+        "levers": {"escpp-2.2": ["make_ca"], "escpp-2.4": ["make_ca", "second"], "escpp-1.5": ["make_ca", "second"],
+                   "escpp-2.1": ["second"], "escpp-2.3": ["second"], "escpp-3.1": ["relax"], "escpp-1.6": ["automate"]},
+        "why": [
+            "The low Earth orbit segment is contracted to Telesat Lightspeed and launches on Falcon 9 from 2026: that "
+            "launch is taken.",
+            "The medium Earth orbit segment (MDA Space prime) is still to be procured and needs two to five medium-lift "
+            "launches. It is the one ESCP-P launch a Canadian MLV can win, and it lines up with the MLV's 2033 to 2036 window.",
+            "Terminals are the other open line: both segments' user terminals are unawarded and can be made in Canada.",
+            "With a second bidder on the MEO satellites and ground segment, the programme lands inside the Blueprint's "
+            "C$5B envelope. The one US line left is the Lightspeed launch on Falcon 9, which only a later replenishment can move.",
+        ],
+    },
+    "tundra": {
+        "title": "Target C$9M a flight at 8 flights a year",
+        "target": 9, "rate": 8,
+        "levers": {"nt-1.1": ["reuse"], "nt-1.1.1": ["redesign"], "nt-1.1.4": ["redesign"], "nt-2.1": ["automate"],
+                   "nt-1.1.3": ["make_ca"], "nt-1.1.6": ["make_ca", "redesign"],
+                   "nt-1.2.3": ["make_ca"], "nt-1.1.5": ["make_ca"], "nt-1.3": ["make_ca", "reuse"], "nt-4.3": ["relax"], "nt-2.2": ["automate"],
+                   "nt-3.2": ["automate"]},
+        "why": [
+            "Price C$12M to C$13M a flight, near NordSpace's own claim of about $10,000 per kg: cheaper per kg than "
+            "Electron (about C$40,000) and Firefly Alpha (about C$26,000), and competitive with rideshare for a dedicated orbit.",
+            "At a 30% margin that means a cost of C$9M a flight, reached by reusing the first stage, making the US "
+            "valves and avionics in Canada and automating integration and pad work, at 8 flights a year. At 6 a year it "
+            "stops near C$9.7M, so Tundra needs allied and commercial customers beyond Canada's own smallsats.",
+            "This is the Canadian vehicle that can fly by 2030, carrying Canadian ISR smallsats such as Wayfinder.",
+        ],
+    },
+    "wayfinder": {
+        "title": "Target C$3M a satellite at 4 a year, flown on Tundra",
+        "target": 3, "rate": 4,
+        "levers": {"nw-1.3": ["make_ca"], "nw-1.4": ["make_ca"], "nw-2.3": ["make_ca"], "nw-2.1": ["make_ca", "redesign"],
+                   "nw-2.2": ["make_ca", "redesign"], "nw-1.2": ["make_ca", "second"],
+                   "nw-4": ["make_ca"], "nw-5.2": ["automate"], "nw-3": ["automate"]},
+        "why": [
+            "Moving from four satellites in three years to a Kestrel constellation at four a year spreads ground stations "
+            "and programme cost and brings the learning curve into play.",
+            "Flying on Tundra instead of a US rideshare and making the attitude control, computer, radios and imager in "
+            "Canada takes the satellite to full Canadian content.",
+        ],
+    },
 }
 
 
@@ -251,9 +466,15 @@ def rollup(sys_):
 
 
 def build() -> str:
-    for s in (MLV, ESCPP):
+    systems = [MLV, ESCPP, TUNDRA, WAYFINDER]
+    for s in systems:
         rollup(s)
-    payload = {"synthetic": False, "as_of": AS_OF, "currency": "CAD", "levers": LEVERS, "systems": [MLV, ESCPP],
+        s["recommendation"] = REC[s["id"]]
+    for b in BENCH_GLOBAL:
+        if b.get("price") and b.get("payload_kg"):
+            b["per_kg"] = round(b["price"] * 1e6 / b["payload_kg"])
+    payload = {"synthetic": False, "as_of": AS_OF, "currency": "CAD", "levers": LEVERS, "systems": systems,
+               "benchmarks_global": BENCH_GLOBAL,
                "limit": ("Should-cost ranges are Element Ventures analysis anchored on the public figures cited per line. "
                          "Not a quote, not a determination. Right of correction: open an issue.")}
     head = ("# Handling: Unclassified — public\n# SPDX-License-Identifier: Apache-2.0\n"

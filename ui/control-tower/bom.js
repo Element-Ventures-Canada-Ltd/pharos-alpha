@@ -30,7 +30,6 @@
   const mid = r => (r[0] + r[1]) / 2;
   const uniq = a => [...new Set(a)];
   const LEARN = Math.log2(0.85);              // 85% learning curve per doubling of rate (EV planning assumption)
-  const FIXED = new Set(['mlv-4.3', 'mlv-4.4', 'mlv-4.5']);   // fixed costs spread over flights
   const sel = Object.create(null);
   const focus = Object.create(null);
   let rfiSel = null;
@@ -57,7 +56,7 @@
       const base = mid(l.cost);
       let v = base;
       if (S.s.default_rate && c.rate && c.rate !== S.s.default_rate) {
-        const m = FIXED.has(l.id) ? S.s.default_rate / c.rate : (l.kind === 'good' ? Math.pow(c.rate / S.s.default_rate, LEARN) : 1);
+        const m = l.spread ? S.s.default_rate / c.rate : (l.kind === 'good' ? Math.pow(c.rate / S.s.default_rate, LEARN) : 1);
         v = base * m;
         rateDelta += base - v;
       }
@@ -91,7 +90,7 @@
   }
   const money = (id, v) => {
     if (v == null || isNaN(v)) return '–';
-    if (id === 'mlv') return 'C$' + v.toFixed(v < 10 ? 2 : 1) + 'M';
+    if (SYS[id] && SYS[id].s.default_target < 1000) return 'C$' + v.toFixed(v < 10 ? 2 : 1) + 'M';
     return v >= 1000 ? 'C$' + (v / 1000).toFixed(2) + 'B' : 'C$' + Math.round(v) + 'M';
   };
   const pct = x => Math.round(x * 100) + '%';
@@ -145,21 +144,31 @@
   // ---------- shared controls above every lens ----------
   function controls(c0, id) {
     const S = SYS[id], R0 = compute(id), c = R0.c;
-    const tgt = el('input', { type: 'number', min: '0', step: id === 'mlv' ? '1' : '50', 'aria-label': 'Target cost' });
+    const tgt = el('input', { type: 'number', min: '0', step: S.s.default_target < 20 ? '0.5' : (S.s.default_target < 1000 ? '1' : '50'), 'aria-label': 'Target cost' });
     tgt.value = c.target;
     tgt.addEventListener('change', () => { const v = parseFloat(tgt.value); if (v >= 0) { c.target = v; save(id, c); A.render(); } });
-    const kids = [el('label', {}, 'Target', tgt, el('span', { text: id === 'mlv' ? 'C$M per flight' : 'C$M programme' }))];
+    const kids = [el('label', {}, 'Target', tgt, el('span', { text: S.s.target_label || 'C$M' }))];
     if (S.s.default_rate) {
-      const rate = el('select', { 'aria-label': 'Flights a year' }, ...[1, 2, 4, 8, 12, 24].map(n => el('option', { value: n, selected: n === c.rate, text: n + ' a year' })));
+      const rate = el('select', { 'aria-label': S.s.rate_label || 'Rate' }, ...[1, 2, 4, 8, 12, 24].map(n => el('option', { value: n, selected: n === c.rate, text: n + ' a year' })));
       rate.addEventListener('change', () => { c.rate = +rate.value; save(id, c); A.render(); });
       kids.push(el('label', {}, 'Rate', rate));
     }
+    if (S.s.recommendation) kids.push(el('button', { type: 'button', class: 'btn small primary', title: S.s.recommendation.title, onclick: () => applyRec(id) }, 'Apply PHAROS recommendation'));
     kids.push(el('button', { type: 'button', class: 'btn small', onclick: () => { store.set('bom.' + id, null); A.render(); } }, 'Reset levers'));
     const t = R0.total;
     const gap = t.cur - c.target;
     kids.push(el('div', { class: 'gauge' }, gaugeSvg(id, t.base, t.cur, c.target), el('span', {}, 'now ', el('b', { text: money(id, t.cur) }), ' · target ', el('b', { text: money(id, c.target) }),
       ' · ', el('b', { text: (gap > 0 ? money(id, gap) + ' to go' : 'on target'), style: 'color:' + (gap > 0 ? '#7B2232' : '#1F8A5B') }))));
     c0.append(el('div', { class: 'ctl' }, kids));
+  }
+  function applyRec(id) {
+    const S = SYS[id], r = S.s.recommendation, c = cfg(id);
+    c.target = r.target;
+    if (S.s.default_rate && r.rate) c.rate = r.rate;
+    c.lev = JSON.parse(JSON.stringify(r.levers));
+    Object.keys(r.levers).forEach(lid => pathOf(id, lid).forEach(p => { if (S.kids[p.id] && !c.open.includes(p.id)) c.open.push(p.id); }));
+    save(id, c);
+    A.render();
   }
   function gaugeSvg(id, base, cur, target) {
     const W = 180, H = 14, mx = Math.max(base, cur, target) * 1.05 || 1, x = v => 2 + (W - 4) * v / mx;
@@ -305,6 +314,40 @@
   };
 
   // ---------- lens: Canadian content by value ----------
+  // ---------- benchmarks: what every launcher charges per kg, and where this vehicle sits ----------
+  RENDER.bench = c0 => {
+    const id = state.system, S = SYS[id];
+    controls(c0, id);
+    const R0 = compute(id), c = R0.c, kg = S.s.payload_kg;
+    if (!kg) return;
+    const rows = (B.benchmarks_global || []).filter(b => b.per_kg).map(b => ({ name: b.name, sub: b.country, v: b.per_kg, col: SRC[b.bloc] ? SRC[b.bloc].c : '#5E676D', b }));
+    const margin = 1.3;   // price = cost x 1.3, the margin behind PHAROS's targets
+    rows.push({ name: S.s.name + ' now', sub: 'cost per kg at your levers', v: R0.total.cur * 1e6 / kg, col: '#051C2C', me: 'now' });
+    rows.push({ name: S.s.name + ' at target', sub: 'price at target cost plus 30% margin', v: c.target * margin * 1e6 / kg, col: '#7B2232', me: 'tgt' });
+    rows.sort((a, b) => a.v - b.v);
+    const W = canvasW(c0), RH = 30, LW = Math.min(260, W * 0.34), H = rows.length * RH + 60;
+    const lo = 1000, hi = 100000, x = v => LW + 16 + (W - LW - 40) * (Math.log10(Math.max(lo, Math.min(hi, v))) - 3) / 2;
+    const svg = sv('svg', { class: 'viz', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Launch price per kilogram to low Earth orbit, log scale' });
+    svg.append(sv('text', { x: 0, y: 14, 'font-size': 11, fill: '#5E676D' }, 'Price per kg to low Earth orbit, C$, log scale'));
+    [1000, 2000, 5000, 10000, 20000, 50000, 100000].forEach(t => svg.append(
+      sv('line', { x1: x(t), x2: x(t), y1: 26, y2: H - 22, stroke: '#EEEBE4' }),
+      sv('text', { x: x(t), y: H - 6, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#5E676D', 'font-family': 'IBM Plex Mono, Consolas, monospace' }, t >= 1000 ? (t / 1000) + 'k' : String(t))));
+    rows.forEach((r, i) => {
+      const yy = 38 + i * RH;
+      const g = sv('g', { class: 'cell' }, sv('title', {}, r.name + ': C$' + Math.round(r.v).toLocaleString() + ' per kg' + (r.b ? '. ' + r.b.basis : '')));
+      g.append(sv('text', { x: LW, y: yy, 'text-anchor': 'end', 'font-size': 12, fill: '#1A1C1B', 'font-weight': r.me ? 600 : 400 }, r.name),
+        sv('text', { x: LW, y: yy + 12, 'text-anchor': 'end', 'font-size': 10, fill: '#5E676D' }, r.sub),
+        sv('line', { x1: x(lo), x2: x(r.v), y1: yy + 2, y2: yy + 2, stroke: r.col, 'stroke-opacity': 0.35, 'stroke-width': 1.5 }),
+        sv('circle', { cx: x(r.v), cy: yy + 2, r: r.me ? 7 : 5.5, fill: r.me === 'tgt' ? '#fff' : r.col, stroke: r.col, 'stroke-width': r.me === 'tgt' ? 2.5 : 0 }),
+        sv('text', { x: x(r.v) + 11, y: yy + 6, 'font-size': 10.5, 'font-family': 'IBM Plex Mono, Consolas, monospace', fill: '#1A1C1B' }, 'C$' + Math.round(r.v).toLocaleString()));
+      if (r.b && r.b.sources[0]) g.addEventListener('click', () => window.open(r.b.sources[0], '_blank', 'noopener'));
+      svg.append(g);
+    });
+    c0.append(svg, el('div', { class: 'keyrow' }, el('span', { style: 'color:#2251FF' }, '● Canada'), el('span', { style: 'color:#00A9F4' }, '● Middle powers'), el('span', { style: 'color:#A8823C' }, '● United States'),
+      el('span', {}, '● this vehicle now'), el('span', { style: 'color:#7B2232' }, '○ this vehicle at target price')),
+      el('p', { class: 'meta', text: 'Payload basis: ' + (S.s.payload_basis || '') + '. Prices are list or reported figures at C$1.4213 per US$, C$1.62 per euro and C$0.0093 per yen (EV assumptions for euro and yen); payloads to low Earth orbit except Vega C and H3 (sun-synchronous). Click a launcher for its source.' }));
+  };
+
   RENDER.content = c0 => {
     const id = state.system;
     controls(c0, id);
@@ -354,8 +397,8 @@
     const lx = Math.min(300, W * 0.34), rx = W - Math.min(280, W * 0.32);
     const ly = i => 20 + i * (H - 30) / Math.max(1, ls.length - 1);
     const ry = i => 20 + i * (H - 30) / Math.max(1, cand.length - 1);
-    const colourOf = cid => { if (cid === 'mlv' || cid === 'escpp') return '#051C2C'; const o = BY[cid]; if (!o) return '#B3B3B3'; if (o.type === 'bottleneck') return '#B4541A'; if (!A.isOrg(o)) return '#5E676D'; return BLOC_COLOUR[bloc(o.jurisdiction)]; };
-    const nameOf = cid => cid === 'mlv' ? 'MLV 2030 (open the system)' : (BY[cid] ? BY[cid].name : cid);
+    const colourOf = cid => { if (SYS[cid]) return '#051C2C'; const o = BY[cid]; if (!o) return '#B3B3B3'; if (o.type === 'bottleneck') return '#B4541A'; if (!A.isOrg(o)) return '#5E676D'; return BLOC_COLOUR[bloc(o.jurisdiction)]; };
+    const nameOf = cid => SYS[cid] ? SYS[cid].s.name + ' (open the system)' : (BY[cid] ? BY[cid].name : cid);
     const svg = sv('svg', { class: 'viz', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Parts and the organisations that could supply them' });
     const links = sv('g', {});
     svg.append(links);
@@ -380,7 +423,7 @@
         sv('text', { x: rx + 2, y: ry(j) + 4, 'font-size': 11, fill: '#1A1C1B' }, clip(nameOf(cid), W - rx - 4, 11)));
       g.addEventListener('mouseenter', () => { hover = cid; redraw(); });
       g.addEventListener('mouseleave', () => { hover = null; redraw(); });
-      g.addEventListener('click', () => { if (cid === 'mlv') { A.go('cost', { system: 'mlv' }); return; } if (BY[cid]) A.select(cid); });
+      g.addEventListener('click', () => { if (SYS[cid]) { A.go('cost', { system: cid }); return; } if (BY[cid]) A.select(cid); });
       svg.append(g);
     });
     function redraw() { const c1 = document.getElementById('canvas'), st = c1.scrollTop; c1.replaceChildren(); RENDER.suppliers(c1); c1.scrollTop = st; }
@@ -456,8 +499,15 @@
   }
   function systemInspector(id) {
     const S = SYS[id].s;
-    const kids = [el('h1', { text: S.name }), el('p', { text: S.description }), el('p', { class: 'meta', text: 'Unit: ' + S.unit })];
-    kids.push(el('h3', { text: 'Benchmarks' }));
+    const kids = [el('h1', { text: S.name })];
+    if (S.recommendation) {
+      const r = S.recommendation;
+      kids.push(el('div', { class: 'rec' }, el('small', { text: 'PHAROS recommendation' }), el('b', { text: r.title }),
+        el('ol', {}, ...r.why.map(w => el('li', { text: w }))),
+        el('button', { type: 'button', class: 'btn small primary', onclick: () => applyRec(id) }, 'Apply it to the bill of materials')));
+    }
+    kids.push(el('p', { text: S.description }), el('p', { class: 'meta', text: 'Unit: ' + S.unit }));
+    if (S.benchmarks.length) kids.push(el('h3', { text: 'Benchmarks' }));
     S.benchmarks.forEach(b => kids.push(el('div', { class: 'lev' }, el('div', {}, el('b', { text: b.name + ' · ' + money(id, b.value) }), el('small', { text: b.basis }), ...b.sources.map(u => el('small', {}, link(u)))))));
     kids.push(el('h3', { text: 'How to use it' }), el('ol', {},
       el('li', { text: 'Set a target. It flows down every line in proportion to its planning cost.' }),
@@ -518,7 +568,7 @@
       kids.push(el('h3', { text: 'Who could supply it' }));
       const ul = el('ul', { class: 'src' });
       l.candidates.forEach(cid => {
-        if (cid === 'mlv') { ul.append(el('li', {}, el('a', { href: '#', onclick: e => { e.preventDefault(); A.go('cost', { system: 'mlv' }); } }, 'MLV 2030: open the system'))); return; }
+        if (SYS[cid]) { ul.append(el('li', {}, el('a', { href: '#', onclick: e => { e.preventDefault(); A.go('cost', { system: cid }); } }, SYS[cid].s.name + ': open the system'))); return; }
         const o = BY[cid];
         if (!o) return;
         const rd = bpb(o);

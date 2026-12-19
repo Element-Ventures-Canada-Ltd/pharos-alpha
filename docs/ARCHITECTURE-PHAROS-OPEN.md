@@ -146,7 +146,7 @@ The foundation is the bill of materials. Every good and every service in a syste
 
 Layout:
 
-- **Top bar:** the system you work on (MLV 2030, ESCP-P, Ecosystem), search, and layer switches.
+- **Top bar:** the system you work on (MLV, ESCP-P, NordSpace Tundra, NordSpace Wayfinder, Ecosystem), search, and layer switches.
 - **Left navigator:** the system's structure. For a vehicle or programme this is the parts tree; for the ecosystem it is the list of object types.
 - **Centre:** one canvas with lenses as tabs.
 - **Right inspector:** whatever is selected, with its cost, gap, levers, candidates, sources and notes.
@@ -159,11 +159,12 @@ The cost-down engine (in `ui/control-tower/bom.js`) works top down and bottom up
 
 | System | Lens | Purpose | Rendering |
 |---|---|---|---|
-| MLV 2030, ESCP-P | Cost map | Every line as a block sized by cost now, coloured by where it is sourced | SVG squarified treemap |
+| MLV, ESCP-P, Tundra, Wayfinder | Cost map | Every line as a block sized by cost now, coloured by where it is sourced | SVG squarified treemap |
 | | Cost-down | Bridge from planning midpoint to now by lever, against target and benchmarks; every line against its share of target | SVG bridge and dot plot |
 | | Canadian content | Value share by source against 75%; lines to move, ranked by value | SVG strip and list |
 | | Suppliers | Parts to candidate organisations, coloured by control | SVG bipartite graph |
-| MLV 2030 | Time graph, Stress test | The plan as nodes over time; the question set by who is asking | SVG and DOM |
+| MLV, Tundra | Benchmarks | Price per kg to low Earth orbit for global launchers against this vehicle now and at target price | SVG log-scale dot plot |
+| MLV | Time graph, Stress test | The plan as nodes over time; the question set by who is asking | SVG and DOM |
 | Ecosystem | Galaxy | The whole ontology as a product-space map | Canvas, force layout |
 | | Dependencies | Tiers 1 to 4 upstream of any target | SVG radial tree |
 | | Mandate | 3 CSD mission areas on sense, decide, act; stakeholder field | SVG |
@@ -237,3 +238,7 @@ A module must provide: its object types and links (reusing existing ones where t
 | Guards and tests | `tools/check_public_data.py`, `tests/` |
 
 © 2026 Element Ventures (Canada) Ltd. Code under Apache-2.0; data as stated per record. Not a determination.
+
+### 7.1 The answer is already in the product
+
+Each system carries a `recommendation` in `bom_systems.yaml`: a target, a production rate, a lever path and the reasoning. The inspector shows it first, and "Apply PHAROS recommendation" sets the bill of materials to it, so a user starts from PHAROS's call and argues with it line by line instead of asking for a model to be run. Calls as at 19 December 2026: MLV C$65M a flight at 8 a year (a 2033 to 2036 Falcon 9-size vehicle); ESCP-P centred on the medium Earth orbit launch inside C$5B; NordSpace Tundra C$9M a flight at 8 a year (the vehicle that can fly by 2030); NordSpace Wayfinder C$3M a satellite at 4 a year, flown on Tundra.

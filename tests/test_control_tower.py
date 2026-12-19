@@ -131,6 +131,18 @@ class BillOfMaterials(unittest.TestCase):
         r = subprocess.run([sys.executable, str(ROOT / "tools" / "control_tower" / "bom_build.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout)
 
+    def test_every_system_holds_a_recommendation_that_applies(self):
+        levers = {lv["id"] for lv in self.BOM["levers"]}
+        for s in self.BOM["systems"]:
+            r = s.get("recommendation")
+            self.assertTrue(r and r["title"] and r["why"], s["id"])
+            ids = {ln["id"] for ln in s["lines"]}
+            for lid, ks in r["levers"].items():
+                self.assertIn(lid, ids, (s["id"], lid))
+                self.assertTrue(set(ks) <= levers, (s["id"], lid, ks))
+        for b in self.BOM["benchmarks_global"]:
+            self.assertTrue(b["per_kg"] > 0 and b["sources"] and all(u.startswith("https://") for u in b["sources"]), b["name"])
+
     def test_tree_ranges_sources_and_candidates(self):
         levers = {lv["id"] for lv in self.BOM["levers"]}
         for s in self.BOM["systems"]:
@@ -150,7 +162,7 @@ class BillOfMaterials(unittest.TestCase):
                 for u in ln["sources"]:
                     self.assertTrue(u.startswith("https://"), ln["id"])
                 for c in ln["candidates"]:
-                    self.assertTrue(c in IDS or c in {"mlv", "escpp"}, (ln["id"], c))
+                    self.assertTrue(c in IDS or c in {x["id"] for x in self.BOM["systems"]}, (ln["id"], c))
             for b in s["benchmarks"]:
                 self.assertTrue(all(u.startswith("https://") for u in b["sources"]))
 

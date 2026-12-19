@@ -208,3 +208,8 @@ textarea.qbox { min-height: 54px; font-size: 14px; }
 .glegend{position:static !important;flex-direction:row !important;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:8px 0;max-width:none !important;border:0 !important;background:none;padding:0}
 .glegend .gl-item{grid-template-columns:12px auto auto}
 .glegend h4,.glegend .meta{width:100%;margin:0}
+.rec{border-left:3px solid var(--blue);background:#F3F6FF;padding:10px 12px;margin:6px 0 14px;border-radius:0 6px 6px 0}
+.rec small{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;color:var(--blue);margin-bottom:3px}
+.rec b{display:block;font-size:14px;margin-bottom:6px}
+.rec ol{margin:0 0 8px;padding-left:18px;font-size:12.5px;line-height:1.45}
+.rec li{margin-bottom:5px}
