@@ -242,3 +242,7 @@ A module must provide: its object types and links (reusing existing ones where t
 ### 7.1 The answer is already in the product
 
 Each system carries a `recommendation` in `bom_systems.yaml`: a target, a production rate, a lever path and the reasoning. The inspector shows it first, and "Apply PHAROS recommendation" sets the bill of materials to it, so a user starts from PHAROS's call and argues with it line by line instead of asking for a model to be run. Calls as at 19 December 2026: MLV C$65M a flight at 8 a year (a 2033 to 2036 Falcon 9-size vehicle); ESCP-P centred on the medium Earth orbit launch inside C$5B; NordSpace Tundra C$9M a flight at 8 a year (the vehicle that can fly by 2030); NordSpace Wayfinder C$3M a satellite at 4 a year, flown on Tundra.
+
+### 7.2 Part-level build-up
+
+`tools/control_tower/bom_parts.py` breaks each subsystem line into its parts, feedstock, labour, test and services: the MLV goes from 47 to 173 lines (132 costed parts and services; the turbopump uses the 33 live part numbers of the public TP-MLV-REF list), ESCP-P to 32, Tundra to 49. Children take a share of the parent's should-cost range, so subsystem totals stay anchored on the cited public figures. Every leaf carries a cost build-up (bought in, labour, test and quality, overhead and margin) from a named profile (printed, machined, fabricated, composite, valve, electronic, software, feedstock, service, consumable, insurance), shown in the inspector and summed for any parent. The cost map nests parts inside their subsystem.

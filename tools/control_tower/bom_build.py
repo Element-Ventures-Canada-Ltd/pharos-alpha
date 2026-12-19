@@ -14,6 +14,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bom_parts import PROFILES, BUILD_KEYS, expand  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "data" / "control-tower" / "bom_systems.yaml"
 AS_OF = "2026-12-19"
@@ -390,12 +393,14 @@ REC = {
             "mlv-1.1.6": ["redesign", "make_ca"], "mlv-1.2.3": ["redesign", "make_ca"],
             "mlv-1.1.10": ["automate", "make_ca"], "mlv-1.2.7": ["automate", "make_ca"],
             "mlv-2.1": ["make_ca", "automate"], "mlv-2.2": ["automate"], "mlv-3.3": ["automate"], "mlv-1.1.2": ["redesign"],
+            "mlv-1.1.1.5.2": ["make_ca"], "mlv-1.1.1.7.2": ["make_ca"], "mlv-1.1.4.2": ["make_ca"], "mlv-1.3.3": ["make_ca"],
+            "mlv-3.1.3": ["make_ca"],
         },
         "why": [
             "Price it at the Falcon 9 list price (about C$88M) with a 25% margin: cost C$65M a flight. That undercuts "
             "Ariane 62 (about C$162M) and matches SpaceX on a per-launch basis, the only price a sovereign customer can defend.",
             "Reuse of the first stage and fairing does most of the work; making the US-sourced valves, avionics, "
-            "pressurisation and flight termination in Canada does the rest, and lifts Canadian content to about 95% with no US lines.",
+            "pressurisation, flight termination, harnesses, separation systems and helium in Canada does the rest. At part level that leaves no US lines; aluminium-lithium plate and carbon fibre still come from middle-power and global suppliers.",
             "Rate decides it. The same levers stop at about C$78M at 4 flights a year and reach about C$54M at 12. "
             "Canadian demand alone is under 10 a year, so the vehicle needs allied and commercial flights to hold the target.",
             "When: this is a Falcon 9-size vehicle for 2033 to 2036. No Canadian engine of this class has fired with its "
@@ -468,6 +473,7 @@ def rollup(sys_):
 def build() -> str:
     systems = [MLV, ESCPP, TUNDRA, WAYFINDER]
     for s in systems:
+        expand(s, L)
         rollup(s)
         s["recommendation"] = REC[s["id"]]
     for b in BENCH_GLOBAL:
@@ -475,6 +481,8 @@ def build() -> str:
             b["per_kg"] = round(b["price"] * 1e6 / b["payload_kg"])
     payload = {"synthetic": False, "as_of": AS_OF, "currency": "CAD", "levers": LEVERS, "systems": systems,
                "benchmarks_global": BENCH_GLOBAL,
+               "build_profiles": {k: {"name": v[0], "shares": dict(zip(BUILD_KEYS, v[1])), "basis": v[2]}
+                                  for k, v in PROFILES.items()},
                "limit": ("Should-cost ranges are Element Ventures analysis anchored on the public figures cited per line. "
                          "Not a quote, not a determination. Right of correction: open an issue.")}
     head = ("# Handling: Unclassified — public\n# SPDX-License-Identifier: Apache-2.0\n"

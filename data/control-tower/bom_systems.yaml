@@ -211,6 +211,1173 @@
      "note": "Canadian candidates are developing; Burloak is US-controlled. Reference views: TP-MLV-REF."
     },
     {
+     "id": "mlv-1.1.1.1.1",
+     "parent": "mlv-1.1.1.1",
+     "name": "Fuel inducer (TP-110)",
+     "kind": "good",
+     "cost": [
+      0.152,
+      0.362
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "4% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.2",
+     "parent": "mlv-1.1.1.1",
+     "name": "Fuel impeller (TP-120)",
+     "kind": "good",
+     "cost": [
+      0.229,
+      0.543
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.3",
+     "parent": "mlv-1.1.1.1",
+     "name": "Fuel volute and centre housing (TP-130)",
+     "kind": "good",
+     "cost": [
+      0.229,
+      0.543
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.4",
+     "parent": "mlv-1.1.1.1",
+     "name": "Wear rings and diffuser (TP-140)",
+     "kind": "good",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.5",
+     "parent": "mlv-1.1.1.1",
+     "name": "LOX inducer (TP-210)",
+     "kind": "good",
+     "cost": [
+      0.152,
+      0.362
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "4% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.6",
+     "parent": "mlv-1.1.1.1",
+     "name": "LOX impeller (TP-220)",
+     "kind": "good",
+     "cost": [
+      0.229,
+      0.543
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.7",
+     "parent": "mlv-1.1.1.1",
+     "name": "LOX volute and housing (TP-230)",
+     "kind": "good",
+     "cost": [
+      0.229,
+      0.543
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.8",
+     "parent": "mlv-1.1.1.1",
+     "name": "Turbine blisk (TP-310)",
+     "kind": "good",
+     "cost": [
+      0.343,
+      0.814
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "9% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.9",
+     "parent": "mlv-1.1.1.1",
+     "name": "Turbine nozzle ring (TP-320)",
+     "kind": "good",
+     "cost": [
+      0.152,
+      0.362
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "4% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.10",
+     "parent": "mlv-1.1.1.1",
+     "name": "Turbine manifold and exhaust housing (TP-330)",
+     "kind": "good",
+     "cost": [
+      0.19,
+      0.452
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "5% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.11",
+     "parent": "mlv-1.1.1.1",
+     "name": "Turbine heat shield (TP-760)",
+     "kind": "good",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.12",
+     "parent": "mlv-1.1.1.1",
+     "name": "Main shaft (TP-410)",
+     "kind": "good",
+     "cost": [
+      0.114,
+      0.271
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.13",
+     "parent": "mlv-1.1.1.1",
+     "name": "Cryogenic bearings (TP-420)",
+     "kind": "good",
+     "cost": [
+      0.19,
+      0.452
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "5% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.14",
+     "parent": "mlv-1.1.1.1",
+     "name": "Dynamic seals (TP-430)",
+     "kind": "good",
+     "cost": [
+      0.114,
+      0.271
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.15",
+     "parent": "mlv-1.1.1.1",
+     "name": "Balance piston (TP-440)",
+     "kind": "good",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.16",
+     "parent": "mlv-1.1.1.1",
+     "name": "Inter-propellant seal package with purge (TP-460)",
+     "kind": "good",
+     "cost": [
+      0.114,
+      0.271
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.17",
+     "parent": "mlv-1.1.1.1",
+     "name": "Speed sensor and accelerometers (TP-470, TP-480)",
+     "kind": "good",
+     "cost": [
+      0.076,
+      0.181
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "2% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.18",
+     "parent": "mlv-1.1.1.1",
+     "name": "Gas generator injector (TP-510)",
+     "kind": "good",
+     "cost": [
+      0.114,
+      0.271
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.19",
+     "parent": "mlv-1.1.1.1",
+     "name": "Gas generator chamber (TP-520)",
+     "kind": "good",
+     "cost": [
+      0.114,
+      0.271
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "crc",
+      "burloak"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.20",
+     "parent": "mlv-1.1.1.1",
+     "name": "Gas generator igniter (TP-530)",
+     "kind": "good",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.21",
+     "parent": "mlv-1.1.1.1",
+     "name": "Turbine start system (TP-550)",
+     "kind": "good",
+     "cost": [
+      0.076,
+      0.181
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "2% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.22",
+     "parent": "mlv-1.1.1.1",
+     "name": "Propellant and gas generator valves (TP-700)",
+     "kind": "good",
+     "cost": [
+      0.152,
+      0.362
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "4% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.23",
+     "parent": "mlv-1.1.1.1",
+     "name": "Ducts, coolant line, drains, bleeds and purge interface (TP-720 to TP-790)",
+     "kind": "good",
+     "cost": [
+      0.114,
+      0.271
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.24",
+     "parent": "mlv-1.1.1.1",
+     "name": "Heat exchanger and hydraulic tap-off (TP-740, TP-750)",
+     "kind": "good",
+     "cost": [
+      0.076,
+      0.181
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "2% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.25",
+     "parent": "mlv-1.1.1.1",
+     "name": "Fasteners and static seals (TP-800, TP-810)",
+     "kind": "good",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.26",
+     "parent": "mlv-1.1.1.1",
+     "name": "Nickel alloy powder (TP-910)",
+     "kind": "good",
+     "cost": [
+      0.114,
+      0.271
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "primep",
+      "pegm"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "3% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.27",
+     "parent": "mlv-1.1.1.1",
+     "name": "Titanium alloy powder (TP-920)",
+     "kind": "good",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "us",
+     "candidates": [
+      "primep",
+      "pegm"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.28",
+     "parent": "mlv-1.1.1.1",
+     "name": "Nickel alloy bar and forging stock (TP-930)",
+     "kind": "good",
+     "cost": [
+      0.076,
+      0.181
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "2% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.29",
+     "parent": "mlv-1.1.1.1",
+     "name": "Titanium billet and bar (TP-940)",
+     "kind": "good",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.30",
+     "parent": "mlv-1.1.1.1",
+     "name": "Stainless and bearing steels, aluminium casting alloy (TP-950, TP-960)",
+     "kind": "good",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.31",
+     "parent": "mlv-1.1.1.1",
+     "name": "Ceramic bearing ball blanks (TP-970)",
+     "kind": "good",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.32",
+     "parent": "mlv-1.1.1.1",
+     "name": "High-speed rotor balancing (TP-450)",
+     "kind": "service",
+     "cost": [
+      0.038,
+      0.09
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "1% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.1.33",
+     "parent": "mlv-1.1.1.1",
+     "name": "Turbopump test and qualification (TP-990)",
+     "kind": "service",
+     "cost": [
+      0.267,
+      0.633
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test",
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "7% of the parent line by typical share of cost; EV analysis.",
+     "sources": [
+      "https://github.com/element-ventures-canada-ltd/space-supply-chain-galaxy/blob/main/data/reference/tp-mlv-ref/tp-mlv-ref-parts.json"
+     ],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.1.1.2",
      "parent": "mlv-1.1.1",
      "name": "Thrust chambers and injectors",
@@ -237,6 +1404,214 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.1.1.2.1",
+     "parent": "mlv-1.1.1.2",
+     "name": "Main injector",
+     "kind": "good",
+     "cost": [
+      0.88,
+      2.09
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "22% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.2.2",
+     "parent": "mlv-1.1.1.2",
+     "name": "Combustion chamber liner (regeneratively cooled)",
+     "kind": "good",
+     "cost": [
+      1.04,
+      2.47
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "26% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.2.3",
+     "parent": "mlv-1.1.1.2",
+     "name": "Structural jacket and manifolds",
+     "kind": "good",
+     "cost": [
+      0.56,
+      1.33
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "14% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.2.4",
+     "parent": "mlv-1.1.1.2",
+     "name": "Nozzle extension",
+     "kind": "good",
+     "cost": [
+      0.64,
+      1.52
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "16% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.2.5",
+     "parent": "mlv-1.1.1.2",
+     "name": "Copper and nickel alloy feedstock",
+     "kind": "good",
+     "cost": [
+      0.32,
+      0.76
+     ],
+     "source_today": "other",
+     "candidates": [
+      "primep",
+      "pegm"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "8% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.1.1.2.6",
+     "parent": "mlv-1.1.1.2",
+     "name": "Chamber CT scan, proof and flow test",
+     "kind": "service",
+     "cost": [
+      0.56,
+      1.33
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "14% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.1.1.3",
@@ -266,6 +1641,171 @@
      "note": "Héroux-Devtek is US-controlled since February 2025."
     },
     {
+     "id": "mlv-1.1.1.3.1",
+     "parent": "mlv-1.1.1.3",
+     "name": "Main fuel valve",
+     "kind": "good",
+     "cost": [
+      0.56,
+      1.316
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "28% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.3.2",
+     "parent": "mlv-1.1.1.3",
+     "name": "Main oxidiser valve",
+     "kind": "good",
+     "cost": [
+      0.6,
+      1.41
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.3.3",
+     "parent": "mlv-1.1.1.3",
+     "name": "Purge and check valves",
+     "kind": "good",
+     "cost": [
+      0.28,
+      0.658
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "14% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.3.4",
+     "parent": "mlv-1.1.1.3",
+     "name": "Valve actuators (pneumatic or electric)",
+     "kind": "good",
+     "cost": [
+      0.36,
+      0.846
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "18% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.3.5",
+     "parent": "mlv-1.1.1.3",
+     "name": "Cryogenic valve acceptance testing",
+     "kind": "service",
+     "cost": [
+      0.2,
+      0.47
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux",
+      "b-sa-0292"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "10% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.1.1.4",
      "parent": "mlv-1.1.1",
      "name": "Gas generators",
@@ -290,6 +1830,71 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.1.1.4.1",
+     "parent": "mlv-1.1.1.4",
+     "name": "Gas generator injector and chamber (shared design with TP-510, TP-520)",
+     "kind": "good",
+     "cost": [
+      0.42,
+      0.96
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.1.1.4.2",
+     "parent": "mlv-1.1.1.4",
+     "name": "Gas generator hot-fire acceptance",
+     "kind": "service",
+     "cost": [
+      0.28,
+      0.64
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.1.1.5",
@@ -318,6 +1923,105 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-1.1.1.5.1",
+     "parent": "mlv-1.1.1.5",
+     "name": "Engine controller boards and enclosure",
+     "kind": "good",
+     "cost": [
+      0.605,
+      1.375
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.5.2",
+     "parent": "mlv-1.1.1.5",
+     "name": "Engine sensors and harness",
+     "kind": "good",
+     "cost": [
+      0.275,
+      0.625
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.5.3",
+     "parent": "mlv-1.1.1.5",
+     "name": "Engine control software",
+     "kind": "good",
+     "cost": [
+      0.22,
+      0.5
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "software",
+      "bought_in": 0.0,
+      "labour": 0.7,
+      "test_qa": 0.15,
+      "overhead_margin": 0.15
+     }
+    },
+    {
      "id": "mlv-1.1.1.6",
      "parent": "mlv-1.1.1",
      "name": "Ignition systems",
@@ -339,6 +2043,66 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.1.1.6.1",
+     "parent": "mlv-1.1.1.6",
+     "name": "Pyrophoric or torch igniters",
+     "kind": "good",
+     "cost": [
+      0.18,
+      0.36
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.6.2",
+     "parent": "mlv-1.1.1.6",
+     "name": "Igniter fluid supply and valves",
+     "kind": "good",
+     "cost": [
+      0.12,
+      0.24
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.1.1.7",
@@ -364,6 +2128,105 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.1.1.7.1",
+     "parent": "mlv-1.1.1.7",
+     "name": "Propellant feedlines and bellows",
+     "kind": "good",
+     "cost": [
+      0.63,
+      1.395
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.7.2",
+     "parent": "mlv-1.1.1.7",
+     "name": "Engine harness and connectors",
+     "kind": "good",
+     "cost": [
+      0.42,
+      0.93
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.1.7.3",
+     "parent": "mlv-1.1.1.7",
+     "name": "Gimbal bearing and mounts",
+     "kind": "good",
+     "cost": [
+      0.35,
+      0.775
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.1.2",
@@ -392,6 +2255,198 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-1.1.2.1",
+     "parent": "mlv-1.1.2",
+     "name": "Aluminium-lithium sheet and plate",
+     "kind": "good",
+     "cost": [
+      1.32,
+      3.08
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "22% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.1.2.2",
+     "parent": "mlv-1.1.2",
+     "name": "Barrel sections (formed, friction-stir welded)",
+     "kind": "good",
+     "cost": [
+      1.68,
+      3.92
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "28% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.2.3",
+     "parent": "mlv-1.1.2",
+     "name": "Domes",
+     "kind": "good",
+     "cost": [
+      0.96,
+      2.24
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "16% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.2.4",
+     "parent": "mlv-1.1.2",
+     "name": "Intertank structure",
+     "kind": "good",
+     "cost": [
+      0.72,
+      1.68
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "12% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.2.5",
+     "parent": "mlv-1.1.2",
+     "name": "Cryogenic insulation and anti-slosh baffles",
+     "kind": "good",
+     "cost": [
+      0.48,
+      1.12
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "8% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.2.6",
+     "parent": "mlv-1.1.2",
+     "name": "Weld inspection, proof and leak testing",
+     "kind": "service",
+     "cost": [
+      0.84,
+      1.96
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "14% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.1.3",
      "parent": "mlv-1.1",
      "name": "Thrust structure",
@@ -416,6 +2471,107 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.1.3.1",
+     "parent": "mlv-1.1.3",
+     "name": "Thrust structure frame (machined and welded)",
+     "kind": "good",
+     "cost": [
+      1.1,
+      2.75
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.3.2",
+     "parent": "mlv-1.1.3",
+     "name": "Engine mounts and fittings",
+     "kind": "good",
+     "cost": [
+      0.5,
+      1.25
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "miltera",
+      "bear",
+      "dishon",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.3.3",
+     "parent": "mlv-1.1.3",
+     "name": "Heat shield and base closeout",
+     "kind": "good",
+     "cost": [
+      0.4,
+      1.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.1.4",
@@ -443,6 +2599,68 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-1.1.4.1",
+     "parent": "mlv-1.1.4",
+     "name": "Interstage shell (composite)",
+     "kind": "good",
+     "cost": [
+      0.7,
+      1.75
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "70% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3,
+      "labour": 0.4,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.4.2",
+     "parent": "mlv-1.1.4",
+     "name": "Stage separation system (pushers, releases)",
+     "kind": "good",
+     "cost": [
+      0.3,
+      0.75
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.1.5",
      "parent": "mlv-1.1",
      "name": "Pressurisation (tanks, regulators)",
@@ -464,6 +2682,99 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.1.5.1",
+     "parent": "mlv-1.1.5",
+     "name": "Composite-overwrapped pressure vessels",
+     "kind": "good",
+     "cost": [
+      0.675,
+      1.8
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.5.2",
+     "parent": "mlv-1.1.5",
+     "name": "Pressure regulators and valves",
+     "kind": "good",
+     "cost": [
+      0.525,
+      1.4
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.5.3",
+     "parent": "mlv-1.1.5",
+     "name": "Helium (pressurant, per flight)",
+     "kind": "good",
+     "cost": [
+      0.3,
+      0.8
+     ],
+     "source_today": "us",
+     "candidates": [
+      "airliq",
+      "linde"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
     },
     {
      "id": "mlv-1.1.6",
@@ -494,6 +2805,176 @@
      "note": "Radiation-tolerant parts are mostly US-sourced and export-controlled."
     },
     {
+     "id": "mlv-1.1.6.1",
+     "parent": "mlv-1.1.6",
+     "name": "Flight computer",
+     "kind": "good",
+     "cost": [
+      0.5,
+      1.5
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.6.2",
+     "parent": "mlv-1.1.6",
+     "name": "Inertial measurement unit",
+     "kind": "good",
+     "cost": [
+      0.5,
+      1.5
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.6.3",
+     "parent": "mlv-1.1.6",
+     "name": "GNSS receivers",
+     "kind": "good",
+     "cost": [
+      0.16,
+      0.48
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "8% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.6.4",
+     "parent": "mlv-1.1.6",
+     "name": "Telemetry transmitters and antennas",
+     "kind": "good",
+     "cost": [
+      0.34,
+      1.02
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "17% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.6.5",
+     "parent": "mlv-1.1.6",
+     "name": "Flight software and guidance",
+     "kind": "good",
+     "cost": [
+      0.5,
+      1.5
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-011",
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "software",
+      "bought_in": 0.0,
+      "labour": 0.7,
+      "test_qa": 0.15,
+      "overhead_margin": 0.15
+     }
+    },
+    {
      "id": "mlv-1.1.7",
      "parent": "mlv-1.1",
      "name": "Electrical power and harness",
@@ -517,6 +2998,100 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.1.7.1",
+     "parent": "mlv-1.1.7",
+     "name": "Flight batteries",
+     "kind": "good",
+     "cost": [
+      0.35,
+      0.875
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.7.2",
+     "parent": "mlv-1.1.7",
+     "name": "Power distribution units",
+     "kind": "good",
+     "cost": [
+      0.3,
+      0.75
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.7.3",
+     "parent": "mlv-1.1.7",
+     "name": "Vehicle harness",
+     "kind": "good",
+     "cost": [
+      0.35,
+      0.875
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.1.8",
@@ -544,6 +3119,70 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-1.1.8.1",
+     "parent": "mlv-1.1.8",
+     "name": "Thrust vector control actuators",
+     "kind": "good",
+     "cost": [
+      0.7,
+      2.1
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "70% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.8.2",
+     "parent": "mlv-1.1.8",
+     "name": "Actuator controllers",
+     "kind": "good",
+     "cost": [
+      0.3,
+      0.9
+     ],
+     "source_today": "us",
+     "candidates": [
+      "heroux"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.1.9",
      "parent": "mlv-1.1",
      "name": "Recovery hardware (legs, fins, cold-gas thrusters)",
@@ -567,6 +3206,93 @@
      "note": "Only needed if the first stage is reused: remove it for an expendable first vehicle, or keep it and use Reuse."
     },
     {
+     "id": "mlv-1.1.9.1",
+     "parent": "mlv-1.1.9",
+     "name": "Landing legs",
+     "kind": "good",
+     "cost": [
+      0.8,
+      2.0
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "eliminate",
+      "redesign",
+      "make_ca"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3,
+      "labour": 0.4,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.9.2",
+     "parent": "mlv-1.1.9",
+     "name": "Grid fins",
+     "kind": "good",
+     "cost": [
+      0.6,
+      1.5
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "eliminate",
+      "redesign",
+      "make_ca"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.9.3",
+     "parent": "mlv-1.1.9",
+     "name": "Cold-gas thrusters and tanks",
+     "kind": "good",
+     "cost": [
+      0.6,
+      1.5
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "eliminate",
+      "redesign",
+      "make_ca"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.1.10",
      "parent": "mlv-1.1",
      "name": "Flight termination system",
@@ -587,6 +3313,64 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.1.10.1",
+     "parent": "mlv-1.1.10",
+     "name": "Flight termination receivers and logic",
+     "kind": "good",
+     "cost": [
+      0.3,
+      0.9
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.1.10.2",
+     "parent": "mlv-1.1.10",
+     "name": "Destruct charges and firing units",
+     "kind": "good",
+     "cost": [
+      0.2,
+      0.6
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.2",
@@ -636,6 +3420,136 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-1.2.1.1",
+     "parent": "mlv-1.2.1",
+     "name": "Vacuum turbopump (same part family as TP-MLV-REF)",
+     "kind": "good",
+     "cost": [
+      1.05,
+      2.45
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.2.1.2",
+     "parent": "mlv-1.2.1",
+     "name": "Vacuum thrust chamber and injector",
+     "kind": "good",
+     "cost": [
+      0.9,
+      2.1
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "r-r-001",
+      "r-r-002",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "mlv-1.2.1.3",
+     "parent": "mlv-1.2.1",
+     "name": "Radiatively cooled nozzle extension",
+     "kind": "good",
+     "cost": [
+      0.6,
+      1.4
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.2.1.4",
+     "parent": "mlv-1.2.1",
+     "name": "Vacuum engine acceptance firing",
+     "kind": "service",
+     "cost": [
+      0.45,
+      1.05
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "15% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.2.2",
      "parent": "mlv-1.2",
      "name": "Propellant tanks",
@@ -660,6 +3574,102 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.2.2.1",
+     "parent": "mlv-1.2.2",
+     "name": "Aluminium-lithium sheet and plate",
+     "kind": "good",
+     "cost": [
+      0.5,
+      1.25
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.2.2.2",
+     "parent": "mlv-1.2.2",
+     "name": "Barrels and common bulkhead",
+     "kind": "good",
+     "cost": [
+      1.0,
+      2.5
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "50% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.2.2.3",
+     "parent": "mlv-1.2.2",
+     "name": "Weld inspection, proof and leak testing",
+     "kind": "service",
+     "cost": [
+      0.5,
+      1.25
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005",
+      "r-r-006"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.2.3",
@@ -688,6 +3698,105 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-1.2.3.1",
+     "parent": "mlv-1.2.3",
+     "name": "Flight computer and IMU",
+     "kind": "good",
+     "cost": [
+      0.825,
+      2.2
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.2.3.2",
+     "parent": "mlv-1.2.3",
+     "name": "Telemetry and GNSS",
+     "kind": "good",
+     "cost": [
+      0.375,
+      1.0
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.2.3.3",
+     "parent": "mlv-1.2.3",
+     "name": "Second-stage flight software",
+     "kind": "good",
+     "cost": [
+      0.3,
+      0.8
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "software",
+      "bought_in": 0.0,
+      "labour": 0.7,
+      "test_qa": 0.15,
+      "overhead_margin": 0.15
+     }
+    },
+    {
      "id": "mlv-1.2.4",
      "parent": "mlv-1.2",
      "name": "Pressurisation",
@@ -709,6 +3818,66 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.2.4.1",
+     "parent": "mlv-1.2.4",
+     "name": "Pressure vessels",
+     "kind": "good",
+     "cost": [
+      0.44,
+      1.1
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.2.4.2",
+     "parent": "mlv-1.2.4",
+     "name": "Regulators and valves",
+     "kind": "good",
+     "cost": [
+      0.36,
+      0.9
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.2.5",
@@ -736,6 +3905,70 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-1.2.5.1",
+     "parent": "mlv-1.2.5",
+     "name": "Cold-gas or monopropellant thrusters",
+     "kind": "good",
+     "cost": [
+      0.325,
+      0.975
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-014"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "65% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.2.5.2",
+     "parent": "mlv-1.2.5",
+     "name": "Thruster tanks and lines",
+     "kind": "good",
+     "cost": [
+      0.175,
+      0.525
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-014"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.2.6",
      "parent": "mlv-1.2",
      "name": "Power and harness",
@@ -761,6 +3994,68 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-1.2.6.1",
+     "parent": "mlv-1.2.6",
+     "name": "Batteries",
+     "kind": "good",
+     "cost": [
+      0.225,
+      0.675
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.2.6.2",
+     "parent": "mlv-1.2.6",
+     "name": "Harness and distribution",
+     "kind": "good",
+     "cost": [
+      0.275,
+      0.825
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.2.7",
      "parent": "mlv-1.2",
      "name": "Flight termination system",
@@ -781,6 +4076,64 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.2.7.1",
+     "parent": "mlv-1.2.7",
+     "name": "Flight termination receivers and logic",
+     "kind": "good",
+     "cost": [
+      0.18,
+      0.6
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.2.7.2",
+     "parent": "mlv-1.2.7",
+     "name": "Destruct charges and firing units",
+     "kind": "good",
+     "cost": [
+      0.12,
+      0.4
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-1.3",
@@ -810,6 +4163,157 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-1.3.1",
+     "parent": "mlv-1.3",
+     "name": "Carbon fibre and resin",
+     "kind": "good",
+     "cost": [
+      1.32,
+      2.42
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "22% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "mlv-1.3.2",
+     "parent": "mlv-1.3",
+     "name": "Fairing halves (layup, cure, trim)",
+     "kind": "good",
+     "cost": [
+      2.88,
+      5.28
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "48% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3,
+      "labour": 0.4,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.3.3",
+     "parent": "mlv-1.3",
+     "name": "Separation and jettison system",
+     "kind": "good",
+     "cost": [
+      0.96,
+      1.76
+     ],
+     "source_today": "us",
+     "candidates": [],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "16% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.3.4",
+     "parent": "mlv-1.3",
+     "name": "Acoustic blankets and venting",
+     "kind": "good",
+     "cost": [
+      0.36,
+      0.66
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "6% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.3.5",
+     "parent": "mlv-1.3",
+     "name": "Fairing acceptance and separation test",
+     "kind": "service",
+     "cost": [
+      0.48,
+      0.88
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "8% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-1.4",
      "parent": "mlv-1",
      "name": "Payload adapter and separation system",
@@ -831,6 +4335,66 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-1.4.1",
+     "parent": "mlv-1.4",
+     "name": "Payload adapter ring",
+     "kind": "good",
+     "cost": [
+      0.275,
+      0.825
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-1.4.2",
+     "parent": "mlv-1.4",
+     "name": "Clamp band or separation system",
+     "kind": "good",
+     "cost": [
+      0.225,
+      0.675
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-2",
@@ -879,6 +4443,107 @@
      "note": "No Canadian engine test stand at this class on record: see the Engine test bottleneck."
     },
     {
+     "id": "mlv-2.1.1",
+     "parent": "mlv-2.1",
+     "name": "Engine acceptance hot-fire (per flight set)",
+     "kind": "service",
+     "cost": [
+      1.65,
+      4.4
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test",
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-2.1.2",
+     "parent": "mlv-2.1",
+     "name": "Stage static fire",
+     "kind": "service",
+     "cost": [
+      0.9,
+      2.4
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "bn-engine-test",
+      "r-r-001",
+      "r-r-002"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-2.1.3",
+     "parent": "mlv-2.1",
+     "name": "Test propellants and facility time",
+     "kind": "good",
+     "cost": [
+      0.45,
+      1.2
+     ],
+     "source_today": "middle_power",
+     "candidates": [
+      "airliq",
+      "linde"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "15% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
+    },
+    {
      "id": "mlv-2.2",
      "parent": "mlv-2",
      "name": "Vehicle integration labour",
@@ -905,6 +4570,72 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-2.2.1",
+     "parent": "mlv-2.2",
+     "name": "Stage mating and vehicle integration crew",
+     "kind": "service",
+     "cost": [
+      2.1,
+      4.9
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "70% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-2.2.2",
+     "parent": "mlv-2.2",
+     "name": "Integration tooling and handling equipment, per flight",
+     "kind": "service",
+     "cost": [
+      0.9,
+      2.1
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls",
+      "crc"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-2.3",
      "parent": "mlv-2",
      "name": "Quality assurance and inspection",
@@ -926,6 +4657,66 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-2.3.1",
+     "parent": "mlv-2.3",
+     "name": "Inspection and non-destructive testing",
+     "kind": "service",
+     "cost": [
+      0.55,
+      1.65
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-2.3.2",
+     "parent": "mlv-2.3",
+     "name": "Records, traceability and certification",
+     "kind": "service",
+     "cost": [
+      0.45,
+      1.35
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-3",
@@ -971,6 +4762,96 @@
      "note": "Helium is the US-dependent input; Air Liquide is French-controlled."
     },
     {
+     "id": "mlv-3.1.1",
+     "parent": "mlv-3.1",
+     "name": "Liquid oxygen",
+     "kind": "good",
+     "cost": [
+      0.175,
+      0.525
+     ],
+     "source_today": "middle_power",
+     "candidates": [
+      "airliq",
+      "linde"
+     ],
+     "levers": [
+      "second",
+      "make_ca"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
+    },
+    {
+     "id": "mlv-3.1.2",
+     "parent": "mlv-3.1",
+     "name": "Rocket-grade kerosene",
+     "kind": "good",
+     "cost": [
+      0.15,
+      0.45
+     ],
+     "source_today": "other",
+     "candidates": [],
+     "levers": [
+      "second",
+      "make_ca"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
+    },
+    {
+     "id": "mlv-3.1.3",
+     "parent": "mlv-3.1",
+     "name": "Helium and nitrogen (ground)",
+     "kind": "good",
+     "cost": [
+      0.175,
+      0.525
+     ],
+     "source_today": "us",
+     "candidates": [
+      "airliq",
+      "linde"
+     ],
+     "levers": [
+      "second",
+      "make_ca"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
+    },
+    {
      "id": "mlv-3.2",
      "parent": "mlv-3",
      "name": "Range, tracking and spaceport services",
@@ -994,6 +4875,70 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-3.2.1",
+     "parent": "mlv-3.2",
+     "name": "Range safety and tracking",
+     "kind": "service",
+     "cost": [
+      0.55,
+      2.2
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-3.2.2",
+     "parent": "mlv-3.2",
+     "name": "Spaceport pad and services fee",
+     "kind": "service",
+     "cost": [
+      0.45,
+      1.8
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-3.3",
@@ -1021,6 +4966,70 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-3.3.1",
+     "parent": "mlv-3.3",
+     "name": "Pad crew and propellant loading",
+     "kind": "service",
+     "cost": [
+      1.2,
+      3.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "60% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-3.3.2",
+     "parent": "mlv-3.3",
+     "name": "Launch control team",
+     "kind": "service",
+     "cost": [
+      0.8,
+      2.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "mls"
+     ],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-3.4",
      "parent": "mlv-3",
      "name": "Mission integration and assurance",
@@ -1044,6 +5053,66 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "mlv-3.4.1",
+     "parent": "mlv-3.4",
+     "name": "Payload integration and encapsulation",
+     "kind": "service",
+     "cost": [
+      0.55,
+      1.65
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-3.4.2",
+     "parent": "mlv-3.4",
+     "name": "Mission analysis and assurance",
+     "kind": "service",
+     "cost": [
+      0.45,
+      1.35
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "mlv-3.5",
      "parent": "mlv-3",
      "name": "Transport and logistics to the launch site",
@@ -1065,6 +5134,66 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "mlv-3.5.1",
+     "parent": "mlv-3.5",
+     "name": "Stage transport (road and sea)",
+     "kind": "service",
+     "cost": [
+      0.35,
+      1.4
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "70% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "mlv-3.5.2",
+     "parent": "mlv-3.5",
+     "name": "Handling fixtures and permits",
+     "kind": "service",
+     "cost": [
+      0.15,
+      0.6
+     ],
+     "source_today": "canada",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "automate",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-4",
@@ -1105,7 +5234,14 @@
      ],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "insurance",
+      "bought_in": 0.9,
+      "labour": 0.05,
+      "test_qa": 0.0,
+      "overhead_margin": 0.05
+     }
     },
     {
      "id": "mlv-4.2",
@@ -1126,7 +5262,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-4.3",
@@ -1150,7 +5293,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "spread": true
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-4.4",
@@ -1172,7 +5322,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "spread": true
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-4.5",
@@ -1197,7 +5354,14 @@
      "layer": "ev-analysis",
      "evidence": "reported",
      "as_of": "2026-12-19",
-     "spread": true
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "mlv-4.6",
@@ -1223,7 +5387,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     }
    ],
    "recommendation": {
@@ -1294,11 +5465,26 @@
      ],
      "mlv-1.1.2": [
       "redesign"
+     ],
+     "mlv-1.1.1.5.2": [
+      "make_ca"
+     ],
+     "mlv-1.1.1.7.2": [
+      "make_ca"
+     ],
+     "mlv-1.1.4.2": [
+      "make_ca"
+     ],
+     "mlv-1.3.3": [
+      "make_ca"
+     ],
+     "mlv-3.1.3": [
+      "make_ca"
      ]
     },
     "why": [
      "Price it at the Falcon 9 list price (about C$88M) with a 25% margin: cost C$65M a flight. That undercuts Ariane 62 (about C$162M) and matches SpaceX on a per-launch basis, the only price a sovereign customer can defend.",
-     "Reuse of the first stage and fairing does most of the work; making the US-sourced valves, avionics, pressurisation and flight termination in Canada does the rest, and lifts Canadian content to about 95% with no US lines.",
+     "Reuse of the first stage and fairing does most of the work; making the US-sourced valves, avionics, pressurisation, flight termination, harnesses, separation systems and helium in Canada does the rest. At part level that leaves no US lines; aluminium-lithium plate and carbon fibre still come from middle-power and global suppliers.",
      "Rate decides it. The same levers stop at about C$78M at 4 flights a year and reach about C$54M at 12. Canadian demand alone is under 10 a year, so the vehicle needs allied and commercial flights to hold the target.",
      "When: this is a Falcon 9-size vehicle for 2033 to 2036. No Canadian engine of this class has fired with its turbopump, development runs C$1.6B to C$2.2B, and Falcon 9 flew eight years after SpaceX was founded. What flies by 2030 is a light launcher: see NordSpace Tundra."
     ]
@@ -1337,8 +5523,8 @@
      "name": "ESCP-P, whole programme",
      "kind": "good",
      "cost": [
-      3955,
-      6925
+      3955.0,
+      6925.0
      ],
      "source_today": "gap",
      "candidates": [],
@@ -1355,8 +5541,8 @@
      "name": "Low Earth orbit segment (Telesat Lightspeed)",
      "kind": "service",
      "cost": [
-      2352,
-      3362
+      2352.0,
+      3362.0
      ],
      "source_today": "canada",
      "candidates": [
@@ -1378,8 +5564,8 @@
      "name": "69 added Lightspeed satellites",
      "kind": "good",
      "cost": [
-      830,
-      1100
+      830.0,
+      1100.0
      ],
      "source_today": "canada",
      "candidates": [
@@ -1400,6 +5586,105 @@
      "layer": "ev-analysis",
      "evidence": "reported",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "escpp-1.1.1",
+     "parent": "escpp-1.1",
+     "name": "Satellite buses",
+     "kind": "good",
+     "cost": [
+      373.5,
+      495.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-007",
+      "r-r-008"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "escpp-1.1.2",
+     "parent": "escpp-1.1",
+     "name": "Communications payloads (military Ka-band)",
+     "kind": "good",
+     "cost": [
+      290.5,
+      385.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-007",
+      "r-r-008"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "escpp-1.1.3",
+     "parent": "escpp-1.1",
+     "name": "Satellite assembly, integration and test",
+     "kind": "service",
+     "cost": [
+      166.0,
+      220.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-007",
+      "r-r-008"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-1.2",
@@ -1426,7 +5711,14 @@
      "layer": "ev-analysis",
      "evidence": "reported",
      "as_of": "2026-12-19",
-     "note": "The US dependency inside ESCP-P. A Canadian launcher could only take this line in a later replenishment."
+     "note": "The US dependency inside ESCP-P. A Canadian launcher could only take this line in a later replenishment.",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-1.3",
@@ -1434,8 +5726,8 @@
      "name": "Ground and control infrastructure",
      "kind": "good",
      "cost": [
-      150,
-      250
+      150.0,
+      250.0
      ],
      "source_today": "canada",
      "candidates": [
@@ -1455,6 +5747,105 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "escpp-1.3.1",
+     "parent": "escpp-1.3",
+     "name": "Gateways and antennas",
+     "kind": "good",
+     "cost": [
+      82.5,
+      137.5
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-008",
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "escpp-1.3.2",
+     "parent": "escpp-1.3",
+     "name": "Network operations software",
+     "kind": "good",
+     "cost": [
+      37.5,
+      62.5
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-008",
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "software",
+      "bought_in": 0.0,
+      "labour": 0.7,
+      "test_qa": 0.15,
+      "overhead_margin": 0.15
+     }
+    },
+    {
+     "id": "escpp-1.3.3",
+     "parent": "escpp-1.3",
+     "name": "Ground site works",
+     "kind": "service",
+     "cost": [
+      30.0,
+      50.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-008",
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-1.4",
@@ -1481,7 +5872,14 @@
      ],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-1.5",
@@ -1510,7 +5908,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "note": "Terminal supply is open: a Canadian content opportunity."
+     "note": "Terminal supply is open: a Canadian content opportunity.",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-1.6",
@@ -1537,7 +5942,14 @@
      ],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-1.7",
@@ -1561,7 +5973,14 @@
      ],
      "layer": "public-record",
      "evidence": "confirmed",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-2",
@@ -1569,8 +5988,8 @@
      "name": "Medium Earth orbit segment (to be procured)",
      "kind": "good",
      "cost": [
-      1500,
-      3300
+      1500.0,
+      3300.0
      ],
      "source_today": "canada",
      "candidates": [
@@ -1593,8 +6012,8 @@
      "name": "MEO satellites (UHF and X-band)",
      "kind": "good",
      "cost": [
-      900,
-      1800
+      900.0,
+      1800.0
      ],
      "source_today": "canada",
      "candidates": [
@@ -1613,13 +6032,109 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "escpp-2.1.1",
+     "parent": "escpp-2.1",
+     "name": "MEO satellite buses",
+     "kind": "good",
+     "cost": [
+      360.0,
+      720.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "escpp-2.1.2",
+     "parent": "escpp-2.1",
+     "name": "UHF and X-band payloads",
+     "kind": "good",
+     "cost": [
+      360.0,
+      720.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "40% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "escpp-2.1.3",
+     "parent": "escpp-2.1",
+     "name": "Satellite assembly, integration and test",
+     "kind": "service",
+     "cost": [
+      180.0,
+      360.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-007"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "escpp-2.2",
      "parent": "escpp-2",
      "name": "MEO launch services",
      "kind": "service",
      "cost": [
-      250,
-      600
+      250.0,
+      600.0
      ],
      "source_today": "gap",
      "candidates": [
@@ -1638,13 +6153,75 @@
      "note": "Opens the MLV system: this is where the two missions meet. PHAROS centres ESCP-P on this launch."
     },
     {
+     "id": "escpp-2.2.1",
+     "parent": "escpp-2.2",
+     "name": "Launch vehicles (two to five medium-lift)",
+     "kind": "service",
+     "cost": [
+      200.0,
+      480.0
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "mlv",
+      "l-spacex"
+     ],
+     "levers": [
+      "make_ca",
+      "second"
+     ],
+     "basis": "80% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "escpp-2.2.2",
+     "parent": "escpp-2.2",
+     "name": "Launch campaign and mission integration",
+     "kind": "service",
+     "cost": [
+      50.0,
+      120.0
+     ],
+     "source_today": "gap",
+     "candidates": [
+      "mlv",
+      "l-spacex"
+     ],
+     "levers": [
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "escpp-2.3",
      "parent": "escpp-2",
      "name": "MEO ground segment and gateways",
      "kind": "good",
      "cost": [
-      150,
-      400
+      150.0,
+      400.0
      ],
      "source_today": "canada",
      "candidates": [
@@ -1662,6 +6239,105 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "escpp-2.3.1",
+     "parent": "escpp-2.3",
+     "name": "Gateways and antennas",
+     "kind": "good",
+     "cost": [
+      82.5,
+      220.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-007",
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "escpp-2.3.2",
+     "parent": "escpp-2.3",
+     "name": "Satellite control software",
+     "kind": "good",
+     "cost": [
+      37.5,
+      100.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-007",
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "software",
+      "bought_in": 0.0,
+      "labour": 0.7,
+      "test_qa": 0.15,
+      "overhead_margin": 0.15
+     }
+    },
+    {
+     "id": "escpp-2.3.3",
+     "parent": "escpp-2.3",
+     "name": "Ground site works",
+     "kind": "service",
+     "cost": [
+      30.0,
+      80.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-007",
+      "r-r-016"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-2.4",
@@ -1687,7 +6363,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-3",
@@ -1730,7 +6413,14 @@
      ],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-3.2",
@@ -1753,7 +6443,14 @@
      ],
      "layer": "public-record",
      "evidence": "confirmed",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "escpp-3.3",
@@ -1779,7 +6476,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     }
    ],
    "recommendation": {
@@ -1937,6 +6641,144 @@
      "note": "Printed in-house; NRC IRAP-backed work with Fraunhofer ILT and SWMS on printing."
     },
     {
+     "id": "nt-1.1.1.1",
+     "parent": "nt-1.1.1",
+     "name": "Printed thrust chambers and injectors",
+     "kind": "good",
+     "cost": [
+      1.0,
+      2.0
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "swms"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "50% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "nt-1.1.1.2",
+     "parent": "nt-1.1.1",
+     "name": "Nozzles and manifolds",
+     "kind": "good",
+     "cost": [
+      0.4,
+      0.8
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "swms"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.1.1.3",
+     "parent": "nt-1.1.1",
+     "name": "Nickel and copper alloy powder",
+     "kind": "good",
+     "cost": [
+      0.24,
+      0.48
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "primep",
+      "pegm"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "12% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "nt-1.1.1.4",
+     "parent": "nt-1.1.1",
+     "name": "Engine acceptance firing",
+     "kind": "service",
+     "cost": [
+      0.36,
+      0.72
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep",
+      "fraun",
+      "swms"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "18% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "nt-1.1.2",
      "parent": "nt-1.1",
      "name": "Hadfield turbopump parts",
@@ -1969,6 +6811,191 @@
      "note": "NGen-funded turbopump consortium (Miltera, Prime Powders, Pegmatis, Bear Paw). Dishon is a second machining source."
     },
     {
+     "id": "nt-1.1.2.1",
+     "parent": "nt-1.1.2",
+     "name": "Inducers and impellers",
+     "kind": "good",
+     "cost": [
+      0.24,
+      0.54
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "miltera",
+      "primep",
+      "pegm",
+      "bear",
+      "dishon",
+      "ngen"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "30% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.1.2.2",
+     "parent": "nt-1.1.2",
+     "name": "Pump housings and volutes",
+     "kind": "good",
+     "cost": [
+      0.176,
+      0.396
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "primep"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "22% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "nt-1.1.2.3",
+     "parent": "nt-1.1.2",
+     "name": "Turbine wheel and nozzle",
+     "kind": "good",
+     "cost": [
+      0.16,
+      0.36
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "miltera",
+      "primep",
+      "pegm",
+      "bear",
+      "dishon",
+      "ngen"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
+    },
+    {
+     "id": "nt-1.1.2.4",
+     "parent": "nt-1.1.2",
+     "name": "Shaft, bearings and seals",
+     "kind": "good",
+     "cost": [
+      0.144,
+      0.324
+     ],
+     "source_today": "other",
+     "candidates": [
+      "r-r-001",
+      "miltera",
+      "primep",
+      "pegm",
+      "bear",
+      "dishon",
+      "ngen"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "18% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.1.2.5",
+     "parent": "nt-1.1.2",
+     "name": "Turbopump assembly and spin test",
+     "kind": "service",
+     "cost": [
+      0.08,
+      0.18
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "miltera",
+      "primep",
+      "pegm",
+      "bear",
+      "dishon",
+      "ngen"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "10% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "nt-1.1.3",
      "parent": "nt-1.1",
      "name": "Valves, igniters and actuators",
@@ -1992,7 +7019,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "note": "Cryogenic valves are mostly US-sourced today."
+     "note": "Cryogenic valves are mostly US-sourced today.",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-1.1.4",
@@ -2021,6 +7055,102 @@
      "as_of": "2026-12-19"
     },
     {
+     "id": "nt-1.1.4.1",
+     "parent": "nt-1.1.4",
+     "name": "Aluminium sheet and plate",
+     "kind": "good",
+     "cost": [
+      0.25,
+      0.55
+     ],
+     "source_today": "middle_power",
+     "candidates": [],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "feedstock",
+      "bought_in": 0.8,
+      "labour": 0.05,
+      "test_qa": 0.05,
+      "overhead_margin": 0.1
+     }
+    },
+    {
+     "id": "nt-1.1.4.2",
+     "parent": "nt-1.1.4",
+     "name": "Tanks (formed and welded)",
+     "kind": "good",
+     "cost": [
+      0.5,
+      1.1
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "50% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.1.4.3",
+     "parent": "nt-1.1.4",
+     "name": "Interstage and skirts",
+     "kind": "good",
+     "cost": [
+      0.25,
+      0.55
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-001",
+      "r-r-005"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3,
+      "labour": 0.4,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
      "id": "nt-1.1.5",
      "parent": "nt-1.1",
      "name": "Recovery system (parachutes, flotation)",
@@ -2042,6 +7172,93 @@
      "evidence": "speculative",
      "as_of": "2026-12-19",
      "note": "No Canadian supplier on record for orbital-class recovery parachutes."
+    },
+    {
+     "id": "nt-1.1.5.1",
+     "parent": "nt-1.1.5",
+     "name": "Drogue and main parachutes",
+     "kind": "good",
+     "cost": [
+      0.275,
+      0.66
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "55% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3,
+      "labour": 0.4,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.1.5.2",
+     "parent": "nt-1.1.5",
+     "name": "Flotation and sea-recovery aids",
+     "kind": "good",
+     "cost": [
+      0.125,
+      0.3
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "25% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.1.5.3",
+     "parent": "nt-1.1.5",
+     "name": "Deployment mechanisms",
+     "kind": "good",
+     "cost": [
+      0.1,
+      0.24
+     ],
+     "source_today": "gap",
+     "candidates": [],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-1.1.6",
@@ -2068,6 +7285,138 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "nt-1.1.6.1",
+     "parent": "nt-1.1.6",
+     "name": "Flight computer and IMU",
+     "kind": "good",
+     "cost": [
+      0.36,
+      0.81
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "45% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.1.6.2",
+     "parent": "nt-1.1.6",
+     "name": "Telemetry, GNSS and antennas",
+     "kind": "good",
+     "cost": [
+      0.16,
+      0.36
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.1.6.3",
+     "parent": "nt-1.1.6",
+     "name": "Flight termination system",
+     "kind": "good",
+     "cost": [
+      0.16,
+      0.36
+     ],
+     "source_today": "us",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "20% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.1.6.4",
+     "parent": "nt-1.1.6",
+     "name": "Flight software",
+     "kind": "good",
+     "cost": [
+      0.12,
+      0.27
+     ],
+     "source_today": "canada",
+     "candidates": [
+      "r-r-016",
+      "r-r-011"
+     ],
+     "levers": [
+      "relax",
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "15% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "software",
+      "bought_in": 0.0,
+      "labour": 0.7,
+      "test_qa": 0.15,
+      "overhead_margin": 0.15
+     }
     },
     {
      "id": "nt-1.2",
@@ -2113,7 +7462,14 @@
      ],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "printed",
+      "bought_in": 0.2,
+      "labour": 0.32,
+      "test_qa": 0.23,
+      "overhead_margin": 0.25
+     }
     },
     {
      "id": "nt-1.2.2",
@@ -2139,7 +7495,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-1.2.3",
@@ -2165,7 +7528,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-1.3",
@@ -2191,6 +7561,68 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19"
+    },
+    {
+     "id": "nt-1.3.1",
+     "parent": "nt-1.3",
+     "name": "Fairing halves (composite)",
+     "kind": "good",
+     "cost": [
+      0.325,
+      0.78
+     ],
+     "source_today": "middle_power",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "65% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3,
+      "labour": 0.4,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
+    },
+    {
+     "id": "nt-1.3.2",
+     "parent": "nt-1.3",
+     "name": "Payload adapter and separation",
+     "kind": "good",
+     "cost": [
+      0.175,
+      0.42
+     ],
+     "source_today": "middle_power",
+     "candidates": [
+      "r-r-005"
+     ],
+     "levers": [
+      "redesign",
+      "make_ca",
+      "second"
+     ],
+     "basis": "35% of the parent line by typical share of cost; EV analysis.",
+     "sources": [],
+     "layer": "ev-analysis",
+     "evidence": "speculative",
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-2",
@@ -2233,7 +7665,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-2.2",
@@ -2258,7 +7697,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-3",
@@ -2300,7 +7746,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "propellant",
+      "bought_in": 0.85,
+      "labour": 0.05,
+      "test_qa": 0.02,
+      "overhead_margin": 0.08
+     }
     },
     {
      "id": "nt-3.2",
@@ -2328,7 +7781,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "note": "DND committed C$20M over ten years to the launch pad (public record)."
+     "note": "DND committed C$20M over ten years to the launch pad (public record).",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-3.3",
@@ -2351,7 +7811,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-4",
@@ -2390,7 +7857,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "insurance",
+      "bought_in": 0.9,
+      "labour": 0.05,
+      "test_qa": 0.0,
+      "overhead_margin": 0.05
+     }
     },
     {
      "id": "nt-4.2",
@@ -2411,7 +7885,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-4.3",
@@ -2437,7 +7918,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "spread": true
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-4.4",
@@ -2461,7 +7949,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "spread": true
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-4.5",
@@ -2487,7 +7982,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "spread": true
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nt-4.6",
@@ -2514,7 +8016,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     }
    ],
    "recommendation": {
@@ -2643,7 +8152,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "machined",
+      "bought_in": 0.25,
+      "labour": 0.4,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-1.2",
@@ -2666,7 +8182,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-1.3",
@@ -2692,7 +8215,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "note": "Sinclair Interplanetary is in Canada but owned by Rocket Lab (US)."
+     "note": "Sinclair Interplanetary is in Canada but owned by Rocket Lab (US).",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-1.4",
@@ -2718,7 +8248,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "note": "Terra Nova flew an Nvidia processor (public record)."
+     "note": "Terra Nova flew an Nvidia processor (public record).",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-1.5",
@@ -2747,7 +8284,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "note": "CSA awarded about C$1M for Zephyr-200 (public record)."
+     "note": "CSA awarded about C$1M for Zephyr-200 (public record).",
+     "build": {
+      "profile": "valve",
+      "bought_in": 0.35,
+      "labour": 0.3,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-1.6",
@@ -2772,7 +8316,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "fabricated",
+      "bought_in": 0.35,
+      "labour": 0.35,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-2",
@@ -2814,7 +8365,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "note": "Imager source not public: a Canadian content opening."
+     "note": "Imager source not public: a Canadian content opening.",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-2.2",
@@ -2839,7 +8397,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "composite",
+      "bought_in": 0.3,
+      "labour": 0.4,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-2.3",
@@ -2865,7 +8430,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-3",
@@ -2890,7 +8462,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-4",
@@ -2917,7 +8496,14 @@
      "layer": "ev-analysis",
      "evidence": "reported",
      "as_of": "2026-12-19",
-     "note": "Make in Canada here means flying on Tundra: the two NordSpace systems meet on this line."
+     "note": "Make in Canada here means flying on Tundra: the two NordSpace systems meet on this line.",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-5",
@@ -2961,7 +8547,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "spread": true
+     "spread": true,
+     "build": {
+      "profile": "electronic",
+      "bought_in": 0.45,
+      "labour": 0.2,
+      "test_qa": 0.15,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-5.2",
@@ -2986,7 +8579,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-5.3",
@@ -3007,7 +8607,14 @@
      "sources": [],
      "layer": "ev-analysis",
      "evidence": "speculative",
-     "as_of": "2026-12-19"
+     "as_of": "2026-12-19",
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     },
     {
      "id": "nw-6",
@@ -3033,7 +8640,14 @@
      "layer": "ev-analysis",
      "evidence": "speculative",
      "as_of": "2026-12-19",
-     "spread": true
+     "spread": true,
+     "build": {
+      "profile": "service",
+      "bought_in": 0.05,
+      "labour": 0.65,
+      "test_qa": 0.1,
+      "overhead_margin": 0.2
+     }
     }
    ],
    "recommendation": {
@@ -3176,5 +8790,117 @@
    "per_kg": 10000
   }
  ],
+ "build_profiles": {
+  "printed": {
+   "name": "Printed part",
+   "shares": {
+    "bought_in": 0.2,
+    "labour": 0.32,
+    "test_qa": 0.23,
+    "overhead_margin": 0.25
+   },
+   "basis": "Printing, heat treatment, finish machining; CT scanning and inspection are a large share."
+  },
+  "machined": {
+   "name": "Machined or forged part",
+   "shares": {
+    "bought_in": 0.25,
+    "labour": 0.4,
+    "test_qa": 0.15,
+    "overhead_margin": 0.2
+   },
+   "basis": "Multi-axis machining from forged or bar stock; balance and inspection."
+  },
+  "fabricated": {
+   "name": "Fabricated structure",
+   "shares": {
+    "bought_in": 0.35,
+    "labour": 0.35,
+    "test_qa": 0.1,
+    "overhead_margin": 0.2
+   },
+   "basis": "Formed and welded metal; weld inspection and proof testing."
+  },
+  "composite": {
+   "name": "Composite structure",
+   "shares": {
+    "bought_in": 0.3,
+    "labour": 0.4,
+    "test_qa": 0.1,
+    "overhead_margin": 0.2
+   },
+   "basis": "Layup, cure and trim; labour-heavy at low rate."
+  },
+  "valve": {
+   "name": "Valve or mechanism",
+   "shares": {
+    "bought_in": 0.35,
+    "labour": 0.3,
+    "test_qa": 0.15,
+    "overhead_margin": 0.2
+   },
+   "basis": "Bought seals and actuators, precision assembly, cryogenic acceptance test."
+  },
+  "electronic": {
+   "name": "Electronics",
+   "shares": {
+    "bought_in": 0.45,
+    "labour": 0.2,
+    "test_qa": 0.15,
+    "overhead_margin": 0.2
+   },
+   "basis": "Bought components dominate; screening and environmental test."
+  },
+  "software": {
+   "name": "Software",
+   "shares": {
+    "bought_in": 0.0,
+    "labour": 0.7,
+    "test_qa": 0.15,
+    "overhead_margin": 0.15
+   },
+   "basis": "Engineering labour and verification; near-zero cost per added unit once built."
+  },
+  "feedstock": {
+   "name": "Feedstock",
+   "shares": {
+    "bought_in": 0.8,
+    "labour": 0.05,
+    "test_qa": 0.05,
+    "overhead_margin": 0.1
+   },
+   "basis": "Powder, bar, billet or sheet bought by the kilogram."
+  },
+  "service": {
+   "name": "Service",
+   "shares": {
+    "bought_in": 0.05,
+    "labour": 0.65,
+    "test_qa": 0.1,
+    "overhead_margin": 0.2
+   },
+   "basis": "Mostly people and facility time."
+  },
+  "propellant": {
+   "name": "Consumable",
+   "shares": {
+    "bought_in": 0.85,
+    "labour": 0.05,
+    "test_qa": 0.02,
+    "overhead_margin": 0.08
+   },
+   "basis": "Bought by the tonne or cubic metre."
+  },
+  "insurance": {
+   "name": "Insurance and fees",
+   "shares": {
+    "bought_in": 0.9,
+    "labour": 0.05,
+    "test_qa": 0.0,
+    "overhead_margin": 0.05
+   },
+   "basis": "A premium or fee paid out."
+  }
+ },
  "limit": "Should-cost ranges are Element Ventures analysis anchored on the public figures cited per line. Not a quote, not a determination. Right of correction: open an issue."
 }

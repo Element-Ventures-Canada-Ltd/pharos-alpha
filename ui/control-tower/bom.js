@@ -90,7 +90,7 @@
   }
   const money = (id, v) => {
     if (v == null || isNaN(v)) return '–';
-    if (SYS[id] && SYS[id].s.default_target < 1000) return 'C$' + v.toFixed(v < 10 ? 2 : 1) + 'M';
+    if (SYS[id] && SYS[id].s.default_target < 1000) return Math.abs(v) < 0.9995 ? 'C$' + Math.round(v * 1000) + 'K' : 'C$' + v.toFixed(v < 10 ? 2 : 1) + 'M';
     return v >= 1000 ? 'C$' + (v / 1000).toFixed(2) + 'B' : 'C$' + Math.round(v) + 'M';
   };
   const pct = x => Math.round(x * 100) + '%';
@@ -229,7 +229,20 @@
           sv('text', { x: g.x + 7, y: g.y + 15, fill: '#fff', 'font-size': 11.5, 'font-weight': 600 }, clip(g.l.name + ' · ' + money(id, R0.out[g.l.id].cur), g.w - 12, 11.5)));
         hdr.addEventListener('click', () => pick(id, g.l.id));
         svg.append(hdr);
-        squarify(under(id, g.l.id).map(l => ({ l, v: R0.out[l.id].cur })), g.x + 1, g.y + hd + 1, g.w - 2, g.h - hd - 2).forEach(k => svg.append(cellG(id, k, R0, true)));
+        squarify((S.kids[g.l.id] || []).map(l => ({ l, v: R0.out[l.id].cur })).filter(k => k.v > 0), g.x + 1, g.y + hd + 1, g.w - 2, g.h - hd - 2).forEach(k => {
+          const sub = S.kids[k.l.id];
+          if (sub && k.w > 80 && k.h > 56) {
+            // nested: the subsystem's own parts inside it, under a light label strip
+            const sh = 15;
+            svg.append(sv('rect', { x: k.x + 1, y: k.y + 1, width: k.w - 2, height: sh, fill: '#E9E6DE' }));
+            const lab = sv('g', { class: 'cell' }, sv('title', {}, 'Open ' + k.l.name));
+            lab.append(sv('rect', { x: k.x + 1, y: k.y + 1, width: k.w - 2, height: sh, fill: 'transparent' }),
+              sv('text', { x: k.x + 5, y: k.y + 12, fill: '#051C2C', 'font-size': 10.5, 'font-weight': 600 }, clip(k.l.name + ' · ' + money(id, R0.out[k.l.id].cur), k.w - 10, 10.5)));
+            lab.addEventListener('click', () => pick(id, k.l.id));
+            svg.append(lab);
+            squarify(under(id, k.l.id).map(l => ({ l, v: R0.out[l.id].cur })).filter(q => q.v > 0), k.x + 1, k.y + sh + 1, k.w - 2, k.h - sh - 2).forEach(q => svg.append(cellG(id, q, R0, true)));
+          } else svg.append(cellG(id, k, R0, true));
+        });
       } else svg.append(cellG(id, g, R0, false));
     });
     if (!groups.length) svg.append(sv('text', { x: 20, y: 40, fill: '#5E676D' }, 'Every line under this node has been removed by a lever.'));
@@ -287,11 +300,12 @@
       sv('text', { x: P.l + 4, y: y(bm.value) - 4, 'font-size': 10.5, fill: '#2251FF' }, bm.name + ' ' + money(id, bm.value))); });
     c0.append(svg);
     // Every line against its share of the target: hollow = planning midpoint, solid = now, red tick = target share.
-    const ls = leaves(id).map(l => ({ l, r: R0.out[l.id] })).sort((a, b) => (b.r.cur - b.r.tgt) - (a.r.cur - a.r.tgt));
+    const allLs = leaves(id).map(l => ({ l, r: R0.out[l.id] })).sort((a, b) => (b.r.cur - b.r.tgt) - (a.r.cur - a.r.tgt));
+    const ls = allLs.length > 30 ? allLs.slice(0, 30) : allLs;
     const RH = 19, LW = Math.min(300, W * 0.36), H2 = ls.length * RH + 34, xm = Math.max(...ls.map(o => Math.max(o.r.base, o.r.cur))) * 1.05 || 1;
     const x = v => LW + 10 + (W - LW - 70) * v / xm;
     const s2 = sv('svg', { class: 'viz', viewBox: `0 0 ${W} ${H2}`, role: 'img', 'aria-label': 'Every line against its share of the target, largest gap first' });
-    s2.append(sv('text', { x: 0, y: 14, 'font-size': 11, fill: '#5E676D' }, 'Every line against its share of the target, largest gap first'),
+    s2.append(sv('text', { x: 0, y: 14, 'font-size': 11, fill: '#5E676D' }, (allLs.length > ls.length ? 'The 30 parts furthest above their share of the target, of ' + allLs.length : 'Every line against its share of the target, largest gap first')),
       sv('text', { x: W - 4, y: 14, 'text-anchor': 'end', 'font-size': 11, fill: '#5E676D' }, 'gap'));
     ls.forEach((o, i) => {
       const yy = 30 + i * RH + RH / 2;
@@ -528,6 +542,34 @@
       sv('text', { x: x(l.cost[1]), y: 42, 'font-size': 10, fill: '#5E676D', 'text-anchor': 'middle' }, money(id, l.cost[1])),
       sv('text', { x: x(r.tgt), y: 6, 'font-size': 10, fill: '#7B2232', 'text-anchor': 'middle' }, 'target'));
   }
+  // Cost build-up: what is bought in, labour, test and quality, overhead and margin, summed over every part below.
+  const BUILD = [['bought_in', 'Bought in', '#051C2C'], ['labour', 'Labour', '#2251FF'], ['test_qa', 'Test and quality', '#00A9F4'], ['overhead_margin', 'Overhead and margin', '#D6C49B']];
+  function buildUp(id, lid, R0) {
+    const tot = { bought_in: 0, labour: 0, test_qa: 0, overhead_margin: 0 }, profs = {};
+    under(id, lid).forEach(l => { if (!l.build) return; const v = R0.out[l.id].cur; BUILD.forEach(([k]) => { tot[k] += v * l.build[k]; }); profs[l.build.profile] = (profs[l.build.profile] || 0) + v; });
+    const sum = BUILD.reduce((a, [k]) => a + tot[k], 0);
+    if (!sum) return [];
+    const W = 300, H = 16;
+    let x = 0;
+    const svg = sv('svg', { class: 'viz', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Cost build-up' });
+    BUILD.forEach(([k, name, col]) => { const w = W * tot[k] / sum; svg.append(sv('rect', { x, y: 0, width: Math.max(0, w - 1), height: H, fill: col }, sv('title', {}, name + ' ' + money(id, tot[k])))); x += w; });
+    const out = [el('h3', { text: 'Cost build-up' }), svg,
+      el('div', { class: 'keyrow' }, ...BUILD.map(([k, name, col]) => el('span', {}, el('b', { text: '■ ', style: 'color:' + col }), name + ' ' + money(id, tot[k]) + ' · ' + pct(tot[k] / sum))))];
+    const l = SYS[id].by[lid];
+    if (l.build && B.build_profiles && B.build_profiles[l.build.profile]) {
+      const P = B.build_profiles[l.build.profile];
+      out.push(el('p', { class: 'meta', text: P.name + ': ' + P.basis + ' Shares are EV analysis.' }));
+    }
+    const ch = SYS[id].kids[lid];
+    if (ch) {
+      out.push(el('h3', { text: 'Built up from' }));
+      const ul = el('ul', { class: 'src' });
+      ch.slice().sort((a, b) => R0.out[b.id].cur - R0.out[a.id].cur).forEach(k => ul.append(el('li', {},
+        el('a', { href: '#', onclick: e => { e.preventDefault(); pick(id, k.id); } }, k.name), ' · ' + money(id, R0.out[k.id].cur) + ' · ' + SRC[R0.out[k.id].src].name.split(' · ')[0])));
+      out.push(ul);
+    }
+    return out;
+  }
   function lineInspector(id, lid) {
     const S = SYS[id], l = S.by[lid], R0 = compute(id), r = R0.out[lid], c = R0.c;
     const kids = [];
@@ -548,6 +590,7 @@
     if (l.qty) add('Quantity', String(l.qty));
     add('Unit', S.s.unit);
     kids.push(kv);
+    kids.push(...buildUp(id, lid, R0));
     // Levers: the line's own, plus any pulled on a parent (which apply to every part below it).
     const inh = [];
     p.slice(0, -1).forEach(a => (c.lev[a.id] || []).forEach(k => inh.push({ k, from: a })));
