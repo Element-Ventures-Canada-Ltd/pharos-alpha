@@ -261,7 +261,10 @@
     const c = document.getElementById('canvas');
     if (GRAPH && state.view !== 'graph') { GRAPH.stop(); GRAPH = null; }
     c.replaceChildren();
-    (RENDER[state.view] || RENDER.graph)(c);
+    // Only a lens of the current system may render; the view name comes from the URL and is never used unchecked.
+    const lens = LENSES[state.system].find(l => l[0] === state.view);
+    const fn = lens && Object.prototype.hasOwnProperty.call(RENDER, lens[0]) ? RENDER[lens[0]] : null;
+    if (typeof fn === 'function') fn(c); else RENDER.graph(c);
     renderOutput();
   }
 
@@ -355,7 +358,7 @@
   }
 
   // ---------- views ----------
-  const RENDER = {};
+  const RENDER = Object.create(null);
   // No headline sentences: the lens tab names the view, the visual carries the content.
   const head = () => {};
   const filterNote = c => {
@@ -1071,9 +1074,9 @@
   document.getElementById('search').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { state.search = e.target.value.trim(); if (!['registry', 'graph', 'deps'].includes(state.view)) state.view = 'registry'; render(); }, 180); });
   document.querySelectorAll('[data-layer]').forEach(cb => cb.addEventListener('change', () => { cb.checked ? state.layers.add(cb.dataset.layer) : state.layers.delete(cb.dataset.layer); render(); }));
   const h = decodeURIComponent(location.hash.slice(1)).split('/');
-  if (LENSES[h[0]]) { state.system = h[0]; state.view = LENSES[h[0]].some(l => l[0] === h[1]) ? h[1] : LENSES[h[0]][0][0]; if (h[2] && BY[h[2]]) state.sel = h[2]; }
+  if (Object.prototype.hasOwnProperty.call(LENSES, h[0])) { state.system = h[0]; state.view = LENSES[h[0]].some(l => l[0] === h[1]) ? h[1] : LENSES[h[0]][0][0]; if (h[2] && BY[h[2]]) state.sel = h[2]; }
   else if (VIEW_KEYS.has(h[0])) { state.view = h[0]; state.system = Object.keys(LENSES).find(k => LENSES[k].some(l => l[0] === h[0])) || 'eco'; if (h[1] && BY[h[1]]) state.sel = h[1]; }
-  else { state.system = store.get('system', 'mlv'); const last = store.get('lens.' + state.system, LENSES[state.system][0][0]); state.view = LENSES[state.system].some(l => l[0] === last) ? last : LENSES[state.system][0][0]; }
+  else { state.system = store.get('system', 'mlv'); if (!Object.prototype.hasOwnProperty.call(LENSES, state.system)) state.system = 'mlv'; const last = store.get('lens.' + state.system, LENSES[state.system][0][0]); state.view = LENSES[state.system].some(l => l[0] === last) ? last : LENSES[state.system][0][0]; }
   window.PHAROS_APP = { el, sv, fmt, store, link, D, R, BY, ADJ, bpb, bloc, BPB_COLOUR, BLOC_COLOUR, BLOC_NAME, ANNEX_B, annexB, RENDER, state, select, render, renderOutput, go, isOrg };
   // Lens modules (bom.js) load after this file; render once every script has run.
   document.addEventListener('DOMContentLoaded', render);
