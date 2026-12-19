@@ -8722,7 +8722,7 @@
    "id": "bn-export-control-flow-down",
    "name": "Export-control flow-down",
    "type": "bottleneck",
-   "description": "NEXCOL breach: about 125,000 documents and 4,600 parties exposed from 25 Nov 2026 (AS) Service levels and breach reporting not yet published (recommendation 6) Notice to affected firms owed by GAC (Planned)",
+   "description": "NEXCOL breach: about 125,000 documents and 4,600 parties exposed; detected 25 Nov 2026 (AS) Service levels and breach reporting not yet published (recommendation 6) Notice to affected firms owed by GAC (Planned)",
    "capex": "Not yet sized",
    "value_note": "",
    "layer": "ev-analysis",
@@ -9038,15 +9038,20 @@
   },
   {
    "id": "cap-need",
-   "name": "Stated capital need: about C$500M over 5 to 10 years",
+   "name": "Stated development spend: over C$500M",
    "type": "funding",
    "control": "",
-   "description": "Public statement by the company CEO: about half government and half private capital.",
+   "description": "CEO cites development spend of over $500 million (SpaceQ, 8 Jul 2026), with C$22.5M raised; no period given in that source. An earlier secondary report (Canadian Explorers, 3 Sep 2026) put it at about C$500M over five to ten years, about half government and half private; the period is to verify.",
    "layer": "public-record",
    "evidence": "reported",
    "source_note": "Canadian Explorers, 3 Sep 2026 (AS; to verify at source)",
-   "sources": [],
-   "as_of": "3 Sep 2026",
+   "sources": [
+    {
+     "title": "SpaceQ, Inside Canada Rocket Company, 8 Jul 2026",
+     "url": "https://spaceq.ca/inside-canada-rocket-company-and-its-fast-tracked-path-to-medium-lift-launch/"
+    }
+   ],
+   "as_of": "8 Jul 2026",
    "clusters": [
     "Worked example (CRC)"
    ],
@@ -14805,11 +14810,11 @@
   },
   {
    "id": "ind-space_sector_workforce",
-   "name": "Canadian space-sector direct workforce (input check)",
+   "name": "Canadian space-sector workforce",
    "type": "indicator",
-   "description": "14622 direct jobs. CSA 2025 report on 2024 data: an all-time high and +4.0% on 2023 (14,060). 41% are engineers and scientists; 72% are STEM; 76% work in Ontario and Quebec. the planning analysis carried 13,888, an older edition.",
-   "value": 14622,
-   "unit": "direct jobs",
+   "description": "More than 28,000 jobs (CSA, 22 May 2026, 2024 data), with about C$5B revenue and C$3.8B GDP contribution. The 14,622 figure carried earlier is the OECD full-time-equivalent count of direct jobs (2024, +4.0% on 2023's 14,060); the two measure different things and are labelled separately.",
+   "value": 28000,
+   "unit": "jobs (CSA headline; OECD direct FTE 14,622)",
    "low": null,
    "high": null,
    "year": 2024,
@@ -14819,10 +14824,14 @@
     {
      "title": "State of the Canadian Space Sector Report 2025, 2024 data (Canadian Space Agency)",
      "url": "https://www.asc-csa.gc.ca/eng/publications/2025-state-canadian-space-sector.asp"
+    },
+    {
+     "title": "CSA, State of the Canadian Space Sector Report 2025, 22 May 2026",
+     "url": "https://www.canada.ca/en/space-agency/news/2026/05/state-of-the-canadian-space-sector-report-2025-strength-and-growth-of-canadas-space-economy.html"
     }
    ],
    "source_note": "",
-   "as_of": "2026-11-05",
+   "as_of": "2026-05-22",
    "clusters": [
     "Sovereign launch ramp"
    ],
@@ -15176,7 +15185,7 @@
    "id": "iv-6-export-permit-integrity",
    "name": "6 Export-permit integrity",
    "type": "intervention",
-   "description": "Owner: GAC Move by: Now Cost of inaction: About 125,000 documents and 4,600 parties exposed from 25 Nov 2026 (AS)",
+   "description": "Owner: GAC Move by: Now Cost of inaction: About 125,000 documents and 4,600 parties exposed; detected 25 Nov 2026 (AS)",
    "capex": "Not yet sized",
    "value_note": "",
    "layer": "ev-analysis",
@@ -16055,7 +16064,7 @@
    "name": "Workforce",
    "type": "subsystem",
    "control": "",
-   "description": "Headcount 50 to 150 (S, model default, 22 Oct 2026). Markham factory capacity 255 employees (AS, SpaceQ, 16 Jun 2026; a capacity, not a hiring forecast). Time to competency 18 to 36 months (I). Sector direct space jobs 14,622 (CSA, 2024 data, P). Occupations only, never people.",
+   "description": "Headcount 50 to 150 (S, model default, 22 Oct 2026). Markham factory capacity 255 employees (AS, SpaceQ, 16 Jun 2026; a capacity, not a hiring forecast). Time to competency 18 to 36 months (I). Sector jobs: more than 28,000 (CSA, 22 May 2026, 2024 data, P); 14,622 is the OECD full-time-equivalent count of direct jobs. Occupations only, never people.",
    "layer": "ev-analysis",
    "evidence": "unrated",
    "source_note": "DATA_L3_20261129 NordSpace workforce pack",

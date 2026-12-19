@@ -86,6 +86,34 @@ def from_galaxy(node, layer):
     return o
 
 
+CSA_2026 = ("https://www.canada.ca/en/space-agency/news/2026/05/state-of-the-canadian-space-sector-report-2025-"
+            "strength-and-growth-of-canadas-space-economy.html")
+CORRECTIONS = {
+    "ind-space_sector_workforce": {
+        "name": "Canadian space-sector workforce",
+        "description": ("More than 28,000 jobs (CSA, 22 May 2026, 2024 data), with about C$5B revenue and C$3.8B GDP "
+                        "contribution. The 14,622 figure carried earlier is the OECD full-time-equivalent count of direct "
+                        "jobs (2024, +4.0% on 2023's 14,060); the two measure different things and are labelled separately."),
+        "value": 28000, "unit": "jobs (CSA headline; OECD direct FTE 14,622)", "as_of": "2026-05-22",
+        "add_sources": [{"title": "CSA, State of the Canadian Space Sector Report 2025, 22 May 2026", "url": CSA_2026}],
+    },
+    "cap-need": {
+        "name": "Stated development spend: over C$500M",
+        "description": ("CEO cites development spend of over $500 million (SpaceQ, 8 Jul 2026), with C$22.5M raised; no period "
+                        "given in that source. An earlier secondary report (Canadian Explorers, 3 Sep 2026) put it at about "
+                        "C$500M over five to ten years, about half government and half private; the period is to verify."),
+        "as_of": "8 Jul 2026",
+        "add_sources": [{"title": "SpaceQ, Inside Canada Rocket Company, 8 Jul 2026",
+                         "url": "https://spaceq.ca/inside-canada-rocket-company-and-its-fast-tracked-path-to-medium-lift-launch/"}],
+    },
+    "ns-wf": {"replace": {"description": ("Sector direct space jobs 14,622 (CSA, 2024 data, P).",
+                                          "Sector jobs: more than 28,000 (CSA, 22 May 2026, 2024 data, P); 14,622 is the OECD "
+                                          "full-time-equivalent count of direct jobs.")}},
+    "bn-export-control-flow-down": {"replace": {"description": ("exposed from 25 Nov 2026", "exposed; detected 25 Nov 2026")}},
+    "iv-6-export-permit-integrity": {"replace": {"description": ("exposed from 25 Nov 2026", "exposed; detected 25 Nov 2026")}},
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--galaxy", required=True)
@@ -294,6 +322,20 @@ def main():
                 o["jurisdiction"] = "Canada"
             elif o.get("country") and o["country"] not in ("Multilateral", "National"):
                 o["jurisdiction"] = o["country"]
+
+    # Source check, 19 Dec 2026: corrections to figures carried in from older material.
+    for oid, fix in CORRECTIONS.items():
+        o = objs.get(oid)
+        if not o:
+            continue
+        for k, v in fix.items():
+            if k == "replace":
+                for field, (old, new) in v.items():
+                    o[field] = o.get(field, "").replace(old, new)
+            elif k == "add_sources":
+                o["sources"] = o.get("sources", []) + [x for x in v if all(y["url"] != x["url"] for y in o.get("sources", []))]
+            else:
+                o[k] = v
 
     links = [l for l in links if l["from"] in objs and l["to"] in objs]
     out = {
