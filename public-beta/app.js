@@ -19,6 +19,9 @@ scr.addEventListener('click', ev => {
   const q = s => e.closest(s);
   let n;
   if (q('[data-back]')) { if (NAV.length > 1) { NAV.pop(); const p = JSON.parse(NAV[NAV.length - 1].s); if (window.OBJ) { OBJ.id = p[1]; OBJ.inst = p[2]; } if (window.CASE) CASE.id = p[3]; if (window.ISS) ISS.sel = p[4]; window.SEAT = p[5] || undefined; if (window.CON) CON.sel = p[6]; if (window.HOME) HOME.sel = p[7]; window.__back = 1; if (location.hash === '#' + p[0]) return render(); location.hash = p[0]; return; } return go('home'); }
+  if ((n = q('[data-instmenu]'))) { window.INSTMENU = !window.INSTMENU; return render(); }
+  if ((n = q('[data-inst-pick]'))) { window.INSTMENU = 0; if (n.dataset.instK && window.OBJ) OBJ.inst = n.dataset.instK; return go(n.dataset.instPick); }
+  if (window.INSTMENU) { window.INSTMENU = 0; render(); }
   if ((n = q('[data-mac-inst]'))) { const k = { 'Canada Rocket Company': 'mlv', '3 Canadian Space Division': 'escpp', 'NordSpace Ventures': 'tundra' }[n.dataset.macInst]; if (window.OBJ && k) OBJ.inst = k; return go('instance'); }
   if ((n = q('[data-mac-neck]'))) { const x = (window.issuesAll ? issuesAll().filter(i => i.cases.length) : [])[+n.dataset.macNeck]; if (x) ISS.sel = x.id; return go('issues'); }
   for (const hk of HOOKS) if (hk(ev, q)) return;

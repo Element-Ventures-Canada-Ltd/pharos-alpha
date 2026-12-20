@@ -39,16 +39,20 @@ window.HOME = { sel: null };
     const rows = dec.map(r => `<div data-case="${esc(r.l.id)}" style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #F0F0F0;cursor:pointer"><span style="width:9px;height:9px;border-radius:50%;background:${C[r.l.k] || C.un};flex:none"></span><div style="flex:1;line-height:1.25"><b style="font-weight:600;color:#051C2C;font-size:12.5px">${esc(cut(r.l.n.replace(/ \(.*\)/, ''), 30))}</b><div style="font-size:11px;color:#4D4D4D">${esc(r.bill.name)} · ${m(r.annual)} a year</div></div><b style="color:#2251FF;font-size:12px">${esc(r.call[0])} ›</b></div>`).join('');
     const html = `${topbar('Home')}
   <div style="position:absolute;left:0;top:52px;width:${LW}px;bottom:26px;border-right:1px solid #D9D9D9;padding:16px 18px;overflow:auto">
-   <div class="lab" style="margin-bottom:6px">WHAT YOU ARE LOOKING AT</div>
+   <div class="lab" style="margin-bottom:6px">WHAT IS AT STAKE</div>
+   <div class="h" style="font-size:26px;line-height:1;color:#2251FF">24%</div>
+   <div style="font-size:13px;line-height:1.4;margin:4px 0 8px;color:#051C2C">of Canadian output rests on services from orbit: <b>C$826B a year and 5.1 million jobs</b>. The industry that serves it earns about C$5B.</div>
+   <div style="font-size:13px;line-height:1.4;color:#051C2C">Losing those services costs an expected <b style="color:#D0021B">C$2.4B a year</b>, five times today’s run-rate, and rare severe outages carry 70% of it.</div>
+   <div style="font-size:10.5px;color:#9A9A9A;margin:6px 0 14px;line-height:1.35">Canadian Space Agency, State of the Canadian Space Sector (2024 data); Element Ventures (Canada) Ltd. outage model v0.3, interim report, 19 Dec 2026.</div>
+   <div class="lab" style="margin-bottom:6px;padding-top:12px;border-top:1px solid #ECECEC">WHAT YOU ARE LOOKING AT</div>
    <div class="h" style="font-size:15px;line-height:1.3">The path from today’s supply chain to a sovereign launch by 2030, and the decisions that clear it.</div>
    <div style="margin:14px 0 0;padding:10px 0 0;border-top:1px solid #ECECEC;font-family:Newsreader,Georgia,serif;font-size:14px;line-height:1.45;color:#051C2C">“Sovereign launch means Canada can replace damaged or threatened systems on our own terms and on our own timelines.”</div>
    <div style="font-size:11.5px;color:#4D4D4D;margin:6px 0 12px">The Hon. David J. McGuinty, Minister of National Defence, SpaceBound 2026, 21 Oct 2026</div>
    <div style="font-size:12.5px;line-height:1.45"><b style="font-weight:600">Sovereign Manoeuvre</b> is the ability to act in space on our own, by choice, for Canadian goals. <span style="color:#4D4D4D">BGen Christopher Horner, 3 Canadian Space Division</span></div>
-   <div class="lab" style="margin:16px 0 6px">HOW TO READ THE GRAPH</div>
-   <div style="font-size:12.5px;line-height:1.5;color:#4D4D4D">Seats own the open issues. <b style="color:#D0021B;font-weight:600">Red diamonds</b> are the gaps, sized by money a year at risk. Dots are the dependencies waiting on a person, coloured by who controls the source. Click a gap, then a dependency.</div></div>
+   <div style="font-size:12px;line-height:1.45;color:#4D4D4D;margin-top:12px">Red diamonds are the gaps, sized by money a year at risk. Dots are dependencies waiting on a person, coloured by who controls the source.</div></div>
   <div style="position:absolute;left:${LW}px;top:52px;width:${W}px;height:88px;padding:14px 22px 0">
    <div class="h" style="font-size:20px;line-height:1.15">${costed} gaps stand between Canada and orbit by 2030, worth ${m(tot)} a year.</div>
-   <div style="font-size:12.5px;color:#4D4D4D;margin-top:5px">The largest is <b style="color:#D0021B">${esc(G[0].title.toLowerCase())}</b> at ${m(G[0].annual)}. Our agents checked ${E.screened} supply lines and left ${E.person} for a person to call Build, Partner or Buy.</div></div>
+   <div style="font-size:12.5px;color:#4D4D4D;margin-top:5px">Counted on costed supply lines; C$618M a year sits behind all 10 narrow points. The largest is <b style="color:#D0021B">${esc(G[0].title.toLowerCase())}</b>. Agents left ${E.person} lines for a person to call.</div></div>
   <div style="position:absolute;left:${LW}px;top:140px;width:${W}px;bottom:26px"><svg width="${W}" height="${H}">
    <text x="${XS}" y="18" text-anchor="end" font-size="10.5" fill="#9A9A9A" letter-spacing=".6">SEATS</text><text x="${XG}" y="18" text-anchor="middle" font-size="10.5" fill="#9A9A9A" letter-spacing=".6">OPEN ISSUES</text><text x="${XC}" y="18" font-size="10.5" fill="#9A9A9A" letter-spacing=".6">${cs.length ? 'DEPENDENCIES WAITING ON A PERSON' : ''}</text>${g}</svg></div>
   <div style="position:absolute;left:${LW + W}px;top:52px;right:0;bottom:26px;border-left:1px solid #D9D9D9;padding:16px 18px;overflow:auto">
