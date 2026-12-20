@@ -65,12 +65,12 @@ window.HOME = { sel: null };
   }
   window.homeView = view;
   HOOKS.push((ev, q) => {
-    if (cur()[0] !== 'home') return false;
+    if (cur()[0] !== 'path') return false;
     let n;
     if ((n = q('[data-h-gap]'))) { if (HOME.sel === n.dataset.hGap || (!HOME.sel && issuesAll().slice().sort((a, b) => (b.annual || 0) - (a.annual || 0))[0].id === n.dataset.hGap)) { ISS.sel = n.dataset.hGap; go('issues'); } else { HOME.sel = n.dataset.hGap; render(); } return true; }
     if ((n = q('[data-h-open]'))) { ISS.sel = n.dataset.hOpen; go('issues'); return true; }
     if ((n = q('[data-h-o]'))) { if (n.dataset.hO) { OBJ.id = n.dataset.hO; go('object'); } else { ISS.seat = n.dataset.hSeat || null; ISS.sel = null; go('issues'); } return true; }
     return false;
   });
-  ROUTES[ROUTES.findIndex(r => r[0] === 'home')][2] = view;
+  ROUTES[ROUTES.findIndex(r => r[0] === 'home')][2] = view; // rec.js then moves this to route 'path'
 })();
