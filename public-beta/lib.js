@@ -58,7 +58,7 @@ function L(x1, y1, x2, y2, o = {}) {
 function topbar(on, seat, extra) {
   seat = window.SEAT || seat;
   const tabs = [['Home', ''], ['Cases', String(window.ENG ? ENG.person : 27)], ['Watchtower', ''], ['Galaxy', ''], ['Sources', ''], ['Impact', ''], ['Products', '']];
-  return `<div class="top"><img src="ev-mark.svg"><span class="brand">PHAROS</span><span class="inst">Canada space</span>
+  return `<div class="top"><img src="ev-mark.svg"><span class="brand">PHAROS</span>${(() => { const r = typeof cur === "function" ? cur() : ["home", "Home"]; return `<span class="pill" data-back style="cursor:pointer;margin-right:4px">‹ Back</span>`; })()}<span class="inst"><span data-go="home" style="cursor:pointer">Dual-use industrial base</span>${typeof cur === "function" && cur()[0] !== "home" ? ` › <b style="color:#051C2C">${cur()[1].slice(0, 28)}</b>` : " › <b style=\"color:#051C2C\">Canada space</b>"}</span>
   <div class="tabs">${tabs.map(t => `<div class="tab ${t[0] === on ? 'on' : ''}">${t[0]}${t[1] ? `<small>${t[1]}</small>` : ''}</div>`).join('')}</div><span class="sp"></span>
   ${extra || ''}<span class="pill">${ico('eye', '#4D4D4D', 13)} Search ${(seat || '').length > 18 && seat !== undefined ? '' : '<span class="mono" style="font-size:10.5px;color:#9A9A9A">Ctrl K</span>'}</span>
   <span class="pill">Seat <b>${seat || 'Macro view, all seats'}</b> ▾</span><span class="pill">EN / FR</span><span class="ver">Public Beta 1.0${(seat || 'Macro view, all seats').length > 18 ? '' : ' · 20 Dec 2026'}</span></div>`;
