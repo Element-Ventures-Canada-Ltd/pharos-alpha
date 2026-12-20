@@ -10,7 +10,7 @@ const app = document.getElementById('app'), scr = document.getElementById('scr')
 function fit() { const k = Math.min(1, document.documentElement.clientWidth / 1440); scr.style.transform = `scale(${k})`; app.style.height = 900 * k + 'px'; app.style.width = 1440 * k + 'px'; }
 function cur() { const h = location.hash.slice(1); return ROUTES.find(r => r[0] === h) || ROUTES[0]; }
 const DRAWN = {};
-const NAV = []; const snap = () => JSON.stringify([cur()[0], window.OBJ && OBJ.id, window.OBJ && OBJ.inst, window.CASE && CASE.id, window.ISS && ISS.sel, window.SEAT || '', window.CON && CON.sel]);
+const NAV = []; const snap = () => JSON.stringify([cur()[0], window.OBJ && OBJ.id, window.OBJ && OBJ.inst, window.CASE && CASE.id, window.ISS && ISS.sel, window.SEAT || '', window.CON && CON.sel, window.HOME && HOME.sel]);
 function render() { const r = cur(); window.__n = 0; const sn = snap(); if (!window.__back && NAV.length && NAV[NAV.length - 1].s !== sn) {} if (!window.__back && (!NAV.length || NAV[NAV.length - 1].s !== sn)) NAV.push({ s: sn }); window.__back = 0; scr.innerHTML = r[2]() + (DRAWN[r[0]] ? '<div style="position:absolute;left:50%;transform:translateX(-50%);bottom:36px;z-index:5;background:#051C2C;color:#fff;border-radius:6px;padding:5px 12px;font:600 12px \'Schibsted Grotesk\',sans-serif;box-shadow:0 4px 14px rgba(5,28,44,.2)">Planned · this screen is a design with sample content, not yet running on data</div>' : ''); document.title = 'PHAROS 1.0.0-alpha.9 · ' + r[1]; document.getElementById('nav-l').innerHTML = ROUTES.map(x => `<a href="#${x[0]}" class="${x === r ? 'on' : ''}">${x[1]}</a>`).join(''); }
 function go(id) { if (location.hash === '#' + id) render(); else location.hash = id; }
 function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.className = 'show'; clearTimeout(toast.t); toast.t = setTimeout(() => e.className = '', 2600); }
@@ -18,7 +18,7 @@ scr.addEventListener('click', ev => {
   let e = ev.target;
   const q = s => e.closest(s);
   let n;
-  if (q('[data-back]')) { if (NAV.length > 1) { NAV.pop(); const p = JSON.parse(NAV[NAV.length - 1].s); if (window.OBJ) { OBJ.id = p[1]; OBJ.inst = p[2]; } if (window.CASE) CASE.id = p[3]; if (window.ISS) ISS.sel = p[4]; window.SEAT = p[5] || undefined; if (window.CON) CON.sel = p[6]; window.__back = 1; if (location.hash === '#' + p[0]) return render(); location.hash = p[0]; return; } return go('home'); }
+  if (q('[data-back]')) { if (NAV.length > 1) { NAV.pop(); const p = JSON.parse(NAV[NAV.length - 1].s); if (window.OBJ) { OBJ.id = p[1]; OBJ.inst = p[2]; } if (window.CASE) CASE.id = p[3]; if (window.ISS) ISS.sel = p[4]; window.SEAT = p[5] || undefined; if (window.CON) CON.sel = p[6]; if (window.HOME) HOME.sel = p[7]; window.__back = 1; if (location.hash === '#' + p[0]) return render(); location.hash = p[0]; return; } return go('home'); }
   if ((n = q('[data-mac-inst]'))) { const k = { 'Canada Rocket Company': 'mlv', '3 Canadian Space Division': 'escpp', 'NordSpace Ventures': 'tundra' }[n.dataset.macInst]; if (window.OBJ && k) OBJ.inst = k; return go('instance'); }
   if ((n = q('[data-mac-neck]'))) { const x = (window.issuesAll ? issuesAll().filter(i => i.cases.length) : [])[+n.dataset.macNeck]; if (x) ISS.sel = x.id; return go('issues'); }
   for (const hk of HOOKS) if (hk(ev, q)) return;
