@@ -1,7 +1,7 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // Galaxy, the constellation of the ecosystem: every registry record as a named, linked, zoomable dot, coloured by who controls it. Public Beta 1.0
 // Records sit in clusters by kind; links are the registry's own links. Click a dot to read it, open its Object 360, or follow a link.
-window.CON = { sel: null, z: 1, x: 0, y: 0, moved: 0 };
+window.CON = { mode: 'canada', sel: null, z: 1, x: 0, y: 0, moved: 0 };
 (function () {
   const COL = { ca: '#2251FF', al: '#8FB0FF', us: '#8C1D2C', of: '#E0697B', un: '#B3B3B3' };
   const KN = { ca: 'Canadian-controlled', al: 'Allied or middle power', us: 'United States', of: 'Other foreign', un: 'Control not stated' };
@@ -26,21 +26,26 @@ window.CON = { sel: null, z: 1, x: 0, y: 0, moved: 0 };
       cl.push({ k, n: a.length, cx, cy, r, name: k === 'other' ? 'Other records' : (KL[k] || k) });
       a.forEach((i, m) => { const rr = 2.3 * Math.sqrt(m + 0.5), th = m * 2.39996; pos[i] = [cx + Math.cos(th) * rr, cy + Math.sin(th) * rr]; });
     });
+    const nmz = t => t.toLowerCase().replace(/\(.*?\)/g, '').replace(/[.,]/g, '').replace(/\b(inc|ltd|limited|corp|corporation|co|llc|plc|ltee)\b/g, '').replace(/\s+/g, ' ').trim();
+    const feeds = new Set(); ENG.cases.forEach(r => r.l.cd.forEach(c => feeds.add(nmz(c[0]))));
+    const orbit = O.map(o => feeds.has(nmz(o.n)));
+    const BAND = { ca: [26, 150], al: [166, 262], us: [276, 336], of: [350, 380], un: [394, 436] }, pc = new Array(O.length), cnt2 = {};
+    O.forEach((o, i) => { const k = kc(o), b = BAND[k], n = cnt2[k] = (cnt2[k] || 0) + 1, tot = O.filter(x => kc(x) === k).length; const rr = Math.sqrt(b[0] * b[0] + (b[1] * b[1] - b[0] * b[0]) * (n / tot)), th = n * 2.39996; pc[i] = [CX + Math.cos(th) * rr * 1.18, CY + Math.sin(th) * rr * 0.8]; });
     const hubs = O.map((o, i) => i).sort((a, b) => deg[b] - deg[a]).slice(0, 14);
-    return (D = { n: O.length, O, deg, adj, pos, cl, hubs, byId: Object.fromEntries(O.map((o, i) => [o.id, i])) });
+    return (D = { n: O.length, O, deg, adj, pos, pc, orbit, cl, hubs, byId: Object.fromEntries(O.map((o, i) => [o.id, i])) });
   }
   const tr = () => `translate(${CON.x} ${CON.y}) scale(${CON.z})`;
   window.constView = function constView() {
     window.LIVE = 1;
-    const d = data(), O = d.O, sel = CON.sel != null ? d.byId[CON.sel] : undefined, nb = new Set();
+    const d = data(), O = d.O, pos = CON.mode === 'canada' ? d.pc : d.pos, can = CON.mode === 'canada', sel = CON.sel != null ? d.byId[CON.sel] : undefined, nb = new Set();
     if (sel !== undefined) d.adj[sel].forEach(j => { const l = REG.l[j]; nb.add(l[0] === sel ? l[1] : l[0]); });
     let lk = '';
-    for (const l of REG.l) { const a = d.pos[l[0]], b = d.pos[l[1]]; if (a && b) lk += `M${a[0].toFixed(0)} ${a[1].toFixed(0)}L${b[0].toFixed(0)} ${b[1].toFixed(0)}`; }
+    let lo = ''; for (const l of REG.l) { const a = pos[l[0]], b = pos[l[1]]; if (a && b) { if (can && (d.orbit[l[0]] || d.orbit[l[1]]) && /^(supplies|feeds|funds)$/.test(l[2])) lo += `M${a[0].toFixed(0)} ${a[1].toFixed(0)}L${b[0].toFixed(0)} ${b[1].toFixed(0)}`; else lk += `M${a[0].toFixed(0)} ${a[1].toFixed(0)}L${b[0].toFixed(0)} ${b[1].toFixed(0)}`; } }
     let hl = '';
-    if (sel !== undefined) d.adj[sel].forEach(j => { const l = REG.l[j], a = d.pos[l[0]], b = d.pos[l[1]]; hl += `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`; });
+    if (sel !== undefined) d.adj[sel].forEach(j => { const l = REG.l[j], a = pos[l[0]], b = pos[l[1]]; hl += `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`; });
     let dots = '';
-    O.forEach((o, i) => { const p = d.pos[i], r = 1.5 + Math.sqrt(d.deg[i]) * 0.55, on = i === sel || nb.has(i); dots += `<circle data-c-o="${esc(o.id)}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${on ? Math.max(r, 4) : r.toFixed(1)}" fill="${COL[kc(o)]}"${on ? ' stroke="#051C2C" stroke-width="1.4"' : ''} style="cursor:pointer"><title>${esc(o.n)}</title></circle>`; });
-    const lab = i => { const p = d.pos[i]; return `<text x="${p[0] + 7}" y="${p[1] + 3}" font-size="10.5" font-weight="600" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3" style="pointer-events:none">${esc(O[i].n.replace(/ \(.*/, '').slice(0, 34))}</text>`; };
+    O.forEach((o, i) => { const p = pos[i], r = 1.5 + Math.sqrt(d.deg[i]) * 0.55, on = i === sel || nb.has(i); dots += `<circle data-c-o="${esc(o.id)}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${on ? Math.max(r, 4) : r.toFixed(1)}" fill="${COL[kc(o)]}"${on ? ' stroke="#051C2C" stroke-width="1.4"' : ''} style="cursor:pointer"><title>${esc(o.n)}</title></circle>`; });
+    const lab = i => { const p = pos[i]; return `<text x="${p[0] + 7}" y="${p[1] + 3}" font-size="10.5" font-weight="600" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3" style="pointer-events:none">${esc(O[i].n.replace(/ \(.*/, '').slice(0, 34))}</text>`; };
     let labs = d.hubs.filter(i => !nb.has(i) && i !== sel).map(lab).join('') + [...nb].slice(0, 30).concat(sel !== undefined ? [sel] : []).map(lab).join('');
     const cls = d.cl.map(c => `<text data-c-cl="${c.k}" x="${c.cx}" y="${c.cy - c.r - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#4D4D4D" paint-order="stroke" stroke="#fff" stroke-width="3.5" style="cursor:pointer">${c.name} · ${c.n}</text>`).join('');
     const o = sel !== undefined ? O[sel] : null;
@@ -55,9 +60,9 @@ window.CON = { sel: null, z: 1, x: 0, y: 0, moved: 0 };
       <div class="lab" style="margin-bottom:4px">Who controls it</div>${Object.keys(COL).map(k => `<div style="display:flex;align-items:center;gap:8px;height:26px;font-size:12.5px"><span style="width:11px;height:11px;border-radius:50%;background:${COL[k]}"></span>${KN[k]}<span class="mono" style="margin-left:auto;color:#4D4D4D">${O.filter(x => kc(x) === k).length}</span></div>`).join('')}
       <div class="lab" style="margin:12px 0 4px">Other views of the same web</div><div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:#2251FF"><span data-go="galaxy" style="cursor:pointer">Builds: follow a bill of materials hop by hop ›</span><span data-go="lineage" style="cursor:pointer">Data lineage: where each figure comes from ›</span><span data-go="issues" style="cursor:pointer">Open issues by seat ›</span></div>`;
     const html = `${topbar('Galaxy')}
-  <div style="position:absolute;left:0;top:52px;width:${W}px;bottom:26px;overflow:hidden;background:#fff"><svg id="cmap" width="${W}" height="${H}" style="display:block;cursor:grab"><g id="cg" transform="${tr()}"><path d="${lk}" fill="none" stroke="#AEB8C4" stroke-opacity=".28" stroke-width=".5"/>${hl ? `<path d="${hl}" fill="none" stroke="#051C2C" stroke-width="1.1"/>` : ''}${dots}${cls}${labs}</g></svg>
+  <div style="position:absolute;left:0;top:52px;width:${W}px;bottom:26px;overflow:hidden;background:#fff"><svg id="cmap" width="${W}" height="${H}" style="display:block;cursor:grab"><style>@keyframes cflow{to{stroke-dashoffset:-14}}.cfl{stroke-dasharray:5 4;animation:cflow .8s linear infinite}</style><g id="cg" transform="${tr()}"><path d="${lk}" fill="none" stroke="#AEB8C4" stroke-opacity="${can ? .1 : .28}" stroke-width=".5"/>${lo ? `<path class="cfl" d="${lo}" fill="none" stroke="#D0021B" stroke-opacity=".5" stroke-width=".9"/>` : ''}${hl ? `<path class="cfl" d="${hl}" fill="none" stroke="#051C2C" stroke-width="1.4"/>` : ''}${can ? `<circle cx="${CX}" cy="${CY}" r="14" fill="#051C2C"/><text x="${CX}" y="${CY + 30}" text-anchor="middle" font-size="12" font-weight="700" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3.5">Orbit by 2030</text>${[['ca',150],['al',262],['us',336],['of',380],['un',436]].map(b => `<ellipse cx="${CX}" cy="${CY}" rx="${b[1] * 1.18}" ry="${b[1] * .8}" fill="none" stroke="#E3E8EE" stroke-dasharray="3 5"/><text x="${CX}" y="${CY - b[1] * .8 - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${COL[b[0]]}" paint-order="stroke" stroke="#fff" stroke-width="3">${KN[b[0]]}</text>`).join('')}` : ''}${dots}${can ? '' : cls}${labs}</g></svg>
    <div style="position:absolute;left:16px;top:12px;font-size:12px;color:#4D4D4D"><span data-go="home" style="cursor:pointer;color:#2251FF;font-weight:600">Home</span> › Galaxy · ${O.length.toLocaleString()} records, ${REG.l.length.toLocaleString()} links</div>
-   <div style="position:absolute;right:14px;top:10px;display:flex;gap:6px"><span class="pill" data-c-z="1.4" style="cursor:pointer">+</span><span class="pill" data-c-z="0.7" style="cursor:pointer">−</span><span class="pill" data-c-z="0" style="cursor:pointer">Reset</span></div></div>
+   <div style="position:absolute;right:14px;top:10px;display:flex;gap:6px"><span class="pill" data-c-mode="${can ? 'kind' : 'canada'}" style="cursor:pointer;background:#051C2C;color:#fff;border-color:#051C2C">${can ? 'By kind of record' : 'Canada’s view'}</span><span class="pill" data-c-z="1.4" style="cursor:pointer">+</span><span class="pill" data-c-z="0.7" style="cursor:pointer">−</span><span class="pill" data-c-z="0" style="cursor:pointer">Reset</span></div></div>
   <div style="position:absolute;left:${W}px;top:52px;right:0;bottom:26px;border-left:1px solid #D9D9D9;padding:16px 18px;overflow:auto">${side}</div>
   ${foot(0, 'Galaxy, the constellation of the ecosystem', 'RFI 2.2(a) one interface, Annex A Q2 ecosystem view, knowledge graph over the whole registry')}`;
     window.LIVE = 0; return html;
@@ -76,6 +81,7 @@ window.CON = { sel: null, z: 1, x: 0, y: 0, moved: 0 };
     if (CON.moved && q('#cmap')) return true;
     if ((n = q('[data-c-z]'))) { const f = +n.dataset.cZ; if (!f) { CON.z = 1; CON.x = 0; CON.y = 0; apply(); } else zoomAt(f, W / 2, H / 2); return true; }
     if ((n = q('[data-c-open]'))) { OBJ.id = n.dataset.cOpen; go('object'); return true; }
+    if ((n = q('[data-c-mode]'))) { CON.mode = n.dataset.cMode; CON.z = 1; CON.x = 0; CON.y = 0; render(); return true; }
     if ((n = q('[data-c-clear]'))) { CON.sel = null; render(); return true; }
     if ((n = q('[data-c-cl]'))) { const c = data().cl.find(x => x.k === n.dataset.cCl), z = Math.min(6, 330 / (c.r + 24)); CON.z = z; CON.x = W / 2 - c.cx * z; CON.y = H / 2 - c.cy * z; apply(); return true; }
     if ((n = q('[data-c-o]'))) { CON.sel = n.dataset.cO; render(); return true; }
