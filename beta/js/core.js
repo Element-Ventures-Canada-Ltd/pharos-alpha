@@ -4,8 +4,9 @@
 (function () {
   'use strict';
   var P = window.P = {};
-  P.VERSION = 'Beta 0.5.16';
+  P.VERSION = 'Beta 0.5.17';
   P.CHANGELOG = [
+    ['0.5.17', '20 Dec 2026, public ship', 'Seat dashboards 1.1: every seat now takes inputs and gives outputs (levers, filters, queries, a returns grid and a funding split). Every dashboard action is written to the ledger; a proposed decision waits for a different seat.'],
     ['0.5.16', '20 Dec 2026, public ship', 'Federation made visible: a "lives in" chip on every object and a strip naming the nodes behind each view, both labelled as a demo (nothing is federated yet; the working node protocol is in 1.0).'],
     ['0.5.15', '20 Dec 2026, public ship', 'Public ship build: the defence demand radar and the C$22B call (#radar), a trade knowledge graph from country to product class to bill (#tgraph), the product complexity matrix with the country complexity ladder (#pspace), and the turbopump reference drawings (#tpref). Federal contract values shown as public. Demo seats, no sign-in.'],
     ['0.5.14', '20 Dec 2026, 00:56', 'Redesign from Azon: one prose typeface, an 11px size floor, AA contrast, calmer surfaces, roomier rails and rows, clear hover and focus; accordions and an order-of-operations layout on every view with a Sources and method button; pan and zoom on graphs; a Standard / Galaxy workspace switch that opens the public Supply Chain Galaxy map. All 0.5.13 content kept (same data, scripts and views).'],
