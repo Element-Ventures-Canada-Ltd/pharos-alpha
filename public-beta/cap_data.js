@@ -1,7 +1,6 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Handling: Commercial-in-Confidence · Element Ventures (Canada) Ltd. · INTERNAL
 // Capital gap to a 2030 Canadian medium launch: compact extract for the PHAROS capital screen (cap.js).
-// Source files, model as at 2026-12-19: /mnt/project-files/claude/capital_gap_2030_20261219/
+// Source: Pharos capital gap model, as at 2026-12-19
 //   pharos_feed.json (budget, P10/P50/P90/P99, committed, stages, FID criteria, measures, results, anchor-price grid, tornado, NPV bridge)
 //   model_out.json (cost histogram of 20,000 simulated programmes, first-attempt odds, capital stack by Government of Canada share,
 //                   spend by year summed over objectives on the 2030 path, VehicleCo equity cash flow)

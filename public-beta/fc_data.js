@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// PHAROS funding forecast extract. Generated 20 Dec 2026 from /mnt/project-files/claude/dnd_opportunities_20261219/:
+// PHAROS funding forecast extract. Generated 20 Dec 2026 from the Pharos defence demand radar:
 // opportunity_model_20261219.json (model run 19 Dec 2026; source: GC proactive disclosure of contracts) and radar_page/calls.js (EV named-call estimates as at 19 Dec 2026).
 // Values in C$ millions; d[].f rows = [fiscal start year, P10, P50, P90, P(award>=C$10M), P(>=C$100M), P(>=C$1B)]; calls q = year.quarter as written in calls.js.
 // d[].hh = Herfindahl-Hirschman index of award value by firm group (0 to 1), from model.py over the same window as ca and nc.
