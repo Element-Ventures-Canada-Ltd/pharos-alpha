@@ -14,14 +14,19 @@ window.GAME = window.GAME || { seat: null };
     const S = SE.map(s => { const is = issuesFor(s[1]), cs = E.cases.filter(r => r.seat === s[1]); return { i: s[0], n: s[1], is, cs, risk: is.reduce((a, x) => a + (x.annual || 0), 0) || cs.reduce((a, r) => a + (r.annual || 0), 0) }; });
     const LV = Object.values(E.byId).filter(l => !(l.ch && l.ch.length)), nonCa = LV.filter(l => l.k !== 'ca').length, outAl = LV.filter(l => l.k === 'of' || l.k === 'un').length, cp = window.CAP;
     const NEED = { 'Human capital and IP': ['person', '4,090 people short by 2035'], 'Capital and commercial': ['money', cp ? 'C$' + ((cp.budget - cp.committed) / 1000).toFixed(1) + 'B not yet committed' : ''], 'Operations and supply chain': ['part', nonCa + ' of ' + LV.length + ' parts not Canadian-controlled'], 'Trade and cooperation': ['out', outAl + ' parts from outside allies or unknown'], 'Governance and project management': ['agency', cp ? Math.round(cp.attempt['2030'] * 100) + '% odds of a 2030 attempt today' : ''] };
-    S.forEach(s => { s.need = NEED[s.n] || ['part', s.cs.length + ' parts to call']; });
+    
     const OL = LV.filter(l => l.bill === 'mlv' || l.bill === 'escpp'), cv = l => (l.c ? (l.c[0] + l.c[1]) / 2 : 0), ct = OL.reduce((a, l) => a + cv(l), 0), cc = OL.filter(l => l.k === 'ca').reduce((a, l) => a + cv(l), 0), share = ct ? Math.round(100 * cc / ct) : 0;
+    const done = new Set([].concat((window.OPS && OPS.ledger || []).map(x => x.id), Object.keys(window.CASE && CASE.sent || {})));
+    let safe = 0; S.forEach(s => { s.got = s.cs.filter(r => done.has(r.l.id)).reduce((a, r) => a + r.annual, 0); safe += s.got; s.left = Math.max(0, s.risk - s.got); s.pct = s.risk ? Math.min(1, s.got / s.risk) : 0; s.cs = s.cs.filter(r => !done.has(r.l.id)).concat(s.cs.filter(r => done.has(r.l.id))); });
+    if (GAME.safe != null && safe > GAME.safe + 1e-6) { const d = safe - GAME.safe; setTimeout(() => toast(m(d) + ' a year made safe. ' + m(safe) + ' cleared so far; the board has moved.'), 60); }
+    GAME.safe = safe;
+    S.forEach(s => { s.need = NEED[s.n] || ['part', s.cs.filter(r => !done.has(r.l.id)).length + ' parts to call']; });
     const sel = S.find(s => s.n === GAME.seat) || null, mx = Math.max(...S.map(s => s.risk), 1);
     const W = 900, H = 700, cx = 450, cy = 262, R = 200;
     let g = `<style>@keyframes gfl{to{stroke-dashoffset:-24}}.gfl{stroke-dasharray:6 6;animation:gfl 1.2s linear infinite}</style>`;
     // tracks: seat -> orbit, thickness = money at risk
     S.forEach((s, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 7; s.x = cx + R * 1.38 * Math.cos(a); s.y = cy + R * 0.8 * Math.sin(a); s.a = a;
-      const on = !sel || sel === s; g += `<line x1="${s.x}" y1="${s.y}" x2="${cx}" y2="${cy}" stroke="${s.risk ? '#D0021B' : '#B3B3B3'}" stroke-width="${1.5 + 7 * s.risk / mx}" opacity="${on ? .55 : .15}" class="${s.risk && on ? 'gfl' : ''}"/>`; });
+      const on = !sel || sel === s; g += `<line x1="${s.x}" y1="${s.y}" x2="${cx}" y2="${cy}" stroke="${s.risk && !s.left ? '#2251FF' : s.left ? '#D0021B' : '#B3B3B3'}" stroke-width="${1.5 + 7 * (s.left || (s.risk && !s.left ? s.risk : 0)) / mx}" opacity="${on ? .55 : .15}" class="${s.risk && on ? 'gfl' : ''}"/>`; });
     // goal
     g += `<g data-g-rec="mlv" style="cursor:pointer"><title>Open the medium-lift vehicle, part by part</title><circle cx="${cx}" cy="${cy}" r="70" fill="#fff" stroke="#051C2C" stroke-width="2"/>
       <rect x="${cx - 24}" y="${cy - 40}" width="12" height="24" fill="#D0021B" opacity=".85"/><rect x="${cx + 12}" y="${cy - 40}" width="12" height="24" fill="#D0021B" opacity=".85"/><rect x="${cx - 12}" y="${cy - 40}" width="24" height="24" fill="#fff" stroke="#ECECEC"/>
@@ -29,25 +34,26 @@ window.GAME = window.GAME || { seat: null };
       <text x="${cx}" y="${cy}" text-anchor="middle" font-size="12" font-weight="600" fill="#051C2C">MLV launches ESCP-P</text>
       <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="11" fill="#051C2C">by 2030 · 70% Canadian</text>
       <text x="${cx}" y="${cy + 31}" text-anchor="middle" font-size="11" font-weight="600" fill="#2251FF">${share}% Canadian today</text>
-      <text x="${cx}" y="${cy + 46}" text-anchor="middle" font-size="11" fill="#D0021B">${months()} months left</text></g>`;
+      <text x="${cx}" y="${cy + 46}" text-anchor="middle" font-size="11" fill="#D0021B">${months()} months left</text>${safe ? `<text x="${cx}" y="${cy + 88}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2251FF">${m(safe)} a year made safe so far</text>` : ''}</g>`;
     // seats
     S.forEach(s => { const r = 24 + 16 * Math.sqrt(s.risk / mx), on = sel === s, dim = sel && !on, ly = s.y + r + 16, p = s.is[0];
       g += `<g data-g-seat="${esc(s.n)}" style="cursor:pointer" opacity="${dim ? .45 : 1}"><title>${on ? 'Play as this seat' : 'Pick this seat'}</title>
-        <circle cx="${s.x}" cy="${s.y}" r="${r + (on ? 7 : 0)}" fill="${on ? '#EEF2FF' : '#fff'}" stroke="${on ? '#2251FF' : '#051C2C'}" stroke-width="${on ? 3 : 1.5}"/>
+        <circle cx="${s.x}" cy="${s.y}" r="${r + (on ? 7 : 0)}" fill="${s.risk && !s.left ? '#DCE5FF' : on ? '#EEF2FF' : '#fff'}" stroke="${on ? '#2251FF' : '#051C2C'}" stroke-width="${on ? 3 : 1.5}"/>
+        ${s.pct ? `<circle cx="${s.x}" cy="${s.y}" r="${r + 4}" fill="none" stroke="#2251FF" stroke-width="4" stroke-dasharray="${(2 * Math.PI * (r + 4) * s.pct).toFixed(1)} 999" transform="rotate(-90 ${s.x} ${s.y})"/>` : ''}
         <g transform="translate(${s.x - 11},${s.y - 11})">${ico(s.i, '#051C2C', 22)}</g>
         <text x="${s.x}" y="${ly}" text-anchor="middle" font-size="13" font-weight="600" fill="#051C2C">${esc(s.n)}</text>
-        <text x="${s.x}" y="${ly + 16}" text-anchor="middle" font-size="12" fill="${s.risk ? '#D0021B' : '#4D4D4D'}">${s.risk ? m(s.risk) + ' a year at risk' : 'no costed gap yet'}</text>
+        <text x="${s.x}" y="${ly + 16}" text-anchor="middle" font-size="12" fill="${s.left ? '#D0021B' : s.risk ? '#2251FF' : '#4D4D4D'}">${s.risk ? (s.left ? m(s.left) + ' a year at risk' + (s.got ? ' · ' + Math.round(s.pct * 100) + '% cleared' : '') : 'cleared, ' + m(s.risk) + ' made safe') : 'no costed gap yet'}</text>
         <text x="${s.x}" y="${ly + 31}" text-anchor="middle" font-size="12" font-weight="600" fill="#2251FF">${esc(s.need[1])}</text>
         <text x="${s.x}" y="${ly + 46}" text-anchor="middle" font-size="11.5" fill="#4D4D4D">${p ? 'Gap: ' + esc(cut(p.title, 30)) : s.cs.length + ' lines to call'}</text></g>`; });
     // the payoff: what hitting 2030 is worth, nation down to part
-    const py = H - 70, sh = window.FC_SHIFT ? FC_SHIFT.value_b : 21.9, alS = sel && typeof alphaFor === 'function' ? alphaFor(sel.n) : null;
+    const py = H - 84, sh = window.FC_SHIFT ? FC_SHIFT.value_b : 21.9, alS = sel && typeof alphaFor === 'function' ? alphaFor(sel.n) : null;
     const PAY = [['NATION', 'C$2.4B a year', 'expected outage loss avoided; 24% of output kept on our own terms'], ['INDUSTRIAL BASE', '15,130 jobs', 'skilled jobs by 2035; C$' + sh + 'B of awards to Canadian-controlled firms'], [sel ? 'YOUR SEAT' : 'FIRM', alS ? String(alS.value) : '15% return', alS ? alS.label : 'private equity return when launch is bought as a toll, 8 flights a year'], ['PART', 'C$128M to C$42-51M', 'a flight: C$60M at 8 a year on a standard build, 15-30% less in a lights-out factory (AutoSpace Pilot)']];
     g += `<line x1="20" y1="${py - 34}" x2="${W - 20}" y2="${py - 34}" stroke="#ECECEC"/><text x="20" y="${py - 16}" font-size="10.5" letter-spacing=".08em" fill="#2251FF" font-weight="600">THE PAYOFF IF CANADA HITS THE OBJECTIVE · FROM NATION DOWN TO ONE PART</text>`;
     PAY.forEach((p, k) => { const x = 20 + k * 218; g += `<text x="${x}" y="${py + 4}" font-size="10" letter-spacing=".06em" fill="#9A9A9A">${p[0]}</text><text x="${x}" y="${py + 26}" font-size="19" font-weight="600" fill="#2251FF">${esc(p[1])}</text><foreignObject x="${x}" y="${py + 32}" width="206" height="54"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;line-height:1.3;color:#4D4D4D">${esc(p[2])}</div></foreignObject>`; });
     const al = sel && typeof alphaFor === 'function' ? alphaFor(sel.n) : null;
-    const moves = (sel ? sel.cs : E.cases).slice().sort((a, b) => b.annual - a.annual).slice(0, 4);
+    const moves = (sel ? sel.cs : E.cases).filter(r => !done.has(r.l.id)).sort((a, b) => b.annual - a.annual).slice(0, 4);
     const right = sel ? `<div class="lab" style="margin-bottom:4px">YOUR SEAT</div><div class="h" style="font-size:17px;line-height:1.25">${esc(sel.n)}</div>
-      <div style="font-size:13px;margin:6px 0 10px;color:#051C2C"><b style="color:#D0021B">${m(sel.risk)} a year</b> at risk; <b style="color:#2251FF">${esc(sel.need[1])}</b>; ${sel.is.length} mission${sel.is.length === 1 ? '' : 's'}, ${sel.cs.length} lines to call.</div>
+      <div style="font-size:13px;margin:6px 0 10px;color:#051C2C"><b style="color:#D0021B">${m(sel.left)} a year</b> at risk${sel.got ? ` (<b style="color:#2251FF">${m(sel.got)} made safe</b>)` : ''}; <b style="color:#2251FF">${esc(sel.need[1])}</b>; ${sel.is.length} mission${sel.is.length === 1 ? '' : 's'}, ${sel.cs.length} lines to call.</div>
       ${al ? `<div style="padding:10px 0;border-top:1px solid #ECECEC"><div class="lab">YOUR ALPHA</div><div class="h" style="font-size:22px;color:#2251FF;margin:2px 0">${esc(String(al.value))}</div><div style="font-size:11.5px;color:#4D4D4D;line-height:1.35">${esc(al.label)}</div></div>` : ''}
       <div class="lab" style="margin:4px 0 2px">YOUR MISSIONS</div>${sel.is.length ? sel.is.map(x => `<div data-g-mis="${esc(x.id)}" style="display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #F0F0F0;cursor:pointer"><span style="width:10px;height:10px;background:#D0021B;transform:rotate(45deg);border-radius:2px;flex:none"></span><div style="flex:1;line-height:1.25"><b style="font-weight:600;font-size:12.5px;color:#051C2C">${esc(cut(x.title, 34))}</b><div style="font-size:11.5px;color:#D0021B">${m(x.annual)} a year · ${x.cases.length} lines</div></div><span style="color:#2251FF">›</span></div>`).join('') : '<div style="font-size:12px;color:#4D4D4D;padding:6px 0">No costed gap on file for this seat yet; its calls are below.</div>'}
       <div data-seat-tile="${esc(sel.n)}" style="cursor:pointer;margin:6px 0 14px;background:#051C2C;color:#fff;border-radius:20px;padding:9px 14px;text-align:center;font-weight:600;font-size:13px">Play as this seat ›</div>`
