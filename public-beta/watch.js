@@ -74,15 +74,15 @@ HOOKS.push((ev, q) => { let n;
   if ((n = q('[data-wt-decide]'))) { if (WT.sel) { WT.decided[WT.sel] = n.dataset.wtDecide; toast('Recorded in this preview. A different seat would approve the rule change.'); render(); } return true; }
   return false; });
 
-// ---- Against the RFI. Source: RED_TEAM_2.md, 20 Dec 2026, PHAROS Public Beta 1.0 read against RFI W6381-26-0024 (builder's own strict reading).
+// ---- Against the RFI. Source: RED_TEAM_3.md, 20 Dec 2026, PHAROS Public Beta 1.0 read against RFI W6381-26-0024 (builder's own strict reading).
 // [key, group, short name, requirement in plain words, score, evidence, route]
 const RFI_A = [
  ['2.1a','Sense','Sense','Sense risks across the supply chain','Partial','Rules flag on load; nothing pushes.','cases'],
  ['2.2c','Sense','Continuous sensing','Keep watching the supply chain without being asked','Gap','Rules run when the screen loads, not on a feed.','watchtower'],
  ['QA11','Sense','Automated alerts','Raise alerts automatically','Partial','Rules flag on load, nothing pushes.','watchtower'],
  ['QA12','Sense','Real time, predictive','Work in real time and look ahead','Partial','Predictive: forecast and odds are computed. Real time: no live feed.','forecast'],
- ['QA07','Sense','Sources, provenance','Show where each fact came from','Partial','Object 360 shows sources and as-of dates; the Sources screen is still a design.','object'],
- ['QA09','Sense','New feeds, products','Take in new data feeds and products','Gap','The products screen is drawn.','products'],
+ ['QA07','Sense','Sources, provenance','Show where each fact came from','Built','Data lineage traces every figure from source to screen; 294 of 3,035 records cite no source and the screen says so.','lineage'],
+ ['QA09','Sense','New feeds, products','Take in new data feeds and products','Partial','25 products listed from the build and a seat can publish one; it lasts for the session, and no new feed can be connected.','products'],
  ['2.1b','Make sense','Make sense','Turn signals into understanding','Built','Every case opens its own trace, the Galaxy and Object 360 read the registry.','run'],
  ['2.2b','Make sense','Multi-tier mapping','Map the supply chain through its tiers','Built','3,035 registry objects and four bills walk hop by hop in the Galaxy and Object 360.','galaxy'],
  ['QA02','Make sense','Illumination defined','Define what illuminating the chain means','Gap','No definition is carried in the product.','home'],
@@ -91,20 +91,20 @@ const RFI_A = [
  ['QA05','Make sense','Annex B risks','Cover the Annex B risk families','Partial','Rules or models now cover 10 of 13 families.','macro'],
  ['QA08','Make sense','Confidence testing','Test how far the findings can be trusted','Gap','No confidence test on the findings.','sources'],
  ['2.3','Make sense','Annex B informs','Let Annex B shape the analysis','Partial','Some families feed rules, most do not.','watchtower'],
- ['2.1c','Decide','Decide','Support decisions','Partial','A call on every case, by a simple rule.','cases'],
+ ['2.1c','Decide','Decide','Support decisions','Built','Every case compares Build, Partner, Buy and Accept; a person picks with a reason and a different seat approves.','case'],
  ['2.2d','Decide','Scenarios','Test scenarios','Built','Funding forecast by stream with a fan to 2030, and capital levers that recompute the anchor price.','forecast'],
  ['2.2e','Decide','Mitigation options','Offer mitigation options','Partial','A Build, Partner or Buy call on every case, and line-level supply by rule.','run'],
  ['QA10','Decide','Dashboards','Give each seat a dashboard','Partial','Four seat boards run on data; three seats open their issues graph.','issues'],
  ['QA13','Decide','Mitigation register','Advise on mitigation and keep a register','Partial','Calls and purchase requests go to a ledger with a second seat approving; it lives in the browser.','ops'],
- ['QA16','Decide','Trainable rules','Rules that can be trained, AI or ML','Partial','Watchtower proposes merges from overlap; no backtest on history yet.','watchtower'],
- ['2.1d','Act','Act','Help carry out the response','Partial','Escalation writes to an in-memory ledger.','run'],
+ ['QA16','Decide','Trainable rules','Rules that can be trained, AI or ML','Partial','Rule review runs ten checks on each rule and recommends keep, tighten or merge; no backtest on history yet.','rule'],
+ ['2.1d','Act','Act','Help carry out the response','Partial','A recorded decision goes to the ledger with a second seat approving; the ledger lives in the browser.','case'],
  ['2.2g','Act','Data back to DND','Give DND the data','Partial','The ledger downloads as a CSV file; no feed into a DND system.','ops'],
- ['QA20','Act','Import to DND systems','Import into DND systems','Gap','Write-back is drawn.','object'],
+ ['QA20','Act','Import to DND systems','Import into DND systems','Partial','An approved decision produces the write-back record; the live connection to an outside system is planned.','case'],
  ['2.2a','Platform and terms','One interface','One interface for all of it','Partial','One shell, no sign-in, not deployed.','home'],
  ['QA01','Platform and terms','Overview, workflow','Give an overview and a workflow','Partial','Home hub and a case workflow.','home'],
  ['2.2f','Platform and terms','Training, support','Train and support users','Gap','None in the product.','home'],
  ['QA06','Platform and terms','French','Work in French','Gap','English only; the EN / FR switch does not translate.','home'],
- ['QA14','Platform and terms','Sovereignty','Keep the data under Canadian control','Not testable','Depends on hosting terms, not on the preview.','sources'],
+ ['QA14','Platform and terms','Sovereignty','Keep the data under Canadian control','Not testable','The sharing dial shows the design on real bills in one browser; real control depends on hosting and separate nodes.','sources'],
  ['QA15','Platform and terms','Security','Meet security requirements','Gap','No sign-in; post-quantum sealing is planned.','sources'],
  ['QA17','Platform and terms','Specialist support','Provide specialist support','Gap','Not in the product.','home'],
  ['QA18','Platform and terms','IP terms','Settle intellectual property terms','Not testable','A contract matter.','home'],

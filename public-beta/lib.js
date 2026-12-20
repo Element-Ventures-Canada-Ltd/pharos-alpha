@@ -61,7 +61,7 @@ function topbar(on, seat, extra) {
   return `<div class="top"><img src="ev-mark.svg"><span class="brand">PHAROS</span><span class="inst">Canada space</span>
   <div class="tabs">${tabs.map(t => `<div class="tab ${t[0] === on ? 'on' : ''}">${t[0]}${t[1] ? `<small>${t[1]}</small>` : ''}</div>`).join('')}</div><span class="sp"></span>
   ${extra || ''}<span class="pill">${ico('eye', '#4D4D4D', 13)} Search ${(seat || '').length > 18 && seat !== undefined ? '' : '<span class="mono" style="font-size:10.5px;color:#9A9A9A">Ctrl K</span>'}</span>
-  <span class="pill">Seat <b>${seat || 'Macro view, all seats'}</b> ▾</span><span class="pill">EN / FR</span><span class="ver">Public Beta 1.0${(seat || '').length > 18 ? '' : ' · 20 Dec 2026'}</span></div>`;
+  <span class="pill">Seat <b>${seat || 'Macro view, all seats'}</b> ▾</span><span class="pill">EN / FR</span><span class="ver">Public Beta 1.0${(seat || 'Macro view, all seats').length > 18 ? '' : ' · 20 Dec 2026'}</span></div>`;
 }
 function foot(n, name, rfi) {
   n = window.__n = (window.__n || 0) + 1;

@@ -6,11 +6,11 @@ A static build of the PHAROS supply chain control tower: no sign-in, demo seats,
 
 ## What runs on the data on file (Built)
 
-Home hub, Macro dashboard with each seat's open issues, Cases, Investigation, Operations and supply chain board (bill of materials), CFO board, Capital to first orbit, Trade and cooperation board, Funding forecast, Galaxy, Object 360, Instance, Watchtower, Open issues by seat, Against the RFI, a ledger with a second seat approving.
+All 21 screens: Home hub, Macro dashboard with each seat's open issues, Cases, Investigation, Case and write-back, Operations and supply chain board (bill of materials), CFO board, Capital to first orbit, Trade and cooperation board, Funding forecast, Galaxy (supply chain and data lineage), Object 360, Instance, Watchtower, Rule review, Sources and federation, Impact, Products, Open issues by seat, Against the RFI, and a ledger with a second seat approving.
 
-## What is a design with sample content (Planned)
+## What is Planned
 
-Products, Sources and federation, Impact, Galaxy data lineage, Case and write-back, Rule review. Each carries a "Planned" label on screen.
+Named sign-in and a kept ledger, a live data feed with alerts, separate federation nodes (the sharing dial computes on real bills in one browser; update screening and sealing are not executing), the live write-back connection to an outside system, French, lead times on bill lines.
 
 ## Data
 
