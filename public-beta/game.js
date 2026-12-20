@@ -4,7 +4,7 @@
 window.GAME = window.GAME || { seat: null };
 (function () {
   const SE = [['agency', 'Governance and project management'], ['test', 'Science and engineering'], ['part', 'Operations and supply chain'], ['rule', 'Legal and regulatory'], ['out', 'Trade and cooperation'], ['person', 'Human capital and IP'], ['money', 'Capital and commercial']];
-  const PR = [['mlv', 'Medium-lift vehicle'], ['escpp', 'ESCP-P satellite'], ['tundra', 'Tundra, may feed it'], ['wayfinder', 'Wayfinder, may feed it']];
+  const PR = [['mlv', 'Medium-lift vehicle'], ['escpp', 'ESCP-P satellite']];
   const m = v => !v ? 'C$0' : v >= 1 ? 'C$' + Math.round(v) + 'M' : 'C$' + Math.round(v * 1000) + 'K';
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   function months() { const d = new Date(), t = new Date(2030, 5, 30); return Math.max(0, (t.getFullYear() - d.getFullYear()) * 12 + t.getMonth() - d.getMonth()); }
@@ -41,7 +41,7 @@ window.GAME = window.GAME || { seat: null };
         <text x="${s.x}" y="${ly + 46}" text-anchor="middle" font-size="11.5" fill="#4D4D4D">${p ? 'Gap: ' + esc(cut(p.title, 30)) : s.cs.length + ' lines to call'}</text></g>`; });
     // programmes = sub-workflows
     const py = H - 26, pw = 190;
-    g += `<text x="20" y="${py - 30}" font-size="10.5" letter-spacing=".08em" fill="#9A9A9A">THE OBJECTIVE, PART BY PART · AND THE PROGRAMMES THAT MAY FEED IT</text>`;
+    g += `<text x="20" y="${py - 30}" font-size="10.5" letter-spacing=".08em" fill="#9A9A9A">THE OBJECTIVE, PART BY PART · OPEN EITHER BILL</text>`;
     PR.forEach((p, k) => { const x = 20 + k * (pw + 22), rk = E.cases.filter(r => (r.bill || r.l.bill) === p[0] || String(r.l.id).split('-')[0] === p[0]).reduce((a, r) => a + r.annual, 0), B = PD.bills[p[0]];
       g += `<g data-g-rec="${p[0]}" style="cursor:pointer"><title>Open ${p[1]} part by part</title><rect x="${x}" y="${py - 20}" width="${pw}" height="38" rx="19" fill="#fff" stroke="#D9D9D9"/><g transform="translate(${x + 10},${py - 10})">${ico('part', '#2251FF', 18)}</g>
         <text x="${x + 36}" y="${py - 3}" font-size="12.5" font-weight="600" fill="#051C2C">${p[1]}</text><text x="${x + 36}" y="${py + 11}" font-size="11" fill="${rk ? '#D0021B' : '#4D4D4D'}">${rk ? m(rk) + ' a year at risk' : (B ? B.lines.length + ' lines' : '')}</text></g>`; });
@@ -56,7 +56,7 @@ window.GAME = window.GAME || { seat: null };
     const mv = moves.map(r => `<div data-case="${esc(r.l.id)}" style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #F0F0F0;cursor:pointer"><span style="width:9px;height:9px;border-radius:50%;background:${C[r.l.k] || C.un};flex:none"></span><div style="flex:1;line-height:1.25"><b style="font-weight:600;font-size:12.5px;color:#051C2C">${esc(cut(r.l.n.replace(/ \(.*\)/, ''), 28))}</b><div style="font-size:11.5px;color:#4D4D4D">${esc(r.call[0])} · ${m(r.annual)} a year</div></div><span style="color:#2251FF">›</span></div>`).join('');
     const html = `${topbar('Home')}
   <div style="position:absolute;left:0;top:52px;width:262px;bottom:26px;border-right:1px solid #D9D9D9;padding:16px 18px;overflow:auto">
-   <div class="lab" style="margin-bottom:6px">WHY THIS MATTERS</div>
+   <div class="lab" style="margin-bottom:6px">WHY THIS MATTERS TO CANADA AND MIDDLE POWERS</div>
    <div class="h" style="font-size:26px;line-height:1;color:#2251FF">24%</div>
    <div style="font-size:13px;line-height:1.4;margin:4px 0 8px;color:#051C2C">of Canadian output, <b>C$826B a year and 5.1 million jobs</b>, rests on services from orbit. Losing them costs an expected <b style="color:#D0021B">C$2.4B a year</b>.</div>
    <div style="font-family:Newsreader,Georgia,serif;font-size:14px;line-height:1.45;color:#051C2C;padding-top:10px;border-top:1px solid #ECECEC">“Sovereign launch means Canada can replace damaged or threatened systems on our own terms and on our own timelines.”</div>
