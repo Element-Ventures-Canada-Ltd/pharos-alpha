@@ -4,7 +4,7 @@
 window.GAME = window.GAME || { seat: null };
 (function () {
   const SE = [['agency', 'Governance and project management'], ['test', 'Science and engineering'], ['part', 'Operations and supply chain'], ['rule', 'Legal and regulatory'], ['out', 'Trade and cooperation'], ['person', 'Human capital and IP'], ['money', 'Capital and commercial']];
-  const PR = [['mlv', 'Medium-lift vehicle'], ['escpp', 'ESCP-P'], ['tundra', 'Tundra'], ['wayfinder', 'Wayfinder']];
+  const PR = [['mlv', 'Medium-lift vehicle'], ['escpp', 'ESCP-P satellite'], ['tundra', 'Tundra, may feed it'], ['wayfinder', 'Wayfinder, may feed it']];
   const m = v => !v ? 'C$0' : v >= 1 ? 'C$' + Math.round(v) + 'M' : 'C$' + Math.round(v * 1000) + 'K';
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   function months() { const d = new Date(), t = new Date(2030, 5, 30); return Math.max(0, (t.getFullYear() - d.getFullYear()) * 12 + t.getMonth() - d.getMonth()); }
@@ -15,6 +15,7 @@ window.GAME = window.GAME || { seat: null };
     const LV = Object.values(E.byId).filter(l => !(l.ch && l.ch.length)), nonCa = LV.filter(l => l.k !== 'ca').length, outAl = LV.filter(l => l.k === 'of' || l.k === 'un').length, cp = window.CAP;
     const NEED = { 'Human capital and IP': ['person', '4,090 people short by 2035'], 'Capital and commercial': ['money', cp ? 'C$' + ((cp.budget - cp.committed) / 1000).toFixed(1) + 'B not yet committed' : ''], 'Operations and supply chain': ['part', nonCa + ' of ' + LV.length + ' parts not Canadian-controlled'], 'Trade and cooperation': ['out', outAl + ' parts from outside allies or unknown'], 'Governance and project management': ['agency', cp ? Math.round(cp.attempt['2030'] * 100) + '% odds of a 2030 attempt today' : ''] };
     S.forEach(s => { s.need = NEED[s.n] || ['part', s.cs.length + ' parts to call']; });
+    const OL = LV.filter(l => l.bill === 'mlv' || l.bill === 'escpp'), cv = l => (l.c ? (l.c[0] + l.c[1]) / 2 : 0), ct = OL.reduce((a, l) => a + cv(l), 0), cc = OL.filter(l => l.k === 'ca').reduce((a, l) => a + cv(l), 0), share = ct ? Math.round(100 * cc / ct) : 0;
     const sel = S.find(s => s.n === GAME.seat) || null, mx = Math.max(...S.map(s => s.risk), 1);
     const W = 900, H = 660, cx = 450, cy = 296, R = 222;
     let g = `<style>@keyframes gfl{to{stroke-dashoffset:-24}}.gfl{stroke-dasharray:6 6;animation:gfl 1.2s linear infinite}</style>`;
@@ -25,9 +26,10 @@ window.GAME = window.GAME || { seat: null };
     g += `<g data-g-rec="mlv" style="cursor:pointer"><title>Open the medium-lift vehicle, part by part</title><circle cx="${cx}" cy="${cy}" r="70" fill="#fff" stroke="#051C2C" stroke-width="2"/>
       <rect x="${cx - 24}" y="${cy - 40}" width="12" height="24" fill="#D0021B" opacity=".85"/><rect x="${cx + 12}" y="${cy - 40}" width="12" height="24" fill="#D0021B" opacity=".85"/><rect x="${cx - 12}" y="${cy - 40}" width="24" height="24" fill="#fff" stroke="#ECECEC"/>
       <path d="M${cx} ${cy - 37} l2.5 5 3-1.5 -1 6.5 3-2.5 1 2.5 -4 1.5 0 3 -4.5-1 -4.5 1 0-3 -4-1.5 1-2.5 3 2.5 -1-6.5 3 1.5z" fill="#D0021B"/>
-      <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="15" font-weight="600" fill="#051C2C">Orbit by 2030</text>
-      <text x="${cx}" y="${cy + 20}" text-anchor="middle" font-size="12" fill="#D0021B">${months()} months left</text>
-      <text x="${cx}" y="${cy + 36}" text-anchor="middle" font-size="11" fill="#4D4D4D">${m(tot)} a year blocked</text></g>`;
+      <text x="${cx}" y="${cy}" text-anchor="middle" font-size="12" font-weight="600" fill="#051C2C">MLV launches ESCP-P</text>
+      <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="11" fill="#051C2C">by 2030 · 70% Canadian</text>
+      <text x="${cx}" y="${cy + 31}" text-anchor="middle" font-size="11" font-weight="600" fill="#2251FF">${share}% Canadian by cost today</text>
+      <text x="${cx}" y="${cy + 46}" text-anchor="middle" font-size="11" fill="#D0021B">${months()} months left</text></g>`;
     // seats
     S.forEach(s => { const r = 24 + 16 * Math.sqrt(s.risk / mx), on = sel === s, dim = sel && !on, ly = s.y + r + 16, p = s.is[0];
       g += `<g data-g-seat="${esc(s.n)}" style="cursor:pointer" opacity="${dim ? .45 : 1}"><title>${on ? 'Play as this seat' : 'Pick this seat'}</title>
@@ -39,7 +41,7 @@ window.GAME = window.GAME || { seat: null };
         <text x="${s.x}" y="${ly + 46}" text-anchor="middle" font-size="11.5" fill="#4D4D4D">${p ? 'Gap: ' + esc(cut(p.title, 30)) : s.cs.length + ' lines to call'}</text></g>`; });
     // programmes = sub-workflows
     const py = H - 26, pw = 190;
-    g += `<text x="20" y="${py - 30}" font-size="10.5" letter-spacing=".08em" fill="#9A9A9A">SUB-WORKFLOWS · PROGRAMMES ON THE PATH, OPEN ANY PART</text>`;
+    g += `<text x="20" y="${py - 30}" font-size="10.5" letter-spacing=".08em" fill="#9A9A9A">THE OBJECTIVE, PART BY PART · AND THE PROGRAMMES THAT MAY FEED IT</text>`;
     PR.forEach((p, k) => { const x = 20 + k * (pw + 22), rk = E.cases.filter(r => (r.bill || r.l.bill) === p[0] || String(r.l.id).split('-')[0] === p[0]).reduce((a, r) => a + r.annual, 0), B = PD.bills[p[0]];
       g += `<g data-g-rec="${p[0]}" style="cursor:pointer"><title>Open ${p[1]} part by part</title><rect x="${x}" y="${py - 20}" width="${pw}" height="38" rx="19" fill="#fff" stroke="#D9D9D9"/><g transform="translate(${x + 10},${py - 10})">${ico('part', '#2251FF', 18)}</g>
         <text x="${x + 36}" y="${py - 3}" font-size="12.5" font-weight="600" fill="#051C2C">${p[1]}</text><text x="${x + 36}" y="${py + 11}" font-size="11" fill="${rk ? '#D0021B' : '#4D4D4D'}">${rk ? m(rk) + ' a year at risk' : (B ? B.lines.length + ' lines' : '')}</text></g>`; });
@@ -64,8 +66,8 @@ window.GAME = window.GAME || { seat: null };
    <div style="font-size:10.5px;color:#9A9A9A;margin-top:10px;line-height:1.35">Canadian Space Agency, State of the Canadian Space Sector (2024 data); Element Ventures (Canada) Ltd. outage model v0.3, 19 Dec 2026. People short: EV workforce model, hiring gap to 2035. Capital: medium-launch capital model, 19 Dec 2026.</div>
   </div>
   <div style="position:absolute;left:262px;top:52px;width:${W}px;bottom:26px">
-   <div style="padding:14px 22px 0"><div class="h" style="font-size:21px;line-height:1.2">Choose a seat. Clear its gaps. Get Canada to orbit by 2030.</div>
-   <div style="font-size:13px;color:#4D4D4D;margin-top:3px">A launch needs people, parts, capital, rules and partners to come together. ${all.length} gaps hold back ${m(tot)} a year on costed supply lines. Agents cleared ${E.cleared} lines and left ${E.person} calls for a person.</div></div>
+   <div style="padding:14px 22px 0"><div class="h" style="font-size:21px;line-height:1.2">The objective: a Canadian medium-lift vehicle launches the ESCP-P satellite by 2030, with 70% Canadian content.</div>
+   <div style="font-size:13px;color:#4D4D4D;margin-top:3px">Pick a seat and clear its gaps; people, parts, capital, rules and partners all have to come together. ${all.length} gaps hold back ${m(tot)} a year on costed supply lines. Agents cleared ${E.cleared} lines and left ${E.person} calls for a person.</div></div>
    <svg width="${W}" height="${H}" style="position:absolute;left:0;top:62px">${g}</svg>
   </div>
   <div style="position:absolute;right:0;top:52px;width:278px;bottom:26px;border-left:1px solid #D9D9D9;padding:16px 18px;overflow:auto">${right}
