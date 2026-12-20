@@ -17,7 +17,7 @@ window.GAME = window.GAME || { seat: null };
     S.forEach(s => { s.need = NEED[s.n] || ['part', s.cs.length + ' parts to call']; });
     const OL = LV.filter(l => l.bill === 'mlv' || l.bill === 'escpp'), cv = l => (l.c ? (l.c[0] + l.c[1]) / 2 : 0), ct = OL.reduce((a, l) => a + cv(l), 0), cc = OL.filter(l => l.k === 'ca').reduce((a, l) => a + cv(l), 0), share = ct ? Math.round(100 * cc / ct) : 0;
     const sel = S.find(s => s.n === GAME.seat) || null, mx = Math.max(...S.map(s => s.risk), 1);
-    const W = 900, H = 660, cx = 450, cy = 296, R = 222;
+    const W = 900, H = 700, cx = 450, cy = 262, R = 200;
     let g = `<style>@keyframes gfl{to{stroke-dashoffset:-24}}.gfl{stroke-dasharray:6 6;animation:gfl 1.2s linear infinite}</style>`;
     // tracks: seat -> orbit, thickness = money at risk
     S.forEach((s, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 7; s.x = cx + R * 1.38 * Math.cos(a); s.y = cy + R * 0.8 * Math.sin(a); s.a = a;
@@ -28,7 +28,7 @@ window.GAME = window.GAME || { seat: null };
       <path d="M${cx} ${cy - 37} l2.5 5 3-1.5 -1 6.5 3-2.5 1 2.5 -4 1.5 0 3 -4.5-1 -4.5 1 0-3 -4-1.5 1-2.5 3 2.5 -1-6.5 3 1.5z" fill="#D0021B"/>
       <text x="${cx}" y="${cy}" text-anchor="middle" font-size="12" font-weight="600" fill="#051C2C">MLV launches ESCP-P</text>
       <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="11" fill="#051C2C">by 2030 · 70% Canadian</text>
-      <text x="${cx}" y="${cy + 31}" text-anchor="middle" font-size="11" font-weight="600" fill="#2251FF">${share}% Canadian by cost today</text>
+      <text x="${cx}" y="${cy + 31}" text-anchor="middle" font-size="11" font-weight="600" fill="#2251FF">${share}% Canadian today</text>
       <text x="${cx}" y="${cy + 46}" text-anchor="middle" font-size="11" fill="#D0021B">${months()} months left</text></g>`;
     // seats
     S.forEach(s => { const r = 24 + 16 * Math.sqrt(s.risk / mx), on = sel === s, dim = sel && !on, ly = s.y + r + 16, p = s.is[0];
@@ -39,12 +39,11 @@ window.GAME = window.GAME || { seat: null };
         <text x="${s.x}" y="${ly + 16}" text-anchor="middle" font-size="12" fill="${s.risk ? '#D0021B' : '#4D4D4D'}">${s.risk ? m(s.risk) + ' a year at risk' : 'no costed gap yet'}</text>
         <text x="${s.x}" y="${ly + 31}" text-anchor="middle" font-size="12" font-weight="600" fill="#2251FF">${esc(s.need[1])}</text>
         <text x="${s.x}" y="${ly + 46}" text-anchor="middle" font-size="11.5" fill="#4D4D4D">${p ? 'Gap: ' + esc(cut(p.title, 30)) : s.cs.length + ' lines to call'}</text></g>`; });
-    // programmes = sub-workflows
-    const py = H - 26, pw = 190;
-    g += `<text x="20" y="${py - 30}" font-size="10.5" letter-spacing=".08em" fill="#9A9A9A">THE OBJECTIVE, PART BY PART · OPEN EITHER BILL</text>`;
-    PR.forEach((p, k) => { const x = 20 + k * (pw + 22), rk = E.cases.filter(r => (r.bill || r.l.bill) === p[0] || String(r.l.id).split('-')[0] === p[0]).reduce((a, r) => a + r.annual, 0), B = PD.bills[p[0]];
-      g += `<g data-g-rec="${p[0]}" style="cursor:pointer"><title>Open ${p[1]} part by part</title><rect x="${x}" y="${py - 20}" width="${pw}" height="38" rx="19" fill="#fff" stroke="#D9D9D9"/><g transform="translate(${x + 10},${py - 10})">${ico('part', '#2251FF', 18)}</g>
-        <text x="${x + 36}" y="${py - 3}" font-size="12.5" font-weight="600" fill="#051C2C">${p[1]}</text><text x="${x + 36}" y="${py + 11}" font-size="11" fill="${rk ? '#D0021B' : '#4D4D4D'}">${rk ? m(rk) + ' a year at risk' : (B ? B.lines.length + ' lines' : '')}</text></g>`; });
+    // the payoff: what hitting 2030 is worth, nation down to part
+    const py = H - 70, sh = window.FC_SHIFT ? FC_SHIFT.value_b : 21.9, alS = sel && typeof alphaFor === 'function' ? alphaFor(sel.n) : null;
+    const PAY = [['NATION', 'C$2.4B a year', 'expected outage loss avoided; 24% of output kept on our own terms'], ['INDUSTRIAL BASE', '15,130 jobs', 'skilled jobs by 2035; C$' + sh + 'B of awards to Canadian-controlled firms'], [sel ? 'YOUR SEAT' : 'FIRM', alS ? String(alS.value) : '15% return', alS ? alS.label : 'private equity return when launch is bought as a toll, 8 flights a year'], ['PART', 'C$128M to C$60M', 'a flight as volume goes from 4 to 8 a year; ' + m(tot) + ' a year of supply made safe']];
+    g += `<line x1="20" y1="${py - 34}" x2="${W - 20}" y2="${py - 34}" stroke="#ECECEC"/><text x="20" y="${py - 16}" font-size="10.5" letter-spacing=".08em" fill="#2251FF" font-weight="600">THE PAYOFF IF CANADA HITS THE OBJECTIVE · FROM NATION DOWN TO ONE PART</text>`;
+    PAY.forEach((p, k) => { const x = 20 + k * 218; g += `<text x="${x}" y="${py + 4}" font-size="10" letter-spacing=".06em" fill="#9A9A9A">${p[0]}</text><text x="${x}" y="${py + 26}" font-size="19" font-weight="600" fill="#2251FF">${esc(p[1])}</text><foreignObject x="${x}" y="${py + 32}" width="206" height="54"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;line-height:1.3;color:#4D4D4D">${esc(p[2])}</div></foreignObject>`; });
     const al = sel && typeof alphaFor === 'function' ? alphaFor(sel.n) : null;
     const moves = (sel ? sel.cs : E.cases).slice().sort((a, b) => b.annual - a.annual).slice(0, 4);
     const right = sel ? `<div class="lab" style="margin-bottom:4px">YOUR SEAT</div><div class="h" style="font-size:17px;line-height:1.25">${esc(sel.n)}</div>
@@ -63,7 +62,7 @@ window.GAME = window.GAME || { seat: null };
    <div style="font-size:11px;color:#4D4D4D;margin:4px 0 14px">The Hon. David J. McGuinty, Minister of National Defence, SpaceBound 2026</div>
    <div class="lab" style="margin-bottom:6px;padding-top:12px;border-top:1px solid #ECECEC">HOW TO PLAY</div>
    ${[['1', 'Pick your seat', 'the role closest to your job'], ['2', 'Take a mission', 'each gap on the path is a mission'], ['3', 'Make the call', 'build, partner or buy; your alpha and the clock move'], ['4', 'Automate it', 'turn the call into a rule so it never waits again']].map(x => `<div style="display:flex;gap:10px;margin-bottom:9px"><span style="width:22px;height:22px;border-radius:50%;background:#2251FF;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">${x[0]}</span><div style="line-height:1.3"><b style="font-weight:600;font-size:13px;color:#051C2C">${x[1]}</b><div style="font-size:11.5px;color:#4D4D4D">${x[2]}</div></div></div>`).join('')}
-   <div style="font-size:10.5px;color:#9A9A9A;margin-top:10px;line-height:1.35">Canadian Space Agency, State of the Canadian Space Sector (2024 data); Element Ventures (Canada) Ltd. outage model v0.3, 19 Dec 2026. People short: EV workforce model, hiring gap to 2035. Capital: medium-launch capital model, 19 Dec 2026.</div>
+   <div style="font-size:10.5px;color:#9A9A9A;margin-top:10px;line-height:1.35">Canadian Space Agency, State of the Canadian Space Sector (2024 data); Element Ventures (Canada) Ltd. outage model v0.3, 19 Dec 2026. People short: EV workforce model, hiring gap to 2035. Capital: medium-launch capital model, 19 Dec 2026. Jobs: EV workforce model to 2035. Awards shift: federal contracts, Pharos view.</div>
   </div>
   <div style="position:absolute;left:262px;top:52px;width:${W}px;bottom:26px">
    <div style="padding:14px 22px 0"><div class="h" style="font-size:21px;line-height:1.2">The objective: a Canadian medium-lift vehicle launches the ESCP-P satellite by 2030, with 70% Canadian content.</div>
@@ -72,7 +71,7 @@ window.GAME = window.GAME || { seat: null };
   </div>
   <div style="position:absolute;right:0;top:52px;width:278px;bottom:26px;border-left:1px solid #D9D9D9;padding:16px 18px;overflow:auto">${right}
    <div class="lab" style="margin-bottom:2px">${sel ? 'YOUR NEXT MOVES' : 'BIGGEST MOVES ON THE BOARD'}</div>${mv}
-   <div style="margin-top:14px;font-size:12.5px;line-height:1.9"><span data-go="path" style="color:#2251FF;cursor:pointer">See the whole path to orbit ›</span><br><span data-go="macro" style="color:#2251FF;cursor:pointer">All instances, macro view ›</span></div>
+   <div style="margin-top:14px;font-size:12.5px;line-height:1.9"><span data-go="path" style="color:#2251FF;cursor:pointer">See the whole path to orbit ›</span><br><span data-g-rec="mlv" style="color:#2251FF;cursor:pointer">Open the medium-lift vehicle, part by part ›</span><br><span data-g-rec="escpp" style="color:#2251FF;cursor:pointer">Open the ESCP-P satellite, part by part ›</span><br><span data-go="macro" style="color:#2251FF;cursor:pointer">All instances, macro view ›</span></div>
   </div>
   ${foot(1, 'Home', 'Annex A: decision support, role-based views')}`;
     window.LIVE = 0; return html;
