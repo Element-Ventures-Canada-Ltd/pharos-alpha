@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Object 360 and Instance, generated from the registry, the four bills and the rules engine. 1.0.0-alpha.5
+// Object 360 and Instance, generated from the registry, the four bills and the rules engine. Public Beta 1.0
 window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
 (function () {
   const KN = { ca: 'Canada', al: 'an ally or middle power', us: 'the United States', of: 'another foreign country' };
@@ -154,7 +154,7 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
     window.LIVE = 0; return h;
   };
 
-  const INST = { mlv: ['Canada Rocket Company', 'CRC node'], escpp: ['3 Canadian Space Division', 'DND node'], tundra: ['NordSpace Ventures', 'NordSpace node'], wayfinder: ['NordSpace Ventures', 'NordSpace node'] };
+  const INST = { mlv: ['Medium-lift vehicle', 'CRC node'], escpp: ['ESCP-P', 'DND node'], tundra: ['Tundra and Wayfinder', 'NordSpace node'], wayfinder: ['Tundra and Wayfinder', 'NordSpace node'] };
   window.instView = function instView() {
     const id = INST[OBJ.inst] ? OBJ.inst : (OBJ.inst = 'mlv'), B = PD.bills[id], org = INST[id][0];
     const top = (l) => { let c = l; while (c.p && c.p !== id && ENG.byId[c.p]) c = ENG.byId[c.p]; return c.p === id ? c.id : null; };
