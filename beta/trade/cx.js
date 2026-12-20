@@ -202,7 +202,7 @@ function betModel() {
 function drawBet() {
   if (!CX) return;
   const m = betModel();
-  $('betbar').innerHTML = bets.length ? bets.map(c => `<span class="bet">${esc(shortN(P(c).n, 30))}<button aria-label="Remove ${esc(P(c).n)}" data-x="${c}">×</button></span>`).join('') + `<button class="act sec" id="clr">Clear</button>`
+  $('betbar').innerHTML = bets.length ? bets.map(c => `<span class="bet">${esc(shortN(P(c).n, 30))}<button aria-label="Remove ${esc(P(c).n)}" data-x="${esc(c)}">×</button></span>`).join('') + `<button class="act sec" id="clr">Clear</button>`
     : `<span class="basis">No product in the bet yet. Add one from the panel, or take every bill class Canada lacks.</span> <button class="act sec" id="betall2">Bet on every bill class Canada lacks</button>`;
   $('betbar').querySelectorAll('[data-x]').forEach(x => x.onclick = () => { bets = bets.filter(y => y !== x.dataset.x); drawBet(); drawSpace(); if (sel) panel(); });
   const cl = $('clr'); if (cl) cl.onclick = () => { bets = []; drawBet(); drawSpace(); if (sel) panel(); };

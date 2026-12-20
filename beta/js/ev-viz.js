@@ -183,7 +183,7 @@
             .on('mousemove', ev => tip('<b>' + esc(d.label) + '</b><div>' + esc(d.total ? f(d.v) : (d.v < 0 ? '−' : '+') + f(Math.abs(d.v))) + '</div>' + (d.note ? '<div class="ev-tip-n">' + esc(d.note) + '</div>' : ''), ev))
             .on('mouseleave', () => tip(null));
           if (i < bars.length - 1) { const nx = bars[i + 1]; g.append('line').attr('x1', x(i) + x.bandwidth()).attr('x2', x(i + 1)).attr('y1', y(d.b)).attr('y2', y(d.b)).attr('stroke', T.grey).attr('stroke-width', 1); }
-          text(g, x(i) + x.bandwidth() / 2, top - 8, d.total ? f(d.v) : '−' + f(Math.abs(d.v)).replace('C$', 'C$'), { anchor: 'middle', size: narrow ? 11 : 13, weight: 700, font: FONT.mono, fill: d.total ? T.navy : T.slate });
+          text(g, x(i) + x.bandwidth() / 2, top - 8, d.total ? f(d.v) : '−' + f(Math.abs(d.v)), { anchor: 'middle', size: narrow ? 11 : 13, weight: 700, font: FONT.mono, fill: d.total ? T.navy : T.slate });
           const lab = g.append('text').attr('x', x(i) + x.bandwidth() / 2).attr('y', ih + 18).attr('text-anchor', 'middle').attr('fill', T.ink).style('font', (d.total ? 600 : 400) + ' ' + (narrow ? 11 : 12.5) + 'px ' + FONT.ui);
           String(d.label).split('\n').forEach((ln, k) => lab.append('tspan').attr('x', x(i) + x.bandwidth() / 2).attr('dy', k ? 15 : 0).text(ln));
         });

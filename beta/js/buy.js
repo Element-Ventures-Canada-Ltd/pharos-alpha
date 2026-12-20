@@ -160,7 +160,7 @@
       '<div class="blist">' + Object.keys(fams).sort().map(function (f) {
         var L = fams[f], sub = L.reduce(function (a, r) { return a + r.l.mid; }, 0);
         return '<div class="blg"><div class="blgh"><b>' + P.esc(FAM[f] || 'Other') + '</b><span>' + L.length + ' line' + (L.length > 1 ? 's' : '') + ' · ' + P.m(sub) + ' a flight</span></div>' + L.map(function (r) {
-          var today0 = r.l.source_today === 'gap' ? 'No source today' : 'Today: ' + ((P.CTL[r.l.cls] || {}).label || 'no source on record').replace('US-', 'US-');
+          var today0 = r.l.source_today === 'gap' ? 'No source today' : 'Today: ' + ((P.CTL[r.l.cls] || {}).label || 'no source on record');
           return '<div class="blr' + (r.slack < 0 ? ' late' : '') + '"><div class="bln"><button type="button" class="lnk" data-sel="' + P.esc(r.l.obj) + '">' + P.esc(r.name) + '</button>' + (r.tp ? '<span class="tp">TP-' + r.tp + '</span>' : '') + (r.gates.length ? '<button type="button" class="bneck" data-sel="' + P.esc(r.gates[0].id) + '" title="' + P.esc('Behind ' + r.gates[0].name) + '">' + P.ico('bottleneck', '#C8102E', 12) + P.esc(r.gates[0].name) + '</button>' : '') + '</div>' +
             '<div class="blc">' + costSvg(r, max) + '</div>' +
             '<div class="bls"><span class="btoday">' + P.esc(today0) + (r.qualified ? ' · qualified: ' + r.supplied.map(supName).join(', ') : '') + '</span>' + (r.cands.length ? r.cands.slice(0, 4).map(chip).join('') + (r.cands.length > 4 ? '<span class="note">+' + (r.cands.length - 4) + '</span>' : '') : '<span class="bnone">No supplier named</span>') + '</div>' +
