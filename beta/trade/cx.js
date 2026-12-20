@@ -73,11 +73,12 @@ function prep() {
   const xs = CX.codes.map(c => P(c).x), ys = CX.codes.map(c => P(c).y);
   const cx = d3.mean(xs), cy = d3.mean(ys);
   for (const c of CX.codes) {
-    const p = P(c), dx = p.x - cx, dy = p.y - cy, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx), r2 = Math.pow(r, 0.72);
+    const p = P(c), dx = p.x - cx, dy = p.y - cy, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx), r2 = Math.pow(r, 0.55);
     pos[c] = [Math.cos(a) * r2, Math.sin(a) * r2];
   }
-  const ex = d3.extent(Object.values(pos), d => d[0]), ey = d3.extent(Object.values(pos), d => d[1]);
-  for (const c of CX.codes) pos[c] = [(pos[c][0] - ex[0]) / (ex[1] - ex[0]), (pos[c][1] - ey[0]) / (ey[1] - ey[0])];
+  const q = (k, p) => d3.quantile(Object.values(pos).map(d => d[k]).sort(d3.ascending), p);
+  const ex = [q(0, .02), q(0, .98)], ey = [q(1, .02), q(1, .98)], cl = v => Math.max(-.04, Math.min(1.04, v));
+  for (const c of CX.codes) pos[c] = [cl((pos[c][0] - ex[0]) / (ex[1] - ex[0])), cl((pos[c][1] - ey[0]) / (ey[1] - ey[0]))];
   for (const [i, j] of CX.edges) { const a = CX.codes[i], b = CX.codes[j]; (nbr[a] = nbr[a] || []).push(b); (nbr[b] = nbr[b] || []).push(a); }
 }
 function nodeFill(c) {
@@ -88,7 +89,7 @@ function nodeFill(c) {
 }
 function drawSpace() {
   const svg = d3.select('#space'), wrap = $('spacewrap');
-  const W = wrap.clientWidth, H = Math.max(420, Math.min(760, Math.round(W * 0.72)));
+  const W = wrap.clientWidth, H = Math.max(420, Math.min(700, Math.round(W * 0.66)));
   const pad = 46, X = v => pad + v * (W - 2 * pad), Y = v => pad + 20 + v * (H - 2 * pad - 30);
   const maxW = d3.max(CX.codes, c => P(c).w);
   const rad = c => 1.6 + 7 * Math.sqrt(P(c).w / maxW);
@@ -106,6 +107,11 @@ function drawSpace() {
     const op = hi && !hi.has(c) ? 0.35 : 1;
     n += `<circle class="nd" tabindex="-1" data-c="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(c === sel ? r + 2.5 : r).toFixed(1)}" fill="${nodeFill(c)}" fill-opacity="${op}" ${ring}><title>${esc(p.n)} · complexity ${p.pci.toFixed(2)}</title></circle>`;
   }
+  // sector names sit on the map, so the reader knows where Machinery, Chemicals, Textiles are
+  const secs = d3.group(CX.codes, c => P(c).sec), sl = [];
+  for (const [name, cs] of secs) { if (cs.length < 30) continue; sl.push({name, x: d3.median(cs, c => X(pos[c][0])), y: d3.median(cs, c => Y(pos[c][1]))}); }
+  for (let it = 0; it < 60; it++) for (const p of sl) for (const q of sl) { if (p === q) continue; const dx = p.x - q.x, dy = p.y - q.y; if (Math.abs(dx) < 120 && Math.abs(dy) < 22) { const m = (dy >= 0 ? 1 : -1) * 1.5; p.y += m; q.y -= m; if (Math.abs(dx) < 120) { p.x += dx >= 0 ? 1 : -1; q.x -= dx >= 0 ? 1 : -1; } } }
+  for (const p of sl) lab += `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" font-family="Sofia Sans Condensed,sans-serif" font-size="${W < 640 ? 11 : 15}" font-weight="700" letter-spacing=".12em" fill="#8FB0FF" fill-opacity=".85" paint-order="stroke" stroke="#fff" stroke-width="4" pointer-events="none">${esc(p.name.toUpperCase())}</text>`;
   // labels: selected, its near neighbours, bets
   const placed = [];
   const label = (c, strong) => {
@@ -121,6 +127,7 @@ function drawSpace() {
   };
   if (sel) { label(sel, true); P(sel).near.slice(0, 4).forEach(c => label(c, false)); }
   if (W >= 640) bets.filter(c => c !== sel).forEach(c => label(c, false));
+  if (W >= 640 && mode === 'bills' && !sel) billCodes().sort((p, q) => P(q).w - P(p).w).slice(0, 26).forEach(c => label(c, false));
   svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
     .html(`<g id="zg" transform="${zoomT}">${e}${n}${lab}</g>`);
   svg.selectAll('.nd').on('click', function (ev) { ev.stopPropagation(); go(this.dataset.c); });
