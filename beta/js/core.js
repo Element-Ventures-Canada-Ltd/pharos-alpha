@@ -4,8 +4,9 @@
 (function () {
   'use strict';
   var P = window.P = {};
-  P.VERSION = 'Beta 0.5.18';
+  P.VERSION = 'Beta 0.5.19';
   P.CHANGELOG = [
+    ['0.5.19', '20 Dec 2026, public ship', 'CFO board for the Capital and commercial seat: capital to the Q4 2030 medium-launch first attempt with editable inputs (Government of Canada share 40%, anchor flights, price, 15% hurdle, Vancouver lights-out factory option) and live results, budget by objective, sensitivities and stage gates. Capital line and stage gates stay on the MLV objects.'],
     ['0.5.18', '20 Dec 2026, public ship', 'Trade web 0.3: the product space shows sector names on the map and spreads the dense core.'],
     ['0.5.17', '20 Dec 2026, public ship', 'Seat dashboards 1.1: every seat now takes inputs and gives outputs (levers, filters, queries, a returns grid and a funding split). Every dashboard action is written to the ledger; a proposed decision waits for a different seat.'],
     ['0.5.16', '20 Dec 2026, public ship', 'Federation made visible: a "lives in" chip on every object and a strip naming the nodes behind each view, both labelled as a demo (nothing is federated yet; the working node protocol is in 1.0).'],
@@ -274,7 +275,7 @@
     ftc: [['dash', 'indicator', 'Dashboard'], ['tgraph', 'globe', 'Trade knowledge graph'], ['pspace', 'globe', 'Product complexity matrix'], ['radar', 'sense', 'Defence demand radar'], ['trade', 'globe', 'Bet builder'], ['library', 'layers', 'Allied markets and projects'], ['map', 'layers', 'Supply map'], ['owners', 'lens', 'Who controls what'], ['sense', 'sense', 'Signals']],
     fhc: [['dash', 'indicator', 'Dashboard'], ['people', 'crew', 'People lines'], ['ready', 'clock', 'Readiness'], ['learn', 'learn', 'Forecasts and lessons'], ['library', 'layers', 'Use-case library']],
     fgov: [['dash', 'indicator', 'Dashboard'], ['radar', 'sense', 'Defence demand radar'], ['check', 'check', 'Portfolio check'], ['decide', 'decide', 'Decisions'], ['ready', 'clock', 'Gates and readiness'], ['ledger', 'ledger', 'Ledger'], ['learn', 'learn', 'Forecasts and lessons']],
-    fcap: [['dash', 'indicator', 'Dashboard'], ['obj:sys:mlv', 'money', 'Capital to 2030'], ['bill-mlv', 'money', 'Cost-down'], ['decide', 'decide', 'Decisions'], ['library', 'layers', 'Use-case library'], ['learn', 'learn', 'Forecasts']]
+    fcap: [['dash', 'indicator', 'Dashboard'], ['cfo', 'money', 'CFO board'], ['obj:sys:mlv', 'money', 'Capital to 2030'], ['bill-mlv', 'money', 'Cost-down'], ['decide', 'decide', 'Decisions'], ['library', 'layers', 'Use-case library'], ['learn', 'learn', 'Forecasts']]
   };
   P.SEAT_SETS = {
     5: ['fse', 'fops', 'flr', 'ftc', 'fhc'],
@@ -296,7 +297,7 @@
     { k: 'wb', l: 'Work backwards', rfi: '', line: 'From the 2035 objective back to today', items: [['home', 'home', 'Home'], ['ready', 'clock', 'Readiness against the gates'], ['rfi', 'doc', 'Against the RFI, Annex A']] },
     { k: 'sense', l: 'Sense', rfi: 'RFI 2.1(a)', line: 'Scan and illuminate the supply chain and supplier network', items: [['sense', 'sense', 'Inbox'], ['radar', 'sense', 'Defence demand radar'], ['data', 'data', 'Connect data']] },
     { k: 'make', l: 'Make sense', rfi: 'RFI 2.1(b)', line: 'Diagnose and analyse risks to resilience', items: [['check', 'check', 'Portfolio check'], ['library', 'layers', 'Use-case library'], ['seats', 'people', 'Seats: 5, 6 or 7'], ['dash', 'indicator', 'Dashboards'], ['trade', 'globe', 'Trade and complexity'], ['tgraph', 'globe', 'Trade knowledge graph'], ['pspace', 'globe', 'Product complexity matrix'], ['radar', 'sense', 'Defence demand radar'], ['tpref', 'turbopump', 'Turbopump drawings'], ['map', 'layers', 'Supply map'], ['necks', 'bottleneck', 'Where it narrows'], ['owners', 'lens', 'Ownership and control']] },
-    { k: 'decide', l: 'Decide', rfi: 'RFI 2.1(c)', line: 'Develop mitigation recommendations from the risk analyses', items: [['issue', 'flag', 'Open issues'], ['buy', 'turbopump', 'Buy list'], ['decide', 'decide', 'Decisions']] },
+    { k: 'decide', l: 'Decide', rfi: 'RFI 2.1(c)', line: 'Develop mitigation recommendations from the risk analyses', items: [['issue', 'flag', 'Open issues'], ['cfo', 'money', 'CFO board'], ['buy', 'turbopump', 'Buy list'], ['decide', 'decide', 'Decisions']] },
     { k: 'act', l: 'Act', rfi: 'RFI 2.1(d)', line: 'Socialise recommendations through appropriate channels', items: [['people', 'crew', 'Portfolio and workforce'], ['ledger', 'ledger', 'Ledger']] },
     { k: 'learn', l: 'Learn', rfi: '', line: 'Replay what was decided and what it moved', items: [['learn', 'learn', 'Replay and correction']] }
   ];

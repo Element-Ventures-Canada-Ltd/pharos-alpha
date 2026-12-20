@@ -296,3 +296,6 @@ ul.rl li span{color:#4D4D4D;font-size:12px}
 .fedstrip .fn small{font-size:11px;color:#8A8F95}.fedstrip .fnote{margin-left:auto}
 .hd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .homechip{font-size:12px;color:#4D4D4D;margin:2px 0 8px}
+
+.cfogrid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.cfoin{margin:10px 0}.cfoin .lab{display:block;font-size:12px;color:#4D4D4D;margin-bottom:3px}
+@media(max-width:900px){.cfogrid{grid-template-columns:1fr}}
