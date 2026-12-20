@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// PHAROS 1.0.0-alpha.10 Products: discover and install. Everything is derived from PD, ENG, REG, TRADE, CAP and FCD.
+// PHAROS Public Beta 1.0 Products: discover and install. Everything is derived from PD, ENG, REG, TRADE, CAP and FCD.
 window.PRD = window.PRD || { sel: 'rp:Financial', fams: {}, bill: null, pub: [], inst: {}, n: 0 };
 (function () {
   const NAVY = '#051C2C', BLUE = '#2251FF', PALE = '#E8F1FD', SLATE = '#4D4D4D';
@@ -9,6 +9,8 @@ window.PRD = window.PRD || { sel: 'rp:Financial', fams: {}, bill: null, pub: [],
   const wrap = (s, n, k = 2) => { const w = s.split(' '), out = []; let cur = ''; w.forEach(x => { if ((cur + ' ' + x).trim().length > n && cur) { out.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) out.push(cur); if (out.length > k) { const r = out.slice(0, k); r[k - 1] = cut(out.slice(k - 1).join(' '), n); return r; } return out; };
   const num = x => Number(x).toLocaleString('en-CA');
   const BOARDS = [
+    ['blacksheep', 'Black Sheep plant', 'Black Sheep plant: printed turbopump, lights-out (scenario)', ['bills', 'cap'], ['Capital and commercial', 'Operations and supply chain']],
+    ['training', 'Training and simulation', 'Training and simulation', ['reg'], ['Human capital and IP']],
     ['ops', 'Operations and supply chain', 'Operations and supply chain board', ['bills', 'rules'], ['Operations and supply chain']],
     ['cfo', 'CFO board', 'CFO board', ['bills'], ['Capital and commercial']],
     ['capital', 'Capital to first orbit', 'Capital to first orbit', ['cap', 'reg', 'fcd'], ['Capital and commercial']],
