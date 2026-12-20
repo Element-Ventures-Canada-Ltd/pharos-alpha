@@ -149,7 +149,7 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
   <div class="pane vr" style="left:1040px;top:110px;width:400px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">What this means</span></div>
    <div style="padding:14px 16px 10px;font-size:15px;line-height:1.42;color:#051C2C">${ans}</div>
    <div class="ph" style="border-top:1px solid #ECECEC;display:flex;align-items:center;height:30px;padding:0 16px"><span class="lab">Open cases that touch it</span></div>${rows || '<div style="padding:8px 16px;font-size:12.5px;color:#4D4D4D">None open.</div>'}
-   <div style="position:absolute;left:16px;right:16px;bottom:16px"><span class="lab">Recommended next step</span><div style="font-size:13px;color:#051C2C;margin:4px 0 10px;line-height:1.4">${step}</div>${cs.open.length ? `<span class="btn" data-case="${esc(cs.open[0].l.id)}" style="display:flex;justify-content:center;padding:9px 0">Open the largest case</span>` : ''}<div style="font-size:11.5px;color:#4D4D4D;margin-top:8px;line-height:1.35">Lead times and need dates are not in the data yet.</div></div></div>
+   <div style="position:absolute;left:16px;right:16px;bottom:16px"><span class="lab">Recommended next step</span><div style="font-size:13px;color:#051C2C;margin:4px 0 10px;line-height:1.4">${step}</div>${cs.open.length ? `<span class="btn" data-case="${esc(cs.open[0].l.id)}" style="display:flex;justify-content:center;padding:9px 0">Open the largest case</span>` : ''}<div style="font-size:11.5px;color:#4D4D4D;margin-top:8px;line-height:1.35">Lead times and need dates sit on bill lines; open Late lines.</div></div></div>
   ${foot(12, 'Object 360', 'RFI 2.2(b) multi-tier mapping, Annex A Q3 confidence, Q7 sources and provenance')}`;
     window.LIVE = 0; return h;
   };

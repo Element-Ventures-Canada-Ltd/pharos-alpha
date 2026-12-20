@@ -65,6 +65,7 @@ function topbar(on, seat, extra) {
 }
 function foot(n, name, rfi) {
   n = window.__n = (window.__n || 0) + 1;
-  return `<div class="foot"><span>${name}</span><span class="rfi" data-go="rfi" style="cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis">Answers ${rfi}</span><span class="sp" style="flex:1"></span><span data-ledger style="cursor:pointer;color:#2251FF;font-weight:600">Ledger ${window.ledgerRows ? ledgerRows().length : 0}</span><span>${window.LIVE ? 'Computed from the data on file' : 'Sample content'} · Public Beta 1.0</span>${window.PD ? '<b data-nav="1" style="cursor:pointer;color:#2251FF;flex:none">All screens ▴</b>' : ''}</div>`;
+  const rel = (window.REL || {})[typeof cur === 'function' ? cur()[0] : ''] || [];
+  return `<div class="foot"><span>${name}</span>${rel.map(x => `<span data-go="${x[1]}" style="cursor:pointer;color:#2251FF;font-weight:600;white-space:nowrap">${x[0]} ›</span>`).join('')}<span class="rfi" data-go="rfi" style="cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis">Answers ${rfi}</span><span class="sp" style="flex:1"></span><span data-ledger style="cursor:pointer;color:#2251FF;font-weight:600">Ledger ${window.ledgerRows ? ledgerRows().length : 0}</span><span>${window.LIVE ? 'Computed from the data on file' : 'Sample content'} · Public Beta 1.0</span>${window.PD ? '<b data-nav="1" style="cursor:pointer;color:#2251FF;flex:none">All screens ▴</b>' : ''}</div>`;
 }
 function fedchip(where) { return `<span class="chip c-node">${ico('lock', '#2251FF', 11)} lives in ${where}</span>`; }

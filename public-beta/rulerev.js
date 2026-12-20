@@ -63,7 +63,7 @@ window.RR = window.RR || { id: null, done: {} };
       ['Fires on more than one programme', Object.keys(bills).length > 1, 'It fires on ' + pl(Object.keys(bills).length, 'programme') + ' of ' + Object.keys(PD.bills).length + '.'],
       ['Every hit line has the fields it reads', hits.length > 0 && miss.length === 0, hits.length ? (miss.length ? miss.map(m => m[1] + ' hit' + (m[1] === 1 ? '' : 's') + ' lack "' + m[0].toLowerCase() + '"').join('; ') + '.' : 'All ' + hits.length + ' hits carry ' + reads.filter(f => f[2]).map(f => f[0].toLowerCase()).join(', ') + '.') : 'No hits to test.'],
       ['Value at stake above zero', val > 0, val > 0 ? cm(val) + ' a year sits on hits sent to a person.' : 'No annual value is waiting on a person.'],
-      ['Threshold has a backtest on file', false, 'No backtest on file. History of the bills is not in the data yet.']
+      (window.BT && BT.rules && BT.rules[R.id] ? ['Passes its backtest', !!BT.rules[R.id].pass, btRule(R.id)] : ['Threshold has a backtest on file', false, 'No backtest on file.'])
     ];
     const pass = checks.filter(c => c[1]).length;
     let act = 'Keep', why;
