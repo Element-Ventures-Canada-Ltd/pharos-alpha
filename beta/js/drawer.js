@@ -140,7 +140,7 @@
     var r = P.R || {};
     var onOwnPage = (r.v === 'obj' || r.v === 'neck') && r.id === o.id;
     var h = '<div class="dh"><div class="dtop">' + tile + '<span class="lab">' + P.esc(P.TYPE_LABEL(o)) + '</span><button type="button" class="dclose" data-desel aria-label="Close record">' + P.ico('close', '#4D4D4D', 16) + '</button></div>' +
-      '<h2>' + P.esc(o.name) + '</h2>' + (o.aka && o.aka.length ? '<p class="aka">Also recorded as ' + P.esc(o.aka.join('; ')) + (o.merged_from ? ' (one record since 19 Dec 2026)' : '') + '</p>' : '') +
+      '<h2>' + P.esc(o.name) + '</h2>' + (o.aka && o.aka.length ? '<p class="aka">Also recorded as ' + P.esc(o.aka.join('; ')) + (o.merged_from ? ' (one record since 19 Dec 2026)' : '') + '</p>' : '') + (P.homeChip ? P.homeChip(o) : '') +
       (c.label ? '<span class="ctl">' + P.dotHtml(cls) + (o.type === 'bottleneck' ? 'Today\u2019s source: ' + (cls === 'canada' && !((o.measures || {}).qualified_canadian) ? 'Canadian-controlled intent, no qualified source yet' : P.esc(c.label).toLowerCase().replace('us-', 'US-')) : P.esc(c.label)) + (o.as_of ? ' <span class="mono" style="color:#8A8F95;font-size:11px">as of ' + P.date(o.as_of) + '</span>' : '') + '</span>' : '') + '</div>';
     h += '<div class="db">';
     if (o.ratchet && o.ratchet.status) {

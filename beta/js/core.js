@@ -4,8 +4,9 @@
 (function () {
   'use strict';
   var P = window.P = {};
-  P.VERSION = 'Beta 0.5.15';
+  P.VERSION = 'Beta 0.5.16';
   P.CHANGELOG = [
+    ['0.5.16', '20 Dec 2026, public ship', 'Federation made visible: a "lives in" chip on every object and a strip naming the nodes behind each view, both labelled as a demo (nothing is federated yet; the working node protocol is in 1.0).'],
     ['0.5.15', '20 Dec 2026, public ship', 'Public ship build: the defence demand radar and the C$22B call (#radar), a trade knowledge graph from country to product class to bill (#tgraph), the product complexity matrix with the country complexity ladder (#pspace), and the turbopump reference drawings (#tpref). Federal contract values shown as public. Demo seats, no sign-in.'],
     ['0.5.14', '20 Dec 2026, 00:56', 'Redesign from Azon: one prose typeface, an 11px size floor, AA contrast, calmer surfaces, roomier rails and rows, clear hover and focus; accordions and an order-of-operations layout on every view with a Sources and method button; pan and zoom on graphs; a Standard / Galaxy workspace switch that opens the public Supply Chain Galaxy map. All 0.5.13 content kept (same data, scripts and views).'],
     ['0.5.13', '19 Dec 2026, 17:58', 'Data and decisions. One record per company: AP&C, Tekna, Honeywell Cambridge (ex-COM DEV) and nine other entities recorded two or three times are merged, with every link repointed and old names kept as also-known-as. Forecasts now resolve themselves from dated notices (CanadaBuys, Gazette, contracts, or a feed brought in Connect data); the hand buttons are gone and only evidence is scored. The review queue now scores urgency against the 2030 flight (lead time plus qualification) and the Annex B categories each line touches. Library connections say how many steps the registry backs.'],
