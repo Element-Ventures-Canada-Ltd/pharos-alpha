@@ -72,7 +72,8 @@
   const classOf = l => CL.find(c => c[2](l));
 
   // 4. Registry lead times on record. A part feeds a line through a 'feeds' link; part codes in the line name are the fallback join.
-  const leadOf = o => o && o.x && Array.isArray(o.x.lead_months) ? o.x.lead_months : null;
+  // The registry field is named lead_months, but its values read as weeks (a turbine blisk at 26 to 78 is 6 to 18 months, the industry range). Converted to months here.
+  const WK = 12 / 52, leadOf = o => o && o.x && Array.isArray(o.x.lead_months) ? o.x.lead_months.map(v => Math.round(v * WK * 10) / 10) : null;
   const fed = {}; R.l.forEach(([a, b, t]) => { if (t !== 'feeds') return; const ob = R.o[b], oa = R.o[a]; if (ob && ob.id.startsWith('line:') && leadOf(oa)) (fed[ob.id.slice(5)] = fed[ob.id.slice(5)] || []).push(oa); });
   const partsFor = l => { const s = new Set(fed[l.id] || []); (l.n.match(/TP-\d{3}/g) || []).forEach(c => { const o = R.o[ix['part:' + c]]; if (leadOf(o)) s.add(o); }); return [...s]; };
   const mid = o => (leadOf(o)[0] + leadOf(o)[1]) / 2;
@@ -100,7 +101,7 @@
     let lead, basis, basisText;
     if (ps.length) { const top = ps.reduce((a, o) => mid(o) > mid(a) ? o : a); lead = mid(top); basis = 'on record'; rule.onRecord++;
       basisText = 'On record: ' + top.n.replace(/ \(TP-\d+\)/, '') + ' carries a lead time of ' + leadOf(top)[0] + ' to ' + leadOf(top)[1] + ' months in the registry; the midpoint is used' + (ps.length > 1 ? ', the longest of the ' + ps.length + ' parts that feed this line' : '') + '.';
-      terms.push(['Lead time on record, ' + top.n.replace(/ \(TP-\d+\)/, '').slice(0, 30), lead]); }
+      terms.push(['Lead time on record (weeks in the registry), ' + top.n.replace(/ \(TP-\d+\)/, '').slice(0, 30), lead]); }
     else { lead = rule.months; basis = rule.basis; basisText = (rule.basis === 'planning rule' ? 'Planning rule' : 'Modelled by rule') + ': ' + rule.name.toLowerCase() + ', ' + rule.months + ' months, the ' + rule.how + '.';
       terms.push([rule.name + ' (' + (rule.basis === 'planning rule' ? 'planning' : 'class rule') + ')', lead]); }
     const homeNamed = l.cd.some(x => (x[1] === 'ca' || x[1] === 'al') && x[2] === 'company');
