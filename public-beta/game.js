@@ -69,6 +69,7 @@ window.GAME = window.GAME || { seat: null };
    <div style="font-size:13px;line-height:1.4;margin:4px 0 8px;color:#051C2C">of Canadian output, <b>C$826B a year and 5.1 million jobs</b>, rests on services from orbit. Losing them costs an expected <b style="color:#D0021B">C$2.4B a year</b>.</div>
    <div style="font-family:Newsreader,Georgia,serif;font-size:14px;line-height:1.45;color:#051C2C;padding-top:10px;border-top:1px solid #ECECEC">“Sovereign launch means Canada can replace damaged or threatened systems on our own terms and on our own timelines.”</div>
    <div style="font-size:11px;color:#4D4D4D;margin:4px 0 14px">The Hon. David J. McGuinty, Minister of National Defence, SpaceBound 2026</div>
+   ${typeof rfiRadial === 'function' ? rfiRadial(done) : ''}
    <div class="lab" style="margin-bottom:6px;padding-top:12px;border-top:1px solid #ECECEC">HOW TO PLAY</div>
    ${[['1', 'Pick your seat', 'the role closest to your job'], ['2', 'Take a mission', 'each gap on the path is a mission'], ['3', 'Make the call', 'build, partner or buy; your alpha and the clock move'], ['4', 'Automate it', 'turn the call into a rule so it never waits again']].map(x => `<div style="display:flex;gap:10px;margin-bottom:9px"><span style="width:22px;height:22px;border-radius:50%;background:#2251FF;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">${x[0]}</span><div style="line-height:1.3"><b style="font-weight:600;font-size:13px;color:#051C2C">${x[1]}</b><div style="font-size:11.5px;color:#4D4D4D">${x[2]}</div></div></div>`).join('')}
    <div style="font-size:10.5px;color:#9A9A9A;margin-top:10px;line-height:1.35">Canadian Space Agency, State of the Canadian Space Sector (2024 data); Element Ventures (Canada) Ltd. outage model v0.3, 19 Dec 2026. People short: EV workforce model, hiring gap to 2035. Capital: medium-launch capital model, 19 Dec 2026. Jobs: EV workforce model to 2035; occupations: workforce E-File accreditation map; simulation: interim report v0.3. Awards shift: federal contracts, Pharos view.</div>
@@ -79,7 +80,7 @@ window.GAME = window.GAME || { seat: null };
    <svg width="${W}" height="${H}" style="position:absolute;left:0;top:62px">${g}</svg>
   </div>
   <div style="position:absolute;right:0;top:52px;width:278px;bottom:26px;border-left:1px solid #D9D9D9;padding:16px 18px;overflow:auto">${right}
-   <div class="lab" style="margin-bottom:2px">${sel ? 'YOUR NEXT MOVES' : 'BIGGEST MOVES ON THE BOARD'}</div>${mv}
+   ${!sel && typeof clockHTML === 'function' ? clockHTML(done) + '<div style="height:12px"></div>' : ''}<div class="lab" style="margin-bottom:2px">${sel ? 'YOUR NEXT MOVES' : 'BIGGEST MOVES ON THE BOARD'}</div>${mv}${sel && typeof clockHTML === 'function' ? clockHTML(done) : ''}
    <div style="margin-top:14px;font-size:12.5px;line-height:1.9"><span data-go="path" style="color:#2251FF;cursor:pointer">See the whole path to orbit ›</span><br><span data-g-rec="mlv" style="color:#2251FF;cursor:pointer">Open the medium-lift vehicle, part by part ›</span><br><span data-g-rec="escpp" style="color:#2251FF;cursor:pointer">Open the ESCP-P satellite, part by part ›</span><br><span data-go="macro" style="color:#2251FF;cursor:pointer">All instances, macro view ›</span></div>
   </div>
   ${foot(1, 'Home', 'Annex A: decision support, role-based views')}`;
