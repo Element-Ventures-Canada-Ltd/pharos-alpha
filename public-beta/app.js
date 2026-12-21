@@ -40,6 +40,7 @@ scr.addEventListener('click', ev => {
   if ((n = q('[data-go]'))) return go(n.dataset.go);
   if ((n = q('.tab'))) { const t = n.firstChild.textContent.trim(); if (TABS[t]) return go(TABS[t]); }
   const e0 = e;
+  if (q('[data-osearch]')) return openSearch();
   if ((n = q('.pill')) && /^Search( Ctrl K)?$|^Go to any object/.test(n.textContent.trim().replace(/\s+/g, ' '))) return openSearch();
   if ((n = q('.pill')) && /^Seat /.test(n.textContent.trim())) return openSeats();
   if ((n = q('.pill')) && n.textContent.trim() === 'EN / FR') return toast('French is planned for this build and is not in the preview yet.');

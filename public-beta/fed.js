@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Sources and federation, computed from the data on file. 1.0.0-alpha.10
+// Sources and federation, computed from the data on file. Public Beta 1.0
 // State: window.FED = { dial: { group: 'nothing'|'measures'|'records' } } for the Canada Rocket Company node.
 window.FED = window.FED || { dial: { name: 'measures', cost: 'measures', ctrl: 'measures', cand: 'measures', mix: 'nothing', lev: 'nothing', rules: 'measures' } };
 const FX = (() => {

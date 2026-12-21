@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Galaxy, data lineage (route 'lineage'): where every figure on a PHAROS screen comes from. 1.0.0-alpha.10
+// Galaxy, data lineage (route 'lineage'): where every figure on a PHAROS screen comes from. Public Beta 1.0
 // Reads REG, PD, ENG, TRADE, CAP, FCD, FC_FIT and issuesAll() when loaded. State: window.LIN = { sel }.
 window.LIN = window.LIN || { sel: null };
 const LX = (() => {

@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Trade and cooperation board (route trade): product space, space-bill dependence and complexity, from window.TRADE (Harvard Atlas open data). 1.0.0-alpha.6
+// Trade and cooperation board (route trade): product space, space-bill dependence and complexity, from window.TRADE (Harvard Atlas open data). Public Beta 1.0
 window.TR = window.TR || { tab: 'make', sel: null, basis: 'firm' };
 const TRX = (() => {
   let D = null;

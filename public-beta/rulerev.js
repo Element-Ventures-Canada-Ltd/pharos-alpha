@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Rule review, one rule end to end, computed from ENG. PHAROS 1.0.0-alpha.10. Plain JS, no build step.
+// Rule review, one rule end to end, computed from ENG. PHAROS Public Beta 1.0. Plain JS, no build step.
 window.RR = window.RR || { id: null, done: {} };
 (function () {
   const NOISE_MAX = 0.6, BREADTH_MAX = 0.5;

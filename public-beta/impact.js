@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Impact (route 'impact'). Every figure is computed from ENG, PD, REG, FC_SHIFT/FCD, CAP and the session ledger. 1.0.0-alpha.10
+// Impact (route 'impact'). Every figure is computed from ENG, PD, REG, FC_SHIFT/FCD, CAP and the session ledger. Public Beta 1.0
 window.IMP = window.IMP || {};
 function impactView() {
   const E = ENG, cases = E.cases, M = m => 'C$' + (m >= 100 ? Math.round(m).toLocaleString('en-CA') : m.toFixed(1)) + 'M';

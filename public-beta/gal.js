@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Galaxy, supply chain: an investigation that grows hop by hop. 1.0.0-alpha.5
+// Galaxy, supply chain: an investigation that grows hop by hop. Public Beta 1.0
 // State: window.GAL = { start, open: {}, sel, order: [], more: {}, off, want }
 window.GAL = window.GAL || { start: 'b:mlv', open: { 'b:mlv': 1, 'b:mlv-1': 1, 'b:mlv-1.1': 1, 'b:mlv-1.1.1': 1, 'b:mlv-1.1.1.1': 1 }, sel: 'b:mlv-1.1.1.1', order: ['b:mlv', 'b:mlv-1', 'b:mlv-1.1', 'b:mlv-1.1.1', 'b:mlv-1.1.1.1'], more: {}, off: null, want: null };
 const GX = (() => {

@@ -1,6 +1,6 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // Capital to first orbit: the programme object "Canadian medium launch, first orbital attempt Q4 2030" for the
-// Capital and commercial seat. Reads window.CAP (cap_data.js, extract of the capital gap model). 1.0.0-alpha.6
+// Capital and commercial seat. Reads window.CAP (cap_data.js, extract of the capital gap model). Public Beta 1.0
 window.CP = window.CP || { tab: 'gap', sel: null, share: 0.4, flights: 8, hurdle: 0.15 };
 (function () {
   const H = window.HOOKS = window.HOOKS || [];

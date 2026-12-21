@@ -6,9 +6,10 @@
     ['Gas-generator hot-fire', 2026.96, []],
     ['Prototype turbopump', 2027.99, ['bn:cryogenic-bearings', 'bn:turbopump-seals', 'bn:turbopump-design-and-test']],
     ['Engine with turbopump', 2028.25, ['bn:hot-section-metal-am', 'bn:powders-and-forgings']],
+    ['Suborbital test flight', 2028.5, ['bn:hot-section-metal-am', 'bn:engine-test']],
     ['Test stand above 1 MN', 2028.99, ['bn:engine-test']],
-    ['Crews trained, launch licence', 2029.9, ['bn:skilled-workforce', 'bn:export-control-flow-down', 'bn:ownership-blind-spot']],
-    ['Medium-lift attempt with ESCP-P', 2030.83, ['gov:fid', 'bn:capital-to-first-launch']]];
+    ['Crews trained (engineers start 48 months ahead), launch licence', 2029.9, ['bn:skilled-workforce', 'bn:export-control-flow-down', 'bn:ownership-blind-spot']],
+    ['Orbital MLV flight carrying ESCP-P', 2030.83, ['gov:fid', 'bn:capital-to-first-launch']]];
   const ym = y => { const yr = Math.floor(y), mo = Math.min(11, Math.round((y - yr) * 12)); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo] + ' ' + yr; };
   // slip: each open mission pushes its milestone by up to 6 months, in proportion to the money still at risk on it
   window.clockHTML = function (done) {
