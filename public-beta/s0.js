@@ -1,5 +1,4 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Screens added 20 Dec after Azon's timestamps: Home hub, Products, Galaxy, Instance
 const S0 = [];
 // ---------- Home (QuickNode 1:18:24 Agentic Wallet Hub + 1:17:45 overview)
 S0.push(() => {

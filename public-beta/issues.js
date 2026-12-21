@@ -21,7 +21,7 @@ function issuesAll() {
     return { id: d[0], title: o.n, desc: o.d || '', seat: d[1], cases: cs, annual: cs.reduce((a, r) => a + r.annual, 0), bills, go: d[3], note: '' }; });
   const by = id => out.find(x => x.id === id);
   if (REG.wf) by('bn:skilled-workforce').note = `The workforce model needs ${Math.round(REG.wf.need).toLocaleString('en-CA')} people by 2035 and is ${Math.round(REG.wf.gap).toLocaleString('en-CA')} short.`;
-  if (window.CAP) { by('bn:capital-to-first-launch').note = `Budget C$${CAP.budget.toLocaleString('en-CA')}M, of which C$${(CAP.budget - CAP.committed).toLocaleString('en-CA')}M is still to raise. A 2030 first attempt lands in ${Math.round(CAP.attempt['2030'] * 100)}% of simulated programmes.`;
+  if (window.CAP) { by('bn:capital-to-first-launch').note = `Budget C$${CAP.budget.toLocaleString('en-CA')}M, of which C$${(CAP.budget - CAP.committed).toLocaleString('en-CA')}M is still to raise. A first test flight in 2030 lands in ${Math.round(CAP.attempt['2030'] * 100)}% of simulated programmes.`;
     out.push({ id: 'gov:fid', title: 'Gates to the final investment decision', desc: `${CAP.fid.length} criteria must be met before the decision: ${CAP.fid.slice(0, 3).join('; ')}, and ${CAP.fid.length - 3} more.`, seat: 'Governance and project management', cases: [], annual: 0, bills: { mlv: 1 }, go: 'capital', note: `No status is on file for any of the ${CAP.fid.length} criteria, so all read as open.` }); }
   if (window.FC_SHIFT) out.push({ id: 'gov:shift', title: 'Awards that must move to Canadian-controlled firms', desc: FC_SHIFT.sentence, seat: 'Governance and project management', cases: [], annual: 0, bills: {}, go: 'forecast', note: '' });
   out.sort((a, b) => b.annual - a.annual);
@@ -37,7 +37,7 @@ function issuesMini(w, h) {
     if (p) g += `${L(250, y, 300, y)}${bezel(306, y, 9, '#D0021B')}</g><text x="322" y="${y + 4}" font-size="12.5" fill="#051C2C">${esc(p.title.length > 24 ? p.title.slice(0, 23) + '…' : p.title)}</text><text x="${w - 150}" y="${y + 4}" text-anchor="end" class="m" font-size="11" fill="#4D4D4D">${p.cases.length ? 'C$' + p.annual.toFixed(0) + 'M a year' : ''}</text>${L(w - 142, y, w - 92, h / 2, { red: 1, w: 1.2 })}`;
     else g += `<text x="322" y="${y + 4}" font-size="12" fill="#9A9A9A">no open issue found by today's rules</text>`;
     g += '</g>'; });
-  g += N(w - 70, h / 2, { col: '#051C2C', i: 'mission', s: 38, red: 1, t: ['Orbit by 2030'] });
+  g += N(w - 70, h / 2, { col: '#051C2C', i: 'mission', s: 38, red: 1, t: ['Medium Earth orbit by 2030'] });
   return `<svg width="${w}" height="${h}" style="display:block">${g}</svg>`;
 }
 function issuesView() {

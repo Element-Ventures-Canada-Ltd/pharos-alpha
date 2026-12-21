@@ -359,7 +359,7 @@ function capView() {
   const levers = S.tab === 'returns' || S.tab === 'gap' ? `<span style="font-size:11.5px;color:#4D4D4D">House view, editable per organisation</span>${lever('share', `Government of Canada share <b>${pc0(S.share)}</b>`)}${S.tab === 'returns' ? lever('flights', `Anchor flights <b>${S.flights}</b> a year`) + lever('hurdle', `Hurdle <b>${pc(S.hurdle)}</b>`) : ''}` : '';
   const recH = recs.slice(0, 4).map((r, i) => `<div style="display:flex;gap:10px;padding:7px 0;border-top:${i ? '1px solid #F0F0F0' : '0'}"><span class="mono" style="flex:none;width:20px;height:20px;border-radius:50%;background:#2251FF;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center">${i + 1}</span><div style="line-height:1.35"><div style="font-size:12.5px;color:#051C2C">${r[0]}</div><div style="font-size:11.5px;color:#4D4D4D;margin-top:2px">${esc(r[1])}</div></div></div>`).join('');
   const obj = A.object.replace(/^Programme:\s*/, '');
-  const ans = `${obj}: the budget is ${fm(A.budget)}, of which ${fm(toRaise)} is still to raise. The first orbital attempt falls in 2030 in ${pc0(att['2030'])} of simulated programmes, and by the end of 2031 in ${pc0(att['2031'])}.`;
+  const ans = `${obj}: the budget is ${fm(A.budget)}, of which ${fm(toRaise)} is still to raise. A first test flight falls in 2030 in ${pc0(att['2030'])} of simulated programmes; the first mission to medium Earth orbit falls by the end of 2031 in ${pc0(A.meoOdds['2031'])}, and by 2032 in ${pc0(A.meoOdds['2032'])}.`;
   const asat = new Date(A.asat + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   window.LIVE = 1;
   const h = `${topbar('Impact', 'Capital and commercial')}

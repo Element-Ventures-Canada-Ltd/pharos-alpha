@@ -9,7 +9,7 @@
     ['Suborbital test flight', 2028.5, ['bn:hot-section-metal-am', 'bn:engine-test']],
     ['Test stand above 1 MN', 2028.99, ['bn:engine-test']],
     ['Crews trained (engineers start 48 months ahead), launch licence', 2029.9, ['bn:skilled-workforce', 'bn:export-control-flow-down', 'bn:ownership-blind-spot']],
-    ['Orbital MLV flight carrying ESCP-P', 2030.83, ['gov:fid', 'bn:capital-to-first-launch']]];
+    ['Flight to medium Earth orbit carrying ESCP-P', 2030.83, ['gov:fid', 'bn:capital-to-first-launch']]];
   const ym = y => { const yr = Math.floor(y), mo = Math.min(11, Math.round((y - yr) * 12)); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo] + ' ' + yr; };
   // slip: each open mission pushes its milestone by up to 6 months, in proportion to the money still at risk on it
   window.clockHTML = function (done) {
@@ -21,8 +21,8 @@
       <div style="position:relative;padding-left:16px;border-left:2px solid #051C2C;margin-left:6px">${rows.map(r => `<div style="position:relative;margin-bottom:9px"><span style="position:absolute;left:-23px;top:3px;width:10px;height:10px;border-radius:50%;background:${r.late > 0.05 ? '#D0021B' : '#2251FF'};border:2px solid #fff"></span>
         <b style="font-weight:600;font-size:12.5px;color:#051C2C">${r.n}</b><div style="font-size:11.5px;color:${r.late > 0.05 ? '#D0021B' : '#2251FF'}">${ym(r.d)}${r.late > 0.05 ? ' · ' + Math.round(r.late * 12) + ' months late' : ' · on plan'}</div>
         ${r.deps.length ? `<div style="font-size:11px;color:#4D4D4D;line-height:1.3">waits on ${r.deps.map(id => `<span data-g-mis="${id}" style="color:${I[id].left > 0.05 ? '#D0021B' : '#2251FF'};cursor:pointer">${esc(I[id].t)}</span>`).join(', ')}</div>` : ''}</div>`).join('')}</div>
-      <div style="font-size:12px;color:#051C2C;line-height:1.4;margin-top:4px">${ok ? '<b style="color:#2251FF">On track for 2030.</b>' : `<b style="color:#D0021B">The attempt slides to ${ym(end.d)}.</b>`} Clear missions to pull it back. Odds of a 2030 attempt today: 22%.</div>
-      <div style="font-size:10.5px;color:#9A9A9A;margin-top:4px">Milestones: Element Ventures (Canada) Ltd. interim report v0.3; attempt date and odds: medium-launch capital model, 19 Dec 2026. Slip rule: Pharos view.</div>`;
+      <div style="font-size:12px;color:#051C2C;line-height:1.4;margin-top:4px">${ok ? '<b style="color:#2251FF">On track for 2030.</b>' : `<b style="color:#D0021B">The attempt slides to ${ym(end.d)}.</b>`} Clear missions to pull it back. Odds today: a test flight in 2030, ${Math.round(CAP.attempt['2030'] * 100)}%; the satellite in medium Earth orbit, ${Math.round(CAP.meoOdds['2031'] * 100)}% by 2031 and ${Math.round(CAP.meoOdds['2032'] * 100)}% by 2032.</div>
+      <div style="font-size:10.5px;color:#9A9A9A;margin-top:4px">Milestones: Element Ventures (Canada) Ltd. interim report v0.3; attempt date and odds: medium-launch capital model, 21 Dec 2026. Slip rule: Pharos view.</div>`;
   };
   // RFI radial: a spoke for every Annex A line (length = how complete) and every Annex B family (fills as your decisions clear its lines)
   window.rfiRadial = function (done) {
