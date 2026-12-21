@@ -6,7 +6,7 @@ A static build of the PHAROS supply chain control tower: no sign-in, demo seats,
 
 ## What runs on the data on file (Built)
 
-All 35 screens, in one layout: a menu on the left, the workspace in the middle and open threads on the right. Home hub, Macro dashboard with each seat's open issues, Cases, Investigation, Case and write-back, Operations and supply chain board (bill of materials), CFO board, Capital to first orbit, Trade and cooperation board, Funding forecast, Galaxy (supply chain and data lineage), Object 360, Instance, Watchtower, Rule review, Sources and federation, Impact, Projects, Open issues by seat, Late lines (lead times and need dates), Backtest of the rules, the investment gap to a first launch (Watchtower), related organizations with the reason on each line, a score for every entity, Stakeholder map, Forecast by fiscal quarter, Return from taking part, Against the RFI, and a ledger with a second seat approving.
+All 35 screens, in one layout: a menu on the left, the workspace in the middle and open threads on the right. Home hub, Macro dashboard with each seat's open issues, Cases, Investigation, Case and write-back, Operations and supply chain board (an animated turbopump reference model tied to the bill of materials, a buying plan by order date, and who could build, partner or sell each part), CFO board, Capital to first orbit, Trade and cooperation board, Funding forecast, Galaxy (the Rocks to Rockets organizations by tier, the supply chain and data lineage), Object 360, Instance, Watchtower, Rule review, Sources and federation, Impact, Projects, Open issues by seat, Late lines (lead times and need dates), Backtest of the rules, the investment gap to a first launch (Watchtower), related organizations with the reason on each line, the dependency chain behind each organization, a score for every entity, Stakeholder map, Forecast by fiscal quarter, Return from taking part, Against the RFI, and a ledger with a second seat approving.
 
 ## What is Planned
 
@@ -18,7 +18,7 @@ Snapshot of 19 Dec 2026, built from public records and Element Ventures models: 
 
 ## Scores
 
-Every entity except people has a score out of 100: part in the 2030 objective (40), who controls it (25), how much depends on it (20), how well evidenced it is (15). The basis is one click away. Records with one source or only inferred links are marked low confidence. A score is analyst judgment, not a determination. A link between a public body and an organization does not mean money was received.
+Every entity except people has a score out of 100: part in the 2030 objective (40), who controls it (25), how much depends on it (20), how well evidenced it is (15). The basis is one click away. Records with one source or only inferred links are marked low confidence. A second reading shows how the parts an entity sits on stand against nine of the thirteen Canada DND RFI Annex B risk families, weighted by yearly cost; political, transport, environmental and planning risk are not assessed at part level. Suggested alternatives are ranked by both readings, and count for less when the match is inferred. A score is analyst judgment, not a determination. A link between a public body and an organization does not mean money was received.
 
 ## Limits
 

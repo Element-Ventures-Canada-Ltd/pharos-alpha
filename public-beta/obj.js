@@ -30,7 +30,7 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
     R.l.forEach(l => { adj[l[0]].push([l[1], l[2], 'out']); adj[l[1]].push([l[0], l[2], 'in']); deg[l[0]]++; deg[l[1]]++; });
     const best = t => { let bi = -1; R.o.forEach((o, i) => { if (o.t === t && (bi < 0 || deg[i] > deg[bi])) bi = i; }); return bi; };
     let co = -1; R.o.forEach((o, i) => { if (o.t === 'company' && o.m && o.m.dnd_cad && (co < 0 || deg[i] > deg[co])) co = i; });
-    const go5 = [co, best('part'), best('bottleneck'), best('programme'), best('government body')].filter(i => i >= 0);
+    const go5 = [best('part'), best('bottleneck'), best('programme'), best('government body')].filter(i => i >= 0);
     return (IX = { byId, adj, deg, go5 });
   }
   function regFor(name) { // registry object for a firm named on a bill line (company first)
@@ -59,7 +59,7 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
   window.objView = function objView() {
     const R = REG, X = ix();
     let i = OBJ.id != null ? X.byId[OBJ.id] : undefined;
-    if (i === undefined) { i = R.o.findIndex(o => o.n.startsWith('Burloak Technologies')); if (i < 0) i = 0; }
+    if (i === undefined) return objStart();
     const o = R.o[i], m = o.m || {}; OBJ.id = o.id;
     const k = kk(o);
     // neighbourhood
@@ -140,13 +140,14 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
     else step = 'No action needed now. Keep it under watch for changes in control, contracts or links.';
     const goRow = X.go5.map(j => { const p = R.o[j]; return `<span class="pill" data-obj="${esc(p.id)}" style="cursor:pointer;${p.id === o.id ? 'background:#E8F1FD;' : ''}flex:1 1 0;min-width:0;overflow:hidden;font-size:11.5px;padding:5px 8px" title="${esc(p.n)}">${ico(TI[p.t] || 'company', '#2251FF', 12)}<span style="overflow:hidden;text-overflow:ellipsis">${esc(p.n.replace(/ \(.*\)/, ''))}</span></span>`; }).join('');
 
+    const dep = window.depHas && !ORG.hop && depHas(i);
     window.LIVE = 1;
     const h = `${topbar('Galaxy')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #D9D9D9"><span data-osearch title="Find another object" style="color:#2251FF;font-weight:600;font-size:12.5px;flex:none;cursor:pointer">Object 360 ▾</span><span style="color:#9A9A9A">›</span><b class="h" style="font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(o.n)}">${esc(o.n)}</b><span class="chip" style="background:#E8F1FD;color:#051C2C;flex:none">${esc(o.t)}</span><span style="flex:none">${ctlChip(o)}</span><span style="flex:none">${fedchip('Pharos public node')}</span></div>
-  <div class="pane" style="left:0;top:110px;width:300px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Facts on record</span></div>${facts}</div>
-  <div class="pane vr" style="left:300px;top:110px;width:740px;bottom:26px;border-top:0;overflow:hidden">${(o.t === 'company' || o.t === 'government body') && window.relPane && ORG.hop !== 1 ? (o.t === 'government body' && !ORG.hop && window.fundPane && fundPane(i)) || relPane(i) : `<div class="ph"><span class="h">One hop out</span>${o.t === 'company' || o.t === 'government body' ? '<span class="pill" data-org-hop="0" style="cursor:pointer;color:#2251FF;font-weight:600">Related, and why</span>' : ''}<span style="font-size:12px;color:#4D4D4D">${IN.total} link${IN.total === 1 ? '' : 's'} in, ${OUT.total} out · click a neighbour to make it the centre</span></div><svg width="740" height="584" style="display:block">${g}</svg>
+  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #D9D9D9"><span data-go="object" title="Back to the start: open anything on record" style="color:#2251FF;font-weight:600;font-size:12.5px;flex:none;cursor:pointer">Object 360 ▾</span><span style="color:#9A9A9A">›</span><b class="h" style="font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(o.n)}">${esc(o.n)}</b><span class="chip" style="background:#E8F1FD;color:#051C2C;flex:none">${esc(o.t)}</span><span style="flex:none">${ctlChip(o)}</span><span style="flex:none">${fedchip('Pharos public node')}</span></div>
+  ${dep ? '' : `<div class="pane" style="left:0;top:110px;width:300px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Facts on record</span></div>${facts}</div>`}
+  <div class="pane vr" style="left:${dep ? 0 : 300}px;top:110px;width:${dep ? 1040 : 740}px;bottom:26px;border-top:0;overflow:hidden">${dep ? depPane(i) : (o.t === 'company' || o.t === 'government body') && window.relPane && ORG.hop !== 1 ? (o.t === 'government body' && (!ORG.hop || ORG.hop === 3) && window.fundPane && fundPane(i)) || relPane(i) : `<div class="ph"><span class="h">One hop out</span>${o.t === 'company' || o.t === 'government body' ? '<span class="pill" data-org-hop="0" style="cursor:pointer;color:#2251FF;font-weight:600">Related, and why</span>' : ''}<span style="font-size:12px;color:#4D4D4D">${IN.total} link${IN.total === 1 ? '' : 's'} in, ${OUT.total} out · click a neighbour to make it the centre</span></div><svg width="740" height="584" style="display:block">${g}</svg>
    <div style="display:flex;align-items:center;gap:6px;padding:6px 14px;border-top:1px solid #ECECEC"><span class="lab" style="flex:none">Go to</span>${goRow}</div>`}</div>
-  <div class="pane vr" style="left:1040px;top:110px;width:400px;bottom:26px;border-top:0;overflow:auto"><div class="ph"><span class="h">What this means</span></div>${window.scoreBox ? scoreBox(i) : ''}
+  <div class="pane vr" style="left:1040px;top:110px;width:400px;bottom:26px;border-top:0;overflow:auto"><div class="ph"><span class="h">What this means</span></div>${dep ? depRead(i) : ''}${window.scoreBox ? scoreBox(i) : ''}
    ${o.t === 'government body' && !cs.lines.length ? '' : `<div style="padding:14px 16px 10px;font-size:15px;line-height:1.42;color:#051C2C">${ans}</div>`}
    ${o.t === 'government body' && !cs.lines.length ? '' : (() => { const nm = o.n.toLowerCase(), kx = window.ORGX ? ORGX.key : s => String(s).toLowerCase(), Ls = Object.values(ENG.byId).filter(l => !(l.ch && l.ch.length) && ((l.cd || []).some(c => kx(c[0]) === kx(o.n)) || l.n.toLowerCase() === nm)); if (!Ls.length) return `<div style="margin:0 16px 10px;padding:10px 12px;border:1px solid #C9D6FF;background:#F6F9FF;border-radius:8px"><div class="lab" style="margin-bottom:4px">AS A BILL ON THE 2030 OBJECTIVE</div><div style="font-size:13px;line-height:1.45;color:#051C2C">Not yet named on a bill line. <span data-go="home" style="color:#2251FF;cursor:pointer;font-weight:600">Pick your seat and see where you fit ›</span></div></div>`;
       const ids = new Set(Ls.map(l => l.id)), cs = ENG.cases.filter(r => ids.has(r.l.id)).sort((a, b) => b.annual - a.annual), val = Ls.reduce((a, l) => a + (PD.demand[l.bill] || 0) * (l.m || 0) / (PD.bills[l.bill].top || 1), 0), risk = cs.reduce((a, r) => a + r.annual, 0), f = v => v >= 1 ? 'C$' + v.toFixed(1) + 'M' : 'C$' + Math.round(v * 1000) + 'K';
