@@ -36,6 +36,6 @@
     g += `<circle cx="${c}" cy="${c}" r="${r0 - 2}" fill="#051C2C"/><text x="${c}" y="${c + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">${score}</text>`;
     return `<div class="lab" style="margin:14px 0 2px;padding-top:12px;border-top:1px solid #ECECEC">SCOREBOARD · CANADA DND RFI</div>
       <div data-go="rfi" style="cursor:pointer;display:flex;justify-content:center"><svg width="${S}" height="${S}">${g}</svg></div>
-      <div style="font-size:11.5px;color:#4D4D4D;line-height:1.35">Blue spokes: the ${A.length} Annex A specification lines, longer when more complete. Red spokes: the ${B.length} Annex B risk families; they grow as your calls clear their lines. Score out of 100.</div>`;
+      <div data-keep style="font-size:11.5px;color:#4D4D4D;line-height:1.35">DND RFI is the Department of National Defence’s request for information from industry across Canada on a supply chain control tower. This is our build.<br><span style="color:#2251FF">Blue</span>: ${A.length} things it asks for. <span style="color:#D0021B">Red</span>: ${B.length} kinds of risk. The score is our own reading.</div>`;
   };
 })();

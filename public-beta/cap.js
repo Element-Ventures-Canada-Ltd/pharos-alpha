@@ -23,7 +23,7 @@ const FID_KW = {
   heritage: { name: /propulsion|rocket|\bengines?\b|orbex|orbital express/i, skip: /spaceport|southern launch/i, signed: /licen[cs]e[^.]*(signed|granted)|(signed|granted)[^.]*licen[cs]e|heritage[^.]*signed/i, step: /licen[cs]e|heritage|partner|agreement|signed/i, closes: 'a signed licence for engine heritage from an allied, non-US engine firm, written to sit outside US re-export control' },
   test: { name: /test (stand|complex|cent(re|er)|facilit)|static fire|hot-fire/i, text: /hot-fire|test stand|static fire|engine test|propulsion test/i, signed: /(signed|awarded)[^.]*(fixed-price|test complex)|test complex[^.]*(signed|awarded)/i, closes: 'a fixed-price contract for the engine test complex, let to a named operator, with the shared test plan co-funded' },
   anchor: { who: /3 Canadian Space Division|DND \/ ADM|Department of National Defence|Canadian Space Agency \(|UK Space Agency|NATO STARLIFT/i, buyer: /3 CSD|DND|DIA|DRDC/i, call: /launch|rocketry|starlift/i, signed: /anchor letter|(letter|agreement)[^.]*\b8 flights|8 flights[^.]*(letter|agreement)/i, closes: 'a signed anchor letter from the Department of National Defence or 3 Canadian Space Division for 8 flights a year at a cost-of-service price, ideally with an allied buyer beside it' },
-  site: { who: /^Transport Canada$|^Minister of National Defence$|^Royal Canadian Air Force|^Spaceport Nova Scotia$|^Atlantic Spaceport Complex$|^Maritime Launch Services|^Bill C-28|^Isar Aerospace/, licence: /^Bill C-28/, inForce: /royal assent|in force|came into force/i, siteDeal: /no public agreement/i, closes: 'Bill C-28 in force with a launch permit route for a medium launcher, and a signed site agreement with the pad rights holder naming this programme' },
+  site: { who: /^Transport Canada$|^Minister of National Defence$|^Department of National Defence \(DND\)$|^Royal Canadian Air Force|^Spaceport Nova Scotia$|^Atlantic Spaceport Complex$|^Maritime Launch Services|^Bill C-28|^Isar Aerospace/, licence: /^Bill C-28/, inForce: /royal assent|in force|came into force/i, siteDeal: /no public agreement/i, closes: 'Bill C-28 in force with a launch permit route for a medium launcher, and a signed site agreement with the pad rights holder naming this programme' },
   review: { name: /independent (technical )?(review|engineer)|technical reviewer|lender'?s engineer|technical assurance/i, signed: /(appointed|engaged|signed)/i, closes: 'a signed appointment of an independent technical reviewer, with a first report at the basis-of-design gate' }
 };
 const FID_DATE = /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\b/;
@@ -99,7 +99,7 @@ function fidEval() {
     const steps = cps.filter(dated);
     const ev = [];
     if (tc) ev.push(rec(tc)); if (lic && lic !== tc) ev.push(rec(lic));
-    const mnd = O.find(o => o.n === 'Minister of National Defence'); if (mnd) ev.push(rec(mnd));
+    const mnd = O.find(o => o.id === 'reg:sh-1'); if (mnd) ev.push(rec(mnd));
     cps.filter(o => ![tc, lic, mnd].includes(o) && (dated(o) || K.siteDeal.test(o.d || ''))).forEach(o => ev.push(rec(o)));
     if (A.committed) ev.push(`Capital model: C$${A.committed}M is committed to "${A.committedOn[0][0].toLowerCase()}"`);
     const l = line(/Rights-holder/); if (l) ev.push(l);

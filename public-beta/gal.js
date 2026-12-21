@@ -137,16 +137,16 @@ const GX = (() => {
   function card(n, p, sel) {
     const i = n.i, x = p.x, y = p.y;
     if (n.stub) {
-      const [a, b] = [fit(i.label, KW - 14, F1), fit(i.sub2, KW - 14, F2)];
-      return `<g data-gal-more="${esc(n.par)}" style="cursor:pointer"><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="8" fill="#FAFAFA" stroke="#B3B3B3" stroke-dasharray="3 3"/><text x="${x + 9}" y="${y - 5}" font-size="11" font-weight="600" fill="#051C2C">${esc(a)}</text><text x="${x + 9}" y="${y + 8}" font-size="9.5" fill="#4D4D4D">${esc(b)}</text><text x="${x + 9}" y="${y + 19}" font-size="9.5" fill="#2251FF" font-weight="600">Show more</text><title>${esc(i.label + ': ' + i.sub2)}</title></g>`;
+      const [a, b] = [fit(i.label, KW - 30, F1), fit(i.sub2, KW - 30, F2)];
+      return `<g data-gal-more="${esc(n.par)}" style="cursor:pointer"><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="#FAFAFA" stroke="#B3B3B3" stroke-dasharray="3 3"/><text x="${x + 18}" y="${y - 5}" font-size="11" font-weight="600" fill="#051C2C">${esc(a)}</text><text x="${x + 18}" y="${y + 8}" font-size="9.5" fill="#4D4D4D">${esc(b)}</text><text x="${x + 18}" y="${y + 19}" font-size="9.5" fill="#2251FF" font-weight="600">Show more</text><title>${esc(i.label + ': ' + i.sub2)}</title></g>`;
     }
-    const open = GAL.open[n.key], lines = wrap2(i.label, KW - 38, F1), sub = fit(i.sub || '', KW - 38, F2);
+    const open = GAL.open[n.key], lines = wrap2(i.label, KW - 46, F1), sub = fit(i.sub || '', KW - 46, F2);
     const ty = lines.length === 1 ? [y - 2] : [y - 8, y + 5];
-    let g = `<g data-gal-node="${esc(n.key)}" style="cursor:pointer"><title>${esc(i.name)}</title><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="8" fill="${sel ? '#F2F6FF' : '#fff'}" stroke="${sel ? '#2251FF' : '#D9D9D9'}" stroke-width="${sel ? 1.8 : 1}"/>`;
-    if (open) g += `<rect x="${x + KW - 3}" y="${y - 10}" width="3" height="20" rx="1.5" fill="#051C2C"/>`;
-    g += N(x + 16, y, { c: i.col ? undefined : i.k, col: i.col, i: i.i, s: 22, red: i.red });
-    lines.forEach((ln, j) => { g += `<text x="${x + 34}" y="${ty[j]}" font-size="11" font-weight="600" fill="#051C2C">${esc(ln)}</text>`; });
-    g += `<text x="${x + 34}" y="${(lines.length === 1 ? y + 11 : y + 17)}" font-size="9.5" fill="#4D4D4D">${esc(sub)}</text></g>`;
+    let g = `<g data-gal-node="${esc(n.key)}" style="cursor:pointer"><title>${esc(i.name)}</title><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="${sel ? '#F2F6FF' : '#fff'}" stroke="${sel ? '#2251FF' : '#D9D9D9'}" stroke-width="${sel ? 1.8 : 1}"/>`;
+    if (open) g += `<rect x="${x + KW - 5}" y="${y - 10}" width="3" height="20" rx="1.5" fill="#051C2C"/>`;
+    g += N(x + 18, y, { c: i.col ? undefined : i.k, col: i.col, i: i.i, s: 22, red: i.red });
+    lines.forEach((ln, j) => { g += `<text x="${x + 35}" y="${ty[j]}" font-size="11" font-weight="600" fill="#051C2C">${esc(ln)}</text>`; });
+    g += `<text x="${x + 35}" y="${(lines.length === 1 ? y + 11 : y + 17)}" font-size="9.5" fill="#4D4D4D">${esc(sub)}</text></g>`;
     return g;
   }
   function ctlText(k) { return k && KN[k] ? 'controlled in ' + KN[k] : 'with who controls it not on record'; }
