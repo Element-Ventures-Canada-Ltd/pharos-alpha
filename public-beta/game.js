@@ -69,7 +69,9 @@ window.GAME = window.GAME || { seat: null };
    <div style="font-size:13px;line-height:1.4;margin:4px 0 8px;color:#051C2C">of Canadian output, <b>C$826B a year and 5.1 million jobs</b>, rests on services from orbit. Losing them costs an expected <b style="color:#D0021B">C$2.4B a year</b>.</div>
    <div style="font-family:Newsreader,Georgia,serif;font-size:14px;line-height:1.45;color:#051C2C;padding-top:10px;border-top:1px solid #ECECEC">“Sovereign launch means Canada can replace damaged or threatened systems on our own terms and on our own timelines.”</div>
    <div style="font-size:11px;color:#4D4D4D;margin:4px 0 14px">The Hon. David J. McGuinty, Minister of National Defence, SpaceBound 2026</div>
+   ${typeof rfiRadial === 'function' ? rfiRadial(done) : ''}
    <div class="lab" style="margin-bottom:6px;padding-top:12px;border-top:1px solid #ECECEC">HOW TO PLAY</div>
+   <div data-g-tour="1" style="cursor:pointer;margin:2px 0 12px;background:#2251FF;color:#fff;border-radius:18px;padding:8px 12px;text-align:center;font-weight:600;font-size:13px">Play your first mission: a turbopump order ›</div>
    ${[['1', 'Pick your seat', 'the role closest to your job'], ['2', 'Take a mission', 'each gap on the path is a mission'], ['3', 'Make the call', 'build, partner or buy; your alpha and the clock move'], ['4', 'Automate it', 'turn the call into a rule so it never waits again']].map(x => `<div style="display:flex;gap:10px;margin-bottom:9px"><span style="width:22px;height:22px;border-radius:50%;background:#2251FF;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">${x[0]}</span><div style="line-height:1.3"><b style="font-weight:600;font-size:13px;color:#051C2C">${x[1]}</b><div style="font-size:11.5px;color:#4D4D4D">${x[2]}</div></div></div>`).join('')}
    <div style="font-size:10.5px;color:#9A9A9A;margin-top:10px;line-height:1.35">Canadian Space Agency, State of the Canadian Space Sector (2024 data); Element Ventures (Canada) Ltd. outage model v0.3, 19 Dec 2026. People short: EV workforce model, hiring gap to 2035. Capital: medium-launch capital model, 19 Dec 2026. Jobs: EV workforce model to 2035; occupations: workforce E-File accreditation map; simulation: interim report v0.3. Awards shift: federal contracts, Pharos view.</div>
   </div>
@@ -78,8 +80,11 @@ window.GAME = window.GAME || { seat: null };
    <div style="font-size:13px;color:#4D4D4D;margin-top:3px">Pick a seat and clear its gaps; people, parts, capital, rules and partners all have to come together. ${all.length} gaps hold back ${m(tot)} a year on costed supply lines. Agents cleared ${E.cleared} lines and left ${E.person} calls for a person. <b style="color:#D0021B">★</b> marks the five standing open questions, each on its seat.</div></div>
    <svg width="${W}" height="${H}" style="position:absolute;left:0;top:62px">${g}</svg>
   </div>
-  <div style="position:absolute;right:0;top:52px;width:278px;bottom:26px;border-left:1px solid #D9D9D9;padding:16px 18px;overflow:auto">${right}
-   <div class="lab" style="margin-bottom:2px">${sel ? 'YOUR NEXT MOVES' : 'BIGGEST MOVES ON THE BOARD'}</div>${mv}
+  <div style="position:absolute;right:0;top:52px;width:278px;bottom:26px;border-left:1px solid #D9D9D9;padding:16px 18px;overflow:auto">
+   <div class="lab" style="margin-bottom:4px">FIND YOUR ORGANIZATION</div>
+   <input id="g-find" placeholder="Type your organization's name" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid #2251FF;border-radius:18px;padding:8px 12px;font:inherit;font-size:13px;outline:none">
+   <div id="g-find-r" style="margin:4px 0 12px;font-size:12.5px"></div>${right}
+   ${!sel && typeof clockHTML === 'function' ? clockHTML(done) + '<div style="height:12px"></div>' : ''}<div class="lab" style="margin-bottom:2px">${sel ? 'YOUR NEXT MOVES' : 'BIGGEST MOVES ON THE BOARD'}</div>${mv}${sel && typeof clockHTML === 'function' ? clockHTML(done) : ''}
    <div style="margin-top:14px;font-size:12.5px;line-height:1.9"><span data-go="path" style="color:#2251FF;cursor:pointer">See the whole path to orbit ›</span><br><span data-g-rec="mlv" style="color:#2251FF;cursor:pointer">Open the medium-lift vehicle, part by part ›</span><br><span data-g-rec="escpp" style="color:#2251FF;cursor:pointer">Open the ESCP-P satellite, part by part ›</span><br><span data-go="macro" style="color:#2251FF;cursor:pointer">All instances, macro view ›</span></div>
   </div>
   ${foot(1, 'Home', 'Annex A: decision support, role-based views')}`;
@@ -90,9 +95,15 @@ window.GAME = window.GAME || { seat: null };
     let n;
     if ((n = q('[data-g-seat]'))) { const s = n.dataset.gSeat; window.SEAT = s; if (GAME.seat === s) { const r = { 'Operations and supply chain': 'ops', 'Capital and commercial': 'cfo', 'Trade and cooperation': 'trade', 'Governance and project management': 'stake' }[s]; if (r) { go(r); return true; } ISS.seat = s; ISS.sel = null; go('issues'); return true; } GAME.seat = s; render(); return true; }
     if ((n = q('[data-g-mis]'))) { ISS.sel = n.dataset.gMis; ISS.seat = GAME.seat; go('issues'); return true; }
+    if ((n = q('[data-g-tour]'))) { HOME.sel = 'bn:hot-section-metal-am'; go('path'); setTimeout(() => toast('Mission 1: the turbopump hot section has no qualified Canadian maker. Open a dependency, investigate, decide, then automate it with a rule.'), 300); return true; }
+    if ((n = q('[data-g-org]'))) { OBJ.id = n.dataset.gOrg; go('object'); return true; }
     if ((n = q('[data-g-rec]'))) { REC.id = n.dataset.gRec; go('record'); return true; }
     return false;
   });
+  // live search over organizations in the registry (companies, agencies, universities, associations)
+  document.addEventListener('input', e => { if (e.target.id !== 'g-find') return; const v = e.target.value.trim().toLowerCase(), out = document.getElementById('g-find-r'); if (!out) return; if (v.length < 2) { out.innerHTML = ''; return; }
+    const hit = REG.o.filter(o => (o.t === 'company' || o.t === 'facility') && o.n && o.n.toLowerCase().includes(v)).sort((a, b) => a.n.toLowerCase().indexOf(v) - b.n.toLowerCase().indexOf(v) || a.n.length - b.n.length).slice(0, 6);
+    out.innerHTML = hit.length ? hit.map(o => `<div data-g-org="${esc(o.id)}" style="cursor:pointer;padding:6px 0;border-bottom:1px solid #F0F0F0;display:flex;gap:8px;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:${C[o.k] || C.un};flex:none"></span><span style="flex:1;color:#051C2C">${esc(o.n)}</span><span style="color:#2251FF">›</span></div>`).join('') : '<div style="color:#4D4D4D;padding:6px 0">Not on the register yet. Pick the seat closest to your job below.</div>'; });
   const hi = ROUTES.findIndex(r => r[0] === 'home');
   ROUTES.splice(hi + 1, 0, ['record', 'Medium-lift vehicle, part by part', ROUTES[hi][2]]);
   ROUTES[hi][2] = view;

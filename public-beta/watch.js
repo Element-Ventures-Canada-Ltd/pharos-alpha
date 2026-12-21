@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Watchtower (rule hygiene) and Against the RFI. PHAROS 1.0.0-alpha.5. Plain JS, no build step.
+// Watchtower (rule hygiene) and Against the RFI. PHAROS Public Beta 1.0. Plain JS, no build step.
 window.WT = window.WT || { sel: null, decided: {} };
 window.RFIS = window.RFIS || { sel: '2.1a' };
 
@@ -63,7 +63,7 @@ function watchView() {
   window.LIVE = 1;
   const h = `${topbar('Watchtower')}
   <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #D9D9D9"><b class="h" style="font-size:18px">${head}</b></div>
-  <div class="pane" style="left:0;top:110px;width:520px;bottom:26px;overflow:hidden"><div class="ph"><span class="h">Rules by Annex B family</span></div><div style="position:absolute;top:34px;bottom:40px;left:0;right:0;overflow:hidden">${left}</div>${lg}</div>
+  <div class="pane" style="left:0;top:110px;width:520px;bottom:26px;overflow:hidden"><div class="ph"><span class="h">Rules by Canada DND RFI Annex B specification family</span></div><div style="position:absolute;top:34px;bottom:40px;left:0;right:0;overflow:hidden">${left}</div>${lg}</div>
   <div class="pane vr" style="left:520px;top:110px;width:520px;bottom:26px;overflow:hidden"><div class="ph"><span class="h">Overlap with the other rules</span></div>${mid}</div>
   <div class="pane vr" style="left:1040px;top:110px;width:400px;bottom:26px;overflow:hidden"><div class="ph"><span class="h">The proposal</span></div>${right}</div>
   ${foot(10, 'Watchtower', 'RFI 2.2(c) sensing rules, Annex A Q11 automated alerts, Q16 trainable rules')}`;
