@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Rule review, one rule end to end, computed from ENG. PHAROS 1.0.0-alpha.10. Plain JS, no build step.
+// Rule review, one rule end to end, computed from ENG. PHAROS Public Beta 1.0. Plain JS, no build step.
 window.RR = window.RR || { id: null, done: {} };
 (function () {
   const NOISE_MAX = 0.6, BREADTH_MAX = 0.5;
@@ -132,7 +132,7 @@ window.RR = window.RR || { id: null, done: {} };
       <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 18px 12px;border-top:1px solid #D9D9D9;background:#fff"><div style="font-size:12px;color:#051C2C;line-height:1.35;margin-bottom:7px"><b>Recommended: ${S.act}${S.act === 'Merge' && S.recTarget ? ' into ' + esc(S.recTarget.name) : ''}.</b> ${esc(S.why)}</div>
       <div style="display:flex;gap:6px">${btn('Keep', 'Keep', S.act === 'Keep')}${btn('Tighten', 'Tighten', S.act === 'Tighten')}${btn('Merge', mt ? 'Merge into ' + esc(short(mtn, 22)) : 'Merge (no overlap)', S.act === 'Merge')}</div>
       <div style="font-size:11.5px;color:#4D4D4D;margin-top:6px">${mt ? 'Merge target: ' + esc(short(mtn, 40)) + ' (' + (S.ov.find(o => o.r === mt) || { n: 0 }).n + ' shared lines, ' + pc((S.ov.find(o => o.r === mt) || { share: 0 }).share) + ' of this rule\'s hits).' : ''}</div><div style="font-size:12px;color:#2251FF;font-weight:600;min-height:16px;margin-top:3px">${d ? 'Recorded: ' + d.act + (d.act === 'Merge' && d.target ? ' into ' + esc(d.target) : '') + '. A different seat approves it.' : 'Thresholds: noise at most ' + pc(NOISE_MAX) + ', hits under ' + pc(BREADTH_MAX) + ' of lines.'}</div>
-      <div style="margin-top:4px"><span class="btn gh" data-go="watchtower" style="padding:6px 12px;font-size:12.5px">Back to Watchtower</span></div></div>`;
+      <div style="margin-top:4px"><span class="btn gh" data-go="rules" style="padding:6px 12px;font-size:12.5px">Back to the rules</span></div></div>`;
     window.LIVE = 1;
     const h = `${topbar('Watchtower')}
   <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #D9D9D9"><span data-go="watchtower" style="cursor:pointer;color:#2251FF;font-weight:600;font-size:12.5px;white-space:nowrap">Watchtower</span><span style="color:#9A9A9A">›</span><b class="h" style="font-size:16.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${head}</b><span style="flex:1"></span><span class="chip" style="background:#F0F0F0;color:#4D4D4D">rule ${i + 1} of ${rules.length}</span><span class="btn gh" data-rr-step="-1">‹ Previous</span><span class="btn gh" data-rr-step="1">Next ›</span></div>

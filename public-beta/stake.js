@@ -27,7 +27,7 @@ const STK_CSV = [
   ["Palantir Technologies","Palantir","company","incumbent vendor (CANSOFCOM Gotham; DND data platform; RCAF SAR)","High","https://thedeepdive.ca/canada-spent-46-8-million-on-secret-palantir-contract-for-special-forces-records-show/","AS","2026-06-02"]
 ];
 const STK_ORGS = {
-  dnd: ['Department of National Defence', 'e:0921'], caf: ['Canadian Armed Forces', 'reg:gov-caf'], csd: ['3 Canadian Space Division (RCAF)', 'reg:sh-2'],
+  dnd: ['Department of National Defence', 'reg:sh-1'], caf: ['Canadian Armed Forces', 'reg:gov-caf'], csd: ['3 Canadian Space Division (RCAF)', 'reg:sh-2'],
   drdc: ['Defence Research and Development Canada (IDEaS)', 'reg:sh-3'], dia: ['Defence Investment Agency', 'e:0719'], pspc: ['Public Services and Procurement Canada', 'e:0754'],
   ssc: ['Shared Services Canada', null], tbs: ['Treasury Board Secretariat', null], csa: ['Canadian Space Agency', 'e:0746'], parl: ['Parliament and agents of Parliament', 'reg:sh-16']
 };

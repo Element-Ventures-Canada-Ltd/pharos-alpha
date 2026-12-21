@@ -1,5 +1,8 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 window.HOOKS = window.HOOKS || []; // views push (ev, q) => true when they handled a click
+// one strong-to-weak scale wherever a score is drawn; the number always sits beside the colour
+window.scoreCol = s => s == null ? '#B3B3B3' : s >= 75 ? '#2251FF' : s >= 50 ? '#8FB0FF' : s >= 25 ? '#E0697B' : '#D0021B';
+window.scoreKey = `<span style="white-space:nowrap;font-size:12px;color:#4D4D4D">Score ${[['#2251FF', '75 up, strong'], ['#8FB0FF', '50 to 74'], ['#E0697B', '25 to 49'], ['#D0021B', 'under 25, weak']].map(k => `<svg width="11" height="11" style="vertical-align:-1px;margin-left:7px"><circle cx="5.5" cy="5.5" r="5" fill="${k[0]}"/></svg> ${k[1]}`).join('')}</span>`;
 // Shared drawing helpers for the PHAROS Public Beta 1.0 design mocks (static).
 const C = { ca: '#2251FF', al: '#8FB0FF', us: '#8C1D2C', of: '#E0697B', un: '#B3B3B3' };
 const IC = {
@@ -23,14 +26,25 @@ const IC = {
 function ico(n, col, s = 14, sw = 1.6) { return `<svg width="${s}" height="${s}" viewBox="0 0 20 20" style="flex:none;vertical-align:-2px"><path d="${IC[n]}" fill="none" stroke="${col || '#4D4D4D'}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 // node tile: o = {t:[lines]|string, c:'ca', i:'company', s:size, red:bool, halo:bool, side:'b'|'r'|'l'|'t', sub:string}
+// a round push button: soft shadow, raised rim, flat face in the exact colour. Leaves its group open so the icon presses with it
+function bezel(x, y, r, col, un) {
+  const w = Math.min(4, Math.max(1.6, r * 0.13));
+  return `<g class="bz"><circle cx="${x}" cy="${y + Math.min(3, r * 0.09)}" r="${r + 0.6}" fill="#051C2C" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#rim)" stroke="#AEB8C4" stroke-width=".7"/><circle class="face" cx="${x}" cy="${y}" r="${r - w}" fill="${col}"${un ? ' stroke="#9A9A9A" stroke-dasharray="3 3" stroke-width="1.3"' : ''}/>`;
+}
+// the Canadian flag as a round badge, with the eleven-point leaf in the official red
+const LEAF = 'M4890 4430l-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z';
+function flagBadge(x, y, r) {
+  const f = r - Math.min(4, Math.max(1.6, r * 0.13)), b = f * 0.52, h = Math.sqrt(f * f - b * b);
+  return bezel(x, y, r, '#fff') + `<path d="M${x - b} ${y - h}A${f} ${f} 0 0 0 ${x - b} ${y + h}ZM${x + b} ${y - h}A${f} ${f} 0 0 1 ${x + b} ${y + h}Z" fill="#D80621"/><path transform="translate(${x} ${y}) scale(${(f * 0.96 / 3900).toFixed(5)}) translate(-4800 -2480)" fill="#D80621" d="${LEAF}"/></g>`;
+}
 function N(x, y, o) {
   const s = o.s || 34, h = s / 2, col = C[o.c] || o.col || '#051C2C', un = o.c === 'un';
   let g = '';
   if (o.halo) g += `<circle cx="${x}" cy="${y}" r="${s * 1.25}" fill="#E8F1FD"/><circle cx="${x}" cy="${y}" r="${s * 0.9}" fill="#C9D6FF" opacity=".7"/>`;
-  if (o.red) g += `<rect x="${x - h - 4}" y="${y - h - 4}" width="${s + 8}" height="${s + 8}" rx="11" fill="none" stroke="#D0021B" stroke-width="2"/>`;
-  g += `<rect x="${x - h}" y="${y - h}" width="${s}" height="${s}" rx="8" fill="${un ? '#fff' : col}" ${un ? 'stroke="#9A9A9A" stroke-dasharray="3 3" stroke-width="1.4"' : ''}/>`;
-  const k = (s * 0.56) / 20;
-  g += `<g transform="translate(${x - 10 * k},${y - 10 * k}) scale(${k})"><path d="${IC[o.i || 'company']}" fill="none" stroke="${un ? '#7A7A7A' : (o.c === 'al' ? '#051C2C' : '#fff')}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  if (o.red) g += `<circle cx="${x}" cy="${y}" r="${h + 5}" fill="none" stroke="#D0021B" stroke-width="2"/>`;
+  g += bezel(x, y, h, un ? '#fff' : col, un);
+  const k = (s * 0.52) / 20;
+  g += `<g transform="translate(${x - 10 * k},${y - 10 * k}) scale(${k})"><path d="${IC[o.i || 'company']}" fill="none" stroke="${un ? '#7A7A7A' : (o.c === 'al' ? '#051C2C' : '#fff')}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
   const T = [].concat(o.t || []), side = o.side || 'b', fs = o.fs || 12;
   T.forEach((ln, i) => {
     let tx = x, ty = y + h + 15 + i * (fs + 2), an = 'middle';
@@ -45,7 +59,7 @@ function N(x, y, o) {
     if (side === 'l') { tx = x - h - 8; ty = y + 4 + (T.length) * (fs + 2) / 2 + 3; an = 'end'; }
     g += `<text x="${tx}" y="${ty}" text-anchor="${an}" font-size="11" fill="${o.subc || '#4D4D4D'}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(o.sub)}</text>`;
   }
-  return g;
+  return `<g class="nd" data-t="${esc([].concat(o.t || []).join(' '))}">${g}</g>`;
 }
 // link: horizontal cubic. o = {red, dash, lab, w, col, v:true for vertical}
 function L(x1, y1, x2, y2, o = {}) {
@@ -55,17 +69,30 @@ function L(x1, y1, x2, y2, o = {}) {
   if (o.lab) g += `<text x="${mx + (o.dx || 0)}" y="${my - 5 + (o.dy || 0)}" text-anchor="middle" font-size="10.5" fill="${o.red ? '#D0021B' : '#4D4D4D'}" paint-order="stroke" stroke="#fff" stroke-width="3.5">${esc(o.lab)}</text>`;
   return g;
 }
+// Previous and Next, in the same place on every screen
+function navBtns() {
+  const n = typeof NAV === 'undefined' ? 0 : NAV.length, at = window.NAVI || 0, b = (k, on, tx, tip) => `<span ${k} title="${tip}" role="button" aria-disabled="${!on}" style="cursor:${on ? 'pointer' : 'default'};color:${on ? '#2251FF' : '#B3B3B3'};font-weight:600;font-size:13.5px;padding:8px 5px;white-space:nowrap">${tx}</span>`;
+  return `<span style="flex:none;display:flex;gap:2px;margin:0 -4px">${b('data-back', at > 0, '‹ Previous', 'Previous step')}${b('data-fwd', at < n - 1, 'Next ›', 'Next step')}</span>`;
+}
+// whose view this is, said on every screen: the acting seat, one click to switch, and whether this screen follows the seat
+const SEATIC = { 'Governance and project management': 'agency', 'Science and engineering': 'test', 'Operations and supply chain': 'part', 'Legal and regulatory': 'rule', 'Trade and cooperation': 'out', 'Human capital and IP': 'person', 'Capital and commercial': 'money' };
+const SEATED = { ops: 'Operations and supply chain', cfo: 'Capital and commercial', capital: 'Capital and commercial', trade: 'Trade and cooperation', stake: 'Governance and project management', forecast: 'Governance and project management' };
+function seatPill(seat) {
+  const r = typeof cur === 'function' ? cur()[0] : '', mine = window.SEAT, all = !mine || /^Macro view/.test(mine), own = SEATED[r] || (seat && !mine && !/^Macro view/.test(seat) ? seat : ''), note = own ? (own === mine ? '' : 'This is the ' + own + ' board') : all || r === 'issues' || r === 'alpha' ? '' : 'This screen is the same for every seat';
+  return `${note && window.layA && layA() ? `<span style="font-size:12px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">${note}</span>` : ''}<span class="pill" data-seatpill role="button" title="Switch seat" style="cursor:pointer;display:flex;align-items:center;gap:7px;${all ? '' : 'background:#E8F1FD;border-color:#2251FF'}"><span style="display:flex;width:22px;height:22px;border-radius:50%;background:${all ? '#051C2C' : '#2251FF'};align-items:center;justify-content:center;flex:none">${ico(all ? 'eye' : SEATIC[mine] || 'person', '#fff', 13)}</span><span style="font-size:0">Seat </span><b style="font-size:13px;color:#051C2C">${all ? 'All seats' : mine}</b> ▾</span>`;
+}
 function topbar(on, seat, extra) {
   seat = window.SEAT || seat;
-  const tabs = [['Home', ''], ['Cases', String(window.ENG ? ENG.person : 27)], ['Watchtower', ''], ['Galaxy', ''], ['Sources', ''], ['Impact', ''], ['Products', '']];
-  return `<div class="top"><img src="ev-mark.svg"><span class="brand">PHAROS</span><span class="inst"><span data-instmenu style="cursor:pointer;color:#051C2C;font-weight:600">${typeof cur === "function" && cur()[0] === "macro" ? "All instances" : "Canada space"} ▾</span>${typeof cur === "function" && cur()[0] !== "home" ? ` <span style="color:#9A9A9A">›</span> <span style="color:#4D4D4D">${cur()[1].slice(0, 22)}</span>` : ""}</span>
-  ${window.INSTMENU ? `<div style="position:absolute;left:150px;top:46px;z-index:20;background:#fff;border:1px solid #D9D9D9;border-radius:8px;box-shadow:0 10px 26px rgba(5,28,44,.15);padding:6px 0;width:270px;font-size:13px">${[["home", "", "Canada space", "Canada and middle powers, the objective"], ["macro", "", "All instances", "macro dashboard, every customer at once"], ["instance", "mlv", "Medium-lift vehicle", "sub-workflow · MLV bill"], ["instance", "escpp", "ESCP-P", "sub-workflow · ESCP-P bill"]].map(x => `<div data-inst-pick="${x[0]}" data-inst-k="${x[1]}" style="cursor:pointer;padding:7px 14px;line-height:1.25"><b style="font-weight:600;color:#051C2C">${x[2]}</b><br><span style="font-size:11.5px;color:#4D4D4D">${x[3]}</span></div>`).join("")}</div>` : ""}<div class="tabs">${tabs.map(t => `<div class="tab ${t[0] === on ? 'on' : ''}">${t[0]}${t[1] ? `<small>${t[1]}</small>` : ''}</div>`).join('')}</div><span class="sp"></span>
-  ${extra || ''}<span class="pill">${ico('eye', '#4D4D4D', 13)} Search ${(seat || '').length > 18 && seat !== undefined ? '' : '<span class="mono" style="font-size:10.5px;color:#9A9A9A">Ctrl K</span>'}</span>
-  <span class="pill">Seat <b>${seat || 'Macro view, all seats'}</b> ▾</span><span class="pill">EN / FR</span><span class="ver">Public Beta 1.0${(seat || 'Macro view, all seats').length > 18 ? '' : ' · 20 Dec 2026'}</span></div>`;
+  const A = window.layA && layA();
+  const tabs = [['Home', ''], ['Watchtower', ''], ['Galaxy', ''], ['Impact', ''], ['Projects', ''], ['Cases', String(window.ENG ? ENG.person : 27)], ['Sources', '']];
+  return `<div class="top">${A ? '' : '<span data-go="home" role="button" tabindex="0" title="PHAROS, back to Home" style="cursor:pointer;display:flex;align-items:center;gap:inherit"><img src="ev-mark.svg"><span class="brand">PHAROS</span></span>'}${navBtns()}<span class="inst" style="flex:0 1 auto;white-space:nowrap"><span data-instmenu style="cursor:pointer;color:#051C2C;font-weight:600">${typeof cur === "function" && cur()[0] === "macro" ? "All instances" : "Canada space"} ▾</span></span>
+  ${window.INSTMENU ? `<div style="position:absolute;left:${A ? 130 : 150}px;top:46px;z-index:20;background:#fff;border:1px solid #D9D9D9;border-radius:8px;box-shadow:0 10px 26px rgba(5,28,44,.15);padding:6px 0;width:270px;font-size:13px">${[["home", "", "Canada space", "Canada and middle powers, the objective"], ["macro", "", "All instances", "macro dashboard, every customer at once"], ["instance", "mlv", "Medium-lift vehicle", "sub-workflow · MLV bill"], ["instance", "escpp", "ESCP-P", "sub-workflow · ESCP-P bill"]].map(x => `<div data-inst-pick="${x[0]}" data-inst-k="${x[1]}" style="cursor:pointer;padding:7px 14px;line-height:1.25"><b style="font-weight:600;color:#051C2C">${x[2]}</b><br><span style="font-size:11.5px;color:#4D4D4D">${x[3]}</span></div>`).join("")}</div>` : ""}${A ? `<b class="h" style="font-size:15px;white-space:nowrap">${esc(on || cur()[1])}</b>` : `<div class="tabs">${tabs.map(t => `<div class="tab ${t[0] === on ? 'on' : ''}">${t[0]}${t[1] ? `<small>${t[1]}</small>` : ''}</div>`).join('')}</div>`}<span class="sp"></span>
+  ${extra || ''}<span class="pill" data-srch role="button" tabindex="0" title="Search everything on record (Ctrl K)" style="cursor:pointer;flex:none;white-space:nowrap${A ? ';min-width:150px;justify-content:flex-start' : ''}">${ico('eye', '#4D4D4D', 13)} Search${A ? '<span style="margin-left:auto;padding-left:26px;color:#9A9A9A;font-size:11px">Ctrl K</span>' : ''}</span>
+  ${seatPill(seat)}<span class="pill">EN / FR</span></div>`;
 }
 function foot(n, name, rfi) {
   n = window.__n = (window.__n || 0) + 1;
   const rel = (window.REL || {})[typeof cur === 'function' ? cur()[0] : ''] || [];
-  return `<div class="foot"><span data-back style="cursor:pointer;color:#2251FF;font-weight:600;flex:none">‹ Back</span><span>${name}</span>${rel.map(x => `<span data-go="${x[1]}" style="cursor:pointer;color:#2251FF;font-weight:600;white-space:nowrap">${x[0]} ›</span>`).join('')}<span class="rfi" data-go="rfi" style="cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis">Answers the Canada DND RFI: ${String(rfi).replace(/^Answers /, '').replace(/Annex ([AB])(?! spec)/g, 'Annex $1 specification')}</span><span class="sp" style="flex:1"></span><span data-ledger style="cursor:pointer;color:#2251FF;font-weight:600">Ledger ${window.ledgerRows ? ledgerRows().length : 0}</span><span>${window.LIVE ? 'Computed from the data on file' : 'Sample content'} · Public Beta 1.0</span>${window.PD ? '<b data-nav="1" style="cursor:pointer;color:#2251FF;flex:none">All screens ▴</b>' : ''}</div>`;
+  return `<div class="foot"><span>${name}</span>${rel.map(x => `<span data-go="${x[1]}" style="cursor:pointer;color:#2251FF;font-weight:600;white-space:nowrap">${x[0]} ›</span>`).join('')}<span class="rfi" data-go="rfi" title="The Department of National Defence’s request for information: what a supply chain control tower should do" style="cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis">Answers the Canada DND RFI: ${String(rfi).replace(/^Answers /, '').replace(/Annex ([AB])(?! spec)/g, 'Annex $1 specification')}</span><span class="sp" style="flex:1"></span><span data-ledger style="cursor:pointer;color:#2251FF;font-weight:600">Ledger ${window.ledgerRows ? ledgerRows().length : 0}</span><span>${window.LIVE ? 'Computed from the data on file' : 'Sample content'} · <span ${window.NEWS ? 'data-news="1" role="button" style="cursor:pointer;color:#2251FF;font-weight:600"' : ''}>Public Beta 1.0</span></span>${window.PD ? '<b data-nav="1" style="cursor:pointer;color:#2251FF;flex:none">All screens ▴</b>' : ''}</div>`;
 }
 function fedchip(where) { return `<span class="chip c-node">${ico('lock', '#2251FF', 11)} lives in ${where}</span>`; }

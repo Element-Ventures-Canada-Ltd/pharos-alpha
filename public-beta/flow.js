@@ -2,7 +2,7 @@
 // The path from Home to a live rule (QuickNode 1:19:11-1:22:18): gap, investigate, decide, automate, review.
 // A trail floats over each step: where you are, what is at stake there, and the next click. Clicking the first step settles back on Home. Public Beta 1.0
 (function () {
-  const STEPS = [['path', 'Gap'], ['run', 'Investigate'], ['case', 'Decide and write back'], ['watchtower', 'Automate with a rule'], ['rule', 'Review the rule']];
+  const STEPS = [['path', 'Gap'], ['run', 'Investigate'], ['case', 'Decide and write back'], ['rules', 'Automate with a rule'], ['rule', 'Review the rule']];
   const m = v => v >= 1 ? 'C$' + (Math.round(v * 10) / 10) + 'M' : 'C$' + Math.round(v * 1000) + 'K';
   const gaps = () => issuesAll().slice().sort((a, b) => (b.annual || 0) - (a.annual || 0));
   function ctx() {
@@ -16,7 +16,7 @@
       home: `${g.title}: ${m(g.annual || 0)} a year at risk. Pick a supply line to investigate.`,
       run: `${n}: ${m(r.annual)} a year. The agent leans ${r.call[0]}. Next, make the call.`,
       case: `Make the ${r.call[0]} call on ${n}. A second seat approves it and it is written back.`,
-      watchtower: `Turn this call into a rule, so agents settle the next line like it on their own.`,
+      rules: `Turn this call into a rule, so agents settle the next line like it on their own.`,
       rule: `Check the rule against history before it goes live. Then you are back at the gap.`
     }[id];
   }

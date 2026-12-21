@@ -16,8 +16,8 @@
   const MS = {};
   (() => { // MLV: capital model names the first orbital attempt; the registry carries the modelled 2030 target
     const s = (window.CAP && CAP.object) || '', m = s.match(/Q([1-4]) (20\d\d)/);
-    if (m) MS.mlv = { t: +m[2] * 12 + (+m[1] - 1) * 3, what: 'First orbital attempt', when: 'Q' + m[1] + ' ' + m[2], from: 'on file: the capital model stages (first orbital attempt Q' + m[1] + ' ' + m[2] + '), matching the modelled target of an orbital MLV by 2030 in the registry', modelled: false };
-    else { const y = (desc('reg:fac-t30').match(/by (20\d\d)/) || [])[1] || '2030'; MS.mlv = { t: +y * 12, what: 'First orbital attempt', when: y, from: 'on file: the registry target of an orbital MLV by ' + y + ', taken at the start of the year', modelled: false }; }
+    if (m) MS.mlv = { t: +m[2] * 12 + (+m[1] - 1) * 3, what: 'First orbital test flight', when: 'Q' + m[1] + ' ' + m[2], from: 'on file: the capital model stages (first orbital test flight Q' + m[1] + ' ' + m[2] + '), matching the modelled target of an orbital MLV by 2030 in the registry', modelled: false };
+    else { const y = (desc('reg:fac-t30').match(/by (20\d\d)/) || [])[1] || '2030'; MS.mlv = { t: +y * 12, what: 'First orbital test flight', when: y, from: 'on file: the registry target of an orbital MLV by ' + y + ', taken at the start of the year', modelled: false }; }
   })();
   (() => { // ESCP-P: only the contract award is dated
     const m = desc('reg:escp-award').match(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (20\d\d)/);

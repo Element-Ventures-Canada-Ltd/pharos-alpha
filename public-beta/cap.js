@@ -1,6 +1,6 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // Capital to first orbit: the programme object "Canadian medium launch, first orbital attempt Q4 2030" for the
-// Capital and commercial seat. Reads window.CAP (cap_data.js, extract of the capital gap model). 1.0.0-alpha.6
+// Capital and commercial seat. Reads window.CAP (cap_data.js, extract of the capital gap model). Public Beta 1.0
 window.CP = window.CP || { tab: 'gap', sel: null, share: 0.4, flights: 8, hurdle: 0.15 };
 (function () {
   const H = window.HOOKS = window.HOOKS || [];
@@ -23,7 +23,7 @@ const FID_KW = {
   heritage: { name: /propulsion|rocket|\bengines?\b|orbex|orbital express/i, skip: /spaceport|southern launch/i, signed: /licen[cs]e[^.]*(signed|granted)|(signed|granted)[^.]*licen[cs]e|heritage[^.]*signed/i, step: /licen[cs]e|heritage|partner|agreement|signed/i, closes: 'a signed licence for engine heritage from an allied, non-US engine firm, written to sit outside US re-export control' },
   test: { name: /test (stand|complex|cent(re|er)|facilit)|static fire|hot-fire/i, text: /hot-fire|test stand|static fire|engine test|propulsion test/i, signed: /(signed|awarded)[^.]*(fixed-price|test complex)|test complex[^.]*(signed|awarded)/i, closes: 'a fixed-price contract for the engine test complex, let to a named operator, with the shared test plan co-funded' },
   anchor: { who: /3 Canadian Space Division|DND \/ ADM|Department of National Defence|Canadian Space Agency \(|UK Space Agency|NATO STARLIFT/i, buyer: /3 CSD|DND|DIA|DRDC/i, call: /launch|rocketry|starlift/i, signed: /anchor letter|(letter|agreement)[^.]*\b8 flights|8 flights[^.]*(letter|agreement)/i, closes: 'a signed anchor letter from the Department of National Defence or 3 Canadian Space Division for 8 flights a year at a cost-of-service price, ideally with an allied buyer beside it' },
-  site: { who: /^Transport Canada$|^Minister of National Defence$|^Royal Canadian Air Force|^Spaceport Nova Scotia$|^Atlantic Spaceport Complex$|^Maritime Launch Services|^Bill C-28|^Isar Aerospace/, licence: /^Bill C-28/, inForce: /royal assent|in force|came into force/i, siteDeal: /no public agreement/i, closes: 'Bill C-28 in force with a launch permit route for a medium launcher, and a signed site agreement with the pad rights holder naming this programme' },
+  site: { who: /^Transport Canada$|^Minister of National Defence$|^Department of National Defence \(DND\)$|^Royal Canadian Air Force|^Spaceport Nova Scotia$|^Atlantic Spaceport Complex$|^Maritime Launch Services|^Bill C-28|^Isar Aerospace/, licence: /^Bill C-28/, inForce: /royal assent|in force|came into force/i, siteDeal: /no public agreement/i, closes: 'Bill C-28 in force with a launch permit route for a medium launcher, and a signed site agreement with the pad rights holder naming this programme' },
   review: { name: /independent (technical )?(review|engineer)|technical reviewer|lender'?s engineer|technical assurance/i, signed: /(appointed|engaged|signed)/i, closes: 'a signed appointment of an independent technical reviewer, with a first report at the basis-of-design gate' }
 };
 const FID_DATE = /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\b/;
@@ -99,7 +99,7 @@ function fidEval() {
     const steps = cps.filter(dated);
     const ev = [];
     if (tc) ev.push(rec(tc)); if (lic && lic !== tc) ev.push(rec(lic));
-    const mnd = O.find(o => o.n === 'Minister of National Defence'); if (mnd) ev.push(rec(mnd));
+    const mnd = O.find(o => o.id === 'reg:sh-1'); if (mnd) ev.push(rec(mnd));
     cps.filter(o => ![tc, lic, mnd].includes(o) && (dated(o) || K.siteDeal.test(o.d || ''))).forEach(o => ev.push(rec(o)));
     if (A.committed) ev.push(`Capital model: C$${A.committed}M is committed to "${A.committedOn[0][0].toLowerCase()}"`);
     const l = line(/Rights-holder/); if (l) ev.push(l);
@@ -359,7 +359,7 @@ function capView() {
   const levers = S.tab === 'returns' || S.tab === 'gap' ? `<span style="font-size:11.5px;color:#4D4D4D">House view, editable per organisation</span>${lever('share', `Government of Canada share <b>${pc0(S.share)}</b>`)}${S.tab === 'returns' ? lever('flights', `Anchor flights <b>${S.flights}</b> a year`) + lever('hurdle', `Hurdle <b>${pc(S.hurdle)}</b>`) : ''}` : '';
   const recH = recs.slice(0, 4).map((r, i) => `<div style="display:flex;gap:10px;padding:7px 0;border-top:${i ? '1px solid #F0F0F0' : '0'}"><span class="mono" style="flex:none;width:20px;height:20px;border-radius:50%;background:#2251FF;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center">${i + 1}</span><div style="line-height:1.35"><div style="font-size:12.5px;color:#051C2C">${r[0]}</div><div style="font-size:11.5px;color:#4D4D4D;margin-top:2px">${esc(r[1])}</div></div></div>`).join('');
   const obj = A.object.replace(/^Programme:\s*/, '');
-  const ans = `${obj}: the budget is ${fm(A.budget)}, of which ${fm(toRaise)} is still to raise. The first orbital attempt falls in 2030 in ${pc0(att['2030'])} of simulated programmes, and by the end of 2031 in ${pc0(att['2031'])}.`;
+  const ans = `${obj}: the budget is ${fm(A.budget)}, of which ${fm(toRaise)} is still to raise. A first test flight falls in 2030 in ${pc0(att['2030'])} of simulated programmes; the first mission to medium Earth orbit falls by the end of 2031 in ${pc0(A.meoOdds['2031'])}, and by 2032 in ${pc0(A.meoOdds['2032'])}.`;
   const asat = new Date(A.asat + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   window.LIVE = 1;
   const h = `${topbar('Impact', 'Capital and commercial')}

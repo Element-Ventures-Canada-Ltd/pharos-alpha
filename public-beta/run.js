@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Investigation, generated for any case the engine raised. 1.0.0-alpha.9
+// Investigation, generated for any case the engine raised. Public Beta 1.0
 window.CASE = { id: null, sent: {} };
 function runView() {
   const E = ENG, list = E.cases, idx = Math.max(0, list.findIndex(r => r.l.id === CASE.id)), r = list[idx] || E.runs.find(x => x.l.id === CASE.id) || list[0], l = r.l, b = r.bill;

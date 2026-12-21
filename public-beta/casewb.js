@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Case and write-back, computed for any case the engine raised. 1.0.0-alpha.10
+// Case and write-back, computed for any case the engine raised. Public Beta 1.0
 // State: window.CWB. Rows written here are exposed through window.caseLedgerRows().
 window.CWB = window.CWB || { pick: {}, reason: {}, rows: [], appr: {} };
 window.caseLedgerRows = () => CWB.rows;

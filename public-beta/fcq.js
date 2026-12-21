@@ -157,7 +157,7 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
     else if (!plM.length) g += `<text x="${X0 + 70}" y="${yMs + 22}" font-size="11.5" fill="#6B6B6B">No programme milestone on file falls between 2027 and 2030.</text>`;
     plM.forEach(p => { const yy = yMs + 10 + p.row * 16 + 4, it = p.it;
       g += `<g data-fcq-q="${it.c}" style="cursor:pointer"><title>${esc(it.bill + ': ' + it.what + ', ' + it.when + '. ' + (it.from || ''))}</title><rect x="${p.x - 5.5}" y="${yy - 5.5}" width="11" height="11" rx="2" fill="${it.modelled ? '#fff' : '#051C2C'}" stroke="#051C2C" stroke-width="1.5"/><text x="${p.fl ? p.x - 11 : p.x + 11}" text-anchor="${p.fl ? 'end' : 'start'}" y="${yy + 3.7}" font-size="10.5" fill="#222">${esc(p.txt)}</text></g>`; });
-    if (window.CAP && CAP.attempt) g += `<text x="${XE - 4}" y="${yMs + msH - 6}" text-anchor="end" font-size="10.5" fill="#051C2C">Attempt odds on file: ${pct(CAP.attempt['2030'])} for 2030, ${pct(CAP.attempt['2031'])} for 2031</text>`;
+    if (window.CAP && CAP.attempt) g += `<text x="${XE - 4}" y="${yMs + msH - 6}" text-anchor="end" font-size="10.5" fill="#051C2C">Test flight odds on file: ${pct(CAP.attempt['2030'])} for 2030, ${pct(CAP.attempt['2031'])} for 2031</text>`;
     // expected-value bars
     const maxE = Math.max(...e, 0), last = Math.max(-1, ...list.map(c => c.col)), base = yEv + evH - 6, bh = evH - 26;
     COLS.forEach(k => { const x = X0 + k.c * CW + 10, w = CW - 20, v = e[k.c];

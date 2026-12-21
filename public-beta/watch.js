@@ -62,11 +62,11 @@ function watchView() {
   <div style="margin-top:18px;padding-top:12px;border-top:1px solid #ECECEC;font-size:12px;color:#4D4D4D;line-height:1.45">A backtest on history needs dated history of the bills, which is not in the data yet. These figures are today's run.</div></div>`;
   window.LIVE = 1;
   const h = `${topbar('Watchtower')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #D9D9D9"><b class="h" style="font-size:18px">${head}</b></div>
+  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #D9D9D9"><span data-go="watchtower" style="cursor:pointer;color:#2251FF;font-weight:600;margin-right:12px">Watchtower ›</span><b class="h" style="font-size:18px">${head}</b></div>
   <div class="pane" style="left:0;top:110px;width:520px;bottom:26px;overflow:hidden"><div class="ph"><span class="h">Rules by Canada DND RFI Annex B specification family</span></div><div style="position:absolute;top:34px;bottom:40px;left:0;right:0;overflow:hidden">${left}</div>${lg}</div>
   <div class="pane vr" style="left:520px;top:110px;width:520px;bottom:26px;overflow:hidden"><div class="ph"><span class="h">Overlap with the other rules</span></div>${mid}</div>
   <div class="pane vr" style="left:1040px;top:110px;width:400px;bottom:26px;overflow:hidden"><div class="ph"><span class="h">The proposal</span></div>${right}</div>
-  ${foot(10, 'Watchtower', 'RFI 2.2(c) sensing rules, Annex A Q11 automated alerts, Q16 trainable rules')}`;
+  ${foot(10, 'Watchtower rules', 'RFI 2.2(c) sensing rules, Annex A Q11 automated alerts, Q16 trainable rules')}`;
   window.LIVE = 0; return h;
 }
 HOOKS.push((ev, q) => { let n;
@@ -82,7 +82,7 @@ const RFI_A = [
  ['QA11','Sense','Automated alerts','Raise alerts automatically','Partial','Rules flag on load, nothing pushes.','watchtower'],
  ['QA12','Sense','Real time, predictive','Work in real time and look ahead','Partial','Predictive: forecast and odds are computed. Real time: no live feed.','forecast'],
  ['QA07','Sense','Sources, provenance','Show where each fact came from','Built','Data lineage traces every figure from source to screen; 294 of 3,035 records cite no source and the screen says so.','lineage'],
- ['QA09','Sense','New feeds, products','Take in new data feeds and products','Partial','25 products listed from the build and a seat can publish one; it lasts for the session, and no new feed can be connected.','products'],
+ ['QA09','Sense','New feeds, products','Take in new data feeds and products','Partial','29 projects listed from the build and a seat can publish one; it lasts for the session, and no new feed can be connected.','products'],
  ['2.1b','Make sense','Make sense','Turn signals into understanding','Built','Every case opens its own trace, the Galaxy and Object 360 read the registry.','run'],
  ['2.2b','Make sense','Multi-tier mapping','Map the supply chain through its tiers','Built','3,035 registry objects and four bills walk hop by hop in the Galaxy and Object 360.','galaxy'],
  ['QA02','Make sense','Illumination defined','Define what illuminating the chain means','Gap','No definition is carried in the product.','home'],

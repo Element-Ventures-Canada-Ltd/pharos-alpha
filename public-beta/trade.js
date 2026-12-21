@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Trade and cooperation board (route trade): product space, space-bill dependence and complexity, from window.TRADE (Harvard Atlas open data). 1.0.0-alpha.6
+// Trade and cooperation board (route trade): product space, space-bill dependence and complexity, from window.TRADE (Harvard Atlas open data). Public Beta 1.0
 window.TR = window.TR || { tab: 'make', sel: null, basis: 'firm' };
 const TRX = (() => {
   let D = null;
@@ -116,6 +116,8 @@ const TRX = (() => {
   }
   const lab = (o, col, wt) => `${o.lead ? `<line x1="${o.it.x}" y1="${o.it.y}" x2="${o.an === 'start' ? o.x : o.an === 'end' ? o.x + o.w : o.x + o.w / 2}" y2="${o.y + o.h / 2}" stroke="#9AA5B1" stroke-width=".8"/>` : ''}<text x="${o.ax + (o.an === 'start' ? 2 : o.an === 'end' ? -2 : 0)}" y="${o.y + o.h - 3.5}" text-anchor="${o.an}" font-size="${o.it.fs}" fill="${col || '#051C2C'}" font-weight="${wt || 600}" paint-order="stroke" stroke="#fff" stroke-width="3" data-tr-sel="${o.it.id}" style="cursor:pointer">${esc(o.it.t)}</text>`;
 
+  // strength for the mission, 0 to 100: 60 for Canada's own export share against its world average, 40 for how safe the sources are that the space bills draw on
+  const strength = c => { const d = dv(), w = { ca: 1, al: .7, us: .35, of: .1, ad: 0 }; let t = 0, v = 0; d.F.forEach(x => { if (x[1] === c) { t += x[3]; v += x[3] * (w[d.blocOf(x[0])] || 0); } }); return Math.round(60 * Math.min(1, d.P(c)[4]) + (t ? 40 * v / t : 0)); };
   // ---------- view 1: what Canada makes ----------
   function vMake(W, H) {
     const d = data(), T = d.T, sel = TR.sel, X0 = 24, Y0 = 16, X1 = W - 24, Y1 = H - 10;
@@ -133,12 +135,12 @@ const TRX = (() => {
     if (selI >= 0) { // links of the selected class
       g += '<g stroke="#2251FF" stroke-width="1.4" opacity=".7">' + T.e.filter(e => e[0] === selI || e[1] === selI).map(e => `<line x1="${px(e[0]).toFixed(1)}" y1="${py(e[0]).toFixed(1)}" x2="${px(e[1]).toFixed(1)}" y2="${py(e[1]).toFixed(1)}"/>`).join('') + '</g>';
     }
-    g += '<g>' + T.codes.map((c, i) => { const p = T.p[i], col = SC[p[2]], f = p[5]; return `<circle cx="${px(i).toFixed(1)}" cy="${py(i).toFixed(1)}" r="${rr(i).toFixed(1)}" fill="${f ? col : '#fff'}" stroke="${col}" stroke-width="${f ? 0 : 1}" opacity="${f ? 1 : .85}"/>`; }).join('') + '</g>';
+    g += '<g>' + T.codes.map((c, i) => { const p = T.p[i], sp = space.has(c), col = sp ? scoreCol(strength(c)) : '#C3CAD2', f = sp || p[5]; return `<circle cx="${px(i).toFixed(1)}" cy="${py(i).toFixed(1)}" r="${(sp ? Math.max(6, rr(i)) : rr(i)).toFixed(1)}" fill="${f ? col : '#fff'}" stroke="${col}" stroke-width="${f ? 0 : 1}" opacity="${sp ? 1 : .7}"/>`; }).join('') + '</g>';
     const named = d.S.concat(big), marks = named.map(c => ({ x: px(d.ix[c]), y: py(d.ix[c]), r: rr(d.ix[c]) + 3 }));
-    named.forEach(c => { const i = d.ix[c], sp = space.has(c); g += `<circle cx="${px(i).toFixed(1)}" cy="${py(i).toFixed(1)}" r="${(rr(i) + (sp ? 3.2 : 2.2)).toFixed(1)}" fill="none" stroke="${c === sel ? '#2251FF' : sp ? '#051C2C' : '#8C96A0'}" stroke-width="${c === sel ? 2.4 : sp ? 1.4 : 1}" ${sp ? '' : 'stroke-dasharray="2 2"'} data-tr-sel="${c}" style="cursor:pointer"/><circle cx="${px(i).toFixed(1)}" cy="${py(i).toFixed(1)}" r="${(rr(i) + 6).toFixed(1)}" fill="transparent" data-tr-sel="${c}" style="cursor:pointer"/>`; });
+    named.forEach(c => { const i = d.ix[c], sp = space.has(c); g += `<circle cx="${px(i).toFixed(1)}" cy="${py(i).toFixed(1)}" r="${((sp ? Math.max(6, rr(i)) : rr(i)) + (sp ? 3 : 2.2)).toFixed(1)}" fill="none" stroke="${c === sel ? '#2251FF' : sp ? scoreCol(strength(c)) : '#8C96A0'}" stroke-width="${c === sel ? 2.4 : sp ? 1.4 : 1}" ${sp ? '' : 'stroke-dasharray="2 2"'} data-tr-sel="${c}" style="cursor:pointer"/><circle cx="${px(i).toFixed(1)}" cy="${py(i).toFixed(1)}" r="${(rr(i) + 6).toFixed(1)}" fill="transparent" data-tr-sel="${c}" style="cursor:pointer"/>`; });
     // order: selected first, then space classes by value on the bills, then largest exports
     const ord = named.slice().sort((a, b) => (b === sel) - (a === sel) || (space.has(b) - space.has(a)) || ((d.byK[b] || 0) - (d.byK[a] || 0)));
-    const pl = place(ord.map(c => ({ id: c, t: cut(d.name(c), 30), fs: space.has(c) ? 10.5 : 10, x: px(d.ix[c]), y: py(d.ix[c]), r: rr(d.ix[c]) + 3 })), [2, 2, W - 2, H - 2], marks);
+    const pl = place(ord.map(c => ({ id: c, t: cut(d.name(c), 30) + (space.has(c) ? ' ' + strength(c) : ''), fs: space.has(c) ? 11.5 : 10, x: px(d.ix[c]), y: py(d.ix[c]), r: rr(d.ix[c]) + 3 })), [2, 2, W - 2, H - 2], marks);
     const placed = new Set(pl.map(o => o.it.id));
     g += pl.map(o => lab(o, o.it.id === sel ? '#2251FF' : space.has(o.it.id) ? '#051C2C' : '#4D4D4D', space.has(o.it.id) || o.it.id === sel ? 600 : 500)).join('');
     return { g, missed: named.filter(c => !placed.has(c)), big };
@@ -282,6 +284,7 @@ const TRX = (() => {
       const p = d.P(sel), s = T.space[sel], sp = d.supOf(sel), rd = s ? d.read(sel) : null, bills = TR.tab === 'bills';
       const caX = p[8] * FX, wsh = p[7] ? p[8] / p[7] : 0;
       h += `<div style="padding:12px 18px 2px"><div class="h" style="font-size:17px;line-height:1.2">${esc(d.name(sel))} <span class="mono" style="font-size:10.5px;color:#9A9A9A;font-weight:400">HS ${sel}</span></div><div style="font-size:11.5px;color:#4D4D4D;margin-top:3px;line-height:1.35">${bills && s ? 'On the bills as ' + cut([...new Set(d.lines.filter(l => l.hs4 === sel).map(l => T.hs6[l.hs6][0].toLowerCase()))].slice(0, 2).join(', '), 58) + '.' : `${s ? 'On the bills as ' + [...new Set(d.lines.filter(l => l.hs4 === sel).map(l => T.hs6[l.hs6][0].toLowerCase()))].slice(0, 3).join(', ') : d.T.sec[p[2]] + ' class, not drawn on by the mapped space bills'}. World trade US$${p[7] >= 1000 ? (p[7] / 1000).toFixed(1) + 'B' : Math.round(p[7]) + 'M'}.`}</div></div>`;
+      if (s) { const v = strength(sel); h += `<div data-keep style="display:flex;gap:12px;align-items:center;padding:8px 18px 0">${scoreRing(v, 4.5, 25)}<div style="font-size:13px;line-height:1.35;color:#051C2C"><b>${v >= 75 ? 'Strong for the mission' : v >= 50 ? 'Fairly strong for the mission' : v >= 25 ? 'Weak for the mission' : 'Very weak for the mission'}</b><br><span style="color:#4D4D4D;font-size:12px">60 for Canada’s exports, 40 for safe sources</span></div></div>`; }
       if (!bills || !s) h += sec("Canada's position", `${p[5] ? '<b style="color:#2251FF">Exports with advantage</b>' : 'No export advantage yet'}: export share ${(Math.floor(p[4] * 100) / 100).toFixed(2)} times the world average, ${fm(caX)} exported, ${pc(wsh)} of world exports. Complexity ${p[3] > 0 ? '+' : ''}${p[3].toFixed(2)}, distance ${p[6].toFixed(2)}${s ? ` (${d.dS.indexOf(p[6]) + 1} of ${d.S.length} space classes by nearness)` : ''}.`);
       if (s) {
         const segs = [];
@@ -326,7 +329,7 @@ const TRX = (() => {
       const r = vMake(W, H); body = r.g;
       title = `Canada exports with advantage in ${nAdv.toLocaleString('en-CA')} of ${T.codes.length.toLocaleString('en-CA')} product classes, but in only ${sAdv} of the ${d.S.length} the space bills draw on`;
       sub = 'Each dot is a traded product class, placed near the classes the same countries export together; lines join the most related pairs; the crowded core is spread out.';
-      note = `<b style="color:#051C2C">Filled</b>: Canada exports with advantage. <b style="color:#051C2C">Hollow</b>: it does not. <b style="color:#051C2C">Ringed and named</b>: the ${d.S.length} classes the space bills draw on; dashed rings, Canada's ${r.big.length} largest other exports. Unlabelled dots are the other ${(T.codes.length - d.S.length - r.big.length).toLocaleString('en-CA')} classes, sized by world trade.${r.missed.length ? ` ${r.missed.length} names did not fit; select from the lists at right.` : ''}<br>${SG.map(s => `<span style="white-space:nowrap"><svg width="10" height="10" style="vertical-align:-1px"><circle cx="5" cy="5" r="4.5" fill="${s[1]}"/></svg> ${s[0]}</span>`).join(' &nbsp;')}`;
+      note = `<b style="color:#051C2C">Coloured, with a score</b>: the ${d.S.length} classes the launch needs. A high score means Canada exports it well and the sources are Canadian or allied. <b style="color:#051C2C">Grey</b>: everything else, filled where Canada exports with advantage; dashed rings, Canada's ${r.big.length} largest other exports. Unlabelled dots are the other ${(T.codes.length - d.S.length - r.big.length).toLocaleString('en-CA')} classes, sized by world trade.${r.missed.length ? ` ${r.missed.length} names did not fit; select from the lists at right.` : ''}<br>${scoreKey}`;
     } else if (tab === 'bills') {
       const r = vBills(W, H); body = r.g;
       const c = d.cty(pair[0])[0];

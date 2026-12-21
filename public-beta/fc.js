@@ -1,6 +1,6 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // Funding forecast (route 'forecast'). Reads window.FCD from fc_data.js:
-// opportunity_model_20261219.json and radar_page/calls.js (Element Ventures model, 19 Dec 2026). 1.0.0-alpha.7
+// opportunity_model_20261219.json and radar_page/calls.js (Element Ventures model, 19 Dec 2026). Public Beta 1.0
 window.FC = window.FC || { stream: 'Space', sel: null, year: 2027, watch: {} };
 FC.watch = FC.watch || {};
 (function () {

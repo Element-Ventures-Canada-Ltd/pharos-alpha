@@ -6,7 +6,7 @@ A static build of the PHAROS supply chain control tower: no sign-in, demo seats,
 
 ## What runs on the data on file (Built)
 
-All 26 screens: Home hub, Macro dashboard with each seat's open issues, Cases, Investigation, Case and write-back, Operations and supply chain board (bill of materials), CFO board, Capital to first orbit, Trade and cooperation board, Funding forecast, Galaxy (supply chain and data lineage), Object 360, Instance, Watchtower, Rule review, Sources and federation, Impact, Products, Open issues by seat, Late lines (lead times and need dates), Backtest of the rules, Stakeholder map, Forecast by fiscal quarter, Return from taking part, Against the RFI, and a ledger with a second seat approving.
+All 35 screens, in one layout: a menu on the left, the workspace in the middle and open threads on the right. Home hub, Macro dashboard with each seat's open issues, Cases, Investigation, Case and write-back, Operations and supply chain board (an animated turbopump reference model tied to the bill of materials, a buying plan by order date, and who could build, partner or sell each part), CFO board, Capital to first orbit, Trade and cooperation board, Funding forecast, Galaxy (the Rocks to Rockets organizations by tier, the supply chain and data lineage), Object 360, Instance, Watchtower, Rule review, Sources and federation, Impact, Projects, Open issues by seat, Late lines (lead times and need dates), Backtest of the rules, the investment gap to a first launch (Watchtower), related organizations with the reason on each line, the dependency chain behind each organization, a score for every entity, Stakeholder map, Forecast by fiscal quarter, Return from taking part, Against the RFI, and a ledger with a second seat approving.
 
 ## What is Planned
 
@@ -14,7 +14,11 @@ Named sign-in and a kept ledger, a live data feed with alerts, separate federati
 
 ## Data
 
-Snapshot of 19 Dec 2026, built from public records and Element Ventures models: a registry of 4,210 objects (including 1,174 Singapore companies from the ACRA open register, Singapore Open Data Licence) and 6,642 links, signals checked against a named source on 20 Dec 2026, four reference bills of materials, the Harvard Atlas of Economic Complexity (open data, 2024), Government of Canada proactive disclosure of contracts, and modelled capital and workforce figures. Figures marked as modelled are estimates, not actuals. Readings labelled "Pharos view" are analyst judgment as at the snapshot date, not a determination. To ask for a correction, open an issue.
+Snapshot of 19 Dec 2026, built from public records and Element Ventures models: a registry of about 4,200 objects (including 1,174 Singapore companies from the ACRA open register, Singapore Open Data Licence) and about 6,600 links, signals checked against a named source on 20 Dec 2026, four reference bills of materials, the Harvard Atlas of Economic Complexity (open data, 2024), Government of Canada proactive disclosure of contracts, and modelled capital and workforce figures. Figures marked as modelled are estimates, not actuals. Readings labelled "Pharos view" are analyst judgment as at the snapshot date, not a determination. To ask for a correction, open an issue.
+
+## Scores
+
+Every entity except people has a score out of 100: part in the 2030 objective (40), who controls it (25), how much depends on it (20), how well evidenced it is (15). The basis is one click away. Records with one source or only inferred links are marked low confidence. A second reading shows how the parts an entity sits on stand against nine of the thirteen Canada DND RFI Annex B risk families, weighted by yearly cost; political, transport, environmental and planning risk are not assessed at part level. Suggested alternatives are ranked by both readings, and count for less when the match is inferred. A score is analyst judgment, not a determination. A link between a public body and an organization does not mean money was received.
 
 ## Limits
 

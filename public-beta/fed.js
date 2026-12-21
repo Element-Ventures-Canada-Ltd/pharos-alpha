@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Sources and federation, computed from the data on file. 1.0.0-alpha.10
+// Sources and federation, computed from the data on file. Public Beta 1.0
 // State: window.FED = { dial: { group: 'nothing'|'measures'|'records' } } for the Canada Rocket Company node.
 window.FED = window.FED || { dial: { name: 'measures', cost: 'measures', ctrl: 'measures', cand: 'measures', mix: 'nothing', lev: 'nothing', rules: 'measures' } };
 const FX = (() => {
@@ -123,7 +123,7 @@ function fedView() {
   top.concat(rest.length ? [{ n: 'and ' + rest.length + ' more sources', c: restC, a: restA, more: 1 }] : []).forEach((g, i) => {
     const y = rowY(i);
     gl += L(266, y, 330, HUBY, { col: g.n === 'Synthetic workforce dataset' ? '#C9CED6' : '#AEB8C4', dash: g.n === 'Synthetic workforce dataset' || g.more });
-    gl += `<rect x="18" y="${y - 14}" width="28" height="28" rx="7" fill="${g.more ? '#fff' : '#E8F1FD'}" ${g.more ? 'stroke="#9A9A9A" stroke-dasharray="3 3"' : ''}/>`;
+    gl += bezel(32, y, 15, g.more ? '#fff' : '#E8F1FD', g.more) + '</g>';
     gl += `<g transform="translate(23,${y - 9}) scale(.9)"><path d="${IC.db}" fill="none" stroke="${g.more ? '#7A7A7A' : '#2251FF'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
     gl += `<text x="56" y="${y - 2}" font-size="12.5" font-weight="600" fill="#051C2C">${esc(cut(g.n, 31))}</text>`;
     gl += `<text x="56" y="${y + 13}" font-size="11" fill="#4D4D4D">${n0(g.c)} records · latest ${fd(g.a)}${g.n === 'Synthetic workforce dataset' ? ' · synthetic' : ''}</text>`;
