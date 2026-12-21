@@ -130,10 +130,10 @@ const TRX = (() => {
     const px = i => X0 + d.fe[i][0] * (X1 - X0), py = i => Y0 + d.fe[i][1] * (Y1 - Y0);
     const rr = i => 1.6 + Math.sqrt(T.p[i][7] / 3.1e6) * 7.5;
     const space = new Set(d.S), big = T.codes.map((c, i) => [c, T.p[i][8]]).filter(x => !space.has(x[0]) && T.p[d.ix[x[0]]][2] < 9).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
-    let g = '<g stroke="#E3E7EC" stroke-width=".7">' + T.e.map(e => `<line x1="${px(e[0]).toFixed(1)}" y1="${py(e[0]).toFixed(1)}" x2="${px(e[1]).toFixed(1)}" y2="${py(e[1]).toFixed(1)}"/>`).join('') + '</g>';
+    let g = '<g stroke="#E9EEF6" stroke-width="3" stroke-linecap="round">' + T.e.map(e => `<line x1="${px(e[0]).toFixed(1)}" y1="${py(e[0]).toFixed(1)}" x2="${px(e[1]).toFixed(1)}" y2="${py(e[1]).toFixed(1)}"/>`).join('') + '</g>';
     const selI = sel && d.ix[sel] != null ? d.ix[sel] : -1;
     if (selI >= 0) { // links of the selected class
-      g += '<g stroke="#2251FF" stroke-width="1.4" opacity=".7">' + T.e.filter(e => e[0] === selI || e[1] === selI).map(e => `<line x1="${px(e[0]).toFixed(1)}" y1="${py(e[0]).toFixed(1)}" x2="${px(e[1]).toFixed(1)}" y2="${py(e[1]).toFixed(1)}"/>`).join('') + '</g>';
+      g += '<g stroke="#8FB0FF" stroke-width="8" stroke-linecap="round" opacity=".6">' + T.e.filter(e => e[0] === selI || e[1] === selI).map(e => `<line x1="${px(e[0]).toFixed(1)}" y1="${py(e[0]).toFixed(1)}" x2="${px(e[1]).toFixed(1)}" y2="${py(e[1]).toFixed(1)}"/>`).join('') + '</g>';
     }
     g += '<g>' + T.codes.map((c, i) => { const p = T.p[i], sp = space.has(c), col = sp ? scoreCol(strength(c)) : '#C3CAD2', f = sp || p[5]; return `<circle cx="${px(i).toFixed(1)}" cy="${py(i).toFixed(1)}" r="${(sp ? Math.max(6, rr(i)) : rr(i)).toFixed(1)}" fill="${f ? col : '#fff'}" stroke="${col}" stroke-width="${f ? 0 : 1}" opacity="${sp ? 1 : .7}"/>`; }).join('') + '</g>';
     const named = d.S.concat(big), marks = named.map(c => ({ x: px(d.ix[c]), y: py(d.ix[c]), r: rr(d.ix[c]) + 3 }));
@@ -315,7 +315,7 @@ const TRX = (() => {
     const d = dv(), T = d.T, tab = TR.tab = ['make', 'bills', 'cx'].includes(TR.tab) ? TR.tab : 'make';
     const rc = recs();
     
-    const W = 1040, H = tab === 'bills' ? 556 : 590, nat = TR.basis === 'nat';
+    const W = 1040, H = (tab === 'bills' ? 556 : 590) + extraH(), nat = TR.basis === 'nat';
     const fr = k => 1 - (d.B[k].byBloc.ca || 0) / d.B[k].total, tv = d.tierV;
     const nAdv = T.p.filter(p => p[5]).length, sAdv = d.S.filter(c => d.P(c)[5]).length;
     const bb = d.byBloc, foreign = 1 - (bb.ca || 0) / d.total;

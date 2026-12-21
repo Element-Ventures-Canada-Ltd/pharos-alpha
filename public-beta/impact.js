@@ -13,23 +13,23 @@ function impactView() {
   cases.forEach(r => { if (cv[r.call[0]]) cv[r.call[0]][r.seat] += r.annual; });
   const callTot = c => seats.reduce((a, s) => a + cv[c][s], 0), seatTot = s => CALLS.reduce((a, c) => a + cv[c][s], 0);
   const callN = c => cases.filter(r => r.call[0] === c).length;
-  const K = 290 / (total || 1), top0 = 40;
+  const ex = extraH(), K = (290 + ex * .85) / (total || 1), top0 = 40;
   let g = `<text x="14" y="22" class="l" font-size="10.5" fill="#4D4D4D">Open cases</text><text x="200" y="22" class="l" font-size="10.5" fill="#4D4D4D">The call</text><text x="376" y="22" class="l" font-size="10.5" fill="#4D4D4D">Owning seat</text>`;
   const hc = CALLS.map(c => Math.max(callTot(c) * K, 3)), hs = seats.map(s => Math.max(seatTot(s) * K, 3));
-  const callY = [], seatY = []; let y = top0 + 6; hc.forEach(h => { callY.push(y); y += h + 16; });
+  const callY = [], seatY = []; let dots = ''; let y = top0 + 6; hc.forEach(h => { callY.push(y); y += h + 16; });
   y = top0; hs.forEach(h => { seatY.push(y); y += h + 12; });
   const so = {}; seats.forEach(s => so[s] = 0); let c1 = top0 + 40;
   CALLS.forEach((c, i) => {
     let off = 0;
     // case -> call
     const a = callTot(c) * K, sy = c1 + a / 2; c1 += a;
-    g += `<path d="M34 ${sy}C120 ${sy},120 ${callY[i] + hc[i] / 2},200 ${callY[i] + hc[i] / 2}" fill="none" stroke="${CC[c]}" stroke-opacity=".45" stroke-width="${Math.max(a, 1)}"/>`;
+    g += `<path d="M34 ${sy}C120 ${sy},120 ${callY[i] + hc[i] / 2},200 ${callY[i] + hc[i] / 2}" fill="none" stroke="${CC[c]}" stroke-opacity=".32" stroke-width="${Math.max(a, 1)}"/>`; dots += pulse(curve(34, sy, 200, callY[i] + hc[i] / 2), "#051C2C", 3, i * .5, 3);
     seats.forEach((s, j) => { const v = cv[c][s] * K; if (v <= 0) return; const y1 = callY[i] + off + v / 2, y2 = seatY[j] + so[s] + v / 2; off += v; so[s] += v;
-      g += `<path d="M214 ${y1}C300 ${y1},300 ${y2},376 ${y2}" fill="none" stroke="${CC[c]}" stroke-opacity=".5" stroke-width="${Math.max(v, 1)}"/>`; });
+      g += `<path d="M214 ${y1}C300 ${y1},300 ${y2},376 ${y2}" fill="none" stroke="${CC[c]}" stroke-opacity=".34" stroke-width="${Math.max(v, 1)}"/>`; if (v > 14) dots += pulse(curve(214, y1, 376, y2), "#051C2C", 3, 1.5 + j * .4, 3); });
   });
-  g += `<rect x="20" y="${top0 + 40}" width="14" height="${total * K}" rx="3" fill="#051C2C"/><text x="14" y="${top0 + 28}" font-size="12" font-weight="600" fill="#051C2C">${cases.length} cases</text><text x="14" y="${top0 + 40 + total * K + 16}" font-size="11.5" fill="#4D4D4D">${M(total)} a year</text>`;
-  CALLS.forEach((c, i) => { g += `<rect x="200" y="${callY[i]}" width="14" height="${hc[i]}" rx="3" fill="${CC[c] === '#AEB8C4' ? '#7F8C9B' : CC[c]}"/><text x="196" y="${callY[i] + hc[i] / 2 - 2}" text-anchor="end" font-size="12.5" font-weight="600" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3">${c}</text><text x="196" y="${callY[i] + hc[i] / 2 + 12}" text-anchor="end" font-size="11" fill="#4D4D4D" paint-order="stroke" stroke="#fff" stroke-width="3">${M(callTot(c))} · ${callN(c)} cases</text>`; });
-  seats.forEach((s, j) => { const mid = seatY[j] + hs[j] / 2, ls = wrap(s, 24); g += `<rect x="376" y="${seatY[j]}" width="14" height="${hs[j]}" rx="3" fill="#051C2C"/>${ls.map((t, k) => `<text x="398" y="${mid - 6 + k * 13 - (ls.length - 1) * 0}" font-size="11.5" font-weight="${k ? 500 : 600}" fill="#051C2C">${esc(t)}</text>`).join('')}<text x="398" y="${mid - 6 + ls.length * 13}" font-size="11" fill="#4D4D4D">${M(seatTot(s))} a year</text>`; });
+  g += `<rect x="20" y="${top0 + 40}" width="7" height="${total * K}" fill="#051C2C"/><text x="14" y="${top0 + 28}" font-size="12" font-weight="600" fill="#051C2C">${cases.length} cases</text><text x="14" y="${top0 + 40 + total * K + 16}" font-size="11.5" fill="#4D4D4D">${M(total)} a year</text>`;
+  CALLS.forEach((c, i) => { g += `<rect x="200" y="${callY[i]}" width="14" height="${hc[i]}" fill="${CC[c] === '#AEB8C4' ? '#7F8C9B' : CC[c]}"/><text x="196" y="${callY[i] + hc[i] / 2 - 2}" text-anchor="end" font-size="12.5" font-weight="600" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3">${c}</text><text x="196" y="${callY[i] + hc[i] / 2 + 12}" text-anchor="end" font-size="11" fill="#4D4D4D" paint-order="stroke" stroke="#fff" stroke-width="3">${M(callTot(c))} · ${callN(c)} cases</text>`; });
+  seats.forEach((s, j) => { const mid = seatY[j] + hs[j] / 2, ls = wrap(s, 24); g += `<rect x="376" y="${seatY[j]}" width="7" height="${hs[j]}" fill="#051C2C"/>${ls.map((t, k) => `<text x="398" y="${mid - 6 + k * 13 - (ls.length - 1) * 0}" font-size="11.5" font-weight="${k ? 500 : 600}" fill="#051C2C">${esc(t)}</text>`).join('')}<text x="398" y="${mid - 6 + ls.length * 13}" font-size="11" fill="#4D4D4D">${M(seatTot(s))} a year</text>`; });
   // ---- ledger
   const rows = window.ledgerRows ? ledgerRows() : [], ap = typeof APPR !== 'undefined' ? APPR : {};
   const rv = r => { const x = E.runs.find(q => q.l.n === r.line && q.bill.name === r.bill); return x ? x.annual : 0; };
@@ -73,7 +73,7 @@ function impactView() {
   window.LIVE = 1;
   const h = `${topbar('Impact')}
   <div style="position:absolute;left:0;right:0;top:52px;height:66px;padding:10px 20px 0;border-bottom:1px solid #D9D9D9"><div class="h" style="font-size:18px;line-height:1.25;max-width:1300px">${esc(title)}</div><div style="font-size:12px;color:#4D4D4D;margin-top:3px">Computed from the open cases, the bills on file and the session ledger. Whether past decisions changed outcomes is not in the data, so no backtest is shown.</div></div>
-  <div class="pane vr" style="left:0;top:118px;width:600px;bottom:26px;border-top:0"><div class="ph"><span class="h">Value at stake, by call and by seat</span><span style="font-size:12px;color:#4D4D4D">band width is C$ a year</span></div><svg width="600" height="400" style="display:block">${g}</svg>${ledger}</div>
+  <div class="pane vr" style="left:0;top:118px;width:600px;bottom:26px;border-top:0"><div class="ph"><span class="h">Value at stake, by call and by seat</span><span style="font-size:12px;color:#4D4D4D">band width is C$ a year</span></div><svg width="600" height="${400 + ex}" style="display:block">${g}${dots}${credit(580, 392 + ex)}</svg>${ledger}</div>
   <div class="pane vr" style="left:600px;top:118px;width:440px;bottom:26px;border-top:0"><div class="ph"><span class="h">Canadian control, today to after the calls</span></div><div class="lab" style="padding:8px 20px 0;font-size:10px">by cost of the bill's lines · pale block is the lines the calls would move</div><svg width="440" height="470" style="display:block">${g2}</svg></div>
   <div class="pane" style="left:1040px;top:118px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">What it adds up to nationally</span></div>${pane3}</div>
   ${foot(11, 'Impact', 'RFI 2.2(d) likelihood, impact and scenarios, Annex A Q10 customisable dashboards, Q9 DND-defined metrics')}`;

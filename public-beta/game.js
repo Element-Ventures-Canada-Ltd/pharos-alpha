@@ -137,7 +137,7 @@ window.GAME = window.GAME || { seat: null };
   HOOKS.push((ev, q) => {
     if (cur()[0] !== 'home') return false;
     let n;
-    if ((n = q('[data-g-seat]'))) { const s = n.dataset.gSeat; window.SEAT = s; if (GAME.seat === s) { const r = { 'Operations and supply chain': 'ops', 'Capital and commercial': 'cfo', 'Trade and cooperation': 'trade', 'Governance and project management': 'stake' }[s]; if (r) { go(r); return true; } ISS.seat = s; ISS.sel = null; go('issues'); return true; } GAME.seat = s; render(); return true; }
+    if ((n = q('[data-g-seat]'))) { const s = n.dataset.gSeat; window.SEAT = s; if (GAME.seat === s) { const r = { 'Operations and supply chain': 'ops', 'Capital and commercial': 'cfo', 'Trade and cooperation': 'trade', 'Legal and regulatory': 'legal', 'Governance and project management': 'stake' }[s]; if (r) { go(r); return true; } ISS.seat = s; ISS.sel = null; go('issues'); return true; } GAME.seat = s; render(); return true; }
     if ((n = q('[data-g-mis]'))) { ISS.sel = n.dataset.gMis; ISS.seat = GAME.seat; go('issues'); return true; }
     if ((n = q('[data-g-tour]'))) { // Mission 1: order a hot-section part, then recruit the people who make it
       const done0 = new Set([].concat(OPS.ledger.map(x => x.id), Object.keys(window.CASE && CASE.sent || {})));
