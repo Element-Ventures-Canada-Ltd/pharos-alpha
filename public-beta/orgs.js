@@ -106,10 +106,14 @@ window.ORG = window.ORG || { hop: 0, draft: null };
   // loose spelling: spaces, case, accents and a slip or two do not matter
   const sq = s => String(s).normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase();
   const slip = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
+  const SQ = new WeakMap();
   window.orgHits = function (v, all) {
     const t = sq(v); if (t.length < 2) return []; const T = o => all ? o.t !== 'person' : o.t === 'company' || o.t === 'facility' || o.t === 'government body';
-    const R = REG.o.filter(o => o.n && T(o)).map(o => { const n = sq(nm(o)), f = sq(o.n), p = n.indexOf(t); const al = (o.al || []).map(sq); let s = al.includes(t) || n === t ? -1 : p === 0 ? 0 : al.some(a => a.startsWith(t)) ? .5 : p > 0 ? 1 + p / 100 : f.includes(t) || al.some(a => a.includes(t)) ? 2 : 99; if (s === 99 && t.length >= 5) { const d = Math.min(slip(t, n.slice(0, t.length)), slip(t, n)); if (d <= (t.length >= 8 ? 2 : 1)) s = 3 + d; } return [s, o]; }).filter(x => x[0] < 99);
-    const best = R.some(x => x[0] < 3); return R.filter(x => !best || x[0] < 3).sort((a, b) => a[0] - b[0] || a[1].n.length - b[1].n.length).map(x => x[1]);
+    // each name is squeezed once and kept; the slower spelling check runs only when nothing matches outright
+    const K = REG.o.filter(o => o.n && T(o)).map(o => { let c = SQ.get(o); const k = nm(o) + '|' + o.n + '|' + (o.al || []).join('|'); if (!c || c.k !== k) SQ.set(o, c = { k, n: sq(nm(o)), f: sq(o.n), al: (o.al || []).map(sq) }); return [o, c]; });
+    let R = K.map(([o, c]) => { const p = c.n.indexOf(t); return [c.al.includes(t) || c.n === t ? -1 : p === 0 ? 0 : c.al.some(a => a.startsWith(t)) ? .5 : p > 0 ? 1 + p / 100 : c.f.includes(t) || c.al.some(a => a.includes(t)) ? 2 : 99, o]; }).filter(x => x[0] < 99);
+    if (!R.some(x => x[0] < 3) && t.length >= 5) R = R.concat(K.map(([o, c]) => { const d = Math.min(slip(t, c.n.slice(0, t.length)), slip(t, c.n)); return [d <= (t.length >= 8 ? 2 : 1) ? 3 + d : 99, o]; }).filter(x => x[0] < 99));
+    return R.sort((a, b) => a[0] - b[0] || a[1].n.length - b[1].n.length).map(x => x[1]);
   };
   window.orgFind = function (v) {
     const q = v.trim(), hit = orgHits(q).slice(0, 5); if (sq(q).length < 2) return '';
