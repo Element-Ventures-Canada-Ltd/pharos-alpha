@@ -17,13 +17,13 @@ window.HOME = { sel: null };
     const wid = v => v ? 1.2 + Math.sqrt(v) * 0.9 : 1;
     let g = '';
     // gap -> goal
-    G.forEach((x, i) => { const y = gy(i), on = x === sel; g += `<path d="M${XG} ${y}C${(XG + XO) / 2} ${y},${(XG + XO) / 2} ${oy},${XO - 40} ${oy}" fill="none" stroke="${on ? '#051C2C' : x.annual ? '#AEB8C4' : '#D9D9D9'}" stroke-opacity="${on ? 1 : .7}" stroke-width="${on ? 2.2 : 1.3}"${x.annual ? '' : ' stroke-dasharray="4 4"'}/>`; });
+    G.forEach((x, i) => { const y = gy(i), on = x === sel; g += `<path d="M${XG} ${y}L${XO - 40} ${oy}" fill="none" stroke="${on ? '#051C2C' : x.annual ? '#AEB8C4' : '#D9D9D9'}" stroke-opacity="${on ? 1 : .7}" stroke-width="${on ? 2.2 : 1.3}"${x.annual ? '' : ' stroke-dasharray="4 4"'}/>`; });
     // seat -> gap
-    G.forEach((x, i) => { const y = gy(i), y0 = seatY[x.seat]; if (y0 == null) return; g += `<path d="M${XS + 20} ${y0}C${(XS + XG) / 2} ${y0},${(XS + XG) / 2} ${y},${XG - 10} ${y}" fill="none" stroke="${x === sel ? '#051C2C' : '#AEB8C4'}" stroke-width="${x === sel ? 1.8 : 1.1}"/>`; });
+    G.forEach((x, i) => { const y = gy(i), y0 = seatY[x.seat]; if (y0 == null) return; g += `<path d="M${XS + 20} ${y0}L${XG - 10} ${y}" fill="none" stroke="${x === sel ? '#051C2C' : '#AEB8C4'}" stroke-width="${x === sel ? 1.8 : 1.1}"/>`; });
     // selected gap -> its supply lines
     const cs = sel.cases.slice().sort((a, b) => b.annual - a.annual), shown = cs.slice(0, 9), y0 = gy(G.indexOf(sel));
     const top0 = Math.max(46, Math.min(H - 60 - (shown.length - 1) * 60, y0 - (shown.length - 1) * 30)), cy = k => top0 + k * 60;
-    shown.forEach((r, k) => { const y = cy(k), col = C[r.l.k] || C.un; g += `<path d="M${XG + 12} ${y0}C${(XG + XC) / 2 + 60} ${y0},${(XG + XC) / 2 + 60} ${y},${XC - 8} ${y}" fill="none" stroke="#051C2C" stroke-opacity=".5" stroke-width="1.3"/>`;
+    shown.forEach((r, k) => { const y = cy(k), col = C[r.l.k] || C.un; g += `<path d="M${XG + 12} ${y0}L${XC - 8} ${y}" fill="none" stroke="#051C2C" stroke-opacity=".5" stroke-width="1.3"/>`;
       g += `<g data-case="${esc(r.l.id)}" style="cursor:pointer"><title>Open the investigation</title><circle cx="${XC}" cy="${y}" r="${4 + Math.sqrt(r.annual) * 1.6}" fill="${col}"${r.l.k === 'un' || !C[r.l.k] ? ' stroke="#7A7A7A" stroke-dasharray="2 2" fill-opacity=".5"' : ''}/><text x="${XC + 14}" y="${y - 1}" font-size="11.5" font-weight="600" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(cut(r.l.n.replace(/ \(.*\)/, ''), 22))}</text><text x="${XC + 14}" y="${y + 12}" font-size="10.5" fill="#4D4D4D" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(r.bill.name)} · ${m(r.annual)} a year · agent leans ${esc(r.call[0])}</text></g>`; });
     if (cs.length > shown.length) g += `<text data-h-open="${esc(sel.id)}" x="${XC + 14}" y="${cy(shown.length - 1) + 34}" font-size="11.5" font-weight="600" fill="#051C2C" style="cursor:pointer">and ${cs.length - shown.length} more ›</text>`;
     if (!cs.length) g += `<text x="${XC - 20}" y="${y0 + 4}" font-size="12" fill="#4D4D4D">A gate, not a costed line: open it to see what is decided ›</text>`;

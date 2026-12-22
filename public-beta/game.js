@@ -178,7 +178,7 @@ window.GAME = window.GAME || { seat: null };
     { const x = q('[data-mx]'); if (x) { GAME.mx = x.dataset.mx; render(); return true; } }
     let n;
     if ((n = q('[data-side]'))) { GAME.side = GAME.side === n.dataset.side ? null : n.dataset.side || null; render(); return true; }
-    if (q('[data-cx]')) { TOC.v = 'chain'; TOC.sel = 'cx'; go('impact'); return true; }
+    if (q('[data-cx]')) { TOC.go(null); TOC.at = 'work'; TOC.sel = 'cx'; go('impact'); return true; }
     if (q('[data-first-why]')) { GAME.why = !GAME.why; render(); return true; }
     if (q('[data-first-go]')) { const x = FIRST.of(GAME.seat); if (x.go === 'case') CASE.id = x.id; if (x.go === 'training') { TRN.v = 'act'; TRN.fam = x.id.slice(4); } if (x.go === 'watchtower') { WTB.mode = 'gap'; WTB.part = 's27'; } go(x.go); return true; }
     if ((n = q('[data-g-seat]'))) { const s = n.dataset.gSeat; window.SEAT = s; if (GAME.seat === s) { const r = { 'Operations and supply chain': 'ops', 'Capital and commercial': 'cfo', 'Trade and cooperation': 'trade', 'Legal and regulatory': 'legal', 'Science and engineering': 'science', 'Human capital and IP': 'training', 'Governance and project management': 'stake' }[s]; if (r) { go(r); return true; } ISS.seat = s; ISS.sel = null; go('issues'); return true; } GAME.seat = s; render(); return true; }

@@ -100,7 +100,7 @@
   }
   const pick = id => { if (el3() && C3.scenes[el3()]) return C3.scenes[el3()].pick(id); const n = by()[id]; if (n.l) OPS.line = id; else { let p = id; while (p && by()[p]) { OPS.open[p] = 1; p = by()[p].p; } OPS.sel = id; const f = leaves(n).find(l => flagged().has(l.id)) || leaves(n)[0]; OPS.line = f.id; } render(); };
   const fail = () => { state = 2; C3.off = 1; render(); };
-  C3.scenes = C3.scenes || {}; C3.kit = () => ({ T, G, M, at, cyl, box, ball, ring, pipe, dish, ebox, prim }); const el3 = () => { const e = document.getElementById('c3'); return e && e.dataset.scene; };
+  C3.drawn = n => isObj(n) && PRIM.some(p => p[0].test(n.n)); C3.scenes = C3.scenes || {}; C3.kit = () => ({ T, G, M, at, cyl, box, ball, ring, pipe, dish, ebox, prim }); const el3 = () => { const e = document.getElementById('c3'); return e && e.dataset.scene; };
   const mount = () => { const el = document.getElementById('c3'); if (!el || host.parentNode === el) return; el.appendChild(host); if (S) { S.show(el3() || OPS.sel); return; } if (state) return; state = 1; const go = () => { try { host.innerHTML = ''; build(); S.show(el3() || OPS.sel); } catch (e) { fail(); } }; if (window.THREE) return go(); host.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:${SLATE}">Drawing the object</div>`; const s = document.createElement('script'); s.src = 'tp_model.js'; s.onload = go; s.onerror = fail; document.head.appendChild(s); };
   new MutationObserver(mount).observe(scr, { childList: true }); addEventListener('resize', () => { if (S && host.isConnected) S.frame(); });
 

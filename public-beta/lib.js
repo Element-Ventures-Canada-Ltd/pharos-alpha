@@ -64,7 +64,7 @@ function N(x, y, o) {
 // link: horizontal cubic. o = {red, dash, lab, w, col, v:true for vertical}
 function L(x1, y1, x2, y2, o = {}) {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-  const d = o.v ? `M${x1} ${y1}C${x1} ${my},${x2} ${my},${x2} ${y2}` : `M${x1} ${y1}C${mx} ${y1},${mx} ${y2},${x2} ${y2}`;
+  const d = o.v ? `M${x1} ${y1}L${x2} ${y2}` : `M${x1} ${y1}L${x2} ${y2}`;
   let g = `<path d="${d}" fill="none" stroke="${o.red ? '#051C2C' : (o.col || '#AEB8C4')}" stroke-width="${o.w || (o.red ? 2.2 : 1.4)}" ${o.dash ? 'stroke-dasharray="4 4"' : ''} stroke-linecap="round"/>`;
   if (o.lab) g += `<text x="${mx + (o.dx || 0)}" y="${my - 5 + (o.dy || 0)}" text-anchor="middle" font-size="10.5" fill="${o.red ? '#051C2C' : '#4D4D4D'}" paint-order="stroke" stroke="#fff" stroke-width="3.5">${esc(o.lab)}</text>`;
   return g;
@@ -98,7 +98,7 @@ function foot(n, name, rfi) {
 function fedchip(where) { return `<span class="chip c-node">${ico('lock', '#051C2C', 11)} lives in ${where}</span>`; }
 
 // a soft band of flow between two bars: height h1 at the left end, h2 at the right
-const band = (x1, y1, x2, y2, h1, h2, col, op) => { const m = (x1 + x2) / 2, on = op >= .45, pale = /^#(C9D6FF|E8F1FD|D9D9D9|F0F0F0)$/i.test(col); return `<path d="M${x1} ${(+y1).toFixed(1)}C${m} ${(+y1).toFixed(1)} ${m} ${(+y2).toFixed(1)} ${x2} ${(+y2).toFixed(1)}" fill="none" stroke="${pale ? '#AEB8C4' : col}" stroke-width="${on ? 2.2 : 1.3}" stroke-opacity="${op === undefined ? 1 : op < .12 ? .3 : on ? 1 : .6}"/>`; };
-const curve = (x1, y1, x2, y2) => `M${x1} ${y1.toFixed(1)}C${(x1 + x2) / 2} ${y1.toFixed(1)} ${(x1 + x2) / 2} ${y2.toFixed(1)} ${x2} ${y2.toFixed(1)}`;
+const band = (x1, y1, x2, y2, h1, h2, col, op) => { const m = (x1 + x2) / 2, on = op >= .45, pale = /^#(C9D6FF|E8F1FD|D9D9D9|F0F0F0)$/i.test(col); return `<path d="M${x1} ${(+y1).toFixed(1)}L${x2} ${(+y2).toFixed(1)}" fill="none" stroke="${pale ? '#AEB8C4' : col}" stroke-width="${on ? 2.2 : 1.3}" stroke-opacity="${op === undefined ? 1 : op < .12 ? .3 : on ? 1 : .6}"/>`; };
+const curve = (x1, y1, x2, y2) => `M${x1} ${y1.toFixed(1)}L${x2} ${y2.toFixed(1)}`;
 const extraH = () => Math.max(0, Math.min(340, (parseFloat(scr.style.height) || 900) - 900));
 const credit = (x, y) => `<text x="${x}" y="${y}" text-anchor="end" font-size="11" fill="#8A8A8A">${window.STYLE_CREDIT || ''}</text>`;
