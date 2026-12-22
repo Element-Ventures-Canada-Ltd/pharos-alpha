@@ -47,7 +47,7 @@
       if (a[0] === 'data-obj' && here === 'object' && a[1] === OBJ.id) a = G('constellation');
       if (a[0] === 'data-case' && (here === 'run' || here === 'case') && a[1] === CASE.id) a = ['data-case-line', a[1], 'Open this line in its bill'];
       if (a[0] === 'data-case-line' && here === 'ops') a = ['data-ops-node', a[1], 'Open this line']; e.setAttribute(a[0], a[1]); e.style.cursor = 'pointer'; e.dataset.path = a[2]; };
-    scr.querySelectorAll('.nd').forEach(e => { if (live(e)) return; const h = { macro: 'constellation', cases: 'watchtower', rule: 'rules', cfo: 'capital', ops: 'galaxy', blacksheep: 'instance' }[here], a = find(e.dataset.t) || (h && G(h)); if (a) arm(e, a); });
+    scr.querySelectorAll('.nd').forEach(e => { if (live(e)) return; const h = { macro: 'constellation', cases: 'watchtower', rule: 'rules', cfo: 'capital', ops: 'galaxy' }[here], a = find(e.dataset.t) || (h && G(h)); if (a) arm(e, a); });
     scr.querySelectorAll('span,b,div,td,text,tspan').forEach(e => { if (e.childElementCount || e.closest('.nd,.foot,.top,[data-moretog]')) return; const t = e.textContent; if (t.length < 3 || t.length > 90 || live(e)) return; const a = find(t); if (a) arm(e, a); });
   };
   HOOKS.unshift((ev, q) => {

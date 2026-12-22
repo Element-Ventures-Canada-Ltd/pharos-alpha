@@ -65,7 +65,5 @@ window.TRN = window.TRN || { v: 'act', fam: null, sel: null, hired: [] }; TRN.hi
     return false;
   });
   ROUTES.splice(ROUTES.findIndex(r => r[0] === 'record') + 1, 0, ['training', 'Training and simulation', view]);
-  // Black Sheep plant product opens its object (red-team memo linked from the Capital board)
   ROUTES.push(['cyber', 'Space cyber security', () => { OBJ.id = 'crew:CYB'; return objView(); }]);
-  ROUTES.push(['blacksheep', 'Black Sheep plant', () => { OBJ.id = 'bn:black-sheep-plant-printed-turbopump-scenario'; return objView(); }]);
 })();
