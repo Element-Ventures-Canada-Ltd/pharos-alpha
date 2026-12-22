@@ -1,0 +1,82 @@
+# Handling: Unclassified — working
+#
+# Deploy the public beta (public-beta/) to the Canadian-controlled seat host
+# after every merge to main that changes it. Replaces the manual copy.
+#
+# Safety:
+# - Runs only on push to main (code already reviewed) or a manual run.
+# - Uses the `pharos-host` environment: secrets live there, and the owner can add
+#   a required reviewer to it for a manual gate.
+# - Does nothing, and passes, until the four secrets exist.
+# - SSH host key is pinned from a secret; there is no trust-on-first-use.
+# - rsync never deletes on the host; it only adds and updates files.
+# - After the copy it fetches the live index.html and compares it to the repo.
+name: Deploy host
+
+on:
+  push:
+    branches: [main]
+    paths: ["public-beta/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-host
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy public beta to host
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: pharos-host
+    env:
+      HOST: ${{ secrets.PHAROS_DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.PHAROS_DEPLOY_USER }}
+      DEPLOY_PATH: ${{ secrets.PHAROS_DEPLOY_PATH }}
+      KNOWN_HOSTS: ${{ secrets.PHAROS_DEPLOY_KNOWN_HOSTS }}
+      DEPLOY_KEY: ${{ secrets.PHAROS_DEPLOY_KEY }}
+    steps:
+      - name: Check secrets
+        id: gate
+        run: |
+          for v in HOST DEPLOY_USER DEPLOY_PATH KNOWN_HOSTS DEPLOY_KEY; do
+            if [ -z "${!v}" ]; then
+              echo "::notice::Secret for $v is not set. Deploy skipped."
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout
+        if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Copy public-beta to host
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rlt --checksum --exclude 'README.md' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            public-beta/ "${DEPLOY_USER}@${HOST}:${DEPLOY_PATH%/}/"
+          rm -f ~/.ssh/deploy_key
+
+      - name: Verify the live page matches
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          sleep 5
+          want=$(sha256sum public-beta/index.html | cut -d' ' -f1)
+          got=$(curl -fsS --max-time 30 "https://pharos.elementventures.ca/" | sha256sum | cut -d' ' -f1)
+          echo "repo  $want"
+          echo "live  $got"
+          [ "$want" = "$got" ] || { echo "::error::Live index.html does not match the repo."; exit 1; }
