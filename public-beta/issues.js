@@ -40,7 +40,7 @@ function issuesMini(w, h) {
   return `<svg width="${w}" height="${h}" style="display:block">${g}</svg>`;
 }
 function issuesView() {
-  const all = issuesAll(), seat = ISS.seat, sel = all.find(i => i.id === ISS.sel) || (seat && primeGap(seat)) || all[0];
+  const all = issuesAll(), seat = ISS.seat, sel = all.find(i => i.id === ISS.sel) || (window.issuesTop && issuesTop(seat)) || (seat && primeGap(seat)) || all[0];
   const BN = { mlv: 'MLV', escpp: 'ESCP-P', tundra: 'NordSpace Tundra', wayfinder: 'NordSpace Wayfinder' }, bills = Object.keys(BN);
   const ex = extraH(), SP = 1 + ex / 640, sy = i => 100 + i * 96 * SP, iy = i => 80 + i * (600 * SP / Math.max(1, all.length - 1)), by = i => 170 + i * 150 * SP;
   const short = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s, two = (s, n) => { if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i), short(s.slice(i + 1), n)]; };
@@ -59,12 +59,9 @@ function issuesView() {
   const board = SEAT_ROUTE[sel.seat], isObj = REG.o.some(o => o.id === sel.id);
   window.LIVE = 1;
   const h = `${topbar('Home', seat || undefined)}
-  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #D9D9D9"><span data-go="macro" style="cursor:pointer;color:#051C2C;font-weight:600;font-size:12.5px">Macro dashboard</span><span style="color:#9A9A9A">›</span><b class="h" style="font-size:17px">${seat ? `${seat}: ${issuesFor(seat).length ? 'the prime gap is ' + primeGap(seat).title.toLowerCase() : 'no open issue found by today’s rules'}.` : `${all.length} open issues sit across the seven seats. The largest is ${big.title.toLowerCase()}, with C$${big.annual.toFixed(0)}M a year behind it.`}</b><span style="flex:1"></span>${seat ? '<span class="btn gh" data-iss-seat="">All seats</span>' : ''}${fedchip('Pharos public node')}</div>
-  <div class="pane" style="left:0;top:110px;width:1040px;bottom:26px;border-top:0"><svg width="1040" height="${764 + ex}" style="display:block">${g}</svg><div style="position:absolute;left:20px;bottom:8px;font-size:12px;color:#4D4D4D">A case can sit under more than one issue. All open cases together hold C$${tot.toFixed(0)}M a year. Bar height is money a year.</div></div>
-  <div class="pane vr" style="left:1040px;top:110px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">The issue</span><span class="chip c-vio">${sel.seat}</span></div>
-   <div style="padding:14px 18px 10px"><b class="h" style="font-size:17px;line-height:1.25;display:block">${sel.title}</b><div style="font-size:13px;color:#051C2C;line-height:1.45;margin-top:6px">${sel.cases.length ? `${sel.cases.length} open case${sel.cases.length > 1 ? 's' : ''} carry it, with C$${sel.annual.toFixed(1)}M a year at stake.` : 'No bill line carries a case for it yet.'} ${sel.note}</div><div style="font-size:12.5px;color:#4D4D4D;line-height:1.45;margin-top:8px">${esc(short(sel.desc, 230))}</div></div>
-   ${rows ? '<div class="ph" style="border-top:1px solid #ECECEC"><span class="h">Largest cases under it</span></div>' + rows : ''}
-   <div style="position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:8px"><span class="btn" data-go="${sel.go}" style="flex:1;justify-content:center;padding:9px 0">Work the issue</span>${isObj ? `<span class="btn gh" data-iss-obj="${sel.id}" style="padding:9px 12px">Open the object</span>` : ''}${board && board !== sel.go ? `<span class="btn gh" data-go="${board}" style="padding:9px 12px">Seat board</span>` : ''}</div></div>
+  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #D9D9D9"><b class="h" style="font-size:17px">${seat ? `${seat}: ${issuesFor(seat).length ? 'the prime gap is ' + primeGap(seat).title.toLowerCase() : 'no open issue found by today’s rules'}.` : 'What is holding up the launch, and which seat acts first?'}</b><span style="flex:1"></span>${seat ? '<span class="btn gh" data-iss-seat="">All seats</span>' : ''}${fedchip('Pharos public node')}</div>
+  <div class="pane" style="left:0;top:110px;width:1040px;bottom:26px;border-top:0">${issuesTree(seat, sel, 726 + ex)}<div style="position:absolute;left:20px;bottom:8px;font-size:12px;color:#4D4D4D">Most urgent first. One decision can sit under two issues; all of them together hold C$${tot.toFixed(0)}M a year.</div></div>
+  <div class="pane vr" style="left:1040px;top:110px;width:400px;bottom:26px;border-top:0;overflow:hidden">${issueSide(sel)}</div>
   ${foot(21, 'Open issues by seat', 'RFI 2.2(c) sensing, 2.2(e) mitigation options, Annex A Q1 overview, Q5 Annex B risks, Q10 dashboards by role')}`;
   window.LIVE = 0; return h;
 }

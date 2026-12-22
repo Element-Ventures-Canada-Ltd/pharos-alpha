@@ -22,13 +22,16 @@ window.DEP = { bill: null, sub: null, sel: null, pg: 0, own: false, for: null };
   }
   // the lines an organization sits on: named on the bill, reached by its programmes, or placed by what it makes on the registry
   const memo = {};
+  // the lines that match what the registry says it makes or could supply
+  function makes(i) { const ws = t => t.toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).filter(y => y.length > 3), w = REG.l.filter(l => l[0] === i && /supplies|could_supply|feeds/.test(l[2])).map(l => REG.o[l[1]]).filter(x => /part|chain role|service|material|system/.test(x.t)), hit = new Set();
+    w.forEach(x => { const code = (x.n.match(/TP-\d{3}/) || [])[0], t = ws(x.n); ENG.runs.forEach(r => { const hay = r.l.n.toLowerCase(), pa = (up(r.l)[0] || { n: '' }).n.toLowerCase(); if (code && (r.l.n.includes(code) || (/[1-9]00$/.test(code) && r.l.n.includes(code.slice(0, 4))) || up(r.l).slice(0, 2).some(p => p.n.includes(code)))) hit.add(r); else if (t.length && (t.every(y => hay.includes(y)) || (t.length > 1 && t.every(y => pa.includes(y))))) hit.add(r); }); }); return [...hit]; }
+  window.depMakes = makes;
   function place(i) {
     if (memo[i]) return memo[i];
     const o = REG.o[i], K = ORGX.key; let L = [], how = 'named on';
     if (o.t === 'government body') { L = reachOf(i).L; how = 'reached by its programmes on'; } else {
       const ks = [o.n].concat(o.al || []).map(K); L = ENG.runs.filter(r => (r.l.cd || []).some(c => { const k = K(c[0]); return ks.some(x => x === k || x.startsWith(k + ' ') || k.startsWith(x + ' ')); }));
-      if (!L.length) { const w = REG.l.filter(l => l[0] === i && /supplies|could_supply|feeds/.test(l[2])).map(l => REG.o[l[1]]).filter(x => /part|chain role|service|material|system/.test(x.t)), hit = new Set();
-        w.forEach(x => { const code = (x.n.match(/TP-\d{3}/) || [])[0], t = x.n.toLowerCase().split(/[^a-z]+/).find(y => y.length > 7); ENG.runs.forEach(r => { if (code ? r.l.n.includes(code) : t && (r.l.n.toLowerCase().includes(t) || up(r.l).slice(0, 1).some(p => p.n.toLowerCase().includes(t)))) hit.add(r); }); }); L = [...hit]; how = 'placed by what it makes on'; }
+      if (!L.length) { L = makes(i); how = 'placed by what it makes on'; }
     }
     return (memo[i] = { L, how, set: new Set(L.map(r => r.l.id)) });
   }
@@ -91,6 +94,8 @@ window.DEP = { bill: null, sub: null, sel: null, pg: 0, own: false, for: null };
   };
   window.depHas = i => { const o = REG.o[i]; return !!o && (o.t === 'government body' || o.t === 'company') && !!window.ORGX && (o.t === 'government body' || place(i).L.length > 0); };
   window.depPlace = place;
+  // the raw materials that go into the parts an organization sits on, most urgent first
+  window.depNeeds = L => { const out = {}; L.forEach(r => chain(r.bill.id).M.forEach(x => { if (!fits(x.n, r.l) || out[x.k]) return; const w = x.R.slice().sort((a, b) => a.cleared - b.cleared || b.annual - a.annual)[0]; out[x.k] = { n: x.n, part: r.l.n, r: w }; })); return Object.values(out).sort((a, b) => a.r.cleared - b.r.cleared || b.r.annual - a.r.annual); };
 
   // nothing picked yet: ways in, with a search at the centre
   const WAYS = [['Organizations', 'company', o => ORGX.org(o)], ['Parts', 'part', o => o.t === 'part'], ['Raw materials', 'material', o => o.t === 'material/input'], ['Programmes', 'money', o => o.t === 'programme'], ['Facilities', 'test', o => /facility/.test(o.t)], ['Bottlenecks', 'lock', o => o.t === 'bottleneck']];

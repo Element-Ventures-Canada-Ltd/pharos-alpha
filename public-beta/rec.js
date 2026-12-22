@@ -20,7 +20,7 @@ window.REC = window.REC || { id: 'mlv' };
     const kr = k => { const c = ENG.cases.filter(r => under(r.l.id, k.id)); return [c.reduce((a, r) => a + r.annual, 0), c.length]; };
     let g = '';
     const ky = i => kids.length < 2 ? cy : 30 + i * ((GH - 60) / (kids.length - 1));
-    kids.forEach((k, i) => { const [ar] = kr(k); g += `<path d="M${X0 + 34} ${cy}C${(X0 + X1) / 2} ${cy},${(X0 + X1) / 2} ${ky(i)},${X1 - 14} ${ky(i)}" fill="none" stroke="${ar ? '#051C2C' : '#AEB8C4'}" stroke-opacity="${ar ? .6 : 1}" stroke-width="${ar ? 2 : 1.3}"/>`; });
+    kids.forEach((k, i) => { const [ar] = kr(k); g += `<path d="M${X0 + 34} ${cy}H${(X0 + X1) / 2}V${ky(i)}H${X1 - 14}" fill="none" stroke="${ar ? '#051C2C' : '#AEB8C4'}" stroke-opacity="${ar ? .6 : 1}" stroke-width="${ar ? 2 : 1.3}"/>`; });
     kids.forEach((k, i) => { const [ar, nc] = kr(k), y = ky(i), r = 7 + Math.sqrt(k.m / n.m) * 16, un = !C[k.k] || k.k === 'un';
       g += `<g data-rec="${esc(k.id)}" style="cursor:pointer"><title>Open ${esc(k.n)}</title>${ar ? `<circle cx="${X1}" cy="${y}" r="${r + 5}" fill="none" stroke="#051C2C" stroke-width="2"/>` : ''}<circle cx="${X1}" cy="${y}" r="${r}" fill="${un ? '#fff' : C[k.k]}" stroke="${un ? '#9A9A9A' : 'none'}" stroke-dasharray="${un ? '3 3' : ''}"/>
       <text x="${X1 + r + 14}" y="${y - 2}" font-size="13" font-weight="600" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(cut(k.n.replace(/ \(.*\)/, ''), 34))}</text>

@@ -2,6 +2,10 @@
 // One organization, one record. Bodies that reached the registry from several stores are joined here, before anything else reads it,
 // and carry the short names people type. Links move with them; nothing is dropped.
 (function () {
+  // An association does not recover a launcher's development cost: the source named there was a mistake (22 Dec 2026).
+  if (window.PD) PD.bills.tundra.lines.forEach(l => { if (l.id === 'nt-4.5') l.cd = l.cd.filter(c => c[0] !== 'Launch Canada'); });
+  { const o = REG.o.find(x => /STDP C\$350K/.test(x.d || '')); if (o) o.d = o.d.replace('STDP C$350K', 'C$325,623 to 31 Dec 2027'); }
+  { const a = REG.o.findIndex(x => x.id === 'e:0726'); REG.l = REG.l.filter(l => !(l[0] === a && /^Development cost recovery/.test(REG.o[l[1]].n))); }
   const M = [
     { id: 'reg:sh-3', n: 'Defence Research and Development Canada (DRDC) / IDEaS', in: ['e:0747'], al: ['DRDC', 'IDEaS', 'Defence R&D Canada', 'Innovation for Defence Excellence and Security'] },
     { id: 'reg:sh-1', n: 'Department of National Defence (DND)', in: ['e:0921', 'e:0748'], al: ['DND', 'National Defence', 'Minister of National Defence', 'ADM(Mat)'] },
