@@ -12,6 +12,7 @@
     home: s => { GAME.seat = s; },
     // opens on the National Defence request; changing seat inside another tab stays on that tab, and on a decision still waiting for approval
     watchtower: s => { const id = s && NECK[s] && NECK[s](), stay = window.__secR === 'watchtower' && WTB.mode !== 'rfi'; if (!stay) WTB.mode = 'rfi'; if (id && !(stay && WTB.rows.some(x => x.id === WTB.sel))) WTB.sel = id; },
+    constellation: () => { CON.mode = 'world'; CON.sel = null; Object.assign(WSC, { grp: null, c: null, p: null }); },
     products: () => { PRD.mode = 'all'; },
     cases: s => { TODO.d = s && DEC[s] && DECS.by(DEC[s]) ? DEC[s] : null; },
     stake: () => { STK.c = null; STK.sel = null; STK.v = STK.v === 'flow' ? 'flow' : STK.v; },
