@@ -57,6 +57,6 @@ window.LGL = { m: null, law: null };
     const html = `${topbar('Legal seat', 'Legal and regulatory')}${list}${mid}<div class="pane vr" data-keep style="left:1020px;top:52px;width:420px;bottom:26px;border-top:0;overflow:hidden"><div style="padding:24px;color:${NAVY}">${side}<div style="font-size:12.5px;color:${SLATE};border-top:1px solid #ECECEC;padding-top:12px">Pharos view, not legal advice. Costs and dates are modelled.</div></div></div>${foot(0, 'Legal and regulatory board', 'RFI 2.2(e) mitigation options, Annex A Q5 Annex B risks, Q13 mitigation options, Q10 dashboards by role')}`;
     window.LIVE = 0; return html;
   };
-  HOOKS.unshift((ev, q) => { let n; if ((n = q('[data-lgl-law]'))) { LGL.law = n.dataset.lglLaw; render(); return true; } if ((n = q('[data-lgl-m]'))) { LGL.law = null; LGL.m = n.dataset.lglM; render(); return true; } if (q('[data-lgl-issues]')) { ISS.seat = 'Legal and regulatory'; ISS.sel = null; go('issues'); return true; } return false; });
+  HOOKS.unshift((ev, q) => { let n; if ((n = q('[data-lgl-open]'))) { LGL.law = null; LGL.m = n.dataset.lglOpen; go('legal'); return true; } if ((n = q('[data-lgl-law]'))) { LGL.law = n.dataset.lglLaw; render(); return true; } if ((n = q('[data-lgl-m]'))) { LGL.law = null; LGL.m = n.dataset.lglM; render(); return true; } if (q('[data-lgl-issues]')) { ISS.seat = 'Legal and regulatory'; ISS.sel = null; go('issues'); return true; } return false; });
   if (window.ROUTES || typeof ROUTES !== 'undefined') ROUTES.push(['legal', 'Legal and regulatory board', window.legalView]);
 })();
