@@ -8,7 +8,7 @@ const TXT = [['Open in Galaxy', 'constellation'], ['Supply chain', 'galaxy'], ['
 const TABS = { Home: 'home', Cases: 'cases', Watchtower: 'watchtower', Galaxy: 'galaxy', Sources: 'sources', 'Data architecture': 'sources', Impact: 'impact', Projects: 'products', Products: 'products', Stakeholders: 'stake' };
 const app = document.getElementById('app'), scr = document.getElementById('scr');
 function fit() {
-  const g = window.layGeo ? layGeo() : { L: 0, R: 0, top: 0, A: 0 }, w = document.documentElement.clientWidth - g.L - g.R, h = (window.innerHeight || 900) - g.top, k = g.A ? Math.min(w / 1440, h / 900) : w / 1440, sh = Math.max(900, Math.floor(h / k)), sw = g.A && cur()[0] === 'home' ? Math.max(1440, Math.floor(w / k)) : 1440; // the whole screen fits the window; a phone scrolls
+  const g = window.layGeo ? layGeo() : { L: 0, R: 0, top: 0, A: 0 }, w = document.documentElement.clientWidth - g.L - g.R, h = (window.innerHeight || 900) - g.top - (window.SIXH ? SIXH() : 0), k = g.A ? Math.min(w / 1440, h / 900) : w / 1440, sh = Math.max(900, Math.floor(h / k)), sw = g.A && cur()[0] === 'home' ? Math.max(1440, Math.floor(w / k)) : 1440; // the whole screen fits the window; a phone scrolls
   scr.style.transform = `scale(${k})`; scr.style.height = sh + 'px'; scr.style.width = sw + 'px'; // Home uses the full width
   app.style.height = sh * k + 'px'; app.style.width = sw * k + 'px';
   app.style.setProperty('--topline', 51 * k + 'px'); app.style.setProperty('--footline', 25 * k + 'px'); // the header and footer lines run on to the side panels

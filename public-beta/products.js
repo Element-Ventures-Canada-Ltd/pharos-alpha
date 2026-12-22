@@ -8,11 +8,10 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
   const wrap = (s, n, k = 2) => { const w = s.split(' '), out = []; let cur = ''; w.forEach(x => { if ((cur + ' ' + x).trim().length > n && cur) { out.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) out.push(cur); if (out.length > k) { const r = out.slice(0, k); r[k - 1] = cut(out.slice(k - 1).join(' '), n); return r; } return out; };
   const num = x => Number(x).toLocaleString('en-CA');
-  const BOARDS = [
+  const BOARDS = window.PBOARDS = [
     ['training', 'Workforce accreditation', 'Workforce accreditation and simulation (E-File): 22 launch occupations, competencies, scenarios', ['reg'], ['Human capital and IP']],
     ['cyber', 'Space cyber security', 'Space cyber security: mission assurance, ground segment, recovery from compromise; a cyber range cuts workforce-days lost to cyber events 36% (118,744 to 75,510 over 10 years, Rocks to Rockets 50 model)', ['reg'], ['Legal and regulatory', 'Operations and supply chain']],
     ['atlas', 'Sovereign Capability Atlas', 'Sovereign Capability Atlas: awards read by residency and by control', ['reg'], ['Governance and project management', 'Legal and regulatory']],
-    ['blacksheep', 'Black Sheep plant', 'Black Sheep plant: printed turbopump, lights-out (scenario)', ['bills', 'cap'], ['Capital and commercial', 'Operations and supply chain']],
     ['legal', 'Laws and permits', 'Laws linked to the matters, organizations and parts they touch', ['reg', 'rules'], ['Legal and regulatory']],
     ['science', 'Technology readiness', 'Seven technologies against the test each one still needs', ['bills', 'reg'], ['Science and engineering']],
     ['stake', 'Stakeholders', 'Who decides, who buys and who holds the work', ['reg'], ['Governance and project management']],

@@ -4,7 +4,7 @@
 (function () {
   const P = window.PRD; P.mode = P.mode || 'jobs'; P.job = P.job || null;
   // seat: [job in the person's words, route, what goes in, what the product does, what they have on Monday]
-  const J = {
+  const J = window.PJOBS = {
     'Operations and supply chain': [
       ['Find a second source for a part', 'ops', 'The parts on the bill and who can make each one', 'Flags the parts that rest on one source, or on one outside Canada', 'A named organization to ask, and what to ask for'],
       ['Order the late parts first', 'late', 'Lead times and the dates parts are needed', 'Works back from the launch to the last safe order date', 'The parts to order now, soonest first'],
@@ -12,8 +12,7 @@
     'Human capital and IP': [
       ['Decide which training seats to fund', 'training', 'The jobs a launch needs and how long each takes to learn', 'Works back from 2030 to the date each crew must start', 'One crew to fund, how many seats, and by when']],
     'Science and engineering': [
-      ['Choose the next test to run', 'science', 'Seven technologies and who in Canada works on them', 'Shows the test each one still has to pass', 'One test to plan, and who to call about it'],
-      ['See if a printed turbopump makes sense', 'blacksheep', 'The turbopump, part by part', 'Compares a printed plant with today’s way of building', 'A yes or no to take to the finance lead']],
+      ['Choose the next test to run', 'science', 'Seven technologies and who in Canada works on them', 'Shows the test each one still has to pass', 'One test to plan, and who to call about it']],
     'Legal and regulatory': [
       ['Check which law could stop a part', 'legal', 'Laws and permits, and the parts they touch', 'Links each law to the open matters it governs', 'The matter to clear first, with its source'],
       ['Find out who really controls a supplier', 'atlas', 'Public contract awards and ownership records', 'Separates where a company sits from who controls it', 'The suppliers to question before signing']],
@@ -28,7 +27,7 @@
       ['Give every open problem an owner', 'issues', 'The open problems of all seven seats', 'Shows what each one holds up', 'The problem to assign first']]
   };
   const OWN = ['Check my own parts list', 'sources:add', 'Your parts list: Excel, CSV or JSON', 'Runs the same rules on it, in your browser only', 'The parts to act on first, from your own list'];
-  const ICON = { ops: 'part', late: 'part', cyber: 'rule', training: 'person', science: 'test', blacksheep: 'part', legal: 'rule', atlas: 'company', trade: 'out', cfo: 'money', capital: 'money', stake: 'person', forecast: 'bolt', issues: 'system', 'sources:add': 'db' };
+  const ICON = { ops: 'part', late: 'part', cyber: 'rule', training: 'person', science: 'test', blacksheep: 'factory', legal: 'rule', atlas: 'company', trade: 'out', cfo: 'money', capital: 'money', stake: 'person', forecast: 'bolt', issues: 'system', 'sources:add': 'db' };
   const jobs = s => (J[s] ? J[s] : Object.keys(J).map(k => J[k][0])).concat([OWN]);
   const lines = (s, n) => { const o = ['']; s.split(' ').forEach(w => { if ((o[o.length - 1] + ' ' + w).trim().length > n) o.push(w); else o[o.length - 1] = (o[o.length - 1] + ' ' + w).trim(); }); return o; };
   function picture(j) {

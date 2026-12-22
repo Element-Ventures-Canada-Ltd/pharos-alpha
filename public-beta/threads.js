@@ -42,7 +42,6 @@ window.THR = (function () {
     if (r === 'sources') return { t: 'Weakest evidence', f: c => un(c) || has(c, 'nosrc') };
     if (r === 'training' || (r === 'products' && /training/.test(PRD.sel || ''))) return { t: 'Waiting on trained crews', f: c => has(c, 'hum') };
     if (r === 'cyber') return { t: 'Software and electronics from abroad', f: c => has(c, 'tech') };
-    if (r === 'blacksheep') { const i = iss('bn:hot-section-metal-am'); if (i) return byI(i); }
     if (r === 'products') return { t: 'Work a product could take on', f: c => c.call[0] !== 'Buy' };
     if (r === 'trade') { const h = window.TRADE && TR.sel && new Set(TRADE.lines.filter(l => l[2] === TR.sel || l[3] === TR.sel).map(l => l[0])); return h && h.size && ENG.cases.some(c => h.has(c.l.id)) ? { t: 'Lines in the class you picked', f: c => h.has(c.l.id), pick: 1 } : { t: 'Bought outside Canada and its allies', f: away }; }
     if (r === 'legal') return { t: 'Needs a permit or an owner check', f: c => has(c, 'permit') || un(c) };
