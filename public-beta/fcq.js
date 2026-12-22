@@ -127,11 +127,11 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
       else if (k.c % 2) g += `<rect x="${X0 + k.c * CW}" y="${TOPH}" width="${CW}" height="${H - TOPH}" fill="#FAFBFD"/>`; });
     // fiscal-year band
     let fyRuns = []; COLS.forEach(k => { const l = fyRuns[fyRuns.length - 1]; if (l && l.fy === k.fyl) l.n++; else fyRuns.push({ fy: k.fyl, n: 1, c: k.c }); });
-    fyRuns.forEach(r => { const x = X0 + r.c * CW, w = r.n * CW; g += `<rect x="${x + 1}" y="2" width="${w - 2}" height="17" rx="3" fill="${r.fy === 'FY2027-2028' ? '#051C2C' : '#D9E2EE'}"/><text x="${x + w / 2}" y="14.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="${r.fy === 'FY2027-2028' ? '#fff' : '#051C2C'}">${r.n < 3 ? r.fy.replace('FY20', 'FY').replace('-20', '-') : r.fy.replace('-20', '-')}${r.n < 4 ? (r.n === 1 ? '' : '') : ''}</text>`; });
+    fyRuns.forEach(r => { const x = X0 + r.c * CW, w = r.n * CW; g += `<rect x="${x + 1}" y="2" width="${w - 2}" height="17" rx="3" fill="${r.fy === 'FY2027-2028' ? '#051C2C' : '#D9E2EE'}"/><text x="${x + w / 2}" y="14.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="${r.fy === 'FY2027-2028' ? '#051C2C' : '#051C2C'}">${r.n < 3 ? r.fy.replace('FY20', 'FY').replace('-20', '-') : r.fy.replace('-20', '-')}${r.n < 4 ? (r.n === 1 ? '' : '') : ''}</text>`; });
     g += `<text x="12" y="14.5" font-size="10.5" fill="#4D4D4D">Fiscal year</text><text x="12" y="38" font-size="10.5" fill="#4D4D4D">Fiscal quarter</text><text x="12" y="50" font-size="10" fill="#6B6B6B">and its months</text>`;
     // quarter headers (click to select)
     COLS.forEach(k => { const x = X0 + k.c * CW, on = k.c === sq;
-      g += `<g data-fcq-q="${k.c}" style="cursor:pointer"><rect x="${x}" y="22" width="${CW}" height="${H - 22}" fill="transparent"/><text x="${x + CW / 2}" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="${on ? '#2251FF' : '#051C2C'}">Q${k.fq}</text><text x="${x + CW / 2}" y="48" text-anchor="middle" font-size="10" fill="#4D4D4D">${k.mon}</text><text x="${x + CW / 2}" y="60" text-anchor="middle" font-size="10" fill="#6B6B6B" class="mono">${k.y}</text></g>`;
+      g += `<g data-fcq-q="${k.c}" style="cursor:pointer"><rect x="${x}" y="22" width="${CW}" height="${H - 22}" fill="transparent"/><text x="${x + CW / 2}" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="${on ? '#051C2C' : '#051C2C'}">Q${k.fq}</text><text x="${x + CW / 2}" y="48" text-anchor="middle" font-size="10" fill="#4D4D4D">${k.mon}</text><text x="${x + CW / 2}" y="60" text-anchor="middle" font-size="10" fill="#6B6B6B" class="mono">${k.y}</text></g>`;
       g += `<line x1="${x}" y1="22" x2="${x}" y2="${H - 4}" stroke="${k.fq === 1 ? '#9A9A9A' : '#E4E4E4'}"/>`; });
     g += `<line x1="${XE}" y1="22" x2="${XE}" y2="${H - 4}" stroke="#E4E4E4"/>`;
     // lane titles and separators
@@ -144,7 +144,7 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
     // named calls
     if (!plC.length) g += `<text x="${X0 + 10}" y="${yCalls + 20}" font-size="11.5" fill="#6B6B6B">No named call on file for this stream.</text>`;
     plC.forEach(p => { const yy = yCalls + 14 + p.row * 14.5, c = p.c;
-      g += `<g data-fcq-q="${c.col}" style="cursor:pointer"><title>${esc(c.t)}, ${pct(c.p)}, ${money(c.v)}</title><circle cx="${p.x}" cy="${yy}" r="${p.r}" fill="#2251FF" fill-opacity="${(0.2 + 0.8 * c.p).toFixed(2)}" stroke="#2251FF"/><text x="${p.fl ? p.x - p.r - 6 : p.x + p.r + 6}" text-anchor="${p.fl ? 'end' : 'start'}" y="${yy + 3.5}" font-size="10" fill="#222">${esc(p.txt)}</text></g>`; });
+      g += `<g data-fcq-q="${c.col}" style="cursor:pointer"><title>${esc(c.t)}, ${pct(c.p)}, ${money(c.v)}</title><circle cx="${p.x}" cy="${yy}" r="${p.r}" fill="#C9D6FF" fill-opacity="${(0.2 + 0.8 * c.p).toFixed(2)}" stroke="#051C2C"/><text x="${p.fl ? p.x - p.r - 6 : p.x + p.r + 6}" text-anchor="${p.fl ? 'end' : 'start'}" y="${yy + 3.5}" font-size="10" fill="#222">${esc(p.txt)}</text></g>`; });
     // financing stages (bars) and gates (diamonds)
     const gyBase = yGate + 24;
     plG.forEach(p => { const yy = gyBase + p.row * 16 + 8, d = 6, gt = p.gt;
@@ -162,7 +162,7 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
     const maxE = Math.max(...e, 0), last = Math.max(-1, ...list.map(c => c.col)), base = yEv + evH - 6, bh = evH - 26;
     COLS.forEach(k => { const x = X0 + k.c * CW + 10, w = CW - 20, v = e[k.c];
       if (v > 0) { const h = Math.max(2, v / maxE * bh);
-        g += `<g data-fcq-q="${k.c}" style="cursor:pointer"><rect x="${x}" y="${base - h}" width="${w}" height="${h}" fill="${k.c === sq ? '#2251FF' : '#8FB0FF'}"/><text x="${x + w / 2}" y="${base - h - 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#051C2C">${money(v)}</text></g>`; }
+        g += `<g data-fcq-q="${k.c}" style="cursor:pointer"><rect x="${x}" y="${base - h}" width="${w}" height="${h}" fill="${k.c === sq ? '#051C2C' : '#8FB0FF'}"/><text x="${x + w / 2}" y="${base - h - 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#051C2C">${money(v)}</text></g>`; }
       else if (k.c <= last || last < 0 && k.c < 5) g += `<text x="${x + w / 2}" y="${base - 3}" text-anchor="middle" font-size="9.5" fill="#6B6B6B">none</text>`; });
     g += `<line x1="${X0}" y1="${base}" x2="${XE}" y2="${base}" stroke="#9A9A9A"/>`;
     if (last >= 0 && last < NQ - 1) g += `<text x="${X0 + (last + 1) * CW + 8}" y="${base - 3}" font-size="10.5" fill="#6B6B6B">no named call on file after ${COLS[last].fq === 1 ? '' : ''}${COLS[last].cal}</text>`;
@@ -170,7 +170,7 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
     const mb = yMod + modH - 6, mh = modH - 34, sh = m.seas.shareV;
     if (mod) { const maxM = Math.max(...mod.q.map(z => z.v), 1e-9);
       mod.q.forEach(z => { const k = COLS[z.c], x = X0 + z.c * CW + 10, w = CW - 20, h = Math.max(2, z.v / maxM * mh);
-        g += `<g data-fcq-q="${z.c}" style="cursor:pointer"><rect x="${x}" y="${mb - h}" width="${w}" height="${h}" fill="#fff" stroke="#2251FF" stroke-dasharray="3 2" stroke-width="1.5"/><text x="${x + w / 2}" y="${mb - h - 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#051C2C">${money(z.v)}</text></g>`; });
+        g += `<g data-fcq-q="${z.c}" style="cursor:pointer"><rect x="${x}" y="${mb - h}" width="${w}" height="${h}" fill="#fff" stroke="#051C2C" stroke-dasharray="3 2" stroke-width="1.5"/><text x="${x + w / 2}" y="${mb - h - 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#051C2C">${money(z.v)}</text></g>`; });
       g += `<line x1="${X0 + CW}" y1="${mb}" x2="${X0 + 5 * CW}" y2="${mb}" stroke="#9A9A9A"/>`;
       g += `<text x="12" y="${yMod + 43}" font-size="10" fill="#4D4D4D">${S ? 'P50' : 'Sum of stream P50s'} ${money(mod.p50)}</text><text x="12" y="${yMod + 55}" font-size="10" fill="#6B6B6B">split by season (modelled)</text>`;
     } else g += `<text x="${X0 + 8}" y="${yMod + 22}" font-size="11.5" fill="#6B6B6B">No yearly forecast on file for this stream.</text>`;
@@ -178,12 +178,12 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
     const sx = X0 + 5 * CW + 22, sw = XE - sx - 6, gw = sw / 4;
     g += `<text x="${sx}" y="${yMod + 12}" font-size="10.5" fill="#4D4D4D">Seasonality: share of award value (solid) and count (hollow), ${m.seas.n} dated awards</text>`;
     [0, 1, 2, 3].forEach(k => { const x = sx + k * gw, hv = sh[k] * (mh + 4) / 0.5, hc = m.seas.shareC[k] * (mh + 4) / 0.5;
-      g += `<rect x="${x}" y="${mb - hv}" width="22" height="${hv}" fill="#2251FF"/><rect x="${x + 25}" y="${mb - hc}" width="22" height="${hc}" fill="#fff" stroke="#2251FF" stroke-width="1.5"/><text x="${x + 11}" y="${mb - hv - 3}" text-anchor="middle" font-size="9.5" fill="#051C2C">${pct(sh[k])}</text><text x="${x + 36}" y="${mb - hc - 3}" text-anchor="middle" font-size="9.5" fill="#051C2C">${pct(m.seas.shareC[k])}</text><text x="${x + 52}" y="${mb - 13}" font-size="10" fill="#051C2C" font-weight="600">Q${k + 1}</text><text x="${x + 52}" y="${mb - 3}" font-size="9.5" fill="#6B6B6B">${MON[(k + 1) % 4].replace('-', ' to ')}</text>`; });
+      g += `<rect x="${x}" y="${mb - hv}" width="22" height="${hv}" fill="#8FB0FF"/><rect x="${x + 25}" y="${mb - hc}" width="22" height="${hc}" fill="#fff" stroke="#051C2C" stroke-width="1.5"/><text x="${x + 11}" y="${mb - hv - 3}" text-anchor="middle" font-size="9.5" fill="#051C2C">${pct(sh[k])}</text><text x="${x + 36}" y="${mb - hc - 3}" text-anchor="middle" font-size="9.5" fill="#051C2C">${pct(m.seas.shareC[k])}</text><text x="${x + 52}" y="${mb - 13}" font-size="10" fill="#051C2C" font-weight="600">Q${k + 1}</text><text x="${x + 52}" y="${mb - 3}" font-size="9.5" fill="#6B6B6B">${MON[(k + 1) % 4].replace('-', ' to ')}</text>`; });
     g += `<line x1="${sx}" y1="${mb}" x2="${XE - 6}" y2="${mb}" stroke="#9A9A9A"/>`;
 
     // ---- stream picker ----
     const hasCalls = {}; m.calls.forEach(c => hasCalls[c.d] = 1);
-    const chip = (key, label, on, dim) => `<span data-fcq-stream="${esc(key).replace(/"/g, '&quot;')}" style="cursor:pointer;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap;border:1px solid ${on ? '#051C2C' : '#D9D9D9'};background:${on ? '#051C2C' : '#fff'};color:${on ? '#fff' : dim ? '#8A8A8A' : '#051C2C'}">${esc(label)}</span>`;
+    const chip = (key, label, on, dim) => `<span data-fcq-stream="${esc(key).replace(/"/g, '&quot;')}" style="cursor:pointer;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap;border:1px solid ${on ? '#051C2C' : '#D9D9D9'};background:${on ? '#C9D6FF' : '#fff'};color:${on ? '#051C2C' : dim ? '#8A8A8A' : '#051C2C'}">${esc(label)}</span>`;
     const picker = chip('All streams', 'All streams', F.stream === 'All streams') + streams().map(s => chip(s.n, s.s || s.n, F.stream === s.n, !hasCalls[s.n])).join('');
 
     // ---- right panel: the selected quarter ----

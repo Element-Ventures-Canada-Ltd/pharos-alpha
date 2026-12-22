@@ -2,7 +2,7 @@
 // Stakeholder map: who decides, who buys, which programmes, which firms hold the awards. Public Beta 1.0
 // Sources: the DND stakeholder list (public pages only, columns embedded below) joined to the registry REG.
 // Contact details are not held here: no e-mail addresses, phone numbers or private contacts.
-window.STK = { sel: 'p:0', grp: 'all' };
+window.STK = { sel: null, grp: 'all', pg: 0 };
 const STK_CSV_COLS = ['name_or_role', 'organisation', 'object_type', 'role_in_buy', 'influence', 'source_url', 'tier', 'as_at_date'];
 const STK_CSV = [
   ["David McGuinty - Minister of National Defence","Department of National Defence","government_stakeholder","approver","High","https://www.canada.ca/en/defence-investment-agency/news/2026/10/government-of-canada-introduces-legislation-to-accelerate-defence-procurement-strengthen-canadian-industry-and-reinforce-canadian-sovereignty.html","P","2026-10-06"],
@@ -15,7 +15,7 @@ const STK_CSV = [
   ["Heather Sheehy - ADM(Materiel)","Department of National Defence","government_stakeholder","contracting; gatekeeper","High","https://www.canada.ca/en/department-national-defence/corporate/organizational-structure/assistant-deputy-minister-materiel/biography.html","P","2025-09-25"],
   ["Ross Ermel - ADM(Digital Services) and Defence Chief Digital Officer","Department of National Defence","government_stakeholder","gatekeeper (digital)","Med-High","https://www.canada.ca/en/department-national-defence/corporate/organizational-structure/digital-services-group-dsg/biography.html","P","2025-08-08"],
   ["ADM(Finance) and CFO (name not found)","Department of National Defence","government_stakeholder","gatekeeper","Med","https://www.canada.ca/en/department-national-defence/corporate/organizational-structure.html","P","2026-10-09"],
-  ["Commander CANSOFCOM (name not checked)","Canadian Armed Forces","government_stakeholder","user (current Palantir customer)","Med","https://thedeepdive.ca/canada-spent-46-8-million-on-secret-palantir-contract-for-special-forces-records-show/","AS","2026-06-02"],
+  ["Commander CANSOFCOM (name not checked)","Canadian Armed Forces","government_stakeholder","user","Med","https://thedeepdive.ca/canada-spent-46-8-million-on-secret-palantir-contract-for-special-forces-records-show/","AS","2026-06-02"],
   ["Commander CJOC and Strategic Joint Staff (names not checked)","Canadian Armed Forces","government_stakeholder","user; influencer","Med","https://www.canada.ca/content/dam/dnd-mdn/documents/org-chart/orgchart2026-en.pdf","P","2026"],
   ["ADM(DRDC) and BOREALIS Joint Program Office","Department of National Defence","government_stakeholder","sponsor (innovation entry)","Med","https://www.canada.ca/en/department-national-defence/programs/borealis.html","P","2026-12-04"],
   ["Shared Services Canada","Shared Services Canada","government_stakeholder","contracting (supply arrangement owner)","Med","https://search.open.canada.ca/contracts/record/dnd-mdn%2CC-2026-2027-Q1-04464","P","2026"],
@@ -31,7 +31,6 @@ const STK_ORGS = {
   drdc: ['Defence Research and Development Canada (IDEaS)', 'reg:sh-3'], dia: ['Defence Investment Agency', 'e:0719'], pspc: ['Public Services and Procurement Canada', 'e:0754'],
   ssc: ['Shared Services Canada', null], tbs: ['Treasury Board Secretariat', null], csa: ['Canadian Space Agency', 'e:0746'], parl: ['Parliament and agents of Parliament', 'reg:sh-16']
 };
-const STK_GROUPS = [['all', 'Everyone on the map'], ['appr', 'Approvers'], ['cont', 'Contracting and gatekeepers'], ['user', 'Users and sponsors'], ['over', 'Oversight'], ['infl', 'Influencers'], ['comp', 'Companies'], ['reg', 'Also in the registry']];
 const STK_WORDS = { approver: 'signs off or approves the buy', contracting: 'holds contracting authority', gatekeeper: 'controls access to the buyer', sponsor: 'sponsors the requirement', user: 'uses what is bought', oversight: 'reviews and audits the spend', influencer: 'shapes opinion and policy', influencer_: '', 'competitor or partner': 'competes for or partners on the same work', 'incumbent vendor': 'already supplies the buyer' };
 const STK_INFL = { 'High': 'high', 'Med-High': 'medium to high', 'Med': 'medium', 'Low-Med': 'low to medium', 'Low': 'low' };
 const STK_PROG_SRC = ['reg:prog-dessp', 'reg:prog-escp-p', 'reg:prog-launch-the-north', 'reg:prog-mercury-global', 'reg:prog-navwar', 'reg:prog-neossat', 'reg:prog-pmsc', 'reg:prog-polar-epsilon-2', 'reg:prog-rcm', 'reg:prog-rcm-replenishment', 'reg:prog-sapphire', 'reg:prog-sofs2', 'reg:prog-tns-geo', 'prog:b26-28b'];
@@ -157,28 +156,6 @@ function stkBuild() {
   return STK_M;
 }
 
-function stkVisible() {
-  const M = stkBuild(), g = STK.grp, vis = { p: [], o: [], g: [], f: [] };
-  const cap = 10, ppl = M.people.filter(p => g === 'all' || p.grp === g);
-  const orgSet = new Set(ppl.map(p => p.org).filter(Boolean));
-  if (g === 'comp' || g === 'all') M.csvFirms.forEach(f => { if (f.buyer) orgSet.add(f.buyer); });
-  if (g === 'all') Object.keys(M.orgs).forEach(k => orgSet.add(k));
-  const orgs = Object.values(M.orgs).filter(x => orgSet.has(x.key)).sort((a, b) => (b.val - a.val) || (b.ppl.length - a.ppl.length));
-  const progs = M.progs.filter(p => p.buy.some(b => orgSet.has(b))).sort((a, b) => (b.firms.length - a.firms.length) || a.n.localeCompare(b.n));
-  const progShown = progs.slice(0, cap), progSet = new Set(progShown.map(p => p.id)), orgIds = new Set(orgs.map(x => x.id));
-  const fset = new Map();
-  progShown.forEach(p => p.firms.forEach(e => fset.set(e.f.key, e.f)));
-  M.csvFirms.forEach(f => { if (g === 'all' || g === 'comp' || (f.buyer && orgSet.has(f.buyer))) fset.set(f.key, f); });
-  if (orgSet.has('dnd') || orgSet.has('csa')) M.firmList.forEach(f => { if (!fset.has(f.key) && fset.size < 99) fset.set(f.key, f); });
-  const fl = [...fset.values()], byVal = fl.filter(f => f.dnd).sort((a, b) => b.dnd - a.dnd), plk = fl.filter(f => f.prog.some(p => progSet.has(p.id))), cv = fl.filter(f => f.csv && !f.dnd);
-  const chosen = []; const take = (arr, n) => { arr.forEach(f => { if (n > 0 && chosen.length < cap && !chosen.includes(f)) { chosen.push(f); n--; } }); };
-  take(byVal, 6); take(plk, 3); take(cv, g === 'comp' ? 9 : 1); take(byVal, 9); take(plk, 9); take(cv, 9);
-  const pick = chosen.sort((a, b) => (b.dnd - a.dnd) || a.n.localeCompare(b.n));
-  const cut = (arr) => ({ list: arr.slice(0, cap), more: Math.max(0, arr.length - cap) });
-  vis.p = cut(ppl); vis.o = cut(orgs); vis.g = { list: progShown, more: Math.max(0, progs.length - cap) }; vis.f = { list: pick, more: Math.max(0, fl.length - pick.length) };
-  vis.orgIds = orgIds; return vis;
-}
-
 function stkPlain(role) {
   const parts = String(role || '').split(/;\s*/).map(s => s.trim()).filter(Boolean), out = [];
   parts.forEach(s => {
@@ -189,61 +166,58 @@ function stkPlain(role) {
   return out.join('; ');
 }
 
-function stkLabel(nd) {
-  let t, sub = '', o2 = {};
-  if (nd.kind === 'p') { t = stkWrap(nd.title, 24, 2); sub = nd.who ? stkShort(nd.who, 28) : ''; o2 = { col: '#051C2C', i: 'person' }; }
-  else if (nd.kind === 'o') { t = stkWrap(nd.n, 24, 2); sub = nd.val ? stkMoney(nd.val) + ' of awards' : ''; o2 = { col: '#051C2C', i: 'agency' }; }
-  else if (nd.kind === 'g') { t = stkWrap(nd.n, 26, 2); sub = nd.firms.length ? nd.firms.length + ' firm' + (nd.firms.length > 1 ? 's' : '') + ' named' : 'no firm named on record'; o2 = { col: '#051C2C', i: 'mission' }; }
-  else { t = stkWrap(nd.n, 24, 2); sub = nd.dnd ? stkMoney(nd.dnd) + ' from DND' : 'no DND award on record'; o2 = { c: nd.k, i: 'company' }; }
-  return { t, sub, o2 };
+// The map: who decides, who buys, the programmes, and the organizations on them. Money flows as bands from the buyer that signed the award.
+// Lines are drawn only where a record states them; awards are not tied to a programme unless the programme's own record names the organization.
+const STK_ROLE = [['appr', 'Approve'], ['cont', 'Hold the contracts'], ['user', 'Sponsor and use'], ['over', 'Oversee'], ['infl', 'Influence']];
+function stkPath(id) { // everything one step up and all steps down from the chosen node
+  const M = stkBuild(), on = new Set([id]), n = M.nodes[id], up = x => (M.nodes[x].inn || []).forEach(e => { if (!on.has(e.a)) { on.add(e.a); if (M.nodes[e.a].kind !== 'p') up(e.a); } }), dn = x => (M.nodes[x].out || []).forEach(e => { if (!on.has(e.b)) { on.add(e.b); dn(e.b); } });
+  if (n) { up(id); dn(id); } return on;
 }
 function stkView() {
-  const M = stkBuild(), V = stkVisible();
-  if (!M.nodes[STK.sel]) STK.sel = (M.people[0] || {}).id;
-  const allShown = [...V.p.list, ...V.o.list, ...V.g.list, ...V.f.list].map(n => n.id);
-  if (!allShown.includes(STK.sel) && !STK.keep) STK.sel = (V.p.list[0] || V.o.list[0] || V.f.list[0] || {}).id || STK.sel;
-  STK.keep = false;
-  const sel = M.nodes[STK.sel];
-  // the answer
-  const top3 = M.firmList.slice(0, 3), share = top3.reduce((a, f) => a + f.dnd, 0) / M.total;
-  const ca = M.firmList.filter(f => f.k === 'ca').reduce((a, f) => a + f.dnd, 0) / M.total;
-  const ans = `Pharos holds ${Object.keys(M.orgs).length} buying organisations, ${M.progs.length} programmes and ${M.firmList.length} firms with DND awards, and the awards concentrate: ${top3.map(f => f.n).join(', ')} hold ${(share * 100).toFixed(0)}% of the ${stkMoney(M.total)} on record, while firms controlled in Canada hold ${(ca * 100).toFixed(0)}%.`;
-  // geometry
-  const X = [26, 238, 450, 662], W = 880, top = 58, H = 744, pitch = 64, rowH = 60;
-  const cols = [['Who decides', V.p, 'person'], ['Buying organisations', V.o, 'agency'], ['Programmes', V.g, 'mission'], ['Firms holding the awards', V.f, 'company']];
-  const pos = {};
-  cols.forEach((c, ci) => { const n = c[1].list.length + (c[1].more ? 1 : 0), p = Math.min(pitch, (H - 10) / Math.max(1, n)), y0 = top + (H - p * n) / 2 + p / 2 - 6; c[1].list.forEach((nd, i) => pos[nd.id] = [X[ci] + 14, y0 + i * p, ci, p, X[ci] + 14 + 24 + 6.1 * Math.max(...stkLabel(nd).t.concat([stkLabel(nd).sub || '']).map(z => z.length))]); c[1].moreY = y0 + c[1].list.length * p; c[1].pitch = p; });
-  const maxV = Math.max(1, ...M.edges.filter(e => e.v).map(e => e.v));
-  const wOf = e => e.v ? 1.2 + 7 * Math.sqrt(e.v / maxV) : 1.3;
-  let edgesSvg = '', hi = '', labs = '';
-  const near = id => { const n = M.nodes[id]; return [...(n.out || []), ...(n.inn || [])]; };
-  M.edges.forEach(e => {
-    const a = pos[e.a], b = pos[e.b]; if (!a || !b) return; const act = e.a === sel.id || e.b === sel.id;
-    const seg = L(Math.min(a[4], a[0] + 190), a[1], b[0] - 15, b[1], { col: act ? '#2251FF' : '#C9CFD6', w: act ? Math.max(1.8, wOf(e)) : wOf(e) * (e.v ? 0.9 : 1) });
-    if (act) { hi += `<g>${seg}</g>`; if (e.v) labs += `<text x="${b[0] - 20}" y="${b[1] + 3}" text-anchor="end" font-size="10.5" font-weight="600" fill="#2251FF" paint-order="stroke" stroke="#fff" stroke-width="3.5">${stkMoney(e.v)}</text>`; } else edgesSvg += `<g opacity="${e.v ? 0.55 : 0.8}">${seg}</g>`;
-  });
-  // nodes
-  let nodesSvg = '', heads = '';
-  cols.forEach((c, ci) => {
-    heads += `<text x="${X[ci] - 8}" y="30" class="l" font-size="10.5" fill="#4D4D4D" font-weight="600" letter-spacing=".08em">${c[0].toUpperCase()}</text>`;
-    c[1].list.forEach(nd => {
-      const [x, y, , p] = pos[nd.id], on = nd.id === sel.id, lb = stkLabel(nd), t = lb.t, sub = lb.sub, o2 = lb.o2;
-      if (on) nodesSvg += `<rect x="${x - 17}" y="${y - p / 2 + 3}" width="${X[1] - X[0] - 8}" height="${p - 6}" rx="9" fill="#E8F1FD"/>`;
-      nodesSvg += N(x, y, Object.assign({ s: 28, t, sub, side: 'r', fs: 11.5 }, o2));
-      nodesSvg += `<rect data-stk="${esc(nd.id)}" x="${x - 17}" y="${y - p / 2 + 3}" width="${X[1] - X[0] - 8}" height="${p - 6}" rx="9" fill="transparent" style="cursor:pointer"><title>${esc(nd.title || nd.n)}</title></rect>`;
-    });
-    if (c[1].more) nodesSvg += `<text x="${X[ci] + 14 - 14}" y="${c[1].moreY + 4}" font-size="12" fill="#4D4D4D" font-style="italic">and ${c[1].more} more</text>`;
-    if (!c[1].list.length) nodesSvg += `<text x="${X[ci] - 8}" y="${top + 60}" font-size="12" fill="#4D4D4D">None in this group on record.</text>`;
-  });
-  const svg = `<svg width="${W}" height="${H + top}" viewBox="0 0 ${W} ${H + top}" style="display:block">${heads}${edgesSvg}${hi}${nodesSvg}${labs}</svg>`;
+  const M = stkBuild(), W = 1040, H = (parseFloat(scr.style.height) || 900) - 136, NAVY = '#051C2C', BLUE = '#051C2C', SLATE = '#4D4D4D', X = [30, 318, 540, 852];
+  const sel = STK.sel && M.nodes[STK.sel] ? M.nodes[STK.sel] : null, path = sel ? stkPath(sel.id) : null, lit = id => !path || path.has(id), role = STK.grp === 'all' ? null : STK.grp;
+  const T = 100, B = H - 66, pos = {}; let e = '', g = '';
+  const two = (s, n) => stkWrap(s, n, 2), txt = (x, y, L, sub, on, o = {}) => L.map((t, i) => `<text x="${x}" y="${(y + (i - (L.length - 1) / 2) * 14 + (sub ? -3 : 4)).toFixed(1)}" font-size="13" font-weight="${on ? 700 : 600}" fill="${on ? BLUE : NAVY}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(t)}</text>`).join('') + (sub ? `<text x="${x}" y="${(y + (L.length - 1) * 7 + 12).toFixed(1)}" font-size="12" fill="${o.c || SLATE}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(sub)}</text>` : '');
+  const node = (n, x, y, r, fill, icon, dash) => { const s = r / 12, ic = dash ? '#7A7A7A' : fill === '#fff' || fill === C.al ? NAVY : '#fff'; return `${bezel(x, y, r, fill, dash)}<g transform="translate(${(x - 10 * s * .82).toFixed(1)} ${(y - 10 * s * .82).toFixed(1)}) scale(${(s * .82).toFixed(2)})"><path d="${IC[icon]}" fill="none" stroke="${ic}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`; };
+  const put = (n, x, y, r, fill, icon, L, sub, w, h, o = {}) => { pos[n.id] = [x, y, r]; const on = sel && sel.id === n.id; g += `<g data-stk="${esc(n.id)}" role="button" tabindex="0" style="cursor:pointer" opacity="${lit(n.id) ? 1 : .22}"><title>${esc(n.title || n.n)}</title><rect x="${x - r - 4}" y="${(y - h / 2).toFixed(1)}" width="${w}" height="${h.toFixed(1)}" rx="8" fill="${on ? '#E8F1FD' : '#fff'}" fill-opacity="${on ? 1 : .01}"/>${node(n, x, y, r, fill, icon, o.dash)}${txt(x + r + 8, y, L, sub, on, o)}</g>`; };
+  // people, grouped by the part they play
+  const ppl = STK_ROLE.filter(r => !role || r[0] === role).map(r => [r, M.people.filter(p => p.grp === r[0])]).filter(r => r[1].length), extra = sel && sel.kind === 'p' && !ppl.some(r => r[1].includes(sel)) ? sel : null; if (extra) ppl.push([['reg', 'Also on record'], [extra]]);
+  const nP = ppl.reduce((a, r) => a + r[1].length, 0), stepP = Math.min(58, (B - T - ppl.length * 30) / Math.max(1, nP)); let y = T + Math.max(0, (B - T - stepP * nP - ppl.length * 30) / 2);
+  ppl.forEach(r => { g += `<text x="${X[0] - 14}" y="${(y + 16).toFixed(1)}" font-size="12" font-weight="700" fill="${BLUE}">${r[0][1]}</text>`; y += 28; r[1].forEach(p => { put(p, X[0], y + stepP / 2 - 4, 12, NAVY, 'person', [stkShort(p.title.replace('Defence Chief Digital Officer', 'digital chief').replace('Minister responsible for PSPC', 'Minister, public procurement').replace('Secretary of State (Defence Procurement)', 'Secretary of State, procurement'), 32)], p.who && !/^name not/.test(p.who) ? p.who : 'name not on record', 262, stepP - 2); y += stepP; }); y += 2; });
+  // buyers, at the height of the people who sit in them
+  const mean = o => { const q = o.ppl.map(p => pos[p.id]).filter(Boolean).map(p => p[1]); return q.length ? q.reduce((a, b) => a + b, 0) / q.length : 1e4; };
+  const O = Object.values(M.orgs).filter(o => !role || o.ppl.some(p => p.grp === role) || (sel && lit(o.id))).sort((a, b) => mean(a) - mean(b)), stO = (B - T) / Math.max(1, O.length);
+  const mV = Math.max(...O.map(o => o.val), 1);
+  O.forEach((o, i) => put(o, X[1], T + stO * (i + .5), 14 + 12 * Math.sqrt(o.val / mV), o.val ? BLUE : NAVY, 'agency', two(o.n.replace(' (RCAF)', '').replace('Defence Research and Development Canada (IDEaS)', 'Defence Research and Development Canada'), 19), o.val ? stkMoney(o.val) + ' awarded' : '', 206, Math.min(stO - 4, 74)));
+  // upper right: programmes and who is named on them. lower right: who holds the awards
+  const half = T + (B - T) * .54, G = M.progs.slice().sort((a, b) => b.firms.length - a.firms.length || (b.firms[0] ? b.firms[0].v : 0) - (a.firms[0] ? a.firms[0].v : 0) || a.n.localeCompare(b.n)), stG = (half - T - 6) / G.length;
+  const gn = s => stkShort(s.replace(/^.*\((DESSP|RCM|SofS 2|TNS-GEO|NAVWAR)\).*$/, (m, a) => ({ DESSP: 'Surveillance from space', RCM: 'Radarsat Constellation', 'SofS 2': 'Surveillance of Space 2', 'TNS-GEO': 'Narrowband satcom', NAVWAR: 'Navigation warfare' })[a]).replace(/^ESCP-P.*/, 'ESCP-P polar satcom').replace(/^Expand Launch the North.*/, 'Launch the North, medium lift').replace(/^RCM replenishment satellite$/, 'Radarsat replenishment').replace(/ challenge$/, ''), 30);
+  G.forEach((p, i) => put(p, X[2], T + stG * (i + .5), 10, p.firms.length ? NAVY : '#fff', 'mission', [gn(p.n)], '', 224, stG - 1));
+  const named = [...new Set(G.flatMap(p => p.firms.map(f => f.f)))], stN = (half - T - 90) / Math.max(1, named.length), nm = f => stkShort(f.n.replace(' Company Inc.', ' Company').replace(' (RDX)', ''), 22);
+  named.forEach((f, i) => put(f, X[3], T + 8 + stN * (i + .5), 14, f.k === 'un' ? '#fff' : C[f.k], 'company', [nm(f)], f.dnd ? stkMoney(f.dnd) + ' from DND' : 'no DND award yet', 186, 48, { dash: f.k === 'un' }));
+  const page = 8, all = M.firmList.filter(f => !named.includes(f)), from = Math.min(STK.pg || 0, Math.floor((all.length - 1) / page)) * page, F = all.slice(from, from + page), selF = sel && sel.kind === 'f' && !named.includes(sel) && !F.includes(sel) ? sel : null; if (selF) F[F.length - 1] = selF;
+  const y2 = half + 42, stF = (B - y2 - 26) / page, mF = Math.max(...all.map(f => f.dnd));
+  F.forEach((f, i) => put(f, X[3], y2 + stF * (i + .5), 14, f.k === 'un' ? '#fff' : C[f.k], 'company', [nm(f)], f.dnd ? stkMoney(f.dnd) : 'no award on record', 186, stF - 3, { dash: f.k === 'un' }));
+  // lines: thin where a record states a role, wide where money is on record
+  M.edges.forEach(q => { const a = pos[q.a], b = pos[q.b]; if (!a || !b) return; const from = M.nodes[q.a], to = M.nodes[q.b], act = path && path.has(q.a) && path.has(q.b), op = path ? (act ? 1 : .12) : .7;
+    if (from.kind === 'o' && to.kind === 'f') { if (named.includes(to) && !act) return; if (!q.v) return; const w = 3 + 40 * Math.sqrt(q.v / mF); e += `<g opacity="${op}">${band(a[0] + a[2], a[1], b[0] - 16, b[1], Math.min(w, a[2] * 1.4), Math.min(w, stF - 6), '#8FB0FF', act ? .34 : .13)}</g>`; if (act || q.v > mF * .2) e += pulse(curve(a[0] + a[2], a[1], b[0] - 16, b[1]), BLUE, 4, (b[1] % 5) * .5, 2.6); return; }
+    const x1 = a[0] + (from.kind === 'p' ? 226 : from.kind === 'g' ? 206 : a[2]), v = act ? 2.2 : 1.3;
+    e += `<path d="${curve(x1, a[1], b[0] - b[2] - 3, b[1])}" fill="none" stroke="${act ? BLUE : '#B9C3CF'}" stroke-opacity="${path && !act ? .25 : 1}" stroke-width="${v.toFixed(1)}"/>`; });
+  const hd = (x, t, s) => `<text x="${x}" y="68" font-size="14.5" font-weight="700" fill="${NAVY}">${t}</text><text x="${x}" y="85" font-size="12" fill="${SLATE}">${s}</text>`;
+  const pg = Math.ceil(all.length / page), more = pg > 1 ? `<g data-stk-pg="${(from / page + 1) % pg}" role="button" style="cursor:pointer"><rect x="${X[3] - 18}" y="${B - 22}" width="180" height="26" fill="#fff" fill-opacity=".01"/><text x="${X[3] - 14}" y="${B - 4}" font-size="13" font-weight="600" fill="${BLUE}">${from + page >= all.length ? 'Back to the largest' : `Next ${Math.min(page, all.length - from - page)} of ${all.length}`} ›</text></g>` : '';
+  const heads = hd(X[0] - 14, 'Who decides', 'by the part they play') + hd(X[1] - 16, 'Who buys', 'sized by awards on record') + hd(X[2] - 14, 'Programmes', 'filled: an organization is named') + hd(X[3] - 16, 'Who is on them', 'named in the record') + `<path d="M${X[2] - 14} ${half + 4}H${W - 20}" stroke="#E3E7EC"/><text x="${X[3] - 16}" y="${half + 26}" font-size="14.5" font-weight="700" fill="${NAVY}">Who holds defence awards</text>`;
+  const leg = [['ca', 'Canada'], ['al', 'ally'], ['us', 'United States']].map((l, i) => `<circle cx="${26 + [0, 80, 136][i]}" cy="${H - 22}" r="6" fill="${C[l[0]]}"/><text x="${37 + [0, 80, 136][i]}" y="${H - 18}" font-size="12" fill="${SLATE}">${l[1]}</text>`).join('') + `<circle cx="272" cy="${H - 22}" r="5.5" fill="#fff" stroke="#7A7A7A" stroke-dasharray="2 2"/><text x="283" y="${H - 18}" font-size="12" fill="${SLATE}">owner not on record. Amounts are at each name.</text>`;
+  const pill = (k, t) => `<span data-stkg="${k}" role="button" class="pill" style="cursor:pointer;padding:7px 12px;border-radius:18px;font-size:13px;font-weight:600;border:1px solid ${STK.grp === k ? BLUE : '#C9CED4'};background:${STK.grp === k ? '#C9D6FF' : '#fff'};color:${STK.grp === k ? '#051C2C' : NAVY}">${t}</span>`;
+  // before anything is chosen: the reading of the map, and the governance work that hangs off it
+  const ca = M.firmList.filter(f => f.k === 'ca').reduce((a, f) => a + f.dnd, 0) / M.total, top3 = M.firmList.slice(0, 3).reduce((a, f) => a + f.dnd, 0) / M.total, bare = M.progs.filter(p => !p.firms.length).length;
+  const row = (a, b) => `<div style="padding:12px 18px;border-top:1px solid #ECECEC"><div style="font-size:12px;font-weight:600;color:${SLATE};margin-bottom:3px">${a}</div><div style="font-size:14px;line-height:1.42;color:${NAVY}">${b}</div></div>`, lk = (at, t, s) => `<div ${at} role="button" style="cursor:pointer;padding:12px 18px;border-top:1px solid #ECECEC"><b style="color:${BLUE};font-size:14px">${t} ›</b><div style="font-size:12.5px;color:${SLATE};margin-top:2px">${s}</div></div>`;
+  const gates = window.CAP ? CAP.fid.length : 0, calls = window.FCD ? FCD.calls.length : 0;
+  const start = `<div style="padding:16px 18px 14px"><div class="h" style="font-size:19px;line-height:1.25">Click anyone to light up their path</div></div>` + row('Where the money sits', `Three organizations hold ${(top3 * 100).toFixed(0)}% of the ${stkMoney(M.total)} in defence awards on record. Canadian-controlled ones hold ${(ca * 100).toFixed(0)}%.`) + row('What is missing', `${bare} of ${M.progs.length} programmes name no organization in the public record.`) + `<div style="padding:14px 18px 8px;border-top:1px solid #ECECEC;font-size:12px;font-weight:600;color:${SLATE}">Governance work from here</div>` + lk('data-tl-open="1"', 'Milestones', 'The timeline to 2030 and 2035, with money and risk') + lk('data-go="forecast"', 'Funding', `${calls} named calls and the chance of each`) + (gates ? lk('data-go="capital"', 'Gates', `${gates} conditions before the investment decision`) : '') + lk('data-go="issues"', 'Open issues', 'Who holds each one up');
   window.LIVE = 1;
-  const pills = STK_GROUPS.map(g => { const n = g[0] === 'all' ? M.people.length + M.csvFirms.length : g[0] === 'comp' ? M.csvFirms.length : M.people.filter(p => p.grp === g[0]).length; return n || g[0] === 'all' ? `<div data-stkg="${g[0]}" style="cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:6px;margin-bottom:4px;border:1px solid ${STK.grp === g[0] ? '#2251FF' : '#D9D9D9'};background:${STK.grp === g[0] ? '#E8F1FD' : '#fff'};color:#051C2C;font-weight:${STK.grp === g[0] ? 600 : 500};font-size:12.5px"><span>${g[1]}</span><span style="color:#4D4D4D">${n}</span></div>` : ''; }).join('');
-  const leg = [['ca', 'Canada'], ['al', 'Ally or middle power'], ['us', 'United States'], ['of', 'Other foreign'], ['un', 'Not on record']].map(l => `<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="width:14px;height:14px;border-radius:4px;flex:none;${l[0] === 'un' ? 'border:1.4px dashed #9A9A9A;' : 'background:' + C[l[0]] + ';'}"></span><span style="font-size:12px;color:#4D4D4D">${l[1]}</span></div>`).join('');
-  const h = `${topbar('Home')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:56px;display:flex;align-items:center;padding:0 22px;border-bottom:1px solid #D9D9D9"><div style="font-family:Newsreader,serif;font-size:19px;line-height:1.25;color:#051C2C;max-width:1380px">${esc(ans)}</div></div>
-  <div class="pane" style="left:0;top:108px;width:196px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Who</span></div><div style="padding:10px 12px">${pills}<div class="lab" style="margin:16px 0 8px">Firm colour, who controls it</div>${leg}<div style="font-size:11.5px;color:#4D4D4D;line-height:1.4;margin-top:12px">Groups come from the role each person plays in the buy, as the stakeholder list states it. Click any node to select it.</div></div></div>
-  <div class="pane vr" style="left:196px;top:108px;width:890px;bottom:26px;border-top:0;overflow:hidden">${svg}</div>
-  <div class="pane vr" style="left:1086px;top:108px;width:354px;bottom:26px;border-top:0;overflow:auto">${stkPanel(sel, M)}</div>
+  const h = `${topbar('Stakeholders')}
+  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #D9D9D9"><div style="flex:1;min-width:0"><b class="h" style="font-size:18px;display:block;line-height:1.2">Who decides, who buys, and who holds the work.</b><span style="font-size:12px;color:${SLATE}">${Object.keys(M.orgs).length} buyers, ${M.progs.length} programmes, ${M.firmList.length} organizations with defence awards</span></div><div style="display:flex;gap:6px;flex:none">${pill('all', 'Everyone')}${STK_ROLE.map(r => pill(r[0], r[1])).join('')}</div></div>
+  <div class="pane" data-named style="left:0;top:110px;width:${W}px;bottom:26px;overflow:hidden"><svg data-stk-map width="${W}" height="${H}" style="display:block" role="img" aria-label="Stakeholder map: decision makers, buyers, programmes and organizations, joined where a record states the link"><text x="${W / 2}" y="32" text-anchor="middle" font-size="16" font-weight="600" fill="#051C2C">${sel ? 'The path through ' + esc(stkShort(sel.title || sel.n, 52)) : 'How a defence space decision reaches an organization'}</text>${heads}${e}${g}${more}${leg}${credit(W - 16, H - 18)}</svg></div>
+  <div class="pane vr" data-keep data-named style="left:${W}px;top:110px;width:400px;bottom:26px;overflow:auto">${sel ? `<div data-stk-all role="button" style="cursor:pointer;padding:12px 18px;color:${BLUE};font-weight:600;font-size:13px;border-bottom:1px solid #ECECEC">‹ Show everyone</div>` + stkPanel(sel, M) : start}</div>
   ${foot(9, 'Stakeholder map', 'RFI 2.1(b) make sense, Annex A Q3 tier depth, who buys and who decides')}`;
   window.LIVE = 0; return h;
 }
@@ -251,11 +225,11 @@ function stkView() {
 function stkPanel(s, M) {
   const kindWord = { p: 'Decision maker', o: 'Buying organisation', g: 'Programme', f: 'Firm' }[s.kind];
   const sec = (t, b) => `<div style="padding:10px 16px;border-bottom:1px solid #F0F0F0"><div class="lab" style="margin-bottom:5px">${t}</div>${b}</div>`;
-  const link = (id, txt, sub) => `<div data-stk="${esc(id)}" style="cursor:pointer;padding:3px 0;line-height:1.3"><span style="color:#2251FF;font-weight:600">${esc(txt)}</span>${sub ? `<span style="color:#4D4D4D"> ${esc(sub)}</span>` : ''}</div>`;
-  const src = u => { u = stkSafeUrl(u); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="color:#2251FF;word-break:break-all;font-size:12px">${esc(u.replace(/^https:\/\//, '').slice(0, 70))}${u.length > 78 ? '…' : ''}</a>` : '<span style="color:#4D4D4D">No public link on record.</span>'; };
+  const link = (id, txt, sub) => `<div data-stk="${esc(id)}" style="cursor:pointer;padding:3px 0;line-height:1.3"><span style="color:#051C2C;font-weight:600">${esc(txt)}</span>${sub ? `<span style="color:#4D4D4D"> ${esc(sub)}</span>` : ''}</div>`;
+  const src = u => { u = stkSafeUrl(u); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="color:#051C2C;word-break:break-all;font-size:12px">${esc(u.replace(/^https:\/\//, '').slice(0, 70))}${u.length > 78 ? '…' : ''}</a>` : '<span style="color:#4D4D4D">No public link on record.</span>'; };
   const regId = s.kind === 'p' ? s.reg : s.kind === 'o' ? s.reg : s.kind === 'g' ? s.rid : s.repId;
   const ro = regId && M.byId[regId] ? M.byId[regId] : null;
-  const btn = ro ? `<div style="padding:12px 16px;position:sticky;bottom:0;background:#fff;border-top:1px solid #ECECEC"><button data-obj="${esc(ro.id)}" class="btn" style="cursor:pointer;background:#2251FF;color:#fff;border:0;border-radius:6px;padding:8px 14px;font:600 12.5px 'Schibsted Grotesk'">Open in Object 360</button></div>` : `<div style="padding:12px 16px;color:#4D4D4D;font-size:12px">No registry object for this one yet.</div>`;
+  const btn = ro ? `<div style="padding:12px 16px;position:sticky;bottom:0;background:#fff;border-top:1px solid #ECECEC"><button data-obj="${esc(ro.id)}" class="btn" style="cursor:pointer;background:#C9D6FF;color:#051C2C;border:0;border-radius:6px;padding:8px 14px;font:600 12.5px 'Schibsted Grotesk'">Open in Object 360</button></div>` : `<div style="padding:12px 16px;color:#4D4D4D;font-size:12px">No registry object for this one yet.</div>`;
   let head, body = '';
   const people = arr => arr.length ? arr.slice(0, 6).map(p => link(p.id, p.title, p.who ? '· ' + p.who : '')).join('') + (arr.length > 6 ? `<div style="color:#4D4D4D">and ${arr.length - 6} more</div>` : '') : '<span style="color:#4D4D4D">No one on record.</span>';
   if (s.kind === 'p') {
@@ -275,7 +249,7 @@ function stkPanel(s, M) {
     body += sec('What it is', esc(d ? stkShort(d, 220) : 'A federal buying or oversight body named in the stakeholder list.'));
     body += sec('Its role in the decision', Object.keys(roles).length ? Object.entries(roles).map(r => `${esc(STK_WORDS[r[0]] || r[0])} (${r[1]} seat${r[1] > 1 ? 's' : ''})`).join('<br>') : '<span style="color:#4D4D4D">No seat with a stated buying role on record.</span>');
     const fl = s.key === 'dnd' ? M.firmList.slice(0, 5).map(f => [f, f.dnd]) : s.key === 'csa' ? M.firmList.filter(f => f.csa).sort((a, b) => b.csa - a.csa).slice(0, 5).map(f => [f, f.csa]) : [];
-    if (fl.length) { const mx = fl[0][1]; body += sec('Awards on record (top firms)', fl.map(r => `<div data-stk="${esc(r[0].id)}" style="cursor:pointer;margin-bottom:6px"><div style="display:flex;justify-content:space-between"><span style="color:#2251FF;font-weight:600">${esc(r[0].n)}</span><span class="mono" style="font-size:12px">${stkMoney(r[1])}</span></div><div style="height:6px;background:#ECECEC;border-radius:3px;margin-top:2px"><div style="height:6px;border-radius:3px;width:${Math.max(2, r[1] / mx * 100).toFixed(1)}%;background:${C[r[0].k] || '#B3B3B3'}"></div></div></div>`).join('') + (s.key === 'csa' ? '<div style="font-size:11.5px;color:#4D4D4D">Only the largest rows on record are counted for the Space Agency.</div>' : '')); }
+    if (fl.length) { const mx = fl[0][1]; body += sec('Awards on record (top firms)', fl.map(r => `<div data-stk="${esc(r[0].id)}" style="cursor:pointer;margin-bottom:6px"><div style="display:flex;justify-content:space-between"><span style="color:#051C2C;font-weight:600">${esc(r[0].n)}</span><span class="mono" style="font-size:12px">${stkMoney(r[1])}</span></div><div style="height:6px;background:#ECECEC;border-radius:3px;margin-top:2px"><div style="height:6px;border-radius:3px;width:${Math.max(2, r[1] / mx * 100).toFixed(1)}%;background:${C[r[0].k] || '#B3B3B3'}"></div></div></div>`).join('') + (s.key === 'csa' ? '<div style="font-size:11.5px;color:#4D4D4D">Only the largest rows on record are counted for the Space Agency.</div>' : '')); }
     else body += sec('Awards on record', '<span style="color:#4D4D4D">No award rows name this organisation as buyer.</span>');
     body += sec('Programmes linked', s.prog.length ? s.prog.slice(0, 6).map(p => link(p.id, p.n, '')).join('') + (s.prog.length > 6 ? `<div style="color:#4D4D4D">and ${s.prog.length - 6} more</div>` : '') : '<span style="color:#4D4D4D">None on record.</span>');
     body += sec('People on record', people(s.ppl));
@@ -299,12 +273,15 @@ function stkPanel(s, M) {
     body += sec('People on record', pp.length ? pp.map(p => `<div style="padding:2px 0">${esc(p.n)} <span style="color:#4D4D4D">· ${esc(p.x.role_title)}</span></div>`).join('') : '<span style="color:#4D4D4D">No one on record.</span>');
     body += sec('Source', src((s.csv && s.csv.url) || (x && (x.s || [])[0]) || ''));
   }
-  return `<div class="ph"><span class="h">${kindWord}</span></div><div style="padding:12px 16px;border-bottom:1px solid #F0F0F0"><div style="font-family:Newsreader,serif;font-size:20px;line-height:1.2;color:#051C2C">${esc(head[0])}</div>${head[1] ? `<div style="color:#4D4D4D;margin-top:2px">${esc(head[1])}</div>` : ''}</div>${body}${btn}`;
+  return `<div class="ph"><span class="h">${kindWord}</span></div><div style="padding:12px 16px;border-bottom:1px solid #F0F0F0"><div style="font-size:20px;font-weight:700;line-height:1.2;color:#051C2C">${esc(head[0])}</div>${head[1] ? `<div style="color:#4D4D4D;margin-top:2px">${esc(head[1])}</div>` : ''}</div>${body}${btn}`;
 }
 
 HOOKS.push((ev, q) => {
-  const g = q('[data-stkg]'); if (g) { STK.grp = g.dataset.stkg; render(); return true; }
-  const n = q('[data-stk]'); if (n) { STK.sel = n.dataset.stk; STK.keep = true; render(); return true; }
+  if (cur()[0] !== 'stake') return false;
+  if (q('[data-stk-all]')) { STK.sel = null; render(); return true; }
+  const m = q('[data-stk-pg]'); if (m) { STK.pg = +m.dataset.stkPg; render(); return true; }
+  const g = q('[data-stkg]'); if (g) { STK.grp = g.dataset.stkg; STK.sel = null; render(); return true; }
+  const n = q('[data-stk]'); if (n) { STK.sel = STK.sel === n.dataset.stk ? null : n.dataset.stk; render(); return true; }
   return false;
 });
 if (typeof ROUTES !== 'undefined' && !ROUTES.find(r => r[0] === 'stake')) ROUTES.push(['stake', 'Stakeholder map', stakeView]);

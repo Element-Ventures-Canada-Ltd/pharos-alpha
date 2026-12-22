@@ -1,65 +1,67 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Training and simulation: sub-workflow of the Human capital seat. Occupations -> the bottleneck they staff -> the objective.
+// Training and simulation: sub-workflow of the Human capital seat. Opens on the one thing to do first, then every job.
 // Built from the open workforce E-File dataset (train_data.js). Public Beta 1.0
-window.TRN = window.TRN || { sel: null, hired: [] }; TRN.hired = TRN.hired || [];
+window.TRN = window.TRN || { v: 'act', fam: null, sel: null, hired: [] }; TRN.hired = TRN.hired || [];
 (function () {
-  const RC = { present: ['#2251FF', 'training route in place'], thin: ['#E0697B', 'thin route'], unverified: ['#B3B3B3', 'route not yet checked'], none: ['#D0021B', 'no route'] };
-  // which narrow point each occupation staffs (keyword reading; Pharos view)
-  function staffs(o) { const s = o.toLowerCase();
-    if (/additive|ndt|quality|weld|composite/.test(s)) return ['bn:hot-section-metal-am', 'Hot-section manufacturing'];
-    if (/test|instrumentation|range|propellant|ground support/.test(s)) return ['bn:engine-test', 'Large engine test'];
-    if (/propulsion|engine/.test(s)) return ['bn:turbopump-design-and-test', 'Turbopump design and integration'];
-    if (/cyber/.test(s)) return ['bn:export-control-flow-down', 'Export control and security'];
-    return ['bn:skilled-workforce', 'Integration and flight operations']; }
-  const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
-  function view() {
-    window.LIVE = 1;
-    const M = TRD.m.slice().sort((a, b) => b[2] - a[2]), tot = M.reduce((a, m) => a + m[2], 0), crit = M.filter(m => m[4]).length;
-    const sel = M.find(m => m[0] === TRN.sel) || M[0];
-    const W = 900, H = 720, XO = 190, XB = 520, XG = 790, dy = (H - 60) / M.length, mx = Math.max(...M.map(m => m[2]));
-    const B = []; M.forEach(m => { const b = staffs(m[1]); let e = B.find(x => x[0] === b[0]); if (!e) B.push(e = [b[0], b[1], 0, 0]); e[2] += m[2]; e[3]++; });
-    const by = {}; B.forEach((b, k) => by[b[0]] = 90 + k * (H - 180) / Math.max(1, B.length - 1));
-    let g = `<style>@keyframes tfl{to{stroke-dashoffset:-24}}.tfl{stroke-dasharray:6 6;animation:tfl 1.2s linear infinite}</style>`;
-    M.forEach((m, k) => { const y = 34 + k * dy, b = staffs(m[1])[0], on = m === sel; m.y = y;
-      g += `<path d="M${XO + 10} ${y} C ${XO + 160} ${y}, ${XB - 160} ${by[b]}, ${XB - 14} ${by[b]}" fill="none" stroke="${on ? '#2251FF' : RC[m[3]][0]}" stroke-width="${0.8 + 4 * m[2] / mx}" opacity="${on ? .9 : .35}" class="${on ? 'tfl' : ''}"/>`; });
-    B.forEach(b => { const y = by[b[0]]; g += `${L(XB + 14, y, XG - 40, H / 2)}<g data-t-iss="${b[0]}" style="cursor:pointer">${bezel(XB, y, 11, '#D0021B')}</g><text x="${XB + 18}" y="${y - 4}" font-size="12.5" font-weight="600" fill="#051C2C">${esc(b[1])}</text><text x="${XB + 18}" y="${y + 12}" font-size="11.5" fill="#4D4D4D">${b[2]} people · ${b[3]} occupations</text></g>`; });
-    g += `<g data-go="home" style="cursor:pointer"><circle cx="${XG}" cy="${H / 2}" r="46" fill="#fff" stroke="#051C2C" stroke-width="2"/><text x="${XG}" y="${H / 2 - 4}" text-anchor="middle" font-size="12" font-weight="600" fill="#051C2C">MLV launches</text><text x="${XG}" y="${H / 2 + 12}" text-anchor="middle" font-size="12" font-weight="600" fill="#051C2C">ESCP-P, 2030</text></g>`;
-    M.forEach(m => { const r = 4 + 7 * Math.sqrt(m[2] / mx), on = m === sel;
-      g += `<g data-t-occ="${m[0]}" style="cursor:pointer"><circle cx="${XO}" cy="${m.y}" r="${r + (on ? 3 : 0)}" fill="${RC[m[3]][0]}" stroke="${on ? '#051C2C' : '#fff'}" stroke-width="${on ? 2 : 1}"/><text x="${XO - r - 8}" y="${m.y + 4}" text-anchor="end" font-size="12" font-weight="${on ? 600 : 400}" fill="#051C2C">${esc(cut(m[1].split(' — ')[0], 26))}${m[4] ? ' ★' : ''}</text><text x="${XO + r + 6}" y="${m.y + 4}" font-size="11" fill="#4D4D4D">${m[2]}</text></g>`; });
-    const lg = Object.keys(RC).map(k => `<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><span style="width:9px;height:9px;border-radius:50%;background:${RC[k][0]}"></span>${RC[k][1]}</span>`).join('');
-    const html = `${topbar('Home', 'Human capital and IP')}
-  <div style="position:absolute;left:0;top:52px;width:262px;bottom:26px;border-right:1px solid #D9D9D9;padding:16px 18px;overflow:auto">
-   <div class="lab" style="margin-bottom:6px">HUMAN CAPITAL · TRAINING AND SIMULATION</div>
-   <div class="h" style="font-size:26px;line-height:1;color:#2251FF">31%</div>
-   <div style="font-size:13px;line-height:1.4;margin:4px 0 10px;color:#051C2C">less time to competence when half of training runs in accredited simulation. The cost of closing the 2035 gap falls from <b>C$420M to C$315M</b>.</div>
-   <div style="font-size:13px;line-height:1.4;color:#051C2C;padding-top:10px;border-top:1px solid #ECECEC"><b>${M.length} core occupations</b> carry an estimated <b style="color:#D0021B">${tot.toLocaleString()} people short</b> for two missions; <b>${crit}</b> are critical (★). Only ${M.filter(m => m[3] === 'present').length} has a training route in place.</div>
-   <div style="font-size:13px;line-height:1.4;color:#051C2C;padding-top:10px;margin-top:10px;border-top:1px solid #ECECEC">Each occupation has an <b>E-File</b>: the competencies an assessor scores 0 to 3, the simulated scenarios that test them, and the credential it should earn.</div>
-   <div style="font-size:10.5px;color:#9A9A9A;margin-top:12px;line-height:1.35">${esc(TRD.src)}. Simulation saving: Element Ventures (Canada) Ltd. interim report v0.3. Staffing links are the Pharos view.</div>
-  </div>
-  <div style="position:absolute;left:262px;top:52px;width:${W}px;bottom:26px">
-   <div style="padding:14px 22px 0"><div class="h" style="font-size:20px;line-height:1.2">Who has to be trained, for which narrow point, to launch by 2030</div><div style="font-size:12px;color:#4D4D4D;margin-top:4px">${lg}</div></div>
-   <svg width="${W}" height="${H}" style="position:absolute;left:0;top:58px">${g}</svg>
-  </div>
-  <div style="position:absolute;right:0;top:52px;width:278px;bottom:26px;border-left:1px solid #D9D9D9;padding:16px 18px;overflow:auto">
-   <div class="lab" style="margin-bottom:4px">E-FILE${sel[4] ? ' · CRITICAL' : ''}</div><div class="h" style="font-size:17px;line-height:1.25">${esc(sel[1])}</div>
-   <div style="font-size:12.5px;margin:6px 0 10px;color:#051C2C"><b style="color:#D0021B">${sel[2]} people short</b> · ${RC[sel[3]][1]} · credential ${esc(sel[5])}</div>
-   <div style="font-size:12.5px;color:#4D4D4D;margin-bottom:10px">Staffs: <b style="color:#051C2C">${esc(staffs(sel[1])[1])}</b></div>
-   <div class="lab" style="margin-bottom:4px">COMPETENCIES AN ASSESSOR SCORES 0-3</div>
-   ${sel[7].map(c => `<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid #F0F0F0;color:#051C2C">${esc(c)}</div>`).join('')}
-   <div class="lab" style="margin:12px 0 4px">SIMULATED SCENARIOS</div>
-   ${sel[8].length ? sel[8].map(s => `<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid #F0F0F0;color:#051C2C">${esc(s[0])} <span style="color:#4D4D4D">· ${s[1]} min</span></div>`).join('') : '<div style="font-size:12px;color:#4D4D4D">No scenario written yet: the next one to build.</div>'}
-   ${(() => { const h = TRN.hired.find(x => x[0] === sel[0]); return h ? `<div style="margin-top:14px;background:#EEF2FF;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#051C2C"><b style="color:#2251FF">Recruited: ${h[1]} trainees</b> into the simulation route. ${sel[2] - h[1]} still short here. <span data-go="home" style="color:#2251FF;cursor:pointer">Back to the board ›</span></div>` : `<div data-t-hire="${esc(sel[0])}" style="cursor:pointer;margin-top:14px;background:#2251FF;color:#fff;border-radius:18px;padding:8px 12px;text-align:center;font-weight:600;font-size:13px">${TRN.mission ? 'Mission 1, step 2: ' : ''}Recruit ${Math.min(sel[2], Math.max(1, Math.round(sel[2] / 4)))} trainees ›</div><div style="font-size:11px;color:#4D4D4D;margin-top:4px">A quarter of the gap a year, trained on the scenarios above (31% faster to competence with simulation).</div>`; })()}
-   <div data-seat-tile="Human capital and IP" style="cursor:pointer;margin-top:14px;color:#2251FF;font-size:12.5px">Open the Human capital issues ›</div>
-  </div>
-  ${foot(1, 'Training and simulation', 'Annex A: workforce and training')}`;
-    window.LIVE = 0; return html;
+  const RC = { present: ['#051C2C', 'training route in place'], thin: ['#5E6B7A', 'thin route'], unverified: ['#B3B3B3', 'route not yet checked'], none: ['#051C2C', 'no route'] };
+  const NAVY = '#051C2C', SLATE = '#4D4D4D', PALE = '#E8F1FD', MARK = '#8FB0FF', MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const NOW = 2026.97, CREW = 2029.9, FLY = 2030.83, n0 = x => Math.round(x).toLocaleString('en-CA'), my = y => MO[Math.min(11, Math.floor((y - Math.floor(y)) * 12 + .01))] + ' ' + Math.floor(y + .001), usd = v => v >= 1000 ? `C$${(v / 1000).toFixed(1)}B` : `C$${Math.round(v)}M`;
+  // Who to call, by job family. Only institutions whose own public page was read; the rest say so.
+  const CALL = {
+    'Propulsion and test': [['Concordia University, Montréal', 'It has advertised graduate research on a rocket engine turbopump: design, build and test.', 'https://www.concordia.ca/ginacody/ciadi/student-opportunities/research-opportunities/-call-for-phd-and-or-masc-position-in-rocket-propulsion-systems.html']],
+    'Manufacturing, assembly, integration and test': [['Centennial College, Toronto', 'Three-year aerospace manufacturing programme, with intakes in January, May and September 2027.', 'https://www.centennialcollege.ca/programs-courses/full-time/aerospace-manufacturing-engineering-technology'], ['BCIT, Vancouver', 'Aircraft structures diploma and apprenticeship.', 'https://www.bcit.ca/aerospace']],
+    'Avionics, guidance and flight software': [['BCIT, Vancouver', 'Aircraft electronics diploma.', 'https://www.bcit.ca/aerospace']] };
+  const PLAIN = { 'Propulsion and test': 'Engine and test crews', 'Manufacturing, assembly, integration and test': 'Build and assembly', 'Avionics, guidance and flight software': 'Avionics and flight software', 'Range and launch operations': 'Launch and range crews', 'Programme, quality and supply chain': 'Quality and supply chain', 'In-space operations and servicing': 'Satellite operations' };
+  // Short in 2030 = need less supply that year, split by each family's share of the hiring gap. Cost a person falls with simulation as the whole programme's does.
+  window.trainFam = () => { const w = REG.wf, i = w.years.indexOf(2030), s30 = w.demand[i] - w.sup_usual[i], cut = (w.sim_cost / w.sim_gap) / (w.cost / w.gap); return { s30, L: w.fam.map(f => { const n = Math.round(s30 * f.gap / w.gap / 10) * 10; return { id: f.name, t: PLAIN[f.name] || f.name, n, cost: n * f.cost / f.gap * cut, all: f.gap, usual: CREW - f.mu / 12, start: CREW - f.ms / 12, last: FLY - f.ms / 12, mu: f.mu, ms: f.ms, gdp: f.gap * w.gdp_per_job / 1000 }; }).sort((a, b) => a.start - b.start) }; };
+  const tabs = () => `<div style="display:flex;gap:6px;flex:none">${[['act', 'What to do first'], ['jobs', 'Every job']].map(p => { const on = TRN.v === p[0]; return `<span data-t-v="${p[0]}" class="pill" role="button" tabindex="0" style="cursor:pointer;padding:6px 14px;border-radius:16px;font-size:13px;font-weight:600;border-color:${on ? NAVY : '#C9CED4'};background:${on ? '#C9D6FF' : '#fff'};color:${on ? '#051C2C' : NAVY}">${p[1]}</span>`; }).join('')}</div>`;
+  const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'start'}" font-size="${o.s || 13}" font-weight="${o.w || 500}" fill="${o.c || NAVY}">${esc(t)}</text>`;
+  const row = (a, b) => `<div style="padding:11px 0;border-top:1px solid #ECECEC"><div style="font-size:12.5px;font-weight:600;color:${SLATE};margin-bottom:3px">${a}</div><div style="font-size:14.5px;line-height:1.42;color:${NAVY}">${b}</div></div>`;
+  const head = t => `<div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #D9D9D9">${tabs()}<b class="h" style="font-size:18px;flex:1;min-width:0;line-height:1.2">${t}</b></div>`;
+  function act() {
+    const D = window.trainFam(), L = D.L, s = L.find(l => l.id === TRN.fam) || (TRN.fam = L[0].id, L[0]), top = L[0], W = 1010, H = (parseFloat(scr.style.height) || 900) - 136, got = TRN.hired.find(h => h[0] === 'fam:' + s.id);
+    const Q = [['How many people short', `${n0(D.s30)} in 2030`, `${n0(REG.wf.gap)} more to hire by 2035`], ['Which shortage holds up the launch', top.t, `they take longest: ${top.mu} months`], ['What a minister can do', `Fund ${top.n} seats first`, `about ${usd(top.cost)}, planning figure`], ['What Canada gets', `${n0(top.all)} jobs by 2035`, `${usd(top.gdp)} of output a year`]];
+    let g = '', cw = (W - 40) / 4; Q.forEach((q, i) => { const x = 20 + i * cw; g += T(x, 34, q[0], { s: 13, w: 600, c: SLATE }) + T(x, 62, q[1], { s: 17, w: 700 }) + T(x, 83, q[2], { s: 13, c: SLATE }); });
+    g += `<line x1="20" x2="${W - 20}" y1="106" y2="106" stroke="#ECECEC"/>${T(20, 136, 'When training has to start for each crew to be ready', { s: 16, w: 600 })}`;
+    const X = y => 262 + (y - 2025.75) * (W - 290) / 5.4, y0 = 206, dy = Math.min(76, (H - y0 - 90) / L.length), y1 = y0 + dy * L.length;
+    [2026, 2027, 2028, 2029, 2030, 2031].forEach(y => { g += `<line x1="${X(y)}" x2="${X(y)}" y1="${y0 - 14}" y2="${y1}" stroke="#F0F0F0"/>${T(X(y), y1 + 20, y, { a: 'middle', s: 13, c: SLATE })}`; });
+    L.forEach((l, i) => { const y = y0 + dy * i + dy / 2 - 8, on = l === s; g += `<g data-t-fam="${esc(l.id)}" role="button" tabindex="0" aria-label="${esc(l.t)}: start by ${my(l.start)}" style="cursor:pointer"><title>${esc(l.t)}: ${l.mu} months the usual way, ${l.ms} with simulation</title><rect x="12" y="${y - dy / 2 + 4}" width="${W - 24}" height="${dy - 6}" rx="6" fill="#fff" fill-opacity=".01"/>${T(20, y + 1, l.t, { s: 15, w: on ? 700 : 600 })}${T(20, y + 20, `${n0(l.n)} short in 2030`, { s: 13, c: SLATE })}<line x1="${X(l.usual)}" x2="${X(l.start)}" y1="${y}" y2="${y}" stroke="${MARK}" stroke-width="1.6" stroke-dasharray="4 4"/><circle cx="${X(l.usual)}" cy="${y}" r="4" fill="#fff" stroke="${MARK}" stroke-width="1.6"/><rect x="${X(l.start)}" y="${y - 9}" width="${X(CREW) - X(l.start)}" height="18" rx="9" fill="${on ? MARK : PALE}"/><circle cx="${X(l.start)}" cy="${y}" r="${on ? 9 : 7}" fill="${on ? '#C9D6FF' : '#fff'}" stroke="${NAVY}" stroke-width="1.6"/>${T(X(l.start) + 18, y + 5, 'start by ' + my(l.start), { s: 13, w: 600 })}</g>`; });
+    g += `<line x1="${X(NOW)}" x2="${X(NOW)}" y1="${y0 - 14}" y2="${y1}" stroke="${NAVY}" stroke-width="1.2" pointer-events="none"/>${T(X(NOW), y0 - 22, 'Today', { a: 'middle', s: 13, w: 600 })}<line x1="${X(CREW)}" x2="${X(CREW)}" y1="${y0 - 14}" y2="${y1}" stroke="${NAVY}" stroke-width="1.2" pointer-events="none"/>${T(X(CREW) - 4, y0 - 22, 'Crews ready', { a: 'middle', s: 13, w: 600 })}<line x1="${X(FLY)}" x2="${X(FLY)}" y1="${y0 - 14}" y2="${y1}" stroke="${NAVY}" stroke-width="1.2" stroke-dasharray="3 4" pointer-events="none"/>${T(X(FLY), y0 - 22, 'First flight', { a: 'middle', s: 13, w: 600 })}`;
+    g += `<g transform="translate(20,${y1 + 46})"><rect y="-7" width="26" height="12" rx="6" fill="${MARK}"/>${T(34, 4, 'training with simulation', { s: 13, c: SLATE })}<line x1="206" x2="232" y1="-1" y2="-1" stroke="${MARK}" stroke-width="1.6" stroke-dasharray="4 4"/>${T(240, 4, 'the extra time it takes the usual way', { s: 13, c: SLATE })}</g>`;
+    const C = CALL[s.id], late = s.usual < NOW, near = s.start < NOW + .25;
+    const right = `<div style="font-size:12.5px;font-weight:600;color:${SLATE}">What to do on Monday</div><div class="h" style="font-size:21px;font-weight:700;line-height:1.25;margin:3px 0 14px">${C ? `Call ${esc(C[0][0].split(',')[0])} about ${s.n} training seats` : `Find a school for ${s.n} seats`}</div>
+      ${row('Who to call', C ? C.map(c => `<div style="margin-bottom:6px"><a href="${c[2]}" target="_blank" rel="noopener" style="color:${NAVY};font-weight:600">${esc(c[0])}</a><br>${esc(c[1])}</div>`).join('') : 'No Canadian programme for this crew has been checked yet. The first step is to ask the colleges which one could run it.')}
+      ${row('What to ask for', `${s.n} seats for ${esc(s.t.toLowerCase())}, half of the hours in simulation, starting by <b>${my(s.start)}</b>. About ${usd(s.cost)} in all.`)}
+      ${row('What to check first', 'How many seats are open, what one costs there, and who can teach on real hardware. None of the three is on file.')}
+      ${row('If it waits', `${late ? `The usual ${s.mu}-month route is already too late. ` : ''}${near ? 'Every month of delay makes the crew a month late.' : `There is room until ${my(s.start)}.`} After ${my(s.last)}, even simulation misses a flight in late 2030.`)}
+      ${row('Who can share the cost', 'Mitacs splits the cost of student research placements with a company partner. <a href="https://www.mitacs.ca/our-programs/accelerate-entrepreneur/" target="_blank" rel="noopener" style="color:' + NAVY + ';font-weight:600">See its page</a>')}`;
+    return `${topbar('Home', 'Human capital and IP')}${head(`Canada will be ${n0(D.s30)} people short in 2030. Fund engine crews first.`)}
+    <div class="pane" style="left:0;top:110px;width:${W}px;bottom:26px;overflow:hidden"><svg data-t-road width="${W}" height="${H}" style="display:block" role="img" aria-label="When training must start for six job families to be ready by the end of 2029">${g}</svg><div style="position:absolute;left:20px;right:20px;bottom:10px;font-size:12.5px;color:${SLATE}">Planning figures from the workforce model to 2035. One ready date is assumed for every crew. Jobs by region are not on file. Pharos view.</div></div>
+    <div class="pane vr" data-keep style="left:${W}px;top:110px;width:430px;bottom:26px;overflow:auto"><div style="padding:18px 20px">${right}${got ? `<div style="background:${PALE};border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.4">Request for ${got[1]} seats is in the ledger. <span data-ledger role="button" style="cursor:pointer;font-weight:600">Open it ›</span></div>` : `<span class="btn" data-t-fund="${esc(s.id)}" role="button" tabindex="0" style="width:100%;justify-content:center;box-sizing:border-box;margin-top:4px">Put the request for ${s.n} seats in the ledger</span>`}</div></div>
+    ${foot(1, 'Training and simulation', 'Annex A: workforce and training')}`;
   }
+  function jobs() {
+    const M = TRD.m.slice().sort((a, b) => b[2] - a[2]), tot = M.reduce((a, m) => a + m[2], 0), sel = M.find(m => m[0] === TRN.sel) || M[0], W = 1010, H = (parseFloat(scr.style.height) || 900) - 136, mx = M[0][2], dy = Math.min(38, (H - 110) / M.length), h = TRN.hired.find(x => x[0] === sel[0]), ask = Math.min(sel[2], Math.max(1, Math.round(sel[2] / 4)));
+    let g = T(20, 36, 'People short, by job', { s: 16, w: 600 }); M.forEach((m, k) => { const y = 66 + k * dy, on = m === sel; g += `<g data-t-occ="${m[0]}" role="button" tabindex="0" style="cursor:pointer"><rect x="12" y="${y - dy / 2 + 1}" width="${W - 24}" height="${dy - 2}" rx="5" fill="#fff" fill-opacity=".01"/>${T(20, y + 5, m[1].split(' — ')[0].slice(0, 46), { s: 14, w: on ? 700 : 500 })}<rect x="380" y="${y - 7}" width="${(300 * m[2] / mx).toFixed(1)}" height="14" rx="3" fill="${on ? MARK : PALE}"/>${T(690, y + 5, m[2], { s: 14, w: 600 })}${T(740, y + 5, RC[m[3]][1] + (m[4] ? ', critical' : ''), { s: 13, c: SLATE })}</g>`; });
+    const list = (t, a) => row(t, a.map(x => `<div style="padding:2px 0">${x}</div>`).join(''));
+    return `${topbar('Home', 'Human capital and IP')}${head(`${M.length} jobs, and ${M.filter(m => m[3] === 'present').length === 1 ? 'only one has' : M.filter(m => m[3] === 'present').length + ' have'} a training route in place.`)}
+    <div class="pane" style="left:0;top:110px;width:${W}px;bottom:26px;overflow:hidden"><svg width="${W}" height="${H}" style="display:block">${g}</svg><div style="position:absolute;left:20px;right:20px;bottom:10px;font-size:12.5px;color:${SLATE}">${esc(TRD.src)}. ${n0(tot)} people, estimated for two missions, a separate count from the 2030 shortage.</div></div>
+    <div class="pane vr" data-keep style="left:${W}px;top:110px;width:430px;bottom:26px;overflow:auto"><div style="padding:18px 20px"><div class="h" style="font-size:21px;font-weight:700;line-height:1.25">${esc(sel[1])}</div><div style="font-size:14.5px;margin:4px 0 14px;color:${SLATE}">${sel[2]} people short, ${RC[sel[3]][1]}</div>
+      ${list('What an assessor scores', sel[7].map(esc))}${sel[8].length ? list('Practised in simulation', sel[8].map(x => `${esc(x[0])}, ${x[1]} minutes`)) : row('Practised in simulation', 'No scenario is written yet. That is the next one to build.')}
+      ${h ? `<div style="background:${PALE};border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.4">${h[1]} trainees recruited. ${sel[2] - h[1]} still short. <span data-go="home" role="button" style="cursor:pointer;font-weight:600">Back to Home ›</span></div>` : `<span class="btn" data-t-hire="${esc(sel[0])}" role="button" tabindex="0" style="width:100%;justify-content:center;box-sizing:border-box;margin-top:4px">${TRN.mission ? 'Step 2: recruit' : 'Recruit'} ${ask} trainees</span>`}
+      <div data-hc-issues="1" role="button" style="cursor:pointer;margin-top:14px;font-size:13.5px;font-weight:600">Open the Human capital issues ›</div></div></div>
+    ${foot(1, 'Training and simulation', 'Annex A: workforce and training')}`;
+  }
+  function view() { if (TRN.mission) TRN.v = 'jobs'; window.LIVE = 1; const h = TRN.v === 'jobs' ? jobs() : act(); window.LIVE = 0; return h; }
+  const oldRows = window.ledgerRows; window.ledgerRows = () => oldRows().concat(TRN.hired.filter(h => h[2]).map(h => ({ ref: h[2], kind: 'Training request', line: h[0].slice(4), bill: 'Workforce to 2030', call: `Build ${h[1]} training seats`, value: h[3], by: h[4] })));
   HOOKS.push((ev, q) => {
     if (cur()[0] !== 'training') return false;
     let n;
     if ((n = q('[data-t-hire]'))) { const m = TRD.m.find(x => x[0] === n.dataset.tHire); if (m && !TRN.hired.find(x => x[0] === m[0])) TRN.hired.push([m[0], Math.min(m[2], Math.max(1, Math.round(m[2] / 4)))]); const was = TRN.mission; TRN.mission = 0; render(); toast(was ? 'Mission 1 complete: Operations placed the order and Human capital recruited the crew to make it. Seats move together; pick one for your next mission.' : 'Recruited into the training route. Written to this session only.'); return true; }
+    if ((n = q('[data-t-v]'))) { TRN.v = n.dataset.tV; TRN.mission = 0; render(); return true; }
+    if ((n = q('[data-t-fam]'))) { TRN.fam = n.dataset.tFam; render(); return true; }
+    if ((n = q('[data-t-fund]'))) { const f = trainFam().L.find(l => l.id === n.dataset.tFund); if (f && !TRN.hired.find(h => h[0] === 'fam:' + f.id)) TRN.hired.push(['fam:' + f.id, f.n, 'TR-' + String(TRN.hired.length + 1).padStart(4, '0'), f.cost, me()]); render(); toast('The request is in the ledger. A different seat approves it.'); return true; }
     if ((n = q('[data-t-occ]'))) { TRN.sel = n.dataset.tOcc; render(); return true; }
-    if ((n = q('[data-t-iss]'))) { ISS.sel = n.dataset.tIss; go('issues'); return true; }
     return false;
   });
   ROUTES.splice(ROUTES.findIndex(r => r[0] === 'record') + 1, 0, ['training', 'Training and simulation', view]);

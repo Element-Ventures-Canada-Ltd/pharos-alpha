@@ -3,7 +3,7 @@
 // The rules that raise them sit one click behind, on the 'rules' screen. A decision goes to the shared ledger and a different seat approves it.
 window.WTB = window.WTB || { sel: null, pick: {}, rows: [], n: 0 };
 (function () {
-  const NAVY = '#051C2C', BLUE = '#2251FF', RED = '#D0021B', SLATE = '#4D4D4D', COURSES = ['Build', 'Partner', 'Buy'];
+  const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#051C2C', SLATE = '#4D4D4D', COURSES = ['Build', 'Partner', 'Buy'];
   const CTL = [['us', 'United States'], ['of', 'Other foreign'], ['un', 'Control not on record'], ['al', 'Allied or middle power'], ['ca', 'Canada']];
   const fm = v => 'C$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M', pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
@@ -19,7 +19,7 @@ window.WTB = window.WTB || { sel: null, pick: {}, rows: [], n: 0 };
   const list = () => issuesAll().filter(i => i.cases.length).map(read);
 
   // a ribbon from (x1,y1) to (x2,y2), w wide throughout
-  const rib = (x1, y1, x2, y2, w, col, op) => { const m = (x1 + x2) / 2; return `<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-opacity="${op}"/>`; };
+  const rib = (x1, y1, x2, y2, w, col, op) => { const m = (x1 + x2) / 2; return `<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${op > .6 ? 2 : 1.3}" stroke-opacity="${Math.max(op, .55)}"/>`; };
   function view() {
     const B = list(), sel = B.find(b => b.i.id === WTB.sel) || B.find(b => !row(b.i.id)) || B[0]; WTB.sel = sel.i.id;
     const open = B.filter(b => !row(b.i.id)), lines = {}; open.forEach(b => b.i.cases.forEach(r => lines[r.l.id] = r.annual));
@@ -44,7 +44,7 @@ window.WTB = window.WTB || { sel: null, pick: {}, rows: [], n: 0 };
     ks.forEach(k => { const v = B.reduce((a, b) => a + (b.ctl[k[0]] || 0), 0); back += ''; front += N(X1, cy[k[0]], { c: k[0], i: 'company', s: 32, side: 'l', t: k[1].length > 18 ? [k[1].slice(0, k[1].lastIndexOf(' ', 17)), k[1].slice(k[1].lastIndexOf(' ', 17) + 1)] : [k[1]], fs: 13, sub: fm(held(r => r.l.k === k[0])) }); });
     bills.forEach(p => { front += `<g data-ops-bill-go="${p.id}" style="cursor:pointer">${N(X4 + 18, py[p.id], { col: NAVY, i: 'system', s: 34, side: 'r', t: [p.name], fs: 14, sub: fm(held(r => r.bill.id === p.id)) + ' held up' })}</g>`; });
     const lab = (x, t, a) => `<text x="${x}" y="22" class="l" font-size="10.5" fill="${SLATE}" text-anchor="${a}">${t}</text>`;
-    const svg = `<svg width="${W}" height="${H + 6}" style="display:block">${lab(X1 + 16, 'Who controls the source today', 'end')}${lab((X2 + X3) / 2, 'The bottleneck', 'middle')}${lab(X4, 'Programme it holds up', 'start')}${back}${front}${beat}<text x="${W / 2}" y="52" text-anchor="middle" font-size="16" font-weight="600" fill="${BLUE}">What we buy each year squeezes through ${B.length} bottlenecks</text></svg>`;
+    const svg = `<svg width="${W}" height="${H + 6}" style="display:block">${lab(X1 + 16, 'Who controls the source today', 'end')}${lab((X2 + X3) / 2, 'The bottleneck', 'middle')}${lab(X4, 'Programme it holds up', 'start')}${back}${front}${beat}<text x="${W / 2}" y="52" text-anchor="middle" font-size="16" font-weight="600" fill="#051C2C">What we buy each year squeezes through ${B.length} bottlenecks</text></svg>`;
     // the decision
     const d = row(sel.i.id), look = WTB.pick[sel.i.id] || (d ? d.course : sel.rec), pick = d ? d.course : look, max = Math.max(...COURSES.map(c => sel.call[c] || 0), .01), N0 = sel.i.cases.length;
     const why = { Build: 'make it in Canada', Partner: `${sel.ca} of ${N0} parts and services ${sel.ca === 1 ? 'names' : 'name'} a Canadian organization`, Buy: `${sel.al} of ${N0} parts and services ${sel.al === 1 ? 'names' : 'name'} an allied source` };
@@ -60,7 +60,7 @@ window.WTB = window.WTB || { sel: null, pick: {}, rows: [], n: 0 };
     window.LIVE = 1;
     const out = `${topbar('Watchtower')}
     <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #D9D9D9">${window.wtTabs ? wtTabs() : ''}<div style="flex:1;min-width:0"><b class="h" style="font-size:18px;display:block;line-height:1.2">${esc(head)}</b><span style="font-size:12px;color:${SLATE}">The money is yearly spending on parts and services waiting for a decision. The investment gap is counted separately.</span></div><span class="btn gh" data-go="rules">The rules behind it</span></div>
-    <div class="pane" style="left:0;top:110px;width:1010px;bottom:26px;overflow:hidden">${svg}<div style="position:absolute;left:20px;right:20px;bottom:8px;font-size:12px;color:${SLATE};display:flex;gap:18px"><span><i style="display:inline-block;width:18px;height:8px;background:${RED};margin-right:6px"></i>no decision yet</span><span><i style="display:inline-block;width:18px;height:8px;background:${BLUE};margin-right:6px"></i>decided</span><span>Width is yearly spending. One part can sit under several bottlenecks.</span><span style="margin-left:auto;color:#8A8A8A">${window.STYLE_CREDIT || ''}</span></div></div>
+    <div class="pane" style="left:0;top:110px;width:1010px;bottom:26px;overflow:hidden">${svg}<div style="position:absolute;left:20px;right:20px;bottom:8px;font-size:12px;color:${SLATE};display:flex;gap:18px"><span><i style="display:inline-block;width:18px;height:8px;background:${RED};margin-right:6px"></i>no decision yet</span><span><i style="display:inline-block;width:18px;height:8px;background:#C9D6FF;margin-right:6px"></i>decided</span><span>A narrower neck holds up less. One part can sit under several bottlenecks.</span><span style="margin-left:auto;color:#8A8A8A">${window.STYLE_CREDIT || ''}</span></div></div>
     <div class="pane vr" style="left:1010px;top:110px;width:430px;bottom:26px;overflow:auto"><div style="padding:14px 20px"><div class="h" style="font-size:19px;font-weight:700;line-height:1.2;color:${NAVY}">${esc(sel.i.title)}</div><div style="font-size:12.5px;color:${SLATE};margin:4px 0 12px"><b style="color:${d ? BLUE : RED}">${d ? 'Decided: ' + d.course + (approved(d) ? ', approved' : ', waiting for approval') : 'No decision made yet'}</b> · Owned by <span data-iss-seat="${esc(sel.i.seat)}" style="cursor:pointer;color:${BLUE};font-weight:600">${esc(sel.i.seat)}</span></div>
       <div class="lab" style="margin-bottom:6px">Your decision</div>${opts}<div style="margin:10px 0 16px">${act}</div>
       <div class="lab" style="margin-bottom:2px">Largest parts and services, investigate one</div>${rows}<div class="lab" style="margin:12px 0 2px">Raised by</div>${chips}</div></div>

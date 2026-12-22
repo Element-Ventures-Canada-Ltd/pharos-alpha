@@ -24,8 +24,8 @@
     const id = cur()[0], k = STEPS.findIndex(s => s[0] === id);
     if (k < 0 || (id === 'path' && !HOME.sel)) return '';
     const c = ctx(), nx = STEPS[k + 1];
-    return `<div id="flowbar" style="position:absolute;left:316px;bottom:34px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#051C2C;color:#fff;border-radius:10px;padding:7px 8px 7px 12px;font:500 12px 'Schibsted Grotesk',sans-serif;box-shadow:0 8px 24px rgba(5,28,44,.25);max-width:716px">
-      ${STEPS.map((s, i) => `<span data-flow="${s[0]}" style="cursor:pointer;white-space:nowrap;padding:3px 8px;border-radius:6px;${i === k ? 'background:#2251FF;font-weight:700' : i < k ? 'color:#8FB0FF' : 'color:#9AA9B8'}">${i + 1} ${s[1]}</span>${i < STEPS.length - 1 ? '<span style="color:#4D6478">›</span>' : ''}`).join('')}
+    return `<div id="flowbar" style="position:absolute;left:316px;bottom:34px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#E8F1FD;border:1px solid #C9D6FF;color:#051C2C;border-radius:10px;padding:7px 8px 7px 12px;font:500 12px 'Schibsted Grotesk',sans-serif;box-shadow:0 8px 24px rgba(5,28,44,.25);max-width:716px">
+      ${STEPS.map((s, i) => `<span data-flow="${s[0]}" style="cursor:pointer;white-space:nowrap;padding:3px 8px;border-radius:6px;${i === k ? 'background:#C9D6FF;font-weight:700' : i < k ? 'color:#051C2C' : 'color:#4D4D4D'}">${i + 1} ${s[1]}</span>${i < STEPS.length - 1 ? '<span style="color:#4D6478">›</span>' : ''}`).join('')}
       
       ${nx ? `<span data-flow="${nx[0]}" style="cursor:pointer;background:#fff;color:#051C2C;font-weight:700;border-radius:6px;padding:4px 10px;white-space:nowrap">Next ›</span>` : `<span data-flow="path" style="cursor:pointer;background:#fff;color:#051C2C;font-weight:700;border-radius:6px;padding:4px 10px;white-space:nowrap">Back to the gap</span>`}<div style="flex-basis:100%;padding:4px 4px 1px;color:#DCE6F5;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(line(id, c))}</div></div>`;
   }

@@ -75,17 +75,17 @@ function fcFit(S) {
 // Small verdict mark: a word in a shape, never a colour alone.
 function fcMark(f, fs) {
   fs = fs || 10;
-  const st = { objective: 'color:#2251FF;border:1px solid #2251FF;background:#fff', incumbent: 'color:#fff;border:1px solid #051C2C;background:#051C2C', gap: 'color:#051C2C;border:1px dashed #051C2C;background:#fff' }[f.v];
+  const st = { objective: 'color:#051C2C;border:1px solid #051C2C;background:#fff', incumbent: 'color:#051C2C;border:1px solid #051C2C;background:#C9D6FF', gap: 'color:#051C2C;border:1px dashed #051C2C;background:#fff' }[f.v];
   return `<span data-fc-verdict="${f.v}" title="Our reading: ${f.long}" style="display:inline-block;flex:none;font-size:${fs}px;font-weight:700;line-height:1;padding:1px 4px 2px;border-radius:3px;white-space:nowrap;text-transform:none;letter-spacing:0;vertical-align:1px;${st}">${f.word}</span>`;
 }
 
 // The tests as a drawn strip of named marks.
 function fcStrip(f) {
-  const W = 364, glyph = (x, y, st) => st === 'pass' ? `<circle cx="${x}" cy="${y}" r="8" fill="#2251FF"/><path d="M${x - 4} ${y}l3 3 5-6" stroke="#fff" stroke-width="1.8" fill="none"/>`
-    : st === 'fail' ? `<circle cx="${x}" cy="${y}" r="8" fill="#051C2C"/><path d="M${x - 3.5} ${y - 3.5}l7 7M${x + 3.5} ${y - 3.5}l-7 7" stroke="#fff" stroke-width="1.8"/>`
+  const W = 364, glyph = (x, y, st) => st === 'pass' ? `<circle cx="${x}" cy="${y}" r="8" fill="#C9D6FF"/><path d="M${x - 4} ${y}l3 3 5-6" stroke="#fff" stroke-width="1.8" fill="none"/>`
+    : st === 'fail' ? `<circle cx="${x}" cy="${y}" r="8" fill="#C9D6FF"/><path d="M${x - 3.5} ${y - 3.5}l7 7M${x + 3.5} ${y - 3.5}l-7 7" stroke="#fff" stroke-width="1.8"/>`
     : `<circle cx="${x}" cy="${y}" r="7.5" fill="#fff" stroke="#9A9A9A" stroke-dasharray="2.5 2"/><path d="M${x - 3} ${y}h6" stroke="#9A9A9A" stroke-width="1.5"/>`;
   const word = st => st === 'pass' ? 'pass' : st === 'fail' ? 'fail' : 'not tested';
-  const col = st => st === 'pass' ? '#2251FF' : st === 'fail' ? '#051C2C' : '#6B6B6B';
+  const col = st => st === 'pass' ? '#051C2C' : st === 'fail' ? '#051C2C' : '#6B6B6B';
   const r1 = f.tests.filter(t => !['cap', 'cost', 'time'].includes(t.k)), r2 = f.tests.filter(t => ['cap', 'cost', 'time'].includes(t.k));
   let g = '';
   const cw1 = W / Math.max(1, r1.length);
@@ -130,16 +130,16 @@ function fcView() {
   const spark = s => {
     const all = s.v.filter(v => v > 0).concat(s.f.map(r => r[1]).filter(v => v > 0), s.f.map(r => r[3]));
     const lo = Math.log10(Math.max(0.05, Math.min(...all))), hi = Math.log10(Math.max(...all)), y = v => 20 - 18 * (Math.log10(Math.max(v, 0.05)) - lo) / ((hi - lo) || 1);
-    let g = s.v.map((v, i) => v > 0 ? `<rect x="${i * 5}" y="${y(v).toFixed(1)}" width="3.6" height="${(21 - y(v)).toFixed(1)}" fill="#051C2C" opacity=".8"/>` : '').join('');
+    let g = s.v.map((v, i) => v > 0 ? `<rect x="${i * 5}" y="${y(v).toFixed(1)}" width="3.6" height="${(21 - y(v)).toFixed(1)}" fill="#8FB0FF" opacity=".8"/>` : '').join('');
     const fx = i => 62 + i * 8;
     g += `<path d="M${s.f.map((r, i) => fx(i) + ' ' + y(r[3]).toFixed(1)).join('L')}L${s.f.map((r, i) => fx(3 - i) + ' ' + y(s.f[3 - i][1]).toFixed(1)).join('L')}Z" fill="#E8F1FD" stroke="#8FB0FF" stroke-width=".8"/>`;
-    g += `<path d="M${s.f.map((r, i) => fx(i) + ' ' + y(r[2]).toFixed(1)).join('L')}" fill="none" stroke="#2251FF" stroke-width="1.3"/>` + s.f.map((r, i) => `<circle cx="${fx(i)}" cy="${y(r[2]).toFixed(1)}" r="1.9" fill="#fff" stroke="#2251FF" stroke-width="1.1"/>`).join('');
+    g += `<path d="M${s.f.map((r, i) => fx(i) + ' ' + y(r[2]).toFixed(1)).join('L')}" fill="none" stroke="#051C2C" stroke-width="1.3"/>` + s.f.map((r, i) => `<circle cx="${fx(i)}" cy="${y(r[2]).toFixed(1)}" r="1.9" fill="#fff" stroke="#051C2C" stroke-width="1.1"/>`).join('');
     return `<svg width="90" height="22" style="flex:none;overflow:visible"><line x1="57.5" y1="0" x2="57.5" y2="22" stroke="#B3B3B3" stroke-dasharray="2 2"/>${g}</svg>`;
   };
   const rail = D.d.map(s => { const on = s.n === S.n, r = s.f[fy.indexOf(F.year)] || s.f[0];
-    return `<div data-fc-stream="${esc(s.n)}" style="display:flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 ${on ? 11 : 14}px;cursor:pointer;border-bottom:1px solid #F0F0F0;${on ? 'background:#E8F1FD;border-left:3px solid #2251FF' : ''}"><div style="flex:1;min-width:0;line-height:1.2"><div style="font-size:12.5px;font-weight:600;color:#051C2C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.s)}</div><div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#4D4D4D;white-space:nowrap;margin-top:1px"><span>${money(r[2])} in ${fyl(F.year).slice(2)}</span>${fcMark(fits[s.n], 9.5)}</div></div>${spark(s)}</div>`; }).join('');
+    return `<div data-fc-stream="${esc(s.n)}" style="display:flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 ${on ? 11 : 14}px;cursor:pointer;border-bottom:1px solid #F0F0F0;${on ? 'background:#E8F1FD;border-left:3px solid #051C2C' : ''}"><div style="flex:1;min-width:0;line-height:1.2"><div style="font-size:12.5px;font-weight:600;color:#051C2C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.s)}</div><div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#4D4D4D;white-space:nowrap;margin-top:1px"><span>${money(r[2])} in ${fyl(F.year).slice(2)}</span>${fcMark(fits[s.n], 9.5)}</div></div>${spark(s)}</div>`; }).join('');
   const shiftRows = D.shift.slice().sort((a, b) => b[2] - a[2]).map(w => { const on = w[0] === S.n;
-    return `<div data-fc-stream="${esc(w[0])}" style="display:flex;align-items:center;gap:6px;height:17px;cursor:pointer;font-size:11px;color:#051C2C;${on ? 'font-weight:700' : ''}"><span style="width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sn(w[0]))}</span><svg width="84" height="12" style="flex:none"><rect x="0" y="3" width="84" height="6" rx="1" fill="#F0F0F0"/><rect x="0" y="3" width="${(84 * w[1]).toFixed(1)}" height="6" rx="1" fill="${on ? '#2251FF' : '#051C2C'}"/><line x1="${84 * 0.7}" y1="0" x2="${84 * 0.7}" y2="12" stroke="#D0021B" stroke-width="1.4"/></svg><span class="mono" style="width:22px;text-align:right;color:#4D4D4D;font-size:10.5px">${pct(w[1])}</span><span class="mono" style="flex:1;text-align:right;font-size:10.5px">${money(w[2])}</span></div>`; }).join('');
+    return `<div data-fc-stream="${esc(w[0])}" style="display:flex;align-items:center;gap:6px;height:17px;cursor:pointer;font-size:11px;color:#051C2C;${on ? 'font-weight:700' : ''}"><span style="width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sn(w[0]))}</span><svg width="84" height="12" style="flex:none"><rect x="0" y="3" width="84" height="6" rx="1" fill="#F0F0F0"/><rect x="0" y="3" width="${(84 * w[1]).toFixed(1)}" height="6" rx="1" fill="${on ? '#051C2C' : '#051C2C'}"/><line x1="${84 * 0.7}" y1="0" x2="${84 * 0.7}" y2="12" stroke="#051C2C" stroke-width="1.4"/></svg><span class="mono" style="width:22px;text-align:right;color:#4D4D4D;font-size:10.5px">${pct(w[1])}</span><span class="mono" style="flex:1;text-align:right;font-size:10.5px">${money(w[2])}</span></div>`; }).join('');
   function sn(n) { return (D.d.find(x => x.n === n) || {}).s || n; }
 
   // ---------- drawing 1: history and trajectory ----------
@@ -153,28 +153,28 @@ function fcView() {
   let g = `<text x="20" y="22" font-size="13.5" font-weight="700" fill="#051C2C">${esc(cut(title1, 100))}</text><text x="20" y="40" font-size="11.5" fill="#4D4D4D">C$ millions a year, log scale (each gridline is ten times the one below). Filled bars: awards on record. Band: P10 to P90 forecast; line: P50.</text>`;
   const fs = F.year; g += `<rect x="${cx(fs) - SW / 2}" y="${PT - 8}" width="${SW}" height="${352 - PT + 8}" fill="#F5F6F8"/>`;
   for (let p = lo; p <= hi * 1.001; p *= 10) g += `<line x1="${X0}" y1="${Y(p)}" x2="${X0 + 16 * SW}" y2="${Y(p)}" stroke="#ECECEC"/><text x="${X0 - 6}" y="${Y(p) + 3.5}" text-anchor="end" font-size="10" fill="#6B6B6B" class="mono">${money(p).replace('C$', '')}</text>`;
-  S.v.forEach((v, i) => { const x = cx(yrs[i]); g += v > 0 ? `<rect x="${x - 11}" y="${Y(v)}" width="22" height="${PB - Y(v)}" fill="#051C2C"/>` : `<text x="${x}" y="${PB - 4}" text-anchor="middle" font-size="9.5" fill="#6B6B6B">none</text>`; });
+  S.v.forEach((v, i) => { const x = cx(yrs[i]); g += v > 0 ? `<rect x="${x - 11}" y="${Y(v)}" width="22" height="${PB - Y(v)}" fill="#8FB0FF"/>` : `<text x="${x}" y="${PB - 4}" text-anchor="middle" font-size="9.5" fill="#6B6B6B">none</text>`; });
   const blab = (i, txt) => `<text x="${cx(yrs[i])}" y="${Y(S.v[i]) - 5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3">${txt}</text>`;
   if (imx !== S.v.length - 1) g += blab(imx, money(mx)); g += blab(S.v.length - 1, money(last));
   // divide
-  const dx = cx(2026); g += `<line x1="${dx}" y1="${PT - 14}" x2="${dx}" y2="${PB}" stroke="#4D4D4D" stroke-dasharray="3 3"/><text x="${dx - 6}" y="${PT - 4}" text-anchor="end" font-size="10.5" font-weight="600" fill="#051C2C">Record</text><text x="${dx + 6}" y="${PT - 4}" font-size="10.5" font-weight="600" fill="#2251FF">Forecast</text><text x="${dx}" y="${PB + 30}" text-anchor="middle" font-size="9" fill="#6B6B6B">in progress</text>`;
+  const dx = cx(2026); g += `<line x1="${dx}" y1="${PT - 14}" x2="${dx}" y2="${PB}" stroke="#4D4D4D" stroke-dasharray="3 3"/><text x="${dx - 6}" y="${PT - 4}" text-anchor="end" font-size="10.5" font-weight="600" fill="#051C2C">Record</text><text x="${dx + 6}" y="${PT - 4}" font-size="10.5" font-weight="600" fill="#051C2C">Forecast</text><text x="${dx}" y="${PB + 30}" text-anchor="middle" font-size="9" fill="#6B6B6B">in progress</text>`;
   const fxs = S.f.map(r => cx(r[0]));
   g += `<path d="M${S.f.map((r, i) => fxs[i] + ' ' + Y(r[3]).toFixed(1)).join('L')}L${S.f.map((r, i) => fxs[3 - i] + ' ' + Y(S.f[3 - i][1]).toFixed(1)).join('L')}Z" fill="#E8F1FD" stroke="#8FB0FF" stroke-dasharray="4 3"/>`;
-  g += `<path d="M${S.f.map((r, i) => fxs[i] + ' ' + Y(r[2]).toFixed(1)).join('L')}" fill="none" stroke="#2251FF" stroke-width="2"/>` + S.f.map((r, i) => `<circle cx="${fxs[i]}" cy="${Y(r[2])}" r="4.5" fill="#fff" stroke="#2251FF" stroke-width="2"/>`).join('');
+  g += `<path d="M${S.f.map((r, i) => fxs[i] + ' ' + Y(r[2]).toFixed(1)).join('L')}" fill="none" stroke="#051C2C" stroke-width="2"/>` + S.f.map((r, i) => `<circle cx="${fxs[i]}" cy="${Y(r[2])}" r="4.5" fill="#fff" stroke="#051C2C" stroke-width="2"/>`).join('');
   // right-end labels P90 / P50 / P10 at the last forecast year, spaced
   const lr = S.f[3], lx = fxs[3] + 26; let ly = [Y(lr[3]), Y(lr[2]), Y(lr[1])];
   for (let k = 1; k < 3; k++) if (ly[k] - ly[k - 1] < 13) ly[k] = ly[k - 1] + 13;
-  [['P90', lr[3]], ['P50', lr[2]], ['P10', lr[1]]].forEach((a, k) => { g += `<text x="${lx}" y="${ly[k] + 4}" font-size="11" fill="${k === 1 ? '#2251FF' : '#4D4D4D'}" font-weight="${k === 1 ? 700 : 500}">${a[0]} ${money(a[1])}</text>`; });
+  [['P90', lr[3]], ['P50', lr[2]], ['P10', lr[1]]].forEach((a, k) => { g += `<text x="${lx}" y="${ly[k] + 4}" font-size="11" fill="${k === 1 ? '#051C2C' : '#4D4D4D'}" font-weight="${k === 1 ? 700 : 500}">${a[0]} ${money(a[1])}</text>`; });
   g += `<text x="${lx}" y="${Math.min(...ly) - 10}" font-size="10" fill="#6B6B6B">in FY${fyl(lr[0])}</text>`;
   // x labels
   for (let y = 2015; y <= 2030; y++) { if (y === 2026) { g += `<text x="${cx(y)}" y="${PB + 16}" text-anchor="middle" font-size="10" fill="#9A9A9A" class="mono">${fyl(y).slice(2)}</text>`; continue; }
-    const f = fy.includes(y); g += `<text ${f ? `data-fc-year="${y}" style="cursor:pointer"` : ''} x="${cx(y)}" y="${PB + 16}" text-anchor="middle" font-size="10" fill="${f ? (y === fs ? '#2251FF' : '#051C2C') : '#4D4D4D'}" font-weight="${f ? 700 : 500}" class="mono">${fyl(y).slice(2)}</text>`; }
+    const f = fy.includes(y); g += `<text ${f ? `data-fc-year="${y}" style="cursor:pointer"` : ''} x="${cx(y)}" y="${PB + 16}" text-anchor="middle" font-size="10" fill="${f ? (y === fs ? '#051C2C' : '#051C2C') : '#4D4D4D'}" font-weight="${f ? 700 : 500}" class="mono">${fyl(y).slice(2)}</text>`; }
   g += `<text x="${X0}" y="${PB + 30}" font-size="9.5" fill="#6B6B6B">Fiscal years, April to March. Click a forecast year to read it.</text>`;
   // probability lines
   const P0 = 286, P1 = 346, PY = p => P1 - (P1 - P0) * p;
   g += `<text x="20" y="${P0 + 6}" font-size="12" font-weight="700" fill="#051C2C">Chance of at least one award above each size</text><text x="20" y="${P0 + 22}" font-size="11" fill="#4D4D4D">per forecast year, from 4,000 simulated years of awards.</text><text x="20" y="${P0 + 37}" font-size="11" fill="#4D4D4D">Odds rise with policy multipliers set in the Pharos view</text><text x="20" y="${P0 + 52}" font-size="11" fill="#4D4D4D">from the Defence Industrial Strategy and Budget 2025.</text>`;
   [0, 0.5, 1].forEach(p => { g += `<line x1="${fxs[0] - 14}" y1="${PY(p)}" x2="${fxs[3] + 14}" y2="${PY(p)}" stroke="#ECECEC"/><text x="${fxs[0] - 18}" y="${PY(p) + 3.5}" text-anchor="end" font-size="9.5" fill="#6B6B6B" class="mono">${pct(p)}</text>`; });
-  const PL = [['above C$10M', 4, '#051C2C', ''], ['above C$100M', 5, '#2251FF', ''], ['above C$1B', 6, '#8FB0FF', '4 3']];
+  const PL = [['above C$10M', 4, '#051C2C', ''], ['above C$100M', 5, '#051C2C', ''], ['above C$1B', 6, '#8FB0FF', '4 3']];
   const si = fy.indexOf(fs); let pl = PL.map(a => PY(S.f[3][a[1]]));
   const ord = [0, 1, 2].sort((a, b) => pl[a] - pl[b]); for (let k = 1; k < 3; k++) if (pl[ord[k]] - pl[ord[k - 1]] < 13) pl[ord[k]] = pl[ord[k - 1]] + 13;
   const over = Math.max(...pl) - 354; if (over > 0) pl = pl.map(v => v - over);
@@ -201,7 +201,7 @@ function fcView() {
       [0, -16, 16, -30, 30, -44, 44, -58, 58].forEach(dy => { cands.push([m.x + m.r + 5 + (Math.abs(dy) > 16 ? 14 : 0), m.y - H / 2 + dy, dy]); cands.push([m.x - m.r - 5 - w - (Math.abs(dy) > 16 ? 14 : 0), m.y - H / 2 + dy, dy]); });
       for (const k of cands) { const bx = { x: k[0], y: k[1], w, h: H }; if (free(bx)) return [bx, k[2]]; } return null; };
     pick = tries(42) || tries(30) || tries(20);
-    const on = c.i === F.sel, col = '#2251FF';
+    const on = c.i === F.sel, col = '#051C2C';
     h2 += `<g data-fc-sel="${c.i}" style="cursor:pointer"><circle cx="${m.x}" cy="${m.y}" r="${m.r + 6}" fill="transparent"/><circle cx="${m.x}" cy="${m.y}" r="${m.r}" fill="${on ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`;
     if (pick) { const [bx, dy] = pick; if (Math.abs(dy) > 16) { const lx = bx.x > m.x ? bx.x - 2 : bx.x + bx.w + 2; h2 += `<path d="M${m.x + (lx > m.x ? m.r : -m.r)} ${m.y}L${lx} ${bx.y + H / 2}" stroke="#9A9A9A" stroke-width="1" fill="none"/>`; } h2 += `<text x="${bx.x + 2}" y="${bx.y + 11}" font-size="11.5" font-weight="${on ? 700 : 600}" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(t)}</text><text x="${bx.x + 2}" y="${bx.y + 24}" font-size="10.5" fill="#4D4D4D" paint-order="stroke" stroke="#fff" stroke-width="3">${sub}</text>`; boxes.push(bx); }
     h2 += `</g>`; boxes.push({ x: m.x - m.r, y: m.y - m.r, w: 2 * m.r, h: 2 * m.r });
@@ -219,7 +219,7 @@ function fcView() {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:10px">
       <div><span class="lab">Buyer</span><div style="font-size:12.5px;color:#051C2C;font-weight:600">${esc(C0.b)}</div></div>
       <div><span class="lab">When</span><div style="font-size:12.5px;color:#051C2C;font-weight:600">opens ${ql(C0.q)}</div></div>
-      <div><span class="lab">Our probability</span><div style="display:flex;align-items:center;gap:6px"><svg width="92" height="12"><rect x="0" y="3" width="92" height="6" rx="1" fill="#E8F1FD"/><rect x="0" y="3" width="${92 * C0.p}" height="6" rx="1" fill="#2251FF"/></svg><b class="mono" style="font-size:12.5px;color:#2251FF">${pct(C0.p)}</b></div></div>
+      <div><span class="lab">Our probability</span><div style="display:flex;align-items:center;gap:6px"><svg width="92" height="12"><rect x="0" y="3" width="92" height="6" rx="1" fill="#E8F1FD"/><rect x="0" y="3" width="${92 * C0.p}" height="6" rx="1" fill="#8FB0FF"/></svg><b class="mono" style="font-size:12.5px;color:#051C2C">${pct(C0.p)}</b></div></div>
       <div><span class="lab">Estimated value</span><div style="font-size:12.5px;color:#051C2C;font-weight:600">about ${money(C0.v)}</div></div>
     </div>
     ${sec('So what', esc(C0.w), 12)}
