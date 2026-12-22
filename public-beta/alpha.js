@@ -281,7 +281,7 @@ function alphaView() {
     E.forEach(e => { const [x1, y1] = P[e[0]], [x2, y2] = P[e[1]], best = inc[e[1]] === e || inc[e[1]][0] === e[0];
       g += `<path d="M${x1 + 15} ${y1}C${(x1 + x2) / 2} ${y1},${(x1 + x2) / 2} ${y2},${x2 - 19} ${y2}" fill="none" stroke="${best ? '#051C2C' : '#AEB8C4'}" stroke-opacity="${best ? 0.8 : 0.7}" stroke-width="${best ? 1.8 : 1.1}" marker-end="url(#alp-ar${best ? 'b' : ''})"/>`; });
     Object.values(inc).forEach(e => { const [x2, y2] = P[e[1]]; if (e[3]) g += T(x2 - 22, y2 - 8, e[3], { fs: 9.5, a: 'end', c: '#051C2C', w: 600, sw: 3 }); });
-    sl.forEach(l => { const [x, y] = P['l:' + l.id]; g += `<g data-alp-line="${l.id}" style="cursor:pointer">${N(x, y, { c: l.k, i: 'part', s: 26, t: wrap(l.n.replace(/ \(.*\)/, ''), 18), fs: 10.5, sub: M(v(l)) + ' a year' })}</g>`; });
+    sl.forEach(l => { const [x, y] = P['l:' + l.id]; g += `<g data-alp-line="${l.id}" style="cursor:pointer">${N(x, y, { c: l.k, i: partIcon(l), s: 26, t: wrap(l.n.replace(/ \(.*\)/, ''), 18), fs: 10.5, sub: M(v(l)) + ' a year' })}</g>`; });
     asm.forEach(a => { const [x, y] = P['a:' + a.id]; g += N(x, y, { col: '#051C2C', i: 'system', s: 26, t: [short(a.n.replace(/ \(.*\)/, ''), 19), short(PD.bills[a.bill].name, 19)], fs: 10.5, sub: M(asv[a.id]) + ' a year' }); });
     fl.forEach(f => { const [x, y] = P['f:' + f]; g += N(x, y, { c: fk[f], i: 'company', s: 26, t: wrap(f.replace(/\s*\(.*\)/, ''), 18), fs: 10.5, sub: M(fv[f]) + ' of these lines' }); });
     seats.forEach(st => { const [x, y] = P['s:' + st]; g += N(x, y, { col: '#051C2C', i: 'person', s: 26, t: wrap(st, 18), fs: 10.5, sub: M(sv[st]) + ' a year' }); });
