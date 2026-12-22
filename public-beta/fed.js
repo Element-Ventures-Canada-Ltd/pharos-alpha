@@ -97,7 +97,7 @@ const FX = (() => {
     const rows = rec.length ? L.slice().sort((a, b) => b.m - a.m) : [];
     return { L, R, rec, mea, mv, fields, rows, lines: rows.length };
   }
-  return { data, GROUPS, measures, cell, crossing, fd, n0, pc, cut };
+  return { data, group, GROUPS, measures, cell, crossing, fd, n0, pc, cut };
 })();
 
 function fedView() {
@@ -124,7 +124,7 @@ function fedView() {
     const y = rowY(i);
     gl += L(266, y, 330, HUBY, { col: g.n === 'Synthetic workforce dataset' ? '#C9CED6' : '#AEB8C4', dash: g.n === 'Synthetic workforce dataset' || g.more });
     gl += bezel(32, y, 15, g.more ? '#fff' : '#E8F1FD', g.more) + '</g>';
-    gl += `<g transform="translate(23,${y - 9}) scale(.9)"><path d="${IC.db}" fill="none" stroke="${g.more ? '#7A7A7A' : '#2251FF'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    gl += `<g transform="translate(23,${y - 9}) scale(.9)"><path d="${IC.db}" fill="none" stroke="${g.more ? '#7A7A7A' : '#051C2C'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
     gl += `<text x="56" y="${y - 2}" font-size="12.5" font-weight="600" fill="#051C2C">${esc(cut(g.n, 31))}</text>`;
     gl += `<text x="56" y="${y + 13}" font-size="11" fill="#4D4D4D">${n0(g.c)} records · latest ${fd(g.a)}${g.n === 'Synthetic workforce dataset' ? ' · synthetic' : ''}</text>`;
   });
@@ -138,7 +138,7 @@ function fedView() {
   let g = '';
   // hub
   g += dash(18, 8, 318, 196, '#F7FAFF');
-  g += `<g transform="translate(32,22)">${ico('db', '#2251FF', 18).replace('<svg', '<svg x="0" y="0"')}</g>`;
+  g += `<g transform="translate(32,22)">${ico('db', '#051C2C', 18).replace('<svg', '<svg x="0" y="0"')}</g>`;
   g += tx(58, 36, 'Pharos public node', { fs: 14, b: 1, c: '#051C2C' });
   g += tx(58, 52, 'public records and Pharos analysis; the hub');
   g += tx(32, 78, `Registry: ${n0(d.O.length)} objects, ${n0(REG.l.length)} links`, { b: 1, c: '#051C2C' });
@@ -163,11 +163,11 @@ function fedView() {
   NODES.forEach(nd => {
     const x = 452, w = 254, Lk = d.lines[nd.k], gd = Lk.filter(l => l.kind === 'good').length, cy = nd.y + nd.h / 2, s = sendLab(nd.k);
     const live = nd.k !== 'crc' || X.mv.length || X.lines;
-    g += L(336, nd.k === 'crc' ? 70 : nd.k === 'dnd' ? 106 : 142, x, cy, { col: nd.k === 'crc' && X.lines ? '#051C2C' : '#2251FF', w: nd.k === 'crc' && X.lines ? 2.6 : undefined, w: live ? 1.8 : 1, dash: !live });
+    g += L(336, nd.k === 'crc' ? 70 : nd.k === 'dnd' ? 106 : 142, x, cy, { col: nd.k === 'crc' && X.lines ? '#051C2C' : '#051C2C', w: nd.k === 'crc' && X.lines ? 2.6 : undefined, w: live ? 1.8 : 1, dash: !live });
     g += tx(396, (nd.k === 'crc' ? 70 : nd.k === 'dnd' ? 106 : 142) / 2 + cy / 2 - 6, s[0], { fs: 10.5, a: 'middle', c: '#051C2C', b: 1 }).replace('<text', '<text paint-order="stroke" stroke="#fff" stroke-width="3.5"');
     g += tx(396, (nd.k === 'crc' ? 70 : nd.k === 'dnd' ? 106 : 142) / 2 + cy / 2 + 7, s[1], { fs: 10.5, a: 'middle' }).replace('<text', '<text paint-order="stroke" stroke="#fff" stroke-width="3.5"');
     g += dash(x, nd.y, w, nd.h);
-    g += `<g transform="translate(${x + 12},${nd.y + 12})">${ico('lock', '#2251FF', 15)}</g>`;
+    g += `<g transform="translate(${x + 12},${nd.y + 12})">${ico('lock', '#051C2C', 15)}</g>`;
     g += tx(x + 34, nd.y + 25, nd.n, { fs: 13, b: 1, c: '#051C2C' });
     const bills = nd.k === 'crc' ? 'MLV bill' : nd.k === 'dnd' ? 'ESCP-P bill' : 'Tundra and Wayfinder bills';
     g += tx(x + 12, nd.y + 46, `${bills}: ${Lk.length} costed lines`, { b: 1, c: '#051C2C' });
@@ -191,7 +191,7 @@ function fedView() {
 
   // dial
   const POS = ['nothing', 'measures', 'records'];
-  const rows = FX.GROUPS.map(G => `<div style="display:flex;align-items:center;height:29px;border-bottom:1px solid #F0F0F0"><span style="flex:1;min-width:0;font-size:12.5px;color:#051C2C;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${G.lab}</span><span style="display:flex;gap:3px">${POS.map(p => `<span data-fed-dial="${G.id}:${p}" style="cursor:pointer;font-size:11.5px;padding:2px 7px;border-radius:4px;border:1px solid ${dial[G.id] === p ? '#2251FF' : '#D9D9D9'};background:${dial[G.id] === p ? '#2251FF' : '#fff'};color:${dial[G.id] === p ? '#fff' : '#4D4D4D'}">${p}</span>`).join('')}</span></div>`).join('');
+  const rows = FX.GROUPS.map(G => `<div style="display:flex;align-items:center;height:29px;border-bottom:1px solid #F0F0F0"><span style="flex:1;min-width:0;font-size:12.5px;color:#051C2C;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${G.lab}</span><span style="display:flex;gap:3px">${POS.map(p => `<span data-fed-dial="${G.id}:${p}" style="cursor:pointer;font-size:11.5px;padding:2px 7px;border-radius:4px;border:1px solid ${dial[G.id] === p ? '#051C2C' : '#D9D9D9'};background:${dial[G.id] === p ? '#C9D6FF' : '#fff'};color:${dial[G.id] === p ? '#051C2C' : '#4D4D4D'}">${p}</span>`).join('')}</span></div>`).join('');
   let prev;
   if (X.lines) {
     prev = `<div style="font-size:12px;color:#4D4D4D;margin:4px 0 6px">First rows the hub would see, largest lines first (click to open):</div>` + X.rows.slice(0, 3).map((l, i) => `<div data-fed-line="${l.id}" style="cursor:pointer;font-size:11.5px;color:#051C2C;padding:3px 0;border-bottom:1px solid #F0F0F0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${dial.name === 'records' ? '' : 'line ' + (i + 1) + ' · '}${X.rec.map(G => esc(FX.cell(G.id, l, X.R))).join(' · ')}</div>`).join('') + (X.mv.length ? `<div style="font-size:11.5px;color:#4D4D4D;margin-top:5px">plus ${X.mv.length} measures from the fields set to measures</div>` : '');
@@ -202,7 +202,7 @@ function fedView() {
 
   // ---- right pane: what the hub learns
   const rIn = dial.rules !== 'nothing';
-  const NK = [['crc', 'Canada Rocket Company', '#051C2C'], ['dnd', 'DND', '#2251FF'], ['nsv', 'NordSpace', '#8FB0FF']];
+  const NK = [['crc', 'Canada Rocket Company', '#051C2C'], ['dnd', 'DND', '#051C2C'], ['nsv', 'NordSpace', '#8FB0FF']];
   const used = NK.filter(n => n[0] !== 'crc' || rIn);
   const fam = d.fams.map(f => ({ f, v: used.map(n => d.hits[n[0]][f] || 0) })).filter(x => x.v.some(v => v)).sort((a, b) => b.v.reduce((s, v) => s + v, 0) - a.v.reduce((s, v) => s + v, 0));
   const mx = Math.max(1, ...fam.map(x => x.v.reduce((s, v) => s + v, 0)));
@@ -227,12 +227,12 @@ function fedView() {
   }).join('');
 
   window.LIVE = 1;
-  const h = `${topbar('Sources')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:66px;padding:10px 20px 0;border-bottom:1px solid #D9D9D9"><div style="display:flex;align-items:center;gap:12px"><b class="h" style="font-size:17px">End-to-end federated architecture</b><span class="chip c-run">4 nodes, computed from the data on file</span></div><div style="font-size:13.5px;color:#051C2C;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ans)}</div></div>
+  const h = `${topbar('Data architecture')}
+  <div style="position:absolute;left:0;right:0;top:52px;height:66px;padding:10px 20px 0;border-bottom:1px solid #D9D9D9"><div style="display:flex;align-items:center;gap:12px">${window.arcPills ? arcPills() : ''}<b class="h" style="font-size:17px">End-to-end federated architecture</b><span class="chip c-run">4 nodes in one browser</span></div><div style="font-size:13.5px;color:#051C2C;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ans)}</div></div>
   <div class="pane" style="left:0;top:118px;width:330px;bottom:26px;border-top:0"><div class="ph"><span class="h">Sources feeding the public node</span></div><svg width="330" height="${rowY(10) + 26}" style="display:block">${gl}</svg><div style="padding:6px 16px 0;font-size:11.5px;color:#4D4D4D;line-height:1.4">${leftNote}</div></div>
   <div class="pane vr" style="left:330px;top:118px;width:720px;bottom:26px;border-top:0"><div class="ph"><span class="h">Federation map</span><span style="font-size:12px;color:#4D4D4D">data stays in the node that owns it</span></div><svg width="720" height="408" style="display:block">${g}</svg>
    <div style="position:absolute;left:16px;right:16px;top:446px;bottom:8px;border-top:1px solid #D9D9D9;display:flex;gap:18px;padding-top:8px">
-    <div style="width:372px;flex:none"><div style="display:flex;align-items:center;gap:6px;height:26px"><span class="lab" style="flex:1">Canada Rocket Company shares</span><span style="font-size:11px;color:#4D4D4D">all:</span>${POS.map(p => `<span data-fed-all="${p}" style="cursor:pointer;font-size:11px;color:#2251FF;font-weight:600">${p}</span>`).join('')}</div>${rows}</div>
+    <div style="width:372px;flex:none"><div style="display:flex;align-items:center;gap:6px;height:26px"><span class="lab" style="flex:1">Canada Rocket Company shares</span><span style="font-size:11px;color:#4D4D4D">all:</span>${POS.map(p => `<span data-fed-all="${p}" style="cursor:pointer;font-size:11px;color:#051C2C;font-weight:600">${p}</span>`).join('')}</div>${rows}</div>
     <div style="flex:1;min-width:0"><div class="lab" style="height:26px;display:flex;align-items:center">What the hub receives now</div><div style="font-size:13px;color:#051C2C;font-weight:600">${X.lines ? `${n0(X.lines)} lines and ${X.fields} line fields cross` : '0 lines cross'}${X.mv.length ? ` · ${X.mv.length} measures` : ''}</div>${prev}</div>
    </div></div>
   <div class="pane vr" style="left:1050px;top:118px;width:390px;bottom:26px;border-top:0"><div class="ph"><span class="h">What the hub learns without seeing records</span></div>

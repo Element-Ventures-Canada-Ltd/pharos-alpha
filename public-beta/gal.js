@@ -131,18 +131,18 @@ const GX = (() => {
   function linkPath(p, q, type, hot) {
     const x1 = p.x + KW, y1 = p.y, x2 = q.x - 5, y2 = q.y, mx = (x1 + x2) / 2;
     const dash = type === 'could_supply', soft = type === 'related' || type === 'staffs' || type === 'located_at', stub = type === 'stub';
-    const col = hot ? '#2251FF' : stub ? '#C4C9D0' : dash ? '#9AA6B4' : soft ? '#AEB8C4' : '#5E6B7A';
+    const col = hot ? '#051C2C' : stub ? '#C4C9D0' : dash ? '#9AA6B4' : soft ? '#AEB8C4' : '#5E6B7A';
     return `<path d="M${x1} ${y1}C${mx} ${y1},${mx} ${y2},${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${hot ? 1.9 : stub ? 1 : 1.3}" ${dash || stub ? 'stroke-dasharray="4 3"' : ''} marker-end="url(#ga-${hot ? 'h' : stub ? 's' : 'n'})"><title>${esc(REL[type] || 'more not shown')}</title></path>`;
   }
   function card(n, p, sel) {
     const i = n.i, x = p.x, y = p.y;
     if (n.stub) {
       const [a, b] = [fit(i.label, KW - 30, F1), fit(i.sub2, KW - 30, F2)];
-      return `<g data-gal-more="${esc(n.par)}" style="cursor:pointer"><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="#FAFAFA" stroke="#B3B3B3" stroke-dasharray="3 3"/><text x="${x + 18}" y="${y - 5}" font-size="11" font-weight="600" fill="#051C2C">${esc(a)}</text><text x="${x + 18}" y="${y + 8}" font-size="9.5" fill="#4D4D4D">${esc(b)}</text><text x="${x + 18}" y="${y + 19}" font-size="9.5" fill="#2251FF" font-weight="600">Show more</text><title>${esc(i.label + ': ' + i.sub2)}</title></g>`;
+      return `<g data-gal-more="${esc(n.par)}" style="cursor:pointer"><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="#FAFAFA" stroke="#B3B3B3" stroke-dasharray="3 3"/><text x="${x + 18}" y="${y - 5}" font-size="11" font-weight="600" fill="#051C2C">${esc(a)}</text><text x="${x + 18}" y="${y + 8}" font-size="9.5" fill="#4D4D4D">${esc(b)}</text><text x="${x + 18}" y="${y + 19}" font-size="9.5" fill="#051C2C" font-weight="600">Show more</text><title>${esc(i.label + ': ' + i.sub2)}</title></g>`;
     }
     const open = GAL.open[n.key], lines = wrap2(i.label, KW - 46, F1), sub = fit(i.sub || '', KW - 46, F2);
     const ty = lines.length === 1 ? [y - 2] : [y - 8, y + 5];
-    let g = `<g data-gal-node="${esc(n.key)}" style="cursor:pointer"><title>${esc(i.name)}</title><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="${sel ? '#F2F6FF' : '#fff'}" stroke="${sel ? '#2251FF' : '#D9D9D9'}" stroke-width="${sel ? 1.8 : 1}"/>`;
+    let g = `<g data-gal-node="${esc(n.key)}" style="cursor:pointer"><title>${esc(i.name)}</title><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="${sel ? '#F2F6FF' : '#fff'}" stroke="${sel ? '#051C2C' : '#D9D9D9'}" stroke-width="${sel ? 1.8 : 1}"/>`;
     if (open) g += `<rect x="${x + KW - 5}" y="${y - 10}" width="3" height="20" rx="1.5" fill="#051C2C"/>`;
     g += N(x + 18, y, { c: i.col ? undefined : i.k, col: i.col, i: i.i, s: 22, red: i.red });
     lines.forEach((ln, j) => { g += `<text x="${x + 35}" y="${ty[j]}" font-size="11" font-weight="600" fill="#051C2C">${esc(ln)}</text>`; });
@@ -218,7 +218,7 @@ function galaxyView() {
   const { P, maxY } = GX.layout(G, vis, x0);
   const H = Math.max(640, maxY + 40), sel = G.nodes[GAL.sel];
   const trailSet = {}; { let k = GAL.sel; while (k && G.nodes[k]) { trailSet[k] = 1; k = G.nodes[k].par; } }
-  let svg = `<defs>${[['n', '#5E6B7A'], ['h', '#2251FF'], ['s', '#C4C9D0']].map(m => `<marker id="ga-${m[0]}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="${m[1]}"/></marker>`).join('')}</defs>`;
+  let svg = `<defs>${[['n', '#5E6B7A'], ['h', '#051C2C'], ['s', '#C4C9D0']].map(m => `<marker id="ga-${m[0]}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="${m[1]}"/></marker>`).join('')}</defs>`;
   for (let c = vis[0]; c <= vis[1]; c++) {
     const x = x0 + (c - vis[0]) * GX.CW + 19, t = c === 0 ? 'Start' : c < 0 ? (-c) + ' hop' + (c < -1 ? 's' : '') + ' upstream' : c + ' hop' + (c > 1 ? 's' : '') + ' downstream';
     svg += `<text x="${x}" y="20" font-size="10.5" fill="#6B6B6B" font-weight="600" letter-spacing=".04em">${t.toUpperCase()}</text>`;
@@ -237,7 +237,7 @@ function galaxyView() {
     <g transform="translate(100,36)"><rect width="12" height="12" rx="3" fill="#051C2C"/><text x="18" y="10.5" font-size="11" fill="#4D4D4D">Bill assembly</text></g>
     <path d="M0 66H28" stroke="#5E6B7A" stroke-width="1.3" marker-end="url(#gl-a)"/><text x="38" y="70" font-size="11" fill="#4D4D4D">stated: part of, supplies, feeds,</text><text x="38" y="83" font-size="11" fill="#4D4D4D">funds, gates, owns</text>
     <path d="M0 100H28" stroke="#9AA6B4" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#gl-a)"/><text x="38" y="104" font-size="11" fill="#4D4D4D">named as a possible source</text>
-    <rect x="2" y="118" width="16" height="16" rx="5" fill="none" stroke="#D0021B" stroke-width="2"/><text x="38" y="130" font-size="11" fill="#4D4D4D">sent to a person, or a bottleneck</text>
+    <rect x="2" y="118" width="16" height="16" rx="5" fill="none" stroke="#051C2C" stroke-width="2"/><text x="38" y="130" font-size="11" fill="#4D4D4D">sent to a person, or a bottleneck</text>
     <defs><marker id="gl-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#5E6B7A"/></marker></defs></svg>`;
   const holds = `The Galaxy holds ${d.O.length.toLocaleString('en-CA')} registry objects joined by ${REG.l.length.toLocaleString('en-CA')} links, and ${d.lines} bill lines across ${Object.keys(PD.bills).length} bills.`;
   // right panel
@@ -253,7 +253,7 @@ function galaxyView() {
   if (!sel.stub && nAll) acts.push(`<span class="btn" data-gal-exp="${esc(GAL.sel)}" style="justify-content:center">${GAL.open[GAL.sel] ? 'Collapse this hop' : 'Expand one hop'}</span>`);
   if (sel.stub) acts.push(`<span class="btn" data-gal-more="${esc(sel.par)}" style="justify-content:center">Show eight more</span>`);
   if (isLine && si.line.p) acts.push(`<span class="btn gh" data-gal-line="${esc(si.line.id)}" style="justify-content:center">Open the bill line</span>`);
-  if (r) acts.push(`<span class="btn gh" data-case="${esc(si.line.id)}" style="justify-content:center;border-color:#D0021B;color:#D0021B">Open the case</span>`);
+  if (r) acts.push(`<span class="btn gh" data-case="${esc(si.line.id)}" style="justify-content:center;border-color:#051C2C;color:#051C2C">Open the case</span>`);
   if (si.o) acts.push(`<span class="btn gh" data-gal-obj="${si.ri}" style="justify-content:center">Open the object</span>`);
   window.LIVE = 1;
   const h = `${topbar('Galaxy')}
@@ -265,7 +265,7 @@ function galaxyView() {
   <div class="pane vr" style="left:260px;top:110px;width:800px;bottom:26px;border-top:0"><div class="ph"><span class="h">Investigation</span><span class="pill" data-go="lineage" style="cursor:pointer;flex:none;padding:2px 10px;font-size:12px">Data lineage ›</span><span style="font-size:12px;color:#4D4D4D;white-space:nowrap">${nn} named node${nn === 1 ? '' : 's'}, ${span} column${span === 1 ? '' : 's'}${offTxt ? ' · ' + offTxt : ''}</span><span style="flex:1"></span>${span > 5 ? `<span class="btn gh" data-gal-pan="-1" style="padding:3px 9px;font-size:12px;${leftOff ? '' : 'opacity:.4'}">‹</span><span class="btn gh" data-gal-pan="1" style="padding:3px 9px;font-size:12px;${rightOff ? '' : 'opacity:.4'}">›</span>` : ''}<span class="btn gh" data-gal-fit="1" style="padding:3px 10px;font-size:12px">Fit</span></div>
    <div id="gal-ws" style="position:absolute;left:0;right:0;top:34px;bottom:28px;overflow-y:auto;overflow-x:hidden"><svg width="800" height="${H}" style="display:block">${svg}</svg></div>
    <div style="position:absolute;left:20px;right:20px;bottom:6px;font-size:11.5px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Arrows run from the source to what it goes into. Click to select, click again to expand one hop: the eight largest by value.</div></div>
-  <div class="pane vr" style="left:1060px;top:110px;width:380px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Selected</span>${r ? '<span class="chip" style="background:#FDECEE;color:#D0021B">case with a person</span>' : si.red ? '<span class="chip" style="background:#FDECEE;color:#D0021B">bottleneck</span>' : ''}</div>
+  <div class="pane vr" style="left:1060px;top:110px;width:380px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Selected</span>${r ? '<span class="chip" style="background:#F0F0F0;color:#051C2C">case with a person</span>' : si.red ? '<span class="chip" style="background:#F0F0F0;color:#051C2C">bottleneck</span>' : ''}</div>
    <div style="padding:14px 18px 10px"><div style="font-size:16px;font-weight:700;color:#051C2C;line-height:1.25;max-height:40px;overflow:hidden">${esc(si.name)}</div><div class="ser" style="font-size:15px;color:#222;line-height:1.42;margin-top:8px;max-height:192px;overflow:hidden">${esc(GX.answer(sel))}</div></div>
    ${facts}
    <div style="padding:10px 18px 4px"><span class="lab">Trail from the start</span><div style="font-size:12.5px;margin-top:4px;line-height:1.3">${GX.trail(G, GAL.sel)}</div></div>

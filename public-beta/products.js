@@ -2,17 +2,20 @@
 // PHAROS Public Beta 1.0 Products: discover and install. Everything is derived from PD, ENG, REG, TRADE, CAP and FCD.
 window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], inst: {}, n: 0 };
 (function () {
-  const NAVY = '#051C2C', BLUE = '#2251FF', PALE = '#E8F1FD', SLATE = '#4D4D4D';
+  const NAVY = '#051C2C', BLUE = '#051C2C', PALE = '#E8F1FD', SLATE = '#4D4D4D';
   const SHORT = { 'Foreign ownership, control and influence': 'Foreign ownership and control', 'Technology and cyber': 'Technology and cyber', 'Manufacturing and supply': 'Manufacturing and supply' };
   const fshort = f => SHORT[f] || f;
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
   const wrap = (s, n, k = 2) => { const w = s.split(' '), out = []; let cur = ''; w.forEach(x => { if ((cur + ' ' + x).trim().length > n && cur) { out.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) out.push(cur); if (out.length > k) { const r = out.slice(0, k); r[k - 1] = cut(out.slice(k - 1).join(' '), n); return r; } return out; };
   const num = x => Number(x).toLocaleString('en-CA');
   const BOARDS = [
-    ['training', '★ Workforce accreditation', 'Workforce accreditation and simulation (E-File): 22 launch occupations, competencies, scenarios', ['reg'], ['Human capital and IP']],
-    ['cyber', '★ Space cyber security', 'Space cyber security: mission assurance, ground segment, recovery from compromise; a cyber range cuts workforce-days lost to cyber events 36% (118,744 to 75,510 over 10 years, Rocks to Rockets 50 model)', ['reg'], ['Legal and regulatory', 'Operations and supply chain']],
+    ['training', 'Workforce accreditation', 'Workforce accreditation and simulation (E-File): 22 launch occupations, competencies, scenarios', ['reg'], ['Human capital and IP']],
+    ['cyber', 'Space cyber security', 'Space cyber security: mission assurance, ground segment, recovery from compromise; a cyber range cuts workforce-days lost to cyber events 36% (118,744 to 75,510 over 10 years, Rocks to Rockets 50 model)', ['reg'], ['Legal and regulatory', 'Operations and supply chain']],
     ['atlas', 'Sovereign Capability Atlas', 'Sovereign Capability Atlas: awards read by residency and by control', ['reg'], ['Governance and project management', 'Legal and regulatory']],
     ['blacksheep', 'Black Sheep plant', 'Black Sheep plant: printed turbopump, lights-out (scenario)', ['bills', 'cap'], ['Capital and commercial', 'Operations and supply chain']],
+    ['legal', 'Laws and permits', 'Laws linked to the matters, organizations and parts they touch', ['reg', 'rules'], ['Legal and regulatory']],
+    ['science', 'Technology readiness', 'Seven technologies against the test each one still needs', ['bills', 'reg'], ['Science and engineering']],
+    ['stake', 'Stakeholders', 'Who decides, who buys and who holds the work', ['reg'], ['Governance and project management']],
     ['ops', 'Operations and supply chain', 'Operations and supply chain board', ['bills', 'rules'], ['Operations and supply chain']],
     ['cfo', 'CFO board', 'CFO board', ['bills'], ['Capital and commercial']],
     ['capital', 'Capital to first orbit', 'Capital to first orbit', ['cap', 'reg', 'fcd'], ['Capital and commercial']],
@@ -94,7 +97,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     if (p.kind === 'pp') return M.fams.filter(f => p.fams.includes(f.name)).map(f => f.id).concat('dp:' + p.bill.id);
     return [];
   }
-  const KIND = { rp: 'Rule pack', sb: 'Seat board', dp: 'Data pack', pp: 'Partner project' };
+  const KIND = { rp: 'Rule pack', sb: 'Seat board', dp: 'Data pack', pp: 'Partner product' };
 
   function view() {
     const M = model(), E = ENG, seat = window.SEAT || 'Macro view, all seats';
@@ -103,7 +106,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     const instN = M.fams.length + M.boards.length + M.data.length + PRD.pub.filter(isInst).length;
     const total = M.fams.length + M.boards.length + M.data.length + pubN;
     // finding
-    const find1 = `${instN} projects are installed in this instance: ${M.fams.length} rule packs that screen ${E.screened} bill lines, ${M.boards.length} seat boards and ${M.data.length} data packs. All are published by Pharos${pubN ? '; ' + pubN + ' outside ' + (pubN === 1 ? 'project was' : 'projects were') + ' published this session and ' + (pubN === 1 ? 'is' : 'are') + ' not reviewed by Pharos' : '; no outside firm has published yet'}.`;
+    const find1 = `${instN} products are installed in this instance: ${M.fams.length} rule packs that screen ${E.screened} bill lines, ${M.boards.length} seat boards and ${M.data.length} data packs. All are published by Pharos${pubN ? '; ' + pubN + ' outside ' + (pubN === 1 ? 'product was' : 'products were') + ' published this session and ' + (pubN === 1 ? 'is' : 'are') + ' not reviewed by Pharos' : '; no outside firm has published yet'}.`;
     // ---------- left: catalogue map
     const rowY = i => 54 + i * 30;
     let g = '';
@@ -117,18 +120,22 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     if (!pubN) g += `<text x="22" y="${py + 28}" font-size="11.5" fill="${SLATE}">None yet.</text><text x="22" y="${py + 44}" font-size="11.5" fill="${SLATE}">Publish one on the right.</text>`;
     PRD.pub.slice(0, 5).forEach((q, i) => g += hit(q.id, 18, py + 32 + i * 30, 196, N(32, py + 32 + i * 30, { c: isInst(q) ? undefined : 'un', col: isInst(q) ? SLATE : undefined, i: 'rule', s: 20, t: [cut(q.short, 28)], side: 'r', fs: 11.5 })));
     if (pubN > 5) g += `<text x="22" y="${py + 32 + 5 * 30 + 4}" font-size="11.5" fill="${SLATE}">and ${pubN - 5} more</text>`;
-    g += head(226, 26, 'Seat boards', M.boards.length);
-    M.boards.forEach((b, i) => g += nodeRow(b, 234, rowY(i), 196, b.route === 'galaxy' ? 'mission' : b.route === 'watchtower' ? 'eye' : b.route === 'capital' || b.route === 'cfo' ? 'money' : 'system', { n: 31 }));
-    const dy = rowY(M.boards.length) + 20;
+    // boards sit under the seat that uses them, in the order of the seat switch; the acting seat comes first and boards for everyone come last
+    const ORDER = ['Operations and supply chain', 'Capital and commercial', 'Governance and project management', 'Science and engineering', 'Legal and regulatory', 'Trade and cooperation', 'Human capital and IP'], mineS = ORDER.includes(seat) ? seat : null;
+    g += head(226, 26, 'Seat boards', M.boards.length); let by = 50;
+    (mineS ? [mineS] : []).concat(ORDER.filter(s => s !== mineS), 'Every seat').forEach(s => { const L = M.boards.filter(b => (b.route !== 'issues' && ORDER.includes(b.seats[0]) ? b.seats[0] : 'Every seat') === s); if (!L.length) return;
+      g += `<text data-prd-seat x="226" y="${by}" font-size="12" font-weight="600" fill="${s === mineS ? BLUE : SLATE}">${s.replace(' and project management', '')}${s === mineS ? ', your seat' : ''}</text>`; by += 19;
+      L.forEach(b => { g += nodeRow(b, 234, by, 196, b.route === 'galaxy' ? 'mission' : b.route === 'watchtower' ? 'eye' : b.route === 'capital' || b.route === 'cfo' ? 'money' : 'system', { n: 27 }); by += 27; }); by += 9; });
+    const dy = by + 14;
     g += head(226, dy, 'Data packs', M.data.length);
-    M.data.forEach((d, i) => g += nodeRow(d, 234, dy + 28 + i * 30, 196, d.key === 'bills' ? 'part' : d.key === 'reg' ? 'company' : d.key === 'cap' ? 'money' : d.key === 'fcd' ? 'bolt' : 'db', { n: 31 }));
-    const ly = 740;
-    g += `<g transform="translate(22,${ly})"><rect x="0" y="-9" width="10" height="10" rx="2.5" fill="${NAVY}"/><text x="16" y="0" font-size="11" fill="${SLATE}">published by Pharos, installed</text><rect x="206" y="-9" width="10" height="10" rx="2.5" fill="#fff" stroke="#9A9A9A" stroke-dasharray="2 2"/><text x="222" y="0" font-size="11" fill="${SLATE}">outside firm, not installed</text></g>`;
-    const left = `<div class="pane" style="left:0;top:110px;width:430px;bottom:26px;border-top:0"><div class="ph"><span class="h">Catalogue</span><span style="font-size:12px;color:${SLATE}">${total} projects, grouped by kind</span></div><svg width="430" height="${764 - 34}" style="display:block">${g}</svg></div>`;
+    M.data.forEach((d, i) => g += nodeRow(d, 234, dy + 28 + i * 28, 196, d.key === 'bills' ? 'part' : d.key === 'reg' ? 'company' : d.key === 'cap' ? 'money' : d.key === 'fcd' ? 'bolt' : 'db', { n: 29 }));
+    const ly = Math.max(740, dy + 28 + M.data.length * 28 + 14);
+    g += `<g transform="translate(22,${ly})"><rect x="0" y="-9" width="10" height="10" rx="2.5" fill="#8FB0FF"/><text x="16" y="0" font-size="11" fill="${SLATE}">published by Pharos, installed</text><rect x="206" y="-9" width="10" height="10" rx="2.5" fill="#fff" stroke="#9A9A9A" stroke-dasharray="2 2"/><text x="222" y="0" font-size="11" fill="${SLATE}">outside firm, not installed</text></g>`;
+    const left = `<div class="pane" style="left:0;top:110px;width:430px;bottom:26px;border-top:0;overflow:auto"><div class="ph"><span class="h">Catalogue</span><span style="font-size:12px;color:${SLATE}">${total} products, grouped by kind</span></div><svg width="430" height="${ly + 16}" style="display:block">${g}</svg></div>`;
     // ---------- middle: selected product page
     const rows = B.it.length, pitch = Math.min(64, 380 / Math.max(rows, 1)), y0 = Math.max(52, 200 - (rows - 1) * pitch / 2), midY = y0 + (rows - 1) * pitch / 2;
     const outs = B.out.length ? B.out : [], op = Math.min(78, 360 / Math.max(outs.length, 1)), oy0 = midY - (outs.length - 1) * op / 2;
-    let h = `<text x="50" y="18" text-anchor="middle" class="l" font-size="10.5" fill="${SLATE}">Project</text><text x="205" y="18" class="l" font-size="10.5" fill="${SLATE}">${B.head}</text><text x="490" y="18" class="l" font-size="10.5" fill="${SLATE}">${B.outHead}</text>`;
+    let h = `<text x="50" y="18" text-anchor="middle" class="l" font-size="10.5" fill="${SLATE}">Product</text><text x="205" y="18" class="l" font-size="10.5" fill="${SLATE}">${B.head}</text><text x="490" y="18" class="l" font-size="10.5" fill="${SLATE}">${B.outHead}</text>`;
     const pos = {}; outs.forEach((s, i) => pos[s] = oy0 + i * op);
     B.it.forEach((x, i) => { const y = y0 + i * pitch; h += L(66, midY, 190, y, { col: BLUE, w: 1.6 }); (x.seats || []).forEach(s => { if (pos[s] !== undefined) h += L(410, y, 474, pos[s], { dash: 0, w: 1 }); }); });
     B.it.forEach((x, i) => { const y = y0 + i * pitch; h += hot(x.to, N(205, y, { col: NAVY, i: x.i, s: 26, t: wrap(x.t, 31), side: 'r', fs: 11.5, sub: cut(x.sub, 34) })); });
@@ -150,21 +157,21 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
       <svg width="640" height="${svgH}" style="display:block;margin-top:8px">${h}</svg>
       <div style="padding:2px 22px;font-size:12px;color:${SLATE};line-height:1.4">${esc(unc)}</div></div>`;
     // ---------- right: publish
-    const famChip = f => { const on = PRD.fams[f.name]; return `<span data-pfam="${esc(f.name)}" style="cursor:pointer;display:inline-flex;margin:0 6px 6px 0;padding:4px 9px;border-radius:14px;font-size:12px;font-weight:600;border:1px solid ${on ? BLUE : '#D9D9D9'};background:${on ? BLUE : '#fff'};color:${on ? '#fff' : NAVY}">${esc(fshort(f.name))}</span>`; };
-    const billChip = b => { const on = PRD.bill === b.id; return `<span data-pbill="${b.id}" style="cursor:pointer;display:inline-flex;margin:0 6px 6px 0;padding:4px 9px;border-radius:14px;font-size:12px;font-weight:600;border:1px solid ${on ? BLUE : '#D9D9D9'};background:${on ? BLUE : '#fff'};color:${on ? '#fff' : NAVY}">${esc(b.name)}</span>`; };
+    const famChip = f => { const on = PRD.fams[f.name]; return `<span data-pfam="${esc(f.name)}" style="cursor:pointer;display:inline-flex;margin:0 6px 6px 0;padding:4px 9px;border-radius:14px;font-size:12px;font-weight:600;border:1px solid ${on ? BLUE : '#D9D9D9'};background:${on ? '#C9D6FF' : '#fff'};color:${on ? '#051C2C' : NAVY}">${esc(fshort(f.name))}</span>`; };
+    const billChip = b => { const on = PRD.bill === b.id; return `<span data-pbill="${b.id}" style="cursor:pointer;display:inline-flex;margin:0 6px 6px 0;padding:4px 9px;border-radius:14px;font-size:12px;font-weight:600;border:1px solid ${on ? BLUE : '#D9D9D9'};background:${on ? '#C9D6FF' : '#fff'};color:${on ? '#051C2C' : NAVY}">${esc(b.name)}</span>`; };
     const pf = M.fams.filter(f => PRD.fams[f.name]), pb = PD.bills[PRD.bill], ready = pf.length && pb;
     const gen = ready ? genName(pf, pb) : '';
-    const right = `<div class="pane vr" style="left:1070px;top:110px;width:370px;bottom:26px;border-top:0"><div class="ph"><span class="h">Publish a project</span></div>
-      <div style="padding:14px 20px"><div style="font-size:13.5px;color:#051C2C;line-height:1.45">Outside firms may publish a project here. ${pubN ? pubN + ' published this session, none reviewed by Pharos.' : 'No outside firm has published yet.'}</div>
+    const right = `<div class="pane vr" style="left:1070px;top:110px;width:370px;bottom:26px;border-top:0"><div class="ph"><span class="h">Publish a product</span></div>
+      <div style="padding:14px 20px"><div style="font-size:13.5px;color:#051C2C;line-height:1.45">Outside firms may publish a product here. ${pubN ? pubN + ' published this session, none reviewed by Pharos.' : 'No outside firm has published yet.'}</div>
       <div style="margin:12px 0 4px;font-size:12px;color:${SLATE}">Acting as <b style="color:#051C2C">${esc(seat)}</b></div>
       <div class="lab" style="margin:12px 0 6px">1. Pick one or more rule families</div>${M.fams.map(famChip).join('')}
       <div class="lab" style="margin:10px 0 6px">2. Pick one bill</div>${M.bills.map(billChip).join('')}
       <div class="lab" style="margin:10px 0 4px">3. Name, made from the picks</div><div style="font-size:13px;color:${ready ? '#051C2C' : '#9A9A9A'};min-height:36px;line-height:1.35;font-weight:600">${ready ? esc(gen) : 'Pick a family and a bill.'}</div>
       <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><span class="btn" data-ppub="1" style="${ready ? '' : 'background:#D9D9D9;color:#6B6B6B;cursor:default'}">Publish</span><span style="font-size:11.5px;color:${SLATE};line-height:1.35">It appears in the catalogue at once, marked not reviewed by Pharos. Kept for this session only.</span></div></div></div>`;
     window.LIVE = 1;
-    const out = `${topbar('Projects')}
-    <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid #D9D9D9;gap:18px"><div style="flex:none"><b class="h" style="font-size:17px">Discover and install PHAROS projects</b></div><div style="font-size:13.5px;color:#051C2C;line-height:1.35">${esc(find1)}</div></div>
-    ${left}${mid}${right}${foot(3, 'Projects, discover and install', 'Annex A Q9 customisation, new feeds and defined metrics, RFI 2.2(f) refreshes, Q16 trainable AI')}`;
+    const out = `${topbar('Products')}
+    <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid #D9D9D9;gap:18px"><div style="flex:none"><b class="h" style="font-size:17px">Discover and install PHAROS products</b></div><div style="font-size:13.5px;color:#051C2C;line-height:1.35">${esc(find1)}</div></div>
+    ${left}${mid}${right}${foot(3, 'Products, discover and install', 'Annex A Q9 customisation, new feeds and defined metrics, RFI 2.2(f) refreshes, Q16 trainable AI')}`;
     window.LIVE = 0; return out;
   }
   function genName(pf, pb) {

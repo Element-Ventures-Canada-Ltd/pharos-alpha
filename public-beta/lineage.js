@@ -191,27 +191,27 @@ function lineageView() {
   for (let c = 0; c < 5; c++) { const col = m.nodes.filter(n => n.c === c), k = col.length, pitch = Math.min(60, (BOT - TOP - BH) / Math.max(1, k - 1)), y0 = TOP + (BOT - TOP - BH - pitch * (k - 1)) / 2;
     col.forEach((n, i) => pos[n.id] = [X0 + c * ST, y0 + i * pitch]); }
   const fit = (s, px, fs) => { const mx = Math.floor(px / (fs * (fs > 11 ? 0.53 : 0.5))); return s.length > mx ? s.slice(0, mx - 1).trim() + '…' : s; };
-  let g = `<defs><marker id="lin-a" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#9AA6B2"/></marker><marker id="lin-b" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#2251FF"/></marker></defs>`;
+  let g = `<defs><marker id="lin-a" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#9AA6B2"/></marker><marker id="lin-b" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#051C2C"/></marker></defs>`;
   LX.COLS.forEach((c, i) => g += `<text x="${X0 + i * ST}" y="16" font-family="Sofia Sans Condensed" font-weight="600" letter-spacing="1" font-size="10.5" fill="#4D4D4D">${c.toUpperCase()}</text>`);
-  const W = v => Math.min(5, 1 + 1.05 * Math.log10(v + 1));
+  const W = () => 1.3;
   // edges: dim first, traced on top
   const path = e => { const a = pos[e.a], b = pos[e.b], x1 = a[0] + BW, y1 = a[1] + BH / 2, x2 = b[0] - 2, y2 = b[1] + BH / 2, mx = x1 + Math.max(24, (x2 - x1) / 2); return [`M${x1} ${y1}C${mx} ${y1},${x2 - Math.max(24, (x2 - x1) / 2)} ${y2},${x2} ${y2}`, x1, y1, x2, y2]; };
   const lit = m.E.filter(eOn), dim = m.E.filter(e => !eOn(e));
   dim.forEach(e => { const p = path(e); g += `<path d="${p[0]}" fill="none" stroke="#C3CBD3" stroke-opacity=".45" stroke-width="${W(e.v).toFixed(2)}" marker-end="url(#lin-a)"/>`; });
   const labs = [];
-  lit.forEach(e => { const p = path(e), v = tv(e)[0]; if (!v) return; g += `<path d="${p[0]}" fill="none" stroke="#2251FF" stroke-width="${(W(v) + 0.4).toFixed(2)}" marker-end="url(#lin-b)"/>`; });
+  lit.forEach(e => { const p = path(e), v = tv(e)[0]; if (!v) return; g += `<path d="${p[0]}" fill="none" stroke="#051C2C" stroke-width="${(W(v) + 0.4).toFixed(2)}" marker-end="url(#lin-b)"/>`; });
   const into = {}; lit.forEach(e => { const v = tv(e)[0]; if (v) (into[e.b] = into[e.b] || []).push(e); });
   // the count sits by the arrow head, or by the source when many links meet one node
   const busy = lit.length > 30;
   lit.forEach(e => { const v = tv(e)[0]; if (!v || busy && e.a !== LIN.sel && e.b !== LIN.sel) return; const p = path(e), t = LX.n0(v), tw = t.length * 6 + 4, atSrc = into[e.b].length > 3; let x = atSrc ? p[1] + 4 + tw / 2 : p[3] - 6 - tw / 2, y = (atSrc ? p[2] : p[4]) - 4;
     // place the count just before the arrow head; nudge if it collides
     let k = 0; while (k < 6 && labs.some(l => Math.abs(l[0] - x) < (l[2] + tw) / 2 && Math.abs(l[1] - y) < 11)) { k++; y += k % 2 ? -11 * k : 11 * k; }
-    if (k < 6) { labs.push([x, y, tw]); g += `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#2251FF" paint-order="stroke" stroke="#fff" stroke-width="3.5">${t}</text>`; } });
+    if (k < 6) { labs.push([x, y, tw]); g += `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3.5">${t}</text>`; } });
   // nodes
   m.nodes.forEach(n => { const [x, y] = pos[n.id], lt = on(n.id), isSel = n.id === LIN.sel, rule = n.c === 2, scr = n.c === 4, out = n.c === 3;
     const tot = n.fed.reduce((a, f) => a + f[1], 0); let band = '', yy = y;
     if (!scr) n.fed.forEach(f => { const h = BH * f[1] / tot; band += `<rect x="${x}" y="${yy.toFixed(1)}" width="7" height="${h.toFixed(1)}" fill="${FED[f[0]][1]}"/>`; yy += h; });
-    const fill = scr ? '#F5F6F8' : '#fff', stroke = isSel ? '#2251FF' : rule ? '#051C2C' : '#D9D9D9';
+    const fill = scr ? '#F5F6F8' : '#fff', stroke = isSel ? '#051C2C' : rule ? '#051C2C' : '#D9D9D9';
     g += `<g data-lin-node="${esc(n.id)}" style="cursor:pointer" opacity="${lt ? 1 : 0.32}"><title>${esc(n.name)}</title>${isSel ? `<rect x="${x - 4}" y="${y - 4}" width="${BW + 8}" height="${BH + 8}" rx="9" fill="#E8F1FD"/>` : ''}
     <clipPath id="lc-${n.c}-${m.nodes.indexOf(n)}"><rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="6"/></clipPath>
     <rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="6" fill="${fill}"/><g clip-path="url(#lc-${n.c}-${m.nodes.indexOf(n)})">${scr ? '' : band}</g>
@@ -246,18 +246,18 @@ function lineageView() {
     if (c > 0 && n.id !== LIN.sel) { const es = m.inn[n.id].filter(e => eOn(e) && tv(e)[0]), v = es.reduce((a, e) => a + tv(e)[0], 0); if (v && es.length) return `${n.name}: ${LX.n0(v)} ${unit(tv(es[0])[1], v)}.`; }
     return `${n.name}: ${n.sub}.`;
   };
-  let sn = 0; const steps = [0, 1, 2, 3, 4].map(c => { const ns = byCol(c); if (!ns.length) return ''; sn++; const rows = ns.slice(0, 3).map(n => `<div style="margin-top:2px${n.id === LIN.sel ? ';color:#2251FF;font-weight:600' : ''}">${esc(say(n, c))}</div>`).join('') + (ns.length > 3 ? `<div style="color:#6B6B6B;margin-top:2px">and ${ns.length - 3} more</div>` : '');
-    return `<div style="display:flex;gap:10px;padding:0 16px 10px"><span class="mono" style="flex:none;width:20px;height:20px;border-radius:50%;background:#051C2C;color:#fff;font-size:10.5px;display:flex;align-items:center;justify-content:center">${sn}</span><div style="font-size:12px;color:#051C2C;line-height:1.35;min-width:0"><span class="lab">${STEP[c]}</span>${rows}</div></div>`; }).join('');
+  let sn = 0; const steps = [0, 1, 2, 3, 4].map(c => { const ns = byCol(c); if (!ns.length) return ''; sn++; const rows = ns.slice(0, 3).map(n => `<div style="margin-top:2px${n.id === LIN.sel ? ';color:#051C2C;font-weight:600' : ''}">${esc(say(n, c))}</div>`).join('') + (ns.length > 3 ? `<div style="color:#6B6B6B;margin-top:2px">and ${ns.length - 3} more</div>` : '');
+    return `<div style="display:flex;gap:10px;padding:0 16px 10px"><span class="mono" style="flex:none;width:20px;height:20px;border-radius:50%;background:#C9D6FF;color:#051C2C;font-size:10.5px;display:flex;align-items:center;justify-content:center">${sn}</span><div style="font-size:12px;color:#051C2C;line-height:1.35;min-width:0"><span class="lab">${STEP[c]}</span>${rows}</div></div>`; }).join('');
   const srcIds = [...T.up].concat([LIN.sel]).filter(k => m.by[k].c === 0), lat = LX.latest(srcIds);
   const scrs = sel.kind === 'screen' ? [sel] : byCol(4).sort((a, b) => edgeIn(b) - edgeIn(a));
   const acts = [];
-  if (scrs[0]) acts.push(`<span class="btn" data-go="${scrs[0].route}" style="justify-content:center">Go to ${esc(scrs[0].name)} ${ico('out', '#fff', 13)}</span>`);
+  if (scrs[0]) acts.push(`<span class="btn" data-go="${scrs[0].route}" style="justify-content:center">Go to ${esc(scrs[0].name)} ${ico('out', '#051C2C', 13)}</span>`);
   if (sel.kind === 'fam') acts.push(`<span class="btn gh" data-go="rule" style="justify-content:center">Open the rule review</span>`);
-  const more = scrs.slice(1, 4).map(s => `<span data-go="${s.route}" style="cursor:pointer;color:#2251FF;font-weight:600">${esc(s.name)}</span>`).join(' · ');
+  const more = scrs.slice(1, 4).map(s => `<span data-go="${s.route}" style="cursor:pointer;color:#051C2C;font-weight:600">${esc(s.name)}</span>`).join(' · ');
   const head = LX.finding(sel, T);
   window.LIVE = 1;
   const h = `${topbar('Galaxy')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #D9D9D9"><span class="lab" style="flex:none">Galaxy</span><span class="chip c-src" data-go="galaxy" style="padding:5px 10px;cursor:pointer;flex:none">Supply chain</span><span class="chip" style="padding:5px 10px;background:#051C2C;color:#fff;flex:none">Data lineage</span>
+  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #D9D9D9"><span class="lab" style="flex:none">Galaxy</span><span class="chip c-src" data-go="galaxy" style="padding:5px 10px;cursor:pointer;flex:none">Supply chain</span><span class="chip" style="padding:5px 10px;background:#C9D6FF;color:#051C2C;flex:none">Data lineage</span>
    <b class="h" style="font-size:14px;line-height:1.3;min-width:0;max-height:38px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-left:6px">${esc(head)}</b><span style="flex:1"></span>${fedchip('Pharos public node')}</div>
   <div class="pane" style="left:0;top:110px;width:${GW}px;bottom:26px;border-top:0"><div class="ph"><span class="h">Lineage</span><span style="font-size:12px;color:#4D4D4D;white-space:nowrap">${m.nodes.length} named nodes, ${m.E.length} links, counts on the traced path · click any node to trace it</span></div>
    <svg width="${GW}" height="${BOT + 12}" style="display:block">${g}</svg>

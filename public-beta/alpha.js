@@ -114,7 +114,7 @@ function alphaView() {
   const SEATMAP = { 'Capital and commercial': 'prime', 'Operations and supply chain': 'supplier', 'Trade and cooperation': 'supplier', 'Science and engineering': 'supplier', 'Governance and project management': 'gov', 'Legal and regulatory': 'gov', 'Human capital and IP': 'gov' };
   if (S.seat !== (window.SEAT || null) || !S.p) { S.seat = window.SEAT || null; S.p = SEATMAP[S.seat] || 'prime'; }
   const P0 = [['prime', 'The prime'], ['investor', 'An investor, by layer'], ['supplier', 'A supplier on the bill'], ['gov', 'The Government (DND as buyer)']];
-  const pill = (attr, v, label, on) => `<span class="pill" ${attr}="${v}" style="cursor:pointer;padding:4px 10px;${on ? 'background:#051C2C;border-color:#051C2C;color:#fff;font-weight:600' : ''}">${esc(label)}</span>`;
+  const pill = (attr, v, label, on) => `<span class="pill" ${attr}="${v}" style="cursor:pointer;padding:4px 10px;${on ? 'background:#C9D6FF;border-color:#051C2C;color:#051C2C;font-weight:600' : ''}">${esc(label)}</span>`;
   const FIRMS = A.firms(), topF = FIRMS.slice(0, 8); if (S.firm >= topF.length) S.firm = 0;
   const CS = A.caseOf(), cases = ENG.cases;
   const RULES = [], ACT = [];
@@ -138,10 +138,10 @@ function alphaView() {
     g += `<line x1="16" x2="384" y1="${Y(0)}" y2="${Y(0)}" stroke="#4D4D4D"/>`;
     bars.forEach((b, i) => { const x = X(i), v = b[1], on = b[2] === 'eq' && b[3] === S.f;
       if (v == null) g += `<rect x="${x}" y="${Y(h)}" width="${bw}" height="${Y(0) - Y(h)}" fill="#fff" stroke="#9A9A9A" stroke-dasharray="3 3"/>` + T(x + bw / 2, Y(h) - 6, 'not on file', { fs: 10, a: 'middle', c: '#4D4D4D' });
-      else g += `<rect x="${x}" y="${Y(v)}" width="${bw}" height="${Math.max(1, Y(0) - Y(v))}" fill="${on ? '#2251FF' : b[2] === 'toll' ? '#8FB0FF' : b[2] === 'pirr' ? '#9AA6B2' : '#C9D6FF'}"/>` + T(x + bw / 2, Y(v) - 6, pc(v), { fs: 11, a: 'middle', w: 700, cl: 'm', c: on ? '#2251FF' : '#051C2C' });
+      else g += `<rect x="${x}" y="${Y(v)}" width="${bw}" height="${Math.max(1, Y(0) - Y(v))}" fill="${on ? '#051C2C' : b[2] === 'toll' ? '#8FB0FF' : b[2] === 'pirr' ? '#9AA6B2' : '#C9D6FF'}"/>` + T(x + bw / 2, Y(v) - 6, pc(v), { fs: 11, a: 'middle', w: 700, cl: 'm', c: on ? '#051C2C' : '#051C2C' });
       wrap(b[0], 11, 3).forEach((t, k) => { g += T(x + bw / 2, 318 + k * 12, t, { fs: 10, a: 'middle', c: on ? '#051C2C' : '#4D4D4D', w: on ? 600 : 500, sw: 0 }); }); });
     g += `<line x1="16" x2="384" y1="${Y(h)}" y2="${Y(h)}" stroke="#051C2C" stroke-width="1.6" stroke-dasharray="6 4"/>` + T(20, Y(h) - 5, `hurdle ${pc0(h)}`, { fs: 11, w: 700 });
-    if (P.eq != null) { const i = [3, 6, 8].indexOf(S.f), x = X(i) + bw + 4; g += `<path d="M${x} ${Y(P.eq)}h5V${Y(h)}h-5" fill="none" stroke="#051C2C" stroke-width="1.2"/>` + T(20, 384, `Alpha at ${S.f} flights: ${pts(P.alpha)}`, { fs: 15, w: 700, c: '#2251FF', sw: 0 }) + T(20, 402, `${pc(P.eq)} earned less the ${pc0(h)} hurdle, private equity after the waterfall`, { fs: 11, c: '#4D4D4D', sw: 0 }); }
+    if (P.eq != null) { const i = [3, 6, 8].indexOf(S.f), x = X(i) + bw + 4; g += `<path d="M${x} ${Y(P.eq)}h5V${Y(h)}h-5" fill="none" stroke="#051C2C" stroke-width="1.2"/>` + T(20, 384, `Alpha at ${S.f} flights: ${pts(P.alpha)}`, { fs: 15, w: 700, c: '#051C2C', sw: 0 }) + T(20, 402, `${pc(P.eq)} earned less the ${pc0(h)} hurdle, private equity after the waterfall`, { fs: 11, c: '#4D4D4D', sw: 0 }); }
     g += `<line x1="270" x2="270" y1="40" y2="350" stroke="#D9D9D9"/>`;
     left = `<svg width="400" height="412" style="display:block">${g}</svg>`;
     RULES.push(`Alpha = private equity IRR after the waterfall minus the hurdle. The hurdle applies to equity, as in the waterfall on file (${CAP.tiers.join('; ')}).`,
@@ -151,7 +151,7 @@ function alphaView() {
     let tg = lab(0, 12, 'NPV at FID moves, C$M (capital model tornado)');
     tor.forEach((t, i) => { const y = 24 + i * 34, dw = -t.down * k, uw = t.up * k; tg += T(0, y + 9, short(t.name, 34), { fs: 11, sw: 0 });
       if (dw) tg += `<rect x="${ax - dw}" y="${y + 14}" width="${dw}" height="10" fill="#9AA6B2"/>` + T(ax - dw - 3, y + 23, M(t.down), { fs: 9.5, a: 'end', c: '#4D4D4D', cl: 'm', sw: 0 });
-      if (uw) tg += `<rect x="${ax}" y="${y + 14}" width="${uw}" height="10" fill="#2251FF"/>` + T(ax + uw + 3, y + 23, '+' + M(t.up), { fs: 9.5, c: '#2251FF', cl: 'm', sw: 0 }); });
+      if (uw) tg += `<rect x="${ax}" y="${y + 14}" width="${uw}" height="10" fill="#8FB0FF"/>` + T(ax + uw + 3, y + 23, '+' + M(t.up), { fs: 9.5, c: '#051C2C', cl: 'm', sw: 0 }); });
     tg += `<line x1="${ax}" x2="${ax}" y1="34" y2="${24 + tor.length * 34}" stroke="#4D4D4D"/>`;
     const prices = [3, 6, 8].map(f => [f, P.price(f)]);
     moves = `<svg width="370" height="${30 + tor.length * 34}" style="display:block">${tg}</svg>
@@ -183,7 +183,7 @@ function alphaView() {
       g += T(4, y + 40, M(x.amt) + ' · ' + (x.pub ? 'public' : 'private'), { fs: 9.5, c: '#4D4D4D', sw: 0 });
       if (x.req) g += `<rect x="${X(x.req[0])}" y="${y + 4}" width="${Math.max(3, X(x.req[1]) - X(x.req[0]))}" height="12" fill="#C9D6FF"/>` + T(X(x.req[1]) + 4, y + 14, x.req[0] === x.req[1] ? pc0(x.req[0]) : pc0(x.req[0]) + '-' + pc0(x.req[1]), { fs: 9.5, c: '#4D4D4D', cl: 'm', sw: 3 });
       else g += T(X0, y + 14, 'no required return on file', { fs: 10, c: '#4D4D4D', sw: 3 });
-      if (x.earned != null) g += `<rect x="${X0}" y="${y + 21}" width="${Math.max(2, X(x.earned) - X0)}" height="12" fill="${on ? '#2251FF' : '#051C2C'}"/>` + T(X(x.earned) + 4, y + 31, pc(x.earned) + (x.alpha != null && x.kind === 'equity' ? ' · alpha ' + pts(x.alpha) : ''), { fs: 9.5, c: on ? '#2251FF' : '#051C2C', w: 600, cl: 'm', sw: 3 });
+      if (x.earned != null) g += `<rect x="${X0}" y="${y + 21}" width="${Math.max(2, X(x.earned) - X0)}" height="12" fill="${on ? '#051C2C' : '#051C2C'}"/>` + T(X(x.earned) + 4, y + 31, pc(x.earned) + (x.alpha != null && x.kind === 'equity' ? ' · alpha ' + pts(x.alpha) : ''), { fs: 9.5, c: on ? '#051C2C' : '#051C2C', w: 600, cl: 'm', sw: 3 });
       else g += `<rect x="${X0}" y="${y + 21}" width="60" height="12" fill="#fff" stroke="#9A9A9A" stroke-dasharray="3 3"/>` + T(X0 + 66, y + 31, 'earned return not on file', { fs: 9.5, c: '#4D4D4D', sw: 3 });
       g += '</g>'; });
     left = `<svg width="400" height="${52 + LY.length * 48}" style="display:block"><g transform="translate(14,0)">${g}</g></svg>`;
@@ -192,7 +192,7 @@ function alphaView() {
     const amtAt = v => (CAP.stack[String(v)].src[z.i] || [0, 0, 0])[2], sh = Object.keys(CAP.stack).map(Number).sort(), mx = Math.max(...sh.map(amtAt));
     let sg = lab(0, 12, `${short(z.name, 30)}, C$M, by public share`);
     sh.forEach((v, i) => { const a = amtAt(v), hh = mx ? a / mx * 70 : 0, x = 10 + i * 70, on = v === s;
-      sg += `<rect x="${x}" y="${100 - hh}" width="40" height="${Math.max(1, hh)}" fill="${on ? '#2251FF' : '#C9D6FF'}"/>` + T(x + 20, 96 - hh, M(a), { fs: 9.5, a: 'middle', cl: 'm', sw: 0 }) + T(x + 20, 116, pc0(v), { fs: 10, a: 'middle', c: '#4D4D4D', sw: 0 }); });
+      sg += `<rect x="${x}" y="${100 - hh}" width="40" height="${Math.max(1, hh)}" fill="${on ? '#051C2C' : '#C9D6FF'}"/>` + T(x + 20, 96 - hh, M(a), { fs: 9.5, a: 'middle', cl: 'm', sw: 0 }) + T(x + 20, 116, pc0(v), { fs: 10, a: 'middle', c: '#4D4D4D', sw: 0 }); });
     const eqs = [3, 6, 8].map(f => [f, (CAP.at95[`${s}|${f}`] || {}).eq]);
     moves = `<svg width="370" height="124" style="display:block">${sg}</svg><div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:6px">${esc(z.note)}</div><div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:6px"><span class="lab">Equity return by anchor flights, ${pc0(s)} public</span><br>${eqs.map(e => `${e[0]} flights: <b class="mono">${e[1] != null ? pc(e[1]) : 'not on file'}</b>`).join(' · ')}</div>`;
     action = z.kind === 'equity' ? `Commit on a priced anchor, not at parity: eight flights at ${hasPrice ? A.MP(CAP.anchor[`${s}|8|${h}`]) : 'a price not on file'} brings equity to the ${pc0(h)} hurdle.` : z.kind === 'debt' ? 'Debt clears on cover, not on alpha: test the case on minimum debt cover in the capital model.' : z.kind === 'grant' ? 'Judge this layer on the fiscal return: open Impact for Canadian-controlled content per public dollar.' : 'Ask the capital model for the InfraCo equity return before sizing this layer.';
@@ -211,14 +211,14 @@ function alphaView() {
     const rows = X.rows.slice(0, 7), raw = Math.max(...rows.map(r => r.hi / r.a), X.pbHi), stepY = raw <= 2 ? 0.5 : raw <= 5 ? 1 : raw <= 12 ? 2 : 5, mxY = Math.ceil(raw * 1.15 / stepY) * stepY, X0 = 196, XW = 140, PX = v => X0 + Math.min(v, mxY) / mxY * XW;
     let g = lab(0, 18, 'Each line: investment its course needs ÷ line revenue');
     Array.from({ length: Math.round(mxY / stepY) + 1 }, (_, k) => +(k * stepY).toFixed(1)).filter((v, k, a) => k % Math.ceil(a.length / 5) === 0).forEach(v => { g += `<line x1="${PX(v)}" x2="${PX(v)}" y1="28" y2="${44 + (rows.length + 1) * 40}" stroke="#EEF0F2"/>` + T(PX(v), 58 + (rows.length + 1) * 40, v + ' yr', { fs: 9.5, a: 'middle', c: '#9A9A9A', cl: 'm', sw: 0 }); });
-    const rowG = (y, name, sub, lo, hi, bold, id) => `<g ${id ? `data-alp-line="${id}" style="cursor:pointer"` : ''}>${T(0, y + 12, short(name, 28), { fs: 11, w: bold ? 700 : 600, sw: 0 })}${T(0, y + 26, short(sub, 36), { fs: 9.5, c: '#4D4D4D', sw: 0 })}<rect x="${PX(lo)}" y="${y + 6}" width="${Math.max(3, PX(hi) - PX(lo))}" height="14" fill="${bold ? '#2251FF' : '#8FB0FF'}"/>${T(Math.min(PX(hi) + 4, 346), y + 17, yr(lo) + '-' + yr(hi), { fs: 9.5, cl: 'm', c: '#051C2C', sw: 3 })}</g>`;
+    const rowG = (y, name, sub, lo, hi, bold, id) => `<g ${id ? `data-alp-line="${id}" style="cursor:pointer"` : ''}>${T(0, y + 12, short(name, 28), { fs: 11, w: bold ? 700 : 600, sw: 0 })}${T(0, y + 26, short(sub, 36), { fs: 9.5, c: '#4D4D4D', sw: 0 })}<rect x="${PX(lo)}" y="${y + 6}" width="${Math.max(3, PX(hi) - PX(lo))}" height="14" fill="${bold ? '#051C2C' : '#8FB0FF'}"/>${T(Math.min(PX(hi) + 4, 346), y + 17, yr(lo) + '-' + yr(hi), { fs: 9.5, cl: 'm', c: '#051C2C', sw: 3 })}</g>`;
     g += rowG(30, 'All lines named', `${M(X.rev)} a year · ${M(X.lo)} to ${M(X.hi)}`, X.pbLo, X.pbHi, 1);
     rows.forEach((r, i) => { g += rowG(30 + (i + 1) * 40, r.l.n, `${r.course}${r.flagged ? '' : ' (no flag)'} · ${M(r.a)} a year`, r.lo / r.a, r.hi / r.a, 0, r.l.id); });
     if (X.rows.length > rows.length) g += T(0, 46 + (rows.length + 1) * 40, `and ${X.rows.length - rows.length} more line${X.rows.length - rows.length > 1 ? 's' : ''}`, { fs: 10.5, c: '#4D4D4D', sw: 0 });
     left = `<svg width="400" height="${66 + (rows.length + 1) * 40}" style="display:block"><g transform="translate(14,0)">${g}</g></svg>`;
     RULES.push('Planning rule, not a quote: investment = annual line value times Build 4 to 8 (floor C$2M to C$6M), Partner 0.4 to 1.5 (floor C$0.3M to C$1M), Buy 0.25 to 0.9 (floor C$0.2M to C$0.6M).', 'The course is the engine\u2019s call on each line; a line the engine did not flag is treated as Buy. Revenue assumes the firm wins every line it is named on.', `Margin is not on file (the should-cost carries overhead and margin together). To clear ${pc0(h)} over ${A.HORIZON} years it would need ${pc0(X.mLo)} to ${pc0(X.mHi)} of line revenue.`);
     movesTitle = 'What moves it';
-    moves = `<div style="font-size:12px;color:#051C2C;line-height:1.45"><span class="lab">Margin needed to earn ${pc0(h)} over ${A.HORIZON} years</span><div class="mono" style="font-size:20px;color:#2251FF;font-weight:600;margin:2px 0">${pc0(X.mLo)} to ${pc0(X.mHi)}</div>of line revenue, on the planning rule. ${X.mLo > 1 ? 'Above 100%: the courses cost more than the lines can repay in that time.' : X.mHi < 0.3 ? 'Within reach for most manufacturers if the lines are won.' : 'Possible on the low case; the high case needs a larger share of the lines.'}</div>
+    moves = `<div style="font-size:12px;color:#051C2C;line-height:1.45"><span class="lab">Margin needed to earn ${pc0(h)} over ${A.HORIZON} years</span><div class="mono" style="font-size:20px;color:#051C2C;font-weight:600;margin:2px 0">${pc0(X.mLo)} to ${pc0(X.mHi)}</div>of line revenue, on the planning rule. ${X.mLo > 1 ? 'Above 100%: the courses cost more than the lines can repay in that time.' : X.mHi < 0.3 ? 'Within reach for most manufacturers if the lines are won.' : 'Possible on the low case; the high case needs a larger share of the lines.'}</div>
       <div class="lab" style="margin-top:12px">Its largest lines, by the call</div>${X.rows.slice(0, 4).map(r => `<div data-alp-line="${r.l.id}" style="cursor:pointer;padding:5px 0;border-bottom:1px solid #F0F0F0;font-size:12px;line-height:1.3"><b style="color:#051C2C;font-weight:600">${esc(short(r.l.n, 44))}</b><br><span style="color:#4D4D4D">${r.course} · ${M(r.a)} a year · ${PD.bills[r.l.bill].name}</span></div>`).join('')}`;
     action = `Win the largest line first: ${esc(short(X.rows[0].l.n, 40))} carries ${pc0(X.rows[0].a / X.rev)} of the revenue on file. Open it on the Operations board.`;
     primary = 'ops';
@@ -228,22 +228,22 @@ function alphaView() {
     const G = A.gov(s), c = x => 'C$' + x.toFixed(2);
     head = `For the Government, ${c(G.today)} of every dollar spent on the four bills on file goes to Canadian-controlled firms today and ${c(G.after)} after the calls; the capital model gives no IRR for the public layer, so this is a fiscal return, not an IRR.`;
     leftTitle = 'What the public share buys';
-    const BW = 360, bar = (y, segs) => { let x = 0; return segs.map(q => { const w = q[0] * BW, o = `<rect x="${20 + x}" y="${y}" width="${Math.max(0, w - 1)}" height="20" fill="${q[1]}" ${q[2] ? 'stroke="#2251FF" stroke-dasharray="3 2"' : ''}/>`; x += w; return o; }).join(''); };
+    const BW = 360, bar = (y, segs) => { let x = 0; return segs.map(q => { const w = q[0] * BW, o = `<rect x="${20 + x}" y="${y}" width="${Math.max(0, w - 1)}" height="20" fill="${q[1]}" ${q[2] ? 'stroke="#051C2C" stroke-dasharray="3 2"' : ''}/>`; x += w; return o; }).join(''); };
     let g = lab(20, 18, 'Each dollar spent on the four bills, by demand on file');
-    g += bar(30, [[G.today, '#2251FF'], [G.after - G.today, '#C9D6FF', 1], [1 - G.after, '#E3E6EA']]);
+    g += bar(30, [[G.today, '#051C2C'], [G.after - G.today, '#C9D6FF', 1], [1 - G.after, '#E3E6EA']]);
     g += T(20, 66, `${c(G.today)} Canadian-controlled today`, { fs: 11, w: 600, sw: 0 }) + T(20, 80, `+${c(G.after - G.today)} if the Build and Partner calls land · ${c(1 - G.after)} stays abroad or unsourced`, { fs: 10, c: '#4D4D4D', sw: 0 });
     g += lab(20, 114, `Capital at ${pc0(s)} public`);
     const tot = G.goc + G.priv; g += bar(124, [[G.goc / tot, '#051C2C'], [G.priv / tot, '#8FB0FF']]);
     g += T(20, 160, `${M(G.goc)} public brings ${M(G.priv)} private: ${c(G.lev)} per public dollar`, { fs: 11, w: 600, sw: 0 }) + T(20, 174, `Public upside above the hurdle on file: ${M(G.upside)} in both modelled cases`, { fs: 10, c: '#4D4D4D', sw: 0 });
     g += lab(20, 208, 'Cost-down against target price, a year');
-    const mxC = Math.max(G.target, G.offer); g += `<rect x="20" y="218" width="${G.target / mxC * BW}" height="16" fill="#9AA6B2"/><rect x="20" y="240" width="${G.offer / mxC * BW}" height="16" fill="#2251FF"/>`;
+    const mxC = Math.max(G.target, G.offer); g += `<rect x="20" y="218" width="${G.target / mxC * BW}" height="16" fill="#9AA6B2"/><rect x="20" y="240" width="${G.offer / mxC * BW}" height="16" fill="#8FB0FF"/>`;
     g += T(24, 230, `Target asks ${M(G.target)}`, { fs: 10.5, c: '#fff', w: 600, sw: 0 }) + T(G.offer / mxC * BW > 170 ? 24 : 26 + G.offer / mxC * BW, 252, `Open cases offer ${M(G.offer)}`, { fs: 10.5, c: G.offer / mxC * BW > 170 ? '#fff' : '#051C2C', w: 600, sw: 0 });
     g += lab(20, 290, 'Awards that must move to Canadian-controlled firms');
     g += T(20, 314, G.shift == null ? 'Not on file' : `C$${G.shift}B over FY2027-28 to FY2030-31`, { fs: 15, w: 700, cl: 'm', sw: 0 });
     left = `<svg width="400" height="330" style="display:block">${g}</svg>`;
     RULES.push('Canadian-controlled content as Impact defines it: share of each bill\u2019s leaf-line cost with a Canadian-controlled source today; after the calls adds lines with a Build or Partner call. Weighted by each bill\u2019s demand on file.', 'Cost-down: the bills\u2019 top price less target price, at demand; the cases offer the gap to the low end of each should-cost range.', 'The grants layer is 0% and non-dilutive; the public share above the 15% tier is C$0 in both modelled cases, so no public IRR is given.');
     movesTitle = 'Bill by bill';
-    moves = `<div class="lab">Canadian-controlled share by cost, today to after the calls</div>` + G.bs.map(x => `<div style="padding:6px 0;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;font-size:12px"><b style="color:#051C2C">${esc(x.b.name)}</b><span style="color:#4D4D4D">${M(x.d)} a year</span></div><svg width="370" height="16" style="display:block;margin-top:3px"><rect x="0" y="2" width="260" height="11" fill="#E3E6EA"/><rect x="0" y="2" width="${x.a * 260}" height="11" fill="#C9D6FF" stroke="#2251FF" stroke-dasharray="3 2"/><rect x="0" y="2" width="${x.t * 260}" height="11" fill="#2251FF"/><text x="368" y="12" font-size="10.5" class="m" fill="#051C2C" text-anchor="end">${Math.round(x.t * 100)}% to ${Math.round(x.a * 100)}%</text></svg></div>`).join('');
+    moves = `<div class="lab">Canadian-controlled share by cost, today to after the calls</div>` + G.bs.map(x => `<div style="padding:6px 0;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;font-size:12px"><b style="color:#051C2C">${esc(x.b.name)}</b><span style="color:#4D4D4D">${M(x.d)} a year</span></div><svg width="370" height="16" style="display:block;margin-top:3px"><rect x="0" y="2" width="260" height="11" fill="#E3E6EA"/><rect x="0" y="2" width="${x.a * 260}" height="11" fill="#C9D6FF" stroke="#051C2C" stroke-dasharray="3 2"/><rect x="0" y="2" width="${x.t * 260}" height="11" fill="#8FB0FF"/><text x="368" y="12" font-size="10.5" class="m" fill="#051C2C" text-anchor="end">${Math.round(x.t * 100)}% to ${Math.round(x.a * 100)}%</text></svg></div>`).join('');
     action = `Back the Build and Partner calls: they move ${c(G.after - G.today)} of every dollar on the bills to Canadian-controlled firms. Open Impact for the calls by seat.`;
     primary = 'impact';
     rip = { from: 'DND as buyer', lines: cases.filter(r => r.call[0] !== 'Buy').map(r => r.l), exclude: null, gov: true };
@@ -279,19 +279,19 @@ function alphaView() {
 }); });
     const mxv = Math.max(1, ...E.map(e => e[2]));
     E.forEach(e => { const [x1, y1] = P[e[0]], [x2, y2] = P[e[1]], best = inc[e[1]] === e || inc[e[1]][0] === e[0];
-      g += `<path d="M${x1 + 15} ${y1}C${(x1 + x2) / 2} ${y1},${(x1 + x2) / 2} ${y2},${x2 - 19} ${y2}" fill="none" stroke="${best ? '#2251FF' : '#AEB8C4'}" stroke-opacity="${best ? 0.8 : 0.7}" stroke-width="${best ? 1.8 : 1.1}" marker-end="url(#alp-ar${best ? 'b' : ''})"/>`; });
-    Object.values(inc).forEach(e => { const [x2, y2] = P[e[1]]; if (e[3]) g += T(x2 - 22, y2 - 8, e[3], { fs: 9.5, a: 'end', c: '#2251FF', w: 600, sw: 3 }); });
+      g += `<path d="M${x1 + 15} ${y1}C${(x1 + x2) / 2} ${y1},${(x1 + x2) / 2} ${y2},${x2 - 19} ${y2}" fill="none" stroke="${best ? '#051C2C' : '#AEB8C4'}" stroke-opacity="${best ? 0.8 : 0.7}" stroke-width="${best ? 1.8 : 1.1}" marker-end="url(#alp-ar${best ? 'b' : ''})"/>`; });
+    Object.values(inc).forEach(e => { const [x2, y2] = P[e[1]]; if (e[3]) g += T(x2 - 22, y2 - 8, e[3], { fs: 9.5, a: 'end', c: '#051C2C', w: 600, sw: 3 }); });
     sl.forEach(l => { const [x, y] = P['l:' + l.id]; g += `<g data-alp-line="${l.id}" style="cursor:pointer">${N(x, y, { c: l.k, i: 'part', s: 26, t: wrap(l.n.replace(/ \(.*\)/, ''), 18), fs: 10.5, sub: M(v(l)) + ' a year' })}</g>`; });
     asm.forEach(a => { const [x, y] = P['a:' + a.id]; g += N(x, y, { col: '#051C2C', i: 'system', s: 26, t: [short(a.n.replace(/ \(.*\)/, ''), 19), short(PD.bills[a.bill].name, 19)], fs: 10.5, sub: M(asv[a.id]) + ' a year' }); });
     fl.forEach(f => { const [x, y] = P['f:' + f]; g += N(x, y, { c: fk[f], i: 'company', s: 26, t: wrap(f.replace(/\s*\(.*\)/, ''), 18), fs: 10.5, sub: M(fv[f]) + ' of these lines' }); });
     seats.forEach(st => { const [x, y] = P['s:' + st]; g += N(x, y, { col: '#051C2C', i: 'person', s: 26, t: wrap(st, 18), fs: 10.5, sub: M(sv[st]) + ' a year' }); });
-    nat.forEach(n => { const [x, y] = P['n:' + n.id]; g += N(x, y, { col: '#2251FF', i: n.id === 'people' ? 'person' : 'agency', s: 26, t: n.t, fs: 10.5, sub: n.sub }); });
+    nat.forEach(n => { const [x, y] = P['n:' + n.id]; g += N(x, y, { col: '#051C2C', i: n.id === 'people' ? 'person' : 'agency', s: 26, t: n.t, fs: 10.5, sub: n.sub }); });
     const more = [lines.length > 4 ? `and ${lines.length - 4} more lines` : '', Object.keys(fv).length > 4 ? `and ${Object.keys(fv).length - 4} more firms` : ''];
     if (more[0]) g += T(XS[0], 528, more[0], { fs: 10, a: 'middle', c: '#4D4D4D', sw: 0 });
     if (more[1]) g += T(XS[2], 528, more[1], { fs: 10, a: 'middle', c: '#4D4D4D', sw: 0 });
     if (!fl.length) g += T(XS[2], 268, 'No other firm named', { fs: 11, a: 'middle', c: '#4D4D4D', sw: 0 });
     if (!seats.length) g += T(XS[3], 268, 'No open case', { fs: 11, a: 'middle', c: '#4D4D4D', sw: 0 });
-    const defs = `<defs><marker id="alp-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#AEB8C4"/></marker><marker id="alp-arb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2251FF"/></marker></defs>`;
+    const defs = `<defs><marker id="alp-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#AEB8C4"/></marker><marker id="alp-arb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#051C2C"/></marker></defs>`;
     return { svg: `<svg width="${W}" height="540" style="display:block">${defs}${g}</svg>`, n: Ls.length, cases: rc.length };
   })();
 

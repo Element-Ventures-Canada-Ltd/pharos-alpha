@@ -1,10 +1,10 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 window.HOOKS = window.HOOKS || []; // views push (ev, q) => true when they handled a click
 // one strong-to-weak scale wherever a score is drawn; the number always sits beside the colour
-window.scoreCol = s => s == null ? '#B3B3B3' : s >= 75 ? '#2251FF' : s >= 50 ? '#8FB0FF' : s >= 25 ? '#E0697B' : '#D0021B';
-window.scoreKey = `<span style="white-space:nowrap;font-size:12px;color:#4D4D4D">Score ${[['#2251FF', '75 up, strong'], ['#8FB0FF', '50 to 74'], ['#E0697B', '25 to 49'], ['#D0021B', 'under 25, weak']].map(k => `<svg width="11" height="11" style="vertical-align:-1px;margin-left:7px"><circle cx="5.5" cy="5.5" r="5" fill="${k[0]}"/></svg> ${k[1]}`).join('')}</span>`;
+window.scoreCol = s => s == null ? '#B3B3B3' : s >= 75 ? '#051C2C' : s >= 50 ? '#8FB0FF' : s >= 25 ? '#5E6B7A' : '#051C2C';
+window.scoreKey = `<span style="white-space:nowrap;font-size:12px;color:#4D4D4D">Score ${[['#051C2C', '75 up, strong'], ['#8FB0FF', '50 to 74'], ['#5E6B7A', '25 to 49'], ['#051C2C', 'under 25, weak']].map(k => `<svg width="11" height="11" style="vertical-align:-1px;margin-left:7px"><circle cx="5.5" cy="5.5" r="5" fill="${k[0]}"/></svg> ${k[1]}`).join('')}</span>`;
 // Shared drawing helpers for the PHAROS Public Beta 1.0 design mocks (static).
-const C = { ca: '#2251FF', al: '#8FB0FF', us: '#8C1D2C', of: '#E0697B', un: '#B3B3B3' };
+const C = { ca: '#8FB0FF', al: '#C9D6FF', us: '#8C1D2C', of: '#4D4D4D', un: '#B3B3B3' };
 const IC = {
   company: 'M3 17V6l6-2v13M9 9l8 2v6M2 17h16',
   part: 'M10 2.5l6.5 3.75v7.5L10 17.5l-6.5-3.75v-7.5zM10 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z',
@@ -28,7 +28,7 @@ function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // node tile: o = {t:[lines]|string, c:'ca', i:'company', s:size, red:bool, halo:bool, side:'b'|'r'|'l'|'t', sub:string}
 // a round push button: soft shadow, raised rim, flat face in the exact colour. Leaves its group open so the icon presses with it
 function bezel(x, y, r, col, un) {
-  const w = Math.min(4, Math.max(1.6, r * 0.13));
+  const w = Math.min(4, Math.max(1.6, r * 0.13)); if (col === '#051C2C') col = '#C9D6FF';
   return `<g class="bz"><circle cx="${x}" cy="${y + Math.min(3, r * 0.09)}" r="${r + 0.6}" fill="#051C2C" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#rim)" stroke="#AEB8C4" stroke-width=".7"/><circle class="face" cx="${x}" cy="${y}" r="${r - w}" fill="${col}"${un ? ' stroke="#9A9A9A" stroke-dasharray="3 3" stroke-width="1.3"' : ''}/>`;
 }
 // the Canadian flag as a round badge, with the eleven-point leaf in the official red
@@ -41,10 +41,10 @@ function N(x, y, o) {
   const s = o.s || 34, h = s / 2, col = C[o.c] || o.col || '#051C2C', un = o.c === 'un';
   let g = '';
   if (o.halo) g += `<circle cx="${x}" cy="${y}" r="${s * 1.25}" fill="#E8F1FD"/><circle cx="${x}" cy="${y}" r="${s * 0.9}" fill="#C9D6FF" opacity=".7"/>`;
-  if (o.red) g += `<circle cx="${x}" cy="${y}" r="${h + 5}" fill="none" stroke="#D0021B" stroke-width="2"/>`;
+  if (o.red) g += `<circle cx="${x}" cy="${y}" r="${h + 5}" fill="none" stroke="#051C2C" stroke-width="2"/>`;
   g += bezel(x, y, h, un ? '#fff' : col, un);
   const k = (s * 0.52) / 20;
-  g += `<g transform="translate(${x - 10 * k},${y - 10 * k}) scale(${k})"><path d="${IC[o.i || 'company']}" fill="none" stroke="${un ? '#7A7A7A' : (o.c === 'al' ? '#051C2C' : '#fff')}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
+  g += `<g transform="translate(${x - 10 * k},${y - 10 * k}) scale(${k})"><path d="${IC[o.i || 'company']}" fill="none" stroke="${un ? '#7A7A7A' : (o.c === 'us' || o.c === 'of' ? '#fff' : '#051C2C')}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
   const T = [].concat(o.t || []), side = o.side || 'b', fs = o.fs || 12;
   T.forEach((ln, i) => {
     let tx = x, ty = y + h + 15 + i * (fs + 2), an = 'middle';
@@ -65,8 +65,8 @@ function N(x, y, o) {
 function L(x1, y1, x2, y2, o = {}) {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
   const d = o.v ? `M${x1} ${y1}C${x1} ${my},${x2} ${my},${x2} ${y2}` : `M${x1} ${y1}C${mx} ${y1},${mx} ${y2},${x2} ${y2}`;
-  let g = `<path d="${d}" fill="none" stroke="${o.red ? '#D0021B' : (o.col || '#AEB8C4')}" stroke-width="${o.w || (o.red ? 2.2 : 1.4)}" ${o.dash ? 'stroke-dasharray="4 4"' : ''} stroke-linecap="round"/>`;
-  if (o.lab) g += `<text x="${mx + (o.dx || 0)}" y="${my - 5 + (o.dy || 0)}" text-anchor="middle" font-size="10.5" fill="${o.red ? '#D0021B' : '#4D4D4D'}" paint-order="stroke" stroke="#fff" stroke-width="3.5">${esc(o.lab)}</text>`;
+  let g = `<path d="${d}" fill="none" stroke="${o.red ? '#051C2C' : (o.col || '#AEB8C4')}" stroke-width="${o.w || (o.red ? 2.2 : 1.4)}" ${o.dash ? 'stroke-dasharray="4 4"' : ''} stroke-linecap="round"/>`;
+  if (o.lab) g += `<text x="${mx + (o.dx || 0)}" y="${my - 5 + (o.dy || 0)}" text-anchor="middle" font-size="10.5" fill="${o.red ? '#051C2C' : '#4D4D4D'}" paint-order="stroke" stroke="#fff" stroke-width="3.5">${esc(o.lab)}</text>`;
   return g;
 }
 // Previous and Next, in the same place on every screen
@@ -76,29 +76,29 @@ function navBtns() {
 }
 // whose view this is, said on every screen: the acting seat, one click to switch, and whether this screen follows the seat
 const SEATIC = { 'Governance and project management': 'agency', 'Science and engineering': 'test', 'Operations and supply chain': 'part', 'Legal and regulatory': 'rule', 'Trade and cooperation': 'out', 'Human capital and IP': 'person', 'Capital and commercial': 'money' };
-const SEATED = { legal: 'Legal and regulatory', ops: 'Operations and supply chain', cfo: 'Capital and commercial', capital: 'Capital and commercial', trade: 'Trade and cooperation', stake: 'Governance and project management', forecast: 'Governance and project management' };
+const SEATED = { science: 'Science and engineering', training: 'Human capital and IP', legal: 'Legal and regulatory', ops: 'Operations and supply chain', cfo: 'Capital and commercial', capital: 'Capital and commercial', trade: 'Trade and cooperation', stake: 'Governance and project management', forecast: 'Governance and project management' };
 function seatPill(seat) {
-  const r = typeof cur === 'function' ? cur()[0] : '', mine = window.SEAT, all = !mine || /^Macro view/.test(mine), own = SEATED[r] || (seat && !mine && !/^Macro view/.test(seat) ? seat : ''), note = own ? (own === mine ? '' : 'This is the ' + own + ' board') : all || r === 'issues' || r === 'alpha' ? '' : 'This screen is the same for every seat';
-  return `${note && window.layA && layA() ? `<span style="font-size:12px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">${note}</span>` : ''}<span class="pill" data-seatpill role="button" title="Switch seat" style="cursor:pointer;display:flex;align-items:center;gap:7px;${all ? '' : 'background:#E8F1FD;border-color:#2251FF'}"><span style="display:flex;width:22px;height:22px;border-radius:50%;background:${all ? '#051C2C' : '#2251FF'};align-items:center;justify-content:center;flex:none">${ico(all ? 'eye' : SEATIC[mine] || 'person', '#fff', 13)}</span><span style="font-size:0">Seat </span><b style="font-size:13px;color:#051C2C">${all ? 'All seats' : mine}</b> ▾</span>`;
+  const r = typeof cur === 'function' ? cur()[0] : '', mine = window.SEAT, all = !mine || /^Macro view/.test(mine), own = SEATED[r] || (seat && !mine && !/^Macro view/.test(seat) ? seat : ''), note = own ? (own === mine ? '' : 'This is the ' + own + ' board') : all || r === 'issues' || r === 'alpha' ? '' : 'Opened for your seat';
+  return `${note && window.layA && layA() ? `<span style="font-size:12px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">${note}</span>` : ''}<span class="pill" data-seatpill role="button" title="Switch seat" style="cursor:pointer;display:flex;align-items:center;gap:7px;${all ? '' : 'background:#E8F1FD;border-color:#051C2C'}"><span style="display:flex;width:22px;height:22px;border-radius:50%;background:${all ? '#C9D6FF' : '#C9D6FF'};align-items:center;justify-content:center;flex:none">${ico(all ? 'eye' : SEATIC[mine] || 'person', '#051C2C', 13)}</span><span style="font-size:0">Seat </span><b style="font-size:13px;color:#051C2C">${all ? 'All seats' : mine}</b> ▾</span>`;
 }
 function topbar(on, seat, extra) {
   seat = window.SEAT || seat;
   const A = window.layA && layA();
-  const tabs = [['Home', ''], ['Watchtower', ''], ['Galaxy', ''], ['Impact', ''], ['Projects', ''], ['Cases', String(window.ENG ? ENG.person : 27)], ['Sources', '']];
+  const tabs = [['Home', ''], ['Watchtower', ''], ['Galaxy', ''], ['Impact', ''], ['Products', ''], ['Stakeholders', ''], ['Cases', String(window.ENG ? ENG.person : 27)], ['Data architecture', '']];
   return `<div class="top">${A ? '' : '<span data-go="home" role="button" tabindex="0" title="PHAROS, back to Home" style="cursor:pointer;display:flex;align-items:center;gap:inherit"><img src="ev-mark.svg"><span class="brand">PHAROS</span></span>'}${navBtns()}<span class="inst" style="flex:0 1 auto;white-space:nowrap"><span data-instmenu style="cursor:pointer;color:#051C2C;font-weight:600">${typeof cur === "function" && cur()[0] === "macro" ? "All instances" : "Canada space"} ▾</span></span>
   ${window.INSTMENU ? `<div style="position:absolute;left:${A ? 130 : 150}px;top:46px;z-index:20;background:#fff;border:1px solid #D9D9D9;border-radius:8px;box-shadow:0 10px 26px rgba(5,28,44,.15);padding:6px 0;width:270px;font-size:13px">${[["home", "", "Canada space", "Canada and middle powers, the objective"], ["macro", "", "All instances", "macro dashboard, every customer at once"], ["instance", "mlv", "Medium-lift vehicle", "sub-workflow · MLV bill"], ["instance", "escpp", "ESCP-P", "sub-workflow · ESCP-P bill"]].map(x => `<div data-inst-pick="${x[0]}" data-inst-k="${x[1]}" style="cursor:pointer;padding:7px 14px;line-height:1.25"><b style="font-weight:600;color:#051C2C">${x[2]}</b><br><span style="font-size:11.5px;color:#4D4D4D">${x[3]}</span></div>`).join("")}</div>` : ""}${A ? `<b class="h" style="font-size:15px;white-space:nowrap">${esc(on || cur()[1])}</b>` : `<div class="tabs">${tabs.map(t => `<div class="tab ${t[0] === on ? 'on' : ''}">${t[0]}${t[1] ? `<small>${t[1]}</small>` : ''}</div>`).join('')}</div>`}<span class="sp"></span>
-  ${extra || ''}<span class="pill" data-srch role="button" tabindex="0" title="Search everything on record (Ctrl K)" style="cursor:pointer;flex:none;white-space:nowrap${A ? ';min-width:150px;justify-content:flex-start' : ''}">${ico('eye', '#4D4D4D', 13)} Search${A ? '<span style="margin-left:auto;padding-left:26px;color:#9A9A9A;font-size:11px">Ctrl K</span>' : ''}</span>
+  ${extra || ''}${window.agentBtn ? agentBtn() : ''}<span class="pill" data-srch role="button" tabindex="0" title="Search everything on record (Ctrl K)" style="cursor:pointer;flex:none;white-space:nowrap${A ? ';min-width:150px;justify-content:flex-start' : ''}">${ico('eye', '#4D4D4D', 13)} Search${A ? '<span style="margin-left:auto;padding-left:26px;color:#9A9A9A;font-size:11px">Ctrl K</span>' : ''}</span>
   ${seatPill(seat)}<span class="pill">EN / FR</span></div>`;
 }
 function foot(n, name, rfi) {
   n = window.__n = (window.__n || 0) + 1;
   const rel = (window.REL || {})[typeof cur === 'function' ? cur()[0] : ''] || [];
-  return `<div class="foot"><span>${name}</span>${rel.map(x => `<span data-go="${x[1]}" style="cursor:pointer;color:#2251FF;font-weight:600;white-space:nowrap">${x[0]} ›</span>`).join('')}<span class="rfi" data-go="rfi" title="The Department of National Defence’s request for information: what a supply chain control tower should do" style="cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis">Answers the Canada DND RFI: ${String(rfi).replace(/^Answers /, '').replace(/Annex ([AB])(?! spec)/g, 'Annex $1 specification')}</span><span class="sp" style="flex:1"></span><span data-ledger style="cursor:pointer;color:#2251FF;font-weight:600">Ledger ${window.ledgerRows ? ledgerRows().length : 0}</span><span>${window.LIVE ? 'Computed from the data on file' : 'Sample content'} · <span ${window.NEWS ? 'data-news="1" role="button" style="cursor:pointer;color:#2251FF;font-weight:600"' : ''}>Public Beta 1.0</span></span>${window.PD ? '<b data-nav="1" style="cursor:pointer;color:#2251FF;flex:none">All screens ▴</b>' : ''}</div>`;
+  return `<div class="foot"><span>${name}</span>${rel.map(x => `<span data-go="${x[1]}" style="cursor:pointer;color:#051C2C;font-weight:600;white-space:nowrap">${x[0]} ›</span>`).join('')}<span class="rfi" data-go="rfi" title="The Department of National Defence’s request for information: what a supply chain control tower should do" style="cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis">Answers the Canada DND RFI: ${String(rfi).replace(/^Answers /, '').replace(/Annex ([AB])(?! spec)/g, 'Annex $1 specification')}</span><span class="sp" style="flex:1"></span><span data-ledger style="cursor:pointer;color:#051C2C;font-weight:600">Ledger ${window.ledgerRows ? ledgerRows().length : 0}</span><span>${window.LIVE ? 'Computed from the data on file' : 'Sample content'} · <span ${window.NEWS ? 'data-news="1" role="button" style="cursor:pointer;color:#051C2C;font-weight:600"' : ''}>Public Beta 1.0</span></span>${window.PD ? '<b data-nav="1" style="cursor:pointer;color:#051C2C;flex:none">All screens ▴</b>' : ''}</div>`;
 }
-function fedchip(where) { return `<span class="chip c-node">${ico('lock', '#2251FF', 11)} lives in ${where}</span>`; }
+function fedchip(where) { return `<span class="chip c-node">${ico('lock', '#051C2C', 11)} lives in ${where}</span>`; }
 
 // a soft band of flow between two bars: height h1 at the left end, h2 at the right
-const band = (x1, y1, x2, y2, h1, h2, col, op) => { const m = (x1 + x2) / 2; return `<path d="M${x1} ${(y1 - h1 / 2).toFixed(1)}C${m} ${(y1 - h1 / 2).toFixed(1)} ${m} ${(y2 - h2 / 2).toFixed(1)} ${x2} ${(y2 - h2 / 2).toFixed(1)}V${(y2 + h2 / 2).toFixed(1)}C${m} ${(y2 + h2 / 2).toFixed(1)} ${m} ${(y1 + h1 / 2).toFixed(1)} ${x1} ${(y1 + h1 / 2).toFixed(1)}Z" fill="${col}" fill-opacity="${op}"/>`; };
+const band = (x1, y1, x2, y2, h1, h2, col, op) => { const m = (x1 + x2) / 2, on = op >= .45, pale = /^#(C9D6FF|E8F1FD|D9D9D9|F0F0F0)$/i.test(col); return `<path d="M${x1} ${(+y1).toFixed(1)}C${m} ${(+y1).toFixed(1)} ${m} ${(+y2).toFixed(1)} ${x2} ${(+y2).toFixed(1)}" fill="none" stroke="${pale ? '#AEB8C4' : col}" stroke-width="${on ? 2.2 : 1.3}" stroke-opacity="${op === undefined ? 1 : op < .12 ? .3 : on ? 1 : .6}"/>`; };
 const curve = (x1, y1, x2, y2) => `M${x1} ${y1.toFixed(1)}C${(x1 + x2) / 2} ${y1.toFixed(1)} ${(x1 + x2) / 2} ${y2.toFixed(1)} ${x2} ${y2.toFixed(1)}`;
 const extraH = () => Math.max(0, Math.min(340, (parseFloat(scr.style.height) || 900) - 900));
 const credit = (x, y) => `<text x="${x}" y="${y}" text-anchor="end" font-size="11" fill="#8A8A8A">${window.STYLE_CREDIT || ''}</text>`;
