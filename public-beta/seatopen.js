@@ -15,7 +15,7 @@
     constellation: () => { CON.mode = 'world'; CON.sel = null; Object.assign(WSC, { grp: null, c: null, p: null }); },
     products: () => { PRD.mode = 'all'; },
     cases: s => { TODO.d = s && DEC[s] && DECS.by(DEC[s]) ? DEC[s] : null; },
-    stake: () => { STK.c = null; STK.sel = null; STK.v = STK.v === 'flow' ? 'flow' : STK.v; },
+    stake: () => { STK.c = null; STK.sel = null; STK.v = 'map'; },
     impact: () => { TOC.go(null); },
     sources: s => { ARC.v = s === LG || s === GV ? 'map' : 'flow'; } };
   window.openFor = r => { if (OPEN[r]) OPEN[r](seat()); };

@@ -268,32 +268,19 @@ function alphaView() {
     const ys = (n, i) => { const top = 66, bot = 470, sp = n > 1 ? Math.min(118, (bot - top) / (n - 1)) : 0, start = n > 1 ? (top + bot) / 2 - sp * (n - 1) / 2 : (top + bot) / 2; return start + i * sp; };
     const P = {}; const put = (k, col, arr, idf) => arr.forEach((x, i) => P[k + idf(x)] = [XS[col], ys(arr.length, i)]);
     put('l:', 0, sl, l => l.id); put('a:', 1, asm, a => a.id); put('f:', 2, fl, f => f); put('s:', 3, seats, s2 => s2); put('n:', 4, nat, n => n.id);
-    let g = ['Its lines', 'What they feed', 'Other firms named', 'Seats that own the cases', 'National measures'].map((t, i) => lab(XS[i], 22, t, { a: 'middle', fs: 10 })).join('');
-    const inc = {}; const E = [];
-    const edge = (a, b, val, labTxt) => { if (!P[a] || !P[b] || !(val > 0)) return; E.push([a, b, val, labTxt]); if (!inc[b] || inc[b][2] < val) inc[b] = [a, b, val, labTxt]; };
-    const mm = x => 'C$' + (x >= 100 ? Math.round(x).toLocaleString('en-CA') : x.toFixed(1)) + 'M';
-    sl.forEach(l => edge('l:' + l.id, 'a:' + depthAnc(l).id, v(l), mm(v(l))));
-    asm.forEach(a => fl.forEach(f => { const ls = Ls.filter(l => depthAnc(l) === a && l.cd.some(c => c[0] === f)); edge('a:' + a.id, 'f:' + f, ls.reduce((s2, l) => s2 + v(l), 0), ls.length + ' line' + (ls.length > 1 ? 's' : '')); }));
-    fl.forEach(f => seats.forEach(st => { const n = rc.filter(r => r.seat === st && r.l.cd.some(c => c[0] === f)).length; edge('f:' + f, 's:' + st, n, n + ' case' + (n > 1 ? 's' : '')); }));
-    seats.forEach(st => { nat.forEach(n => { if (n.bill) { const w = rc.filter(r => r.seat === st && r.bill.id === n.bill && r.call[0] !== 'Buy'); edge('s:' + st, 'n:' + n.id, w.reduce((a2, r) => a2 + r.annual, 0), mm(w.reduce((a2, r) => a2 + r.annual, 0))); }
-      if (n.id === 'people') { const w = hum.filter(r => r.seat === st); edge('s:' + st, 'n:people', w.reduce((a2, r) => a2 + r.annual, 0), w.length + ' crew line' + (w.length > 1 ? 's' : '')); }
-}); });
-    const mxv = Math.max(1, ...E.map(e => e[2]));
-    E.forEach(e => { const [x1, y1] = P[e[0]], [x2, y2] = P[e[1]], best = inc[e[1]] === e || inc[e[1]][0] === e[0];
-      g += `<path d="M${x1 + 15} ${y1}L${x2 - 19} ${y2}" fill="none" stroke="${best ? '#051C2C' : '#AEB8C4'}" stroke-opacity="${best ? 0.8 : 0.7}" stroke-width="${best ? 1.8 : 1.1}" marker-end="url(#alp-ar${best ? 'b' : ''})"/>`; });
-    Object.values(inc).forEach(e => { const [x2, y2] = P[e[1]]; if (e[3]) g += T(x2 - 22, y2 - 8, e[3], { fs: 9.5, a: 'end', c: '#051C2C', w: 600, sw: 3 }); });
-    sl.forEach(l => { const [x, y] = P['l:' + l.id]; g += `<g data-alp-line="${l.id}" style="cursor:pointer">${N(x, y, { c: l.k, i: partIcon(l), s: 26, t: wrap(l.n.replace(/ \(.*\)/, ''), 18), fs: 10.5, sub: M(v(l)) + ' a year' })}</g>`; });
-    asm.forEach(a => { const [x, y] = P['a:' + a.id]; g += N(x, y, { col: '#051C2C', i: 'system', s: 26, t: [short(a.n.replace(/ \(.*\)/, ''), 19), short(PD.bills[a.bill].name, 19)], fs: 10.5, sub: M(asv[a.id]) + ' a year' }); });
-    fl.forEach(f => { const [x, y] = P['f:' + f]; g += N(x, y, { c: fk[f], i: 'company', s: 26, t: wrap(f.replace(/\s*\(.*\)/, ''), 18), fs: 10.5, sub: M(fv[f]) + ' of these lines' }); });
-    seats.forEach(st => { const [x, y] = P['s:' + st]; g += N(x, y, { col: '#051C2C', i: 'person', s: 26, t: wrap(st, 18), fs: 10.5, sub: M(sv[st]) + ' a year' }); });
-    nat.forEach(n => { const [x, y] = P['n:' + n.id]; g += N(x, y, { col: '#051C2C', i: n.id === 'people' ? 'person' : 'agency', s: 26, t: n.t, fs: 10.5, sub: n.sub }); });
-    const more = [lines.length > 4 ? `and ${lines.length - 4} more lines` : '', Object.keys(fv).length > 4 ? `and ${Object.keys(fv).length - 4} more firms` : ''];
-    if (more[0]) g += T(XS[0], 528, more[0], { fs: 10, a: 'middle', c: '#4D4D4D', sw: 0 });
-    if (more[1]) g += T(XS[2], 528, more[1], { fs: 10, a: 'middle', c: '#4D4D4D', sw: 0 });
-    if (!fl.length) g += T(XS[2], 268, 'No other firm named', { fs: 11, a: 'middle', c: '#4D4D4D', sw: 0 });
-    if (!seats.length) g += T(XS[3], 268, 'No open case', { fs: 11, a: 'middle', c: '#4D4D4D', sw: 0 });
-    const defs = `<defs><marker id="alp-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#AEB8C4"/></marker><marker id="alp-arb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#051C2C"/></marker></defs>`;
-    return { svg: `<svg width="${W}" height="540" style="display:block">${defs}${g}</svg>`, n: Ls.length, cases: rc.length };
+    // one root, three branches, straight elbows; money is written beside each name
+    const cl = (t, n) => short(String(t).replace(/\s*\(.*\)/, ''), n), nc = f => rc.filter(r => r.l.cd.some(c => c[0] === f)).length;
+    const BR = [['What it feeds', 'system', asm.map(q => [cl(q.n, 34), `${PD.bills[q.bill].name}, ${M(asv[q.id])} a year`, 1])],
+      ['Who else could gain', 'company', fl.length ? fl.map(f => [cl(f, 34), `named on ${M(fv[f])} a year, ${nc(f)} open case${nc(f) === 1 ? '' : 's'}`, 0]) : [['No other organization named', '', 2]]],
+      ['Which seats act', 'person', seats.length ? seats.map(st => [st, `${rc.filter(r => r.seat === st).length} open cases, ${M(sv[st])} a year`, 0]) : [['No open case', '', 2]]]].concat(nat.length ? [['What Canada gets', 'agency', nat.map(n => [n.t.join(' '), n.sub, 1])]] : []);
+    const tot = BR.reduce((q, z) => q + z[2].length, 0), rh = Math.min(42, (572 - 16 * (BR.length - 1)) / tot); let y = Math.max(8, (588 - rh * tot - 16 * (BR.length - 1)) / 2), g = '', ln = '';
+    BR.forEach(z => { z.y = z[2].map(() => { const q = y + rh / 2; y += rh; return q; }); y += 16; z.m = (z.y[0] + z.y[z.y.length - 1]) / 2; });
+    const r0 = (BR[0].m + BR[BR.length - 1].m) / 2, L0 = d => `<path data-alp-ln d="${d}" fill="none" stroke="#B9C4D0" stroke-width="1.4"/>`; ln += L0(`M72 ${r0}H104M104 ${BR[0].m}V${BR[BR.length - 1].m}`);
+    BR.forEach(z => { ln += L0(`M104 ${z.m}H124`) + L0(`M${166 + z[0].length * 7.6} ${z.m}H326M326 ${z.y[0]}V${z.y[z.y.length - 1]}` + z.y.map(q => `M326 ${q}H344`).join(''));
+      g += `<circle cx="140" cy="${z.m}" r="15" fill="#E8F1FD" stroke="#8FB0FF" stroke-width="1.5"/><g transform="translate(131.5 ${z.m - 8.5}) scale(.85)"><path d="${IC[z[1]]}" fill="none" stroke="#051C2C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>` + T(162, z.m + 5, z[0], { fs: 14, w: 600 });
+      z[2].forEach((q, i) => { const v2 = z.y[i]; g += `<circle cx="352" cy="${v2}" r="6.5" fill="${q[2] === 1 ? '#8FB0FF' : '#fff'}" stroke="${q[2] === 1 ? '#8FB0FF' : '#8A8A8A'}" stroke-width="1.5"${q[2] === 2 ? ' stroke-dasharray="3 3"' : ''}/>` + T(367, v2 - 1, q[0], { fs: 13.5, w: 600, sw: 0 }) + T(367, v2 + 14, q[1], { fs: 12, c: '#4D4D4D', sw: 0 }); }); });
+    g += `<circle cx="46" cy="${r0}" r="26" fill="#E8F1FD" stroke="#051C2C" stroke-width="1.6"/><g transform="translate(32 ${r0 - 14}) scale(1.4)"><path d="${IC[S.p === 'gov' ? 'agency' : S.p === 'investor' ? 'money' : 'company'] || IC.company}" fill="none" stroke="#051C2C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>` + wrap(S.p === 'prime' ? 'The prime' : rip.from, 12, 3).map((t, i) => T(48, r0 + 44 + i * 15, t, { fs: 12.5, a: 'middle', w: 600 })).join(''); g = ln + g;
+    return { svg: `<svg data-alp-tree width="${W}" height="588" style="display:block">${g}</svg>`, n: Ls.length, cases: rc.length };
   })();
 
   const pillsP = P0.map(p => pill('data-alp-p', p[0], p[1], S.p === p[0])).join('');
@@ -302,15 +289,15 @@ function alphaView() {
   const links = [['cfo', 'CFO board'], ['capital', 'Capital to first orbit'], ['ops', 'Operations board'], ['impact', 'Impact']];
   window.LIVE = 1;
   const html = `${topbar('Impact')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:74px;padding:9px 20px 0;border-bottom:1px solid #D9D9D9"><div class="h" style="font-size:17px;line-height:1.28;max-width:1400px;max-height:44px;overflow:hidden">${esc(head)}</div><div style="font-size:12px;color:#4D4D4D;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Alpha is the return a participant earns from taking part, above its hurdle rate. Computed only from what is on file. House view: ${pc0(A.HOUSE.h)} hurdle, ${pc0(A.HOUSE.s)} Government of Canada share; each organisation sets its own below.</div></div>
+  <div style="position:absolute;left:0;right:0;top:52px;height:74px;padding:9px 20px 0;border-bottom:1px solid #D9D9D9"><div class="h" style="font-size:18px;line-height:1.25;white-space:nowrap">What does taking part earn, above the return it needs?</div><div data-keep style="font-size:13px;line-height:1.35;color:#222222;margin-top:3px">${esc(head)}</div></div>
   <div style="position:absolute;left:0;right:0;top:126px;height:36px;display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid #ECECEC;white-space:nowrap"><span class="lab">Participant</span>${pillsP}<span style="flex:1"></span><span class="lab">Hurdle</span>${pillsH}<span style="width:12px"></span><span class="lab">Public share</span>${pillsS}</div>
   <div style="position:absolute;left:0;right:0;top:162px;height:34px;display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid #D9D9D9;white-space:nowrap;overflow:hidden">${row2 || `<span style="font-size:12px;color:#4D4D4D">${S.p === 'gov' ? 'The Government\u2019s return reads off the four bills on file, the capital stack at the selected public share and the funding forecast.' : ''}</span>`}</div>
   <div class="pane" style="left:0;top:196px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">${leftTitle}</span><span class="chip c-src">modelled</span></div><div style="padding:8px 0 0">${left}</div>
    <div style="position:absolute;left:14px;right:14px;bottom:8px;font-size:11px;color:#4D4D4D;line-height:1.38"><span class="lab">Rules used</span>${RULES.map(r => `<div style="margin-top:3px">${esc(r)}</div>`).join('')}</div></div>
-  <div class="pane vr" style="left:400px;top:196px;width:640px;bottom:26px;border-top:0"><div class="ph"><span class="h">Ripple effect</span><span style="font-size:12px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">how ${esc(short(rip.from, 34))}\u2019s decision travels · ${RG.n} lines, ${RG.cases} open cases</span></div>${RG.svg}
-   <div style="position:absolute;left:16px;right:16px;bottom:8px;font-size:11px;color:#4D4D4D;line-height:1.35">Firms are named as possible sources, not stated suppliers. Labels: C$ a year of bill lines, or counts; blue is the largest link into each node. Jobs and GDP multipliers per dollar are not on file; none is applied.</div></div>
+  <div class="pane vr" style="left:400px;top:196px;width:640px;bottom:26px;border-top:0"><div class="ph"><span class="h">Who else gains</span><span style="font-size:12px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">how ${esc(short(rip.from, 34))}\u2019s decision travels · ${RG.n} lines, ${RG.cases} open cases</span></div>${RG.svg}
+   <div style="position:absolute;left:16px;right:16px;bottom:8px;font-size:11px;color:#4D4D4D;line-height:1.35">Organizations are named as possible sources, not stated suppliers. Money is C$ a year of bill lines.</div></div>
   <div class="pane vr" style="left:1040px;top:196px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">${movesTitle}</span></div><div style="padding:10px 16px 0">${moves}</div>
-   <div style="position:absolute;left:16px;right:16px;bottom:10px"><span class="lab">The action</span><div style="font-size:12.5px;color:#051C2C;line-height:1.4;margin:3px 0 8px">${action}</div>
+   <div style="position:absolute;left:16px;right:16px;bottom:10px"><span class="lab">What to do on Monday</span><div style="font-size:12.5px;color:#051C2C;line-height:1.4;margin:3px 0 8px">${action}</div>
    <div style="display:flex;flex-wrap:wrap;gap:6px">${links.map(k => `<span class="btn ${k[0] === primary ? '' : 'gh'}" data-go="${k[0]}" style="padding:5px 10px;font-size:12px">${k[1]}</span>`).join('')}</div>
    <div style="font-size:10.5px;color:#6B6B6B;margin-top:7px">Modelled figures, not investment advice. Capital model as at ${CAP.asat}.</div></div></div>
   ${foot(12, 'Return from taking part', 'RFI 2.2(d) likelihood, impact and scenarios, Annex A Q9 DND-defined metrics')}`;
