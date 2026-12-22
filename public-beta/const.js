@@ -4,7 +4,7 @@
 window.CON = { mode: 'canada', sel: null, z: 0.6, x: 208, y: 164, moved: 0 };
 (function () {
   const COL = { ca: '#8FB0FF', al: '#C9D6FF', us: '#4D4D4D', of: '#222222', un: '#B3B3B3' };
-  const KN = { ca: 'Canadian-controlled', al: 'Allied or middle power', us: 'United States', of: 'Other foreign', un: 'Control not stated' };
+  const KN = { ca: 'Canadian-controlled', al: 'Allied or middle power', us: 'United States', of: 'Other foreign', un: 'We don’t yet know who controls it' };
   const KL = { company: 'Companies', 'government body': 'Government bodies', part: 'Parts', 'material/input': 'Materials', 'occupation/crew': 'Occupations', person: 'People', programme: 'Programmes', 'chain role': 'Chain roles', service: 'Services', project: 'Projects' };
   const W = 1040, H = 822, CX = W / 2, CY = H / 2 + 8;
   const FY = () => window.layA && layA() ? 1.1 : .8; let D = null; const SP = 7.4, RAD = (d, i) => 1.6 + Math.min(3, Math.sqrt(d.deg[i]) * 0.4);
