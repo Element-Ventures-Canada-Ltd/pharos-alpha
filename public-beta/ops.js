@@ -2,7 +2,7 @@
 // Operations and supply chain board, bill-first, live on PD. Default for every firm's Operations seat.
 window.OPS = { bill: 'mlv', sel: 'mlv-1.1.1.1', line: 'mlv-1.1.1.1.8', open: { 'mlv': 1, 'mlv-1': 1, 'mlv-1.1': 1, 'mlv-1.1.1': 1 }, ledger: [], view: 'bom' };
 function opsBoard() {
-  const INST = { mlv: ['Canada Rocket Company', 'CRC node'], escpp: ['3 Canadian Space Division', 'DND node'], tundra: ['NordSpace Ventures', 'NordSpace node'], wayfinder: ['NordSpace Ventures', 'NordSpace node'] }[OPS.bill]; const st = OPS, B = PD.bills[st.bill], by = ENG.byId, CC = { ca: '#8FB0FF', al: '#C9D6FF', us: '#8C1D2C', of: '#4D4D4D', un: '#fff' };
+  const INST = { mlv: ['Canada Rocket Company', 'CRC node'], escpp: ['3 Canadian Space Division', 'DND node'], tundra: ['NordSpace Ventures', 'NordSpace node'], wayfinder: ['NordSpace Ventures', 'NordSpace node'] }[OPS.bill]; const st = OPS, B = PD.bills[st.bill], by = ENG.byId, CC = { ca: '#8FB0FF', al: '#C9D6FF', us: '#4D4D4D', of: '#222222', un: '#fff' };
   const dot = c => c === 'un' ? `<span style="flex:none;width:9px;height:9px;border-radius:2px;border:1.2px dashed #7A7A7A"></span>` : `<span style="flex:none;width:9px;height:9px;border-radius:2px;background:${CC[c]}"></span>`;
   const leaves = n => n.l ? [n] : n.ch.reduce((a, c) => a.concat(leaves(c)), []);
   const nodeCls = n => { if (n.l) return n.k; const ks = new Set(leaves(n).map(x => x.k)); return ks.size === 1 ? [...ks][0] : 'un'; };

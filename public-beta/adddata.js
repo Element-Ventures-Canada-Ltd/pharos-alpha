@@ -4,7 +4,7 @@
 window.ADD = { file: null, rows: [], runs: [], map: {}, extra: [], miss: [], notes: [], sel: null, err: '', busy: false };
 (function () {
   const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#051C2C', SLATE = '#4D4D4D', MAXB = 5e6, MAXL = 5000, MAXOUT = 40e6, n0 = x => Math.round(x).toLocaleString('en-CA'), W = 1040;
-  const COL = { ca: '#8FB0FF', al: '#C9D6FF', us: '#8C1D2C', of: '#4D4D4D', un: '#B3B3B3' }, INK = { ca: NAVY, al: NAVY, us: '#fff', of: '#fff', un: NAVY }, KN = { ca: 'Canada', al: 'an ally', us: 'the United States', of: 'another country', un: 'not on record' };
+  const COL = { ca: '#8FB0FF', al: '#C9D6FF', us: '#4D4D4D', of: '#222222', un: '#B3B3B3' }, INK = { ca: NAVY, al: NAVY, us: '#fff', of: '#fff', un: NAVY }, KN = { ca: 'Canada', al: 'an ally', us: 'the United States', of: 'another country', un: 'not on record' };
   const plan = '<span style="display:inline-block;border:1px dashed #7A7A7A;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:600;color:#4D4D4D">Planned</span>';
   const money = m => m == null ? 'no cost given' : m >= 0.1 ? ENG.fmt(m) : 'C$' + n0(m * 1e6);
   // ---- columns: what each one is called in the lists people really keep
