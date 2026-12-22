@@ -60,7 +60,7 @@ window.LAY = { l: null, r: null, pins: [], menu: 0 };
     const rec = NAV.slice().reverse().map(x => ({ s: x.s, l: label(x.s) })).filter(x => x.l && !seen.has(x.l.r + x.l.t) && seen.add(x.l.r + x.l.t)).slice(0, 6);
     const pinned = l0 && LAY.pins.some(p => p.r === l0.r && p.t === l0.t);
     const tog = `<button data-rl-open title="${slimL ? 'Open' : 'Close'} the left panel" aria-label="${slimL ? 'Open' : 'Close'} the left panel" style="${slimL ? '' : 'width:auto;flex:none'}">${ico('side', '#051C2C', 18)}</button>`;
-    const logo = `<button data-r="home" title="PHAROS, back to Home" aria-label="PHAROS, back to Home"><img src="ev-mark.svg" width="${slimL ? 28 : 24}" height="${slimL ? 28 : 24}" alt="">${slimL ? '' : '<span class="t brand">PHAROS</span>'}</button>`;
+    const logo = `<button data-logo data-r="home" title="PHAROS, back to Home" aria-label="PHAROS, back to Home"><img src="ev-mark.svg" width="${slimL ? 28 : 24}" height="${slimL ? 28 : 24}" alt="">${slimL ? '' : '<span class="t brand">PHAROS</span>'}</button>`;
     let h = slimL ? logo + tog : `<div style="display:flex">${logo}${tog}</div>`;
     h += b('data-new', 'plus', 'New', LAY.menu) + (LAY.menu ? [['Decision', 'watchtower', 'Decide a bottleneck'], ['Investigation', 'run', 'Investigate the largest line'], ['Product', 'products', 'Publish a product'], ['Data', 'sources:add', 'Add your data']].map(x => `<button data-newgo="${x[1]}" title="${x[2]}" style="${slimL ? '' : 'padding-left:37px'}"><span class="t">${slimL ? x[0] : x[2]}</span></button>`).join('') : '');
     h += b('data-srch', 'search', 'Search') + '<div style="height:8px"></div>' + MAIN.map(m => b(`data-r="${m[1]}"`, m[2], m[0], main === m[1], m[0] === 'Cases' ? ENG.person : '')).join('');

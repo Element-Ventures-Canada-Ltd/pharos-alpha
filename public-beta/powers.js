@@ -110,6 +110,8 @@
   const canadaHome = () => { GAME.lvl = 'ca'; GAME.mp = null; }, up = () => { GAME.lvl = 'mp'; GAME.seat = null; GAME.num = null; };
   // the instance menu, called from app.js: Middle powers always goes to the top; Canada keeps the person on a screen that is already Canada's
   window.pickLevel = l => { const at = cur()[0]; if (l === 'ca' && !['home', 'macro', 'instance'].includes(at)) return false; l === 'ca' ? canadaHome() : up(); window.INSTMENU = 0; at === 'home' ? render() : go('home'); return true; };
+  // the logo always lands on the top Home, whatever seat, country or panel was open
+  document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('[data-logo]')) return; e.preventDefault(); e.stopImmediatePropagation(); up(); window.SEAT = undefined; window.INSTMENU = 0; const o = document.getElementById('ov'); if (o) o.classList.remove('open'); cur()[0] === 'home' ? render() : go('home'); scrollTo(0, 0); }, true);
   HOOKS.unshift((ev, q) => {
     let n;
     if ((n = q('[data-you-go]'))) { STK.v = 'mid'; STK.mc = n.dataset.youGo; STK.sel = null; go('stake'); return true; }
