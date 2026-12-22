@@ -3,7 +3,7 @@
 (function () {
   const T = ['Mission and market', 'Integration and test', 'Subsystems and engines', 'Components and parts', 'Powders, propellants, processed materials', 'Raw materials'];
   const WHAT = ['who flies the launch and uses it', 'who puts the vehicle together and tests it', 'who makes engines, avionics and payloads', 'who makes the parts inside them', 'who makes what the parts are made from', 'who digs and refines the minerals'];
-  const COL = { ca: '#8FB0FF', al: '#C9D6FF', us: '#4D4D4D', of: '#222222', un: '#B3B3B3' }, KN = { ca: 'Canada', al: 'Ally or middle power', us: 'United States', of: 'Other foreign', un: 'Not on record' }, W = 1040;
+  const COL = { ca: '#8FB0FF', al: '#C9D6FF', us: '#B3B3B3', of: '#8C1D2C', un: '#E3E3E3' }, KN = { ca: 'Canada', al: 'Ally or middle power', us: 'United States', of: 'Other foreign', un: 'Not on record' }, W = 1040;
   Object.assign(CON, { mode: 'canada', lv: 1, tz: 1, tx: 0, ty: 0 });
   let D = null, last = null, busy = 0;
   let IX = null; const scoreAt = a => { if (!IX) { IX = {}; REG.o.forEach((o, i) => { IX[o.id] = i; }); } const S = IX[a.id] === undefined ? null : scoreOf(IX[a.id]); return S ? S.s : null; }, paint = a => CON.by === 'score' ? scoreCol(scoreAt(a)) : COL[a.k];

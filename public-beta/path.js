@@ -55,7 +55,7 @@
     if ((n = q('[data-path-rule]'))) { RR.id = n.dataset.pathRule; go('rule'); return true; }
     if ((n = q('[data-path-watch]'))) { WT.sel = n.dataset.pathWatch; go('rules'); return true; }
     if ((n = q('[data-path-fam]'))) { PRD.sel = 'rp:' + n.dataset.pathFam; PRD.mode = 'one'; go('products'); return true; }
-    if ((n = q('[data-path-call]'))) { const i = +n.dataset.pathCall; FC.stream = FCD.calls[i].d; FC.sel = i; go('forecast'); return true; }
+    if ((n = q('[data-path-call]'))) { const i = +n.dataset.pathCall; FC.stream = FCD.calls[i].d; FC.sel = i; SB.full = 'forecast'; go('forecast'); return true; }
     if ((n = q('[data-path-iss]'))) { ISS.seat = null; ISS.sel = n.dataset.pathIss; go('issues'); return true; }
     if ((n = q('[data-ops-bill-go]'))) { const b = n.dataset.opsBillGo, root = PD.bills[b].lines[0]; OPS.bill = b; OPS.sel = root.id; OPS.open = { [root.id]: 1 }; OPS.line = null; go('ops'); return true; }
     if (cur()[0] === 'case' && (n = q('[data-path][data-seat-tile]'))) { ISS.seat = n.dataset.seatTile; ISS.sel = null; go('issues'); return true; }
