@@ -168,7 +168,7 @@ const TRX = (() => {
     const sc = Math.min(LC[colC[0]].s, LK[colK[0]].s, LB[colB[0]].s);
     [LC, LK, LB].forEach(L => Object.values(L).forEach(n => { const nh = Math.max(n.v * sc, 1.5); n.y += (n.h - nh) / 2; n.h = nh; }));
     const xC = 196, xK = 520, xB = 870, bw = 11;
-    const band = (x1, y1, x2, y2, h, col, op, key) => { const m = (x1 + x2) / 2; const a = y1 + h / 2, c = y2 + h / 2; return `<path d="M${x1} ${a}C${m} ${a},${m} ${c},${x2} ${c}" fill="none" stroke="${col}" stroke-width="${op > .6 ? 1.8 : 1.1}" opacity="${op > .4 ? .9 : .15}"${key ? ` data-tr-sel="${key}" style="cursor:pointer"` : ''}/>`; };
+    const band = (x1, y1, x2, y2, h, col, op, key) => { const m = (x1 + x2) / 2; const a = y1 + h / 2, c = y2 + h / 2; return `<path d="M${x1} ${a}L${x2} ${c}" fill="none" stroke="${col}" stroke-width="${op > .6 ? 1.8 : 1.1}" opacity="${op > .4 ? .9 : .15}"${key ? ` data-tr-sel="${key}" style="cursor:pointer"` : ''}/>`; };
     const slC = sl ? new Set((TR.basis === 'nat' ? (sl.src === 'canada' ? [['CAN', 1]] : sl.nat) : sl.al).map(x => cKey(x[0]))) : null;
     const hl = f => !sel ? true : sl ? (f.p === sl.hs4 && f.b === sl.bill && slC.has(f.c)) : sel.startsWith('c:') ? f.c === sel.slice(2) : sel.startsWith('b:') ? f.b === sel.slice(2) : f.p === sel;
     let g = `<text x="${xC + bw}" y="16" class="l" font-size="10.5" fill="#4D4D4D" text-anchor="end">Where the supply comes from</text><text x="${xK}" y="16" class="l" font-size="10.5" fill="#4D4D4D">Product class</text><text x="${xB + bw}" y="16" class="l" font-size="10.5" fill="#4D4D4D" text-anchor="end">Bill</text>`;

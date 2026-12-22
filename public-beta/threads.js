@@ -35,9 +35,10 @@ window.THR = (function () {
     if (r === 'ops') return { t: PD.bills[OPS.bill].name + ' bill', f: c => c.bill.id === OPS.bill, pick: 1 };
     if (r === 'instance' && PD.bills[OBJ.inst]) return { t: PD.bills[OBJ.inst].name, f: c => c.bill.id === OBJ.inst, pick: 1 };
     if (r === 'galaxy' || r === 'lineage') return { t: 'Missing a link: no supplier on record', f: c => !c.l.cd.some(d => d[2] === 'company') };
-    if (r === 'impact' || r === 'alpha' || r === 'cfo') return { t: 'Biggest effect if decided' };
+    if (r === 'impact' && window.TOC && TOC.view && TOC.at !== 'world') { const V = TOC.view(); return { t: V.d.t, f: c => V.d.C.includes(c), pick: 1 }; }
+    if (r === 'impact') return { t: 'What the launch waits on' };
+    if (r === 'alpha' || r === 'cfo') return { t: 'Biggest effect if decided' };
     if (r === 'cases' && window.DECS && TODO.d) { const d = DECS.by(TODO.d); return { t: d.t, f: c => d.C.includes(c), pick: 1 }; }
-    if (r === 'impact' && window.TOC && /^d:/.test(TOC.sel || '')) { const d = DECS.by(TOC.sel.slice(2)); return { t: d.t, f: c => d.C.includes(c), pick: 1 }; }
     if (r === 'cases' || r === 'late' || r === 'quarters') return { t: 'Must be ordered first', order: L => L.slice().sort(soon), date: 1 };
     if (r === 'sources') return { t: 'Weakest evidence', f: c => un(c) || has(c, 'nosrc') };
     if (r === 'training' || (r === 'products' && /training/.test(PRD.sel || ''))) return { t: 'Waiting on trained crews', f: c => has(c, 'hum') };

@@ -195,7 +195,7 @@ function lineageView() {
   LX.COLS.forEach((c, i) => g += `<text x="${X0 + i * ST}" y="16" font-family="Sofia Sans Condensed" font-weight="600" letter-spacing="1" font-size="10.5" fill="#4D4D4D">${c.toUpperCase()}</text>`);
   const W = () => 1.3;
   // edges: dim first, traced on top
-  const path = e => { const a = pos[e.a], b = pos[e.b], x1 = a[0] + BW, y1 = a[1] + BH / 2, x2 = b[0] - 2, y2 = b[1] + BH / 2, mx = x1 + Math.max(24, (x2 - x1) / 2); return [`M${x1} ${y1}C${mx} ${y1},${x2 - Math.max(24, (x2 - x1) / 2)} ${y2},${x2} ${y2}`, x1, y1, x2, y2]; };
+  const path = e => { const a = pos[e.a], b = pos[e.b], x1 = a[0] + BW, y1 = a[1] + BH / 2, x2 = b[0] - 2, y2 = b[1] + BH / 2, mx = x1 + Math.max(24, (x2 - x1) / 2); return [`M${x1} ${y1}L${x2} ${y2}`, x1, y1, x2, y2]; };
   const lit = m.E.filter(eOn), dim = m.E.filter(e => !eOn(e));
   dim.forEach(e => { const p = path(e); g += `<path d="${p[0]}" fill="none" stroke="#C3CBD3" stroke-opacity=".45" stroke-width="${W(e.v).toFixed(2)}" marker-end="url(#lin-a)"/>`; });
   const labs = [];

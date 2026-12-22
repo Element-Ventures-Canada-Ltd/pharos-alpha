@@ -14,7 +14,7 @@
     products: s => { PRD.sel = 'sb:' + (s ? PROD[s] : 'training'); PRD.mode = 'jobs'; PRD.job = null; },
     cases: s => { TODO.d = s && DEC[s] && DECS.by(DEC[s]) ? DEC[s] : null; },
     stake: () => { STK.c = null; STK.sel = null; STK.v = STK.v === 'flow' ? 'flow' : STK.v; },
-    impact: () => { TOC.sel = null; },
+    impact: () => { TOC.go(null); },
     sources: s => { ARC.v = s === LG || s === GV ? 'map' : 'flow'; } };
   window.openFor = r => { if (OPEN[r]) OPEN[r](seat()); };
   let last = seat(), rail = false, moved = false;
