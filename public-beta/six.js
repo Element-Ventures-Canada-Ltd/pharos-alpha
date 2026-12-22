@@ -6,7 +6,7 @@
   const SHORT = { 'Operations and supply chain': 'Operations', 'Legal and regulatory': 'Legal', 'Science and engineering': 'Science', 'Human capital and IP': 'People', 'Capital and commercial': 'Capital', 'Trade and cooperation': 'Trade', 'Governance and project management': 'Governance' };
   const RISK = window.SIXR = { 'Source controlled outside Canada and its allies': 'Foreign-controlled source', 'No source on record': 'No source on record', 'Software or electronics controlled outside Canada and its allies': 'Foreign-controlled software', 'Rests on capital or insurance not yet placed': 'Money not yet placed', 'One named source only': 'Only one source', 'Mostly labour: the work needs crews with a pathway': 'Not enough trained crews', 'Depends on a shared test stand or facility': 'Test stand time', 'Test and inspection is over a fifth of the cost': 'Costly testing' };
   const el = document.createElement('section'); el.id = 'six'; el.setAttribute('aria-label', 'Money, time, risk, first, Monday and seats for this screen'); document.body.appendChild(el);
-  const on = () => layGeo().A && !OFF[cur()[0]]; window.SIXH = () => on() ? HT : 0;
+  const on = () => layGeo().A && !OFF[cur()[0]] && !(cur()[0] === 'products' && PRD.mode === 'one'); window.SIXH = () => on() ? HT : 0;
   const fm = v => 'C$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M';
   function draw() {
     if (!on()) { el.style.display = 'none'; return; } const g = layGeo(), T = THR.read(), L = T.here, n = L.length;
