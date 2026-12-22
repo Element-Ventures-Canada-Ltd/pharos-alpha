@@ -20,7 +20,7 @@
   const f0 = v => v >= 1000 ? 'C$' + (v / 1000).toFixed(v % 100 ? 2 : 1) + 'B' : 'C$' + Math.round(v) + 'M', b1 = v => 'C$' + (v / 1000).toFixed(1) + 'B';
   const still = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.pulse = () => '';
-  window.wtTabs = () => `<div style="display:flex;gap:6px;flex:none">${[['gap', 'Investment gap'], ['time', 'Timeline'], ['lines', 'Spending held up']].map(([k, t]) => `<span data-wtb-mode="${k}" role="button" class="pill" style="cursor:pointer;padding:7px 13px;border-radius:18px;font-size:13px;font-weight:600;border:1px solid ${WTB.mode === k ? NAVY : '#C9CED4'};background:${WTB.mode === k ? '#C9D6FF' : '#fff'};color:${WTB.mode === k ? '#051C2C' : NAVY}">${t}</span>`).join('')}</div>`;
+  window.wtTabs = () => `<div style="display:flex;gap:6px;flex:none">${[['rfi', 'The request'], ['lines', 'Spending held up'], ['time', 'Timeline']].map(([k, t]) => `<span data-wtb-mode="${k}" role="button" class="pill" style="cursor:pointer;padding:7px 13px;border-radius:18px;font-size:13px;font-weight:600;border:1px solid ${WTB.mode === k ? NAVY : '#C9CED4'};background:${WTB.mode === k ? '#C9D6FF' : '#fff'};color:${WTB.mode === k ? '#051C2C' : NAVY}">${t}</span>`).join('')}</div>`;
   window.STYLE_CREDIT = 'Visual style after the Lex Fridman Podcast';
 
   // the road: year by year, what the step is, what it needs first, what it holds up, who the capital model has paying at that point
