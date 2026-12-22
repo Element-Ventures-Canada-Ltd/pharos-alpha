@@ -2,7 +2,7 @@
 // The turbopump reference model on the Operations board: cutaway, moves apart, each part tied to its bill line and coloured by who controls it.
 window.TP3 = { cut: true, play: true, t: 0.12, on: null };
 (function () {
-  const COL = { ca: '#8FB0FF', al: '#C9D6FF', us: '#4D4D4D', of: '#222222', un: '#BFC6CF' }, map = {};
+  const COL = { ca: '#8FB0FF', al: '#C9D6FF', us: '#B3B3B3', of: '#8C1D2C', un: '#BFC6CF' }, map = {};
   const codes = n => { const a = [], rg = n.match(/TP-(\d{3}) to TP-(\d{3})/); if (rg) for (let i = +rg[1]; i <= +rg[2]; i += 10) a.push('TP-' + i); (n.match(/TP-\d{3}/g) || []).forEach(x => a.push(x)); return a; };
   const all = ENG.lines.filter(l => l.id.startsWith('mlv-1.1.1.1.')); all.filter(l => !/ to TP/.test(l.n)).forEach(l => codes(l.n).forEach(c => map[c] = map[c] || l)); all.filter(l => / to TP/.test(l.n)).forEach(l => codes(l.n).forEach(c => map[c] = map[c] || l));
   window.tpLine = c => map[c]; window.tpHas = id => id === 'mlv-1.1.1.1' || (id.startsWith('mlv-1.1.1.1.') && Object.values(map).some(l => l.id === id));

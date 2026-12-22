@@ -1,10 +1,10 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 window.HOOKS = window.HOOKS || []; // views push (ev, q) => true when they handled a click
 // one strong-to-weak scale wherever a score is drawn; the number always sits beside the colour
-window.scoreCol = s => s == null ? '#B3B3B3' : s >= 75 ? '#051C2C' : s >= 50 ? '#8FB0FF' : s >= 25 ? '#5E6B7A' : '#051C2C';
-window.scoreKey = `<span style="white-space:nowrap;font-size:12px;color:#4D4D4D">Score ${[['#051C2C', '75 up, strong'], ['#8FB0FF', '50 to 74'], ['#5E6B7A', '25 to 49'], ['#051C2C', 'under 25, weak']].map(k => `<svg width="11" height="11" style="vertical-align:-1px;margin-left:7px"><circle cx="5.5" cy="5.5" r="5" fill="${k[0]}"/></svg> ${k[1]}`).join('')}</span>`;
+window.scoreCol = s => s == null ? '#B3B3B3' : s >= 75 ? '#8FB0FF' : s >= 50 ? '#C9D6FF' : s >= 25 ? '#D9D9D9' : '#8C1D2C';
+window.scoreKey = `<span style="white-space:nowrap;font-size:12px;color:#4D4D4D">Score ${[['#8FB0FF', '75 up, strong'], ['#C9D6FF', '50 to 74'], ['#D9D9D9', '25 to 49'], ['#8C1D2C', 'under 25, weak']].map(k => `<svg width="11" height="11" style="vertical-align:-1px;margin-left:7px"><circle cx="5.5" cy="5.5" r="5" fill="${k[0]}"/></svg> ${k[1]}`).join('')}</span>`;
 // Shared drawing helpers for the PHAROS Public Beta 1.0 design mocks (static).
-const C = { ca: '#8FB0FF', al: '#C9D6FF', us: '#4D4D4D', of: '#222222', un: '#B3B3B3' };
+const C = { ca: '#8FB0FF', al: '#C9D6FF', us: '#B3B3B3', of: '#8C1D2C', un: '#E3E3E3' };
 const IC = {
   company: 'M3 17V6l6-2v13M9 9l8 2v6M2 17h16',
   part: 'M10 2.5l6.5 3.75v7.5L10 17.5l-6.5-3.75v-7.5zM10 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z',
