@@ -179,11 +179,11 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
     g += N(70, RY, { col: '#051C2C', i: 'system', s: 44, t: two(B.lines[0].n, 18), sub: ENG.fmt(B.top) });
     asm.forEach((x, j) => {
       const s = Math.round(22 + 20 * Math.sqrt(x.a.m / maxm)), y = ys[j], pk = x.pick;
-      let gg = N(330, y, { c: KN[x.a.k] ? x.a.k : 'un', i: 'part', s, red: x.ac.length > 0, t: two(x.a.n, 28), side: 'r', fs: 12, sub: ENG.fmt(x.a.m) + ' · ' + (x.ac.length ? x.ac.length + ' open case' + (x.ac.length > 1 ? 's' : '') : 'no open case') });
+      let gg = N(330, y, { c: KN[x.a.k] ? x.a.k : 'un', i: partIcon(x.a.n), s, red: x.ac.length > 0, t: two(x.a.n, 28), side: 'r', fs: 12, sub: ENG.fmt(x.a.m) + ' · ' + (x.ac.length ? x.ac.length + ' open case' + (x.ac.length > 1 ? 's' : '') : 'no open case') });
       if (pk) {
         const r = runs.find(q => q.l.id === pk.id);
         gg += L(600, y, 686, y, x.flagged ? { red: !!(r && !r.cleared), col: '#9FB0C4' } : { dash: 1 }) + arrow(686, y, r && !r.cleared ? '#051C2C' : '#8A96A3');
-        gg += N(700, y, { c: KN[pk.k] ? pk.k : 'un', i: 'part', s: 22, t: two(pk.n, 24), side: 'r', fs: 11, sub: r ? (r.cleared ? 'flagged, cleared' : yr(r.annual) + ' a year') : 'no line flagged' });
+        gg += N(700, y, { c: KN[pk.k] ? pk.k : 'un', i: partIcon(pk.n), s: 22, t: two(pk.n, 24), side: 'r', fs: 11, sub: r ? (r.cleared ? 'flagged, cleared' : yr(r.annual) + ' a year') : 'no line flagged' });
       }
       g += `<g data-inst-line="${esc(pk ? pk.id : '')}" style="cursor:pointer"><title>Open ${esc(pk ? pk.n : x.a.n)} on the bill</title>${gg}</g>`;
     });
