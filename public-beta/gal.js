@@ -132,7 +132,7 @@ const GX = (() => {
     const x1 = p.x + KW, y1 = p.y, x2 = q.x - 5, y2 = q.y, mx = (x1 + x2) / 2;
     const dash = type === 'could_supply', soft = type === 'related' || type === 'staffs' || type === 'located_at', stub = type === 'stub';
     const col = hot ? '#051C2C' : stub ? '#C4C9D0' : dash ? '#9AA6B4' : soft ? '#AEB8C4' : '#5E6B7A';
-    return `<path d="M${x1} ${y1}C${mx} ${y1},${mx} ${y2},${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${hot ? 1.9 : stub ? 1 : 1.3}" ${dash || stub ? 'stroke-dasharray="4 3"' : ''} marker-end="url(#ga-${hot ? 'h' : stub ? 's' : 'n'})"><title>${esc(REL[type] || 'more not shown')}</title></path>`;
+    return `<path d="M${x1} ${y1}H${mx}V${y2}H${x2}" fill="none" stroke="${col}" stroke-width="${hot ? 1.9 : stub ? 1 : 1.3}" ${dash || stub ? 'stroke-dasharray="4 3"' : ''} marker-end="url(#ga-${hot ? 'h' : stub ? 's' : 'n'})"><title>${esc(REL[type] || 'more not shown')}</title></path>`;
   }
   function card(n, p, sel) {
     const i = n.i, x = p.x, y = p.y;

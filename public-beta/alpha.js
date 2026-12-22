@@ -133,15 +133,16 @@ function alphaView() {
     // bars: equity IRR at 3/6/8 flights, toll, then project IRR parity and toll
     const bars = [[`3 flights at C$95M`, P.eqF(3), 'eq', 3], [`6 flights at C$95M`, P.eqF(6), 'eq', 6], [`8 flights at C$95M`, P.eqF(8), 'eq', 8], [hasPrice ? `8 flights at ${A.MP(P.price8)}` : 'Price for the hurdle', hasPrice ? h : null, 'toll'], ['Parity, six at C$95M', P.pirrPar, 'pirr'], [`Toll, eight at ${A.MP(P.recPrice)}`, P.pirrRec, 'pirr']];
     const top = Math.max(0.2, h + 0.03), Y = v => 300 - v / top * 240, bw = 44, X = i => 24 + i * 60 + (i >= 4 ? 14 : 0);
+    const neg = Math.max(0, ...bars.map(b => b[1] < 0 ? Y(b[1]) - 300 : 0)); // a loss hangs under the line, so the names move down
     let g = lab(20, 26, 'Private equity IRR after the waterfall') + lab(278, 26, 'Project IRR, 40% public');
     [0.05, 0.1, 0.15, 0.2].filter(v => v <= top).forEach(v => { g += `<line x1="16" x2="384" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEF0F2"/>`; });
     g += `<line x1="16" x2="384" y1="${Y(0)}" y2="${Y(0)}" stroke="#4D4D4D"/>`;
     bars.forEach((b, i) => { const x = X(i), v = b[1], on = b[2] === 'eq' && b[3] === S.f;
       if (v == null) g += `<rect x="${x}" y="${Y(h)}" width="${bw}" height="${Y(0) - Y(h)}" fill="#fff" stroke="#9A9A9A" stroke-dasharray="3 3"/>` + T(x + bw / 2, Y(h) - 6, 'not on file', { fs: 10, a: 'middle', c: '#4D4D4D' });
-      else g += `<rect x="${x}" y="${Y(v)}" width="${bw}" height="${Math.max(1, Y(0) - Y(v))}" fill="${on ? '#051C2C' : b[2] === 'toll' ? '#8FB0FF' : b[2] === 'pirr' ? '#9AA6B2' : '#C9D6FF'}"/>` + T(x + bw / 2, Y(v) - 6, pc(v), { fs: 11, a: 'middle', w: 700, cl: 'm', c: on ? '#051C2C' : '#051C2C' });
-      wrap(b[0], 11, 3).forEach((t, k) => { g += T(x + bw / 2, 318 + k * 12, t, { fs: 10, a: 'middle', c: on ? '#051C2C' : '#4D4D4D', w: on ? 600 : 500, sw: 0 }); }); });
+      else g += `<rect x="${x}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.max(1, Math.abs(Y(0) - Y(v)))}" fill="${on ? '#051C2C' : b[2] === 'toll' ? '#8FB0FF' : b[2] === 'pirr' ? '#9AA6B2' : '#C9D6FF'}"/>` + T(x + bw / 2, Math.min(Y(v), Y(0)) - 6, pc(v), { fs: 11, a: 'middle', w: 700, cl: 'm', c: on ? '#051C2C' : '#051C2C' });
+      wrap(b[0], 11, 3).forEach((t, k) => { g += T(x + bw / 2, 318 + neg + k * 12, t, { fs: 10, a: 'middle', c: on ? '#051C2C' : '#4D4D4D', w: on ? 600 : 500, sw: 0 }); }); });
     g += `<line x1="16" x2="384" y1="${Y(h)}" y2="${Y(h)}" stroke="#051C2C" stroke-width="1.6" stroke-dasharray="6 4"/>` + T(20, Y(h) - 5, `hurdle ${pc0(h)}`, { fs: 11, w: 700 });
-    if (P.eq != null) { const i = [3, 6, 8].indexOf(S.f), x = X(i) + bw + 4; g += `<path d="M${x} ${Y(P.eq)}h5V${Y(h)}h-5" fill="none" stroke="#051C2C" stroke-width="1.2"/>` + T(20, 384, `Alpha at ${S.f} flights: ${pts(P.alpha)}`, { fs: 15, w: 700, c: '#051C2C', sw: 0 }) + T(20, 402, `${pc(P.eq)} earned less the ${pc0(h)} hurdle, private equity after the waterfall`, { fs: 11, c: '#4D4D4D', sw: 0 }); }
+    if (P.eq != null) { const i = [3, 6, 8].indexOf(S.f), x = X(i) + bw + 4; g += `<path d="M${x} ${Y(P.eq)}h5V${Y(h)}h-5" fill="none" stroke="#051C2C" stroke-width="1.2"/>` + T(20, 384 + neg, `Alpha at ${S.f} flights: ${pts(P.alpha)}`, { fs: 15, w: 700, c: '#051C2C', sw: 0 }) + T(20, 402 + neg, `${pc(P.eq)} earned less the ${pc0(h)} hurdle, private equity after the waterfall`, { fs: 11, c: '#4D4D4D', sw: 0 }); }
     g += `<line x1="270" x2="270" y1="40" y2="350" stroke="#D9D9D9"/>`;
     left = `<svg width="400" height="412" style="display:block">${g}</svg>`;
     RULES.push(`Alpha = private equity IRR after the waterfall minus the hurdle. The hurdle applies to equity, as in the waterfall on file (${CAP.tiers.join('; ')}).`,
