@@ -3,7 +3,7 @@
 // The rules that raise them sit one click behind, on the 'rules' screen. A decision goes to the shared ledger and a different seat approves it.
 window.WTB = window.WTB || { sel: null, pick: {}, rows: [], n: 0 };
 (function () {
-  const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#051C2C', SLATE = '#4D4D4D', COURSES = ['Build', 'Partner', 'Buy'];
+  const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#8C1D2C', SLATE = '#4D4D4D', COURSES = ['Build', 'Partner', 'Buy'];
   const CTL = [['us', 'United States'], ['of', 'Other foreign'], ['un', 'Control not on record'], ['al', 'Allied or middle power'], ['ca', 'Canada']];
   const fm = v => 'C$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M', pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;

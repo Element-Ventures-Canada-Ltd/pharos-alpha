@@ -3,7 +3,7 @@
 //   Part in the 2030 objective 40 · who controls it 25 · how much depends on it 20 · how well evidenced 15
 // A government body is read by the money of the objective that sits with the organizations it is linked to. Thin records are marked low confidence, never left blank.
 (function () {
-  const X = ORGX, key = X.key, C = window.CX || { ca: '#8FB0FF', al: '#C9D6FF', us: '#8C1D2C', of: '#4D4D4D', un: '#B3B3B3' }, m = v => 'C$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M';
+  const X = ORGX, key = X.key, C = window.CX || { ca: '#8FB0FF', al: '#C9D6FF', us: '#4D4D4D', of: '#222222', un: '#B3B3B3' }, m = v => 'C$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M';
   const GR = { C: ['stated', 9], P: ['stated', 10], R: ['stated', 8], I: ['inferred', 4], S: ['modelled', 2] }, CT = { ca: [25, 'Canadian-controlled'], al: [18, 'allied-controlled'], us: [9, 'controlled in the United States'], of: [4, 'controlled in another foreign country'], un: [7, 'control not on record'] };
   let NAMED = null, TOT = 0; const memo = {};
   function named() { if (NAMED) return NAMED; NAMED = {}; ENG.runs.forEach(r => { TOT += r.annual; (r.l.cd || []).forEach(c => { const k = key(c[0]); (NAMED[k] = NAMED[k] || []).push(r); }); }); return NAMED; }
