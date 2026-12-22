@@ -67,7 +67,7 @@ scr.addEventListener('click', ev => {
   if (q('[data-osearch]') || (q('[data-srch]') && !q('#rl'))) return openSearch();
   if ((n = q('.pill')) && /^Search( Ctrl K)?$|^Go to any object/.test(n.textContent.trim().replace(/\s+/g, ' '))) return openSearch();
   if ((n = q('[data-seatpill],.pill')) && /^Seat /.test(n.textContent.trim())) return openSeats();
-  if ((n = q('.pill')) && n.textContent.trim() === 'EN / FR') return toast('French is planned for this build and is not in the preview yet.');
+  if ((n = q('.pill')) && n.textContent.trim() === 'EN / FR') return toast('French will follow. This preview is in English.');
   for (let i = 0; i < 4 && e && e !== scr; i++, e = e.parentElement) { const t = (e.textContent || '').trim().replace(/\s+/g, ' '); if (t.length > 70) break; const m = TXT.find(x => t.startsWith(x[0])); if (m && m[1] !== cur()[0]) return go(m[1]); if (m) break; }
   const bt = e0.closest('.btn, .pill'); if (bt) { const t = bt.textContent.trim().replace(/\s+/g, ' '); const m = BTN.find(x => t.startsWith(x[0])); if (m && m[1] && m[1] !== cur()[0]) return go(m[1]); toast(m && m[2] ? m[2] : 'This control is drawn but not wired in the preview yet.'); }
 });
