@@ -25,7 +25,7 @@
       <div style="font-size:10.5px;color:#9A9A9A;margin-top:4px">Milestones: Element Ventures (Canada) Ltd. interim report v0.3; attempt date and odds: medium-launch capital model, 21 Dec 2026. Slip rule: Pharos view.</div>`;
   };
   // RFI radial: a spoke for every Annex A line (length = how complete) and every Annex B family (fills as your decisions clear its lines)
-  window.rfiRadial = function (done) {
+  window.rfiRadial = function (done, mini) {
     const A = (typeof RFI_A !== 'undefined' ? RFI_A : []), B = (typeof RFI_B !== 'undefined' ? RFI_B : []), SA = { Built: 1, Partial: 0.6, Gap: 0.25, 'Not testable': 0.12 };
     const fam = {}; ENG.cases.forEach(r => r.rs.forEach(x => { const f = x.fam; if (!f) return; fam[f] = fam[f] || { t: 0, g: 0 }; fam[f].t += r.annual; if (done.has(r.l.id)) fam[f].g += r.annual; }));
     const S = 176, c = S / 2, r0 = 20, r1 = 80; let g = '';
@@ -34,6 +34,7 @@
       g += `<line x1="${c + r0 * Math.cos(a)}" y1="${c + r0 * Math.sin(a)}" x2="${xe}" y2="${ye}" stroke="#ECECEC" stroke-width="2"/><line x1="${c + r0 * Math.cos(a)}" y1="${c + r0 * Math.sin(a)}" x2="${x}" y2="${y}" stroke="${s[0] === 'A' ? '#8FB0FF' : '#C9D6FF'}" stroke-width="2.4" stroke-linecap="round"><title>${esc(s[1])}: ${esc(s[3])}</title></line>`; });
     const score = Math.round(100 * all.reduce((a, s) => a + s[2], 0) / Math.max(1, all.length));
     g += `<circle cx="${c}" cy="${c}" r="${r0 - 2}" fill="#C9D6FF"/><text x="${c}" y="${c + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="#051C2C">${score}</text>`;
+    if (mini) return `<div data-score data-go="rfi" role="button" tabindex="0" style="cursor:pointer;display:flex;gap:20px;align-items:center;padding-top:22px;border-top:1px solid #ECECEC"><svg viewBox="0 0 ${S} ${S}" width="116" height="116" style="flex:none">${g}</svg><div style="line-height:1.35"><div class="lab" style="margin-bottom:4px">SCORE</div><b style="font-size:15px;font-weight:600;color:#051C2C">${score} of 100</b><div style="font-size:12px;color:#4D4D4D;margin-top:3px">against what National Defence asked for. Our own reading.</div></div></div>`;
     return `<div class="lab" style="margin:14px 0 2px;padding-top:12px;border-top:1px solid #ECECEC">SCORE · CANADA DND RFI</div>
       <div data-go="rfi" style="cursor:pointer;display:flex;justify-content:center"><svg width="${S}" height="${S}">${g}</svg></div>
       <div data-keep style="font-size:11.5px;color:#4D4D4D;line-height:1.35">DND RFI is the Department of National Defence’s request for information from industry across Canada on a supply chain control tower. This is our build.<br><b style="color:#051C2C">Water blue</b>: ${A.length} things it asks for. <span style="color:#051C2C">Pale blue</span>: ${B.length} kinds of risk. The score is our own reading.</div>`;

@@ -4,8 +4,8 @@ window.LAY = { l: null, r: null, pins: [], menu: 0 };
 (function () {
   if (window.draftView) ROUTES.push(['fit', 'Where an organization would sit', draftView]);
   const KEY = 'pharos-layout', BAR = () => 0;
-  try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (Array.isArray(s.pins)) LAY.pins = s.pins.filter(p => p && typeof p.s === 'string' && typeof p.t === 'string') .slice(0, 8); ['l', 'r'].forEach(k => { if (typeof s[k] === 'boolean') LAY[k] = s[k]; }); } catch (e) { }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ pins: LAY.pins, l: LAY.l, r: LAY.r })); } catch (e) { } };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (Array.isArray(s.pins)) LAY.pins = s.pins.filter(p => p && typeof p.s === 'string' && typeof p.t === 'string') .slice(0, 8); if (typeof s.l === 'boolean') LAY.l = s.l; } catch (e) { }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ pins: LAY.pins, l: LAY.l })); } catch (e) { } };
   Object.assign(IC, { plus: 'M10 4v12M4 10h12', search: 'M9 3.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 0 0 0-11zM13 13l4 4', home: 'M3 9.5L10 3.5l7 6M5 8.2V16.5h10V8.2', web: 'M5 7a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM15 10a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM7 17a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM6.8 5.8l6.3 1.7M13.6 9.4L8.5 13.7M5.3 7l1.3 6', chart: 'M4 16.5v-6M10 16.5v-13M16 16.5v-9', box: 'M4 6.5l6-3l6 3v7l-6 3l-6-3zM4 6.5l6 3l6-3M10 9.5v7', bag: 'M3.5 7h13v9.5h-13zM7.5 7V4h5v3', pin: 'M10 12v5M5.5 12h9l-2-3V4h-5v5z', thread: 'M3.5 4.5h13v9H9l-3.5 3v-3h-2z', clock: 'M10 3.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13zM10 6.5V10l2.5 1.5', side: 'M3.5 4.5h13v11h-13zM8 4.5v11' });
   const MAIN = [['Home', 'home', 'home'], ['Watchtower', 'watchtower', 'eye'], ['Galaxy', 'constellation', 'web'], ['Impact', 'impact', 'chart'], ['Products', 'products', 'box'], ['Stakeholders', 'stake', 'person'], ['Cases', 'cases', 'bag'], ['Data architecture', 'sources', 'db']];
   const UNDER = { fit: 'home', rules: 'watchtower', rule: 'watchtower', backtest: 'watchtower', galaxy: 'constellation', lineage: 'constellation', object: 'constellation', run: 'cases', case: 'cases', late: 'cases', path: 'home', record: 'home', issues: 'home', macro: 'home', instance: 'home', training: 'products', cyber: 'products', blacksheep: 'products', atlas: 'products', ops: 'products', cfo: 'products', capital: 'products', trade: 'products', forecast: 'stake', quarters: 'stake' };
@@ -20,9 +20,10 @@ window.LAY = { l: null, r: null, pins: [], menu: 0 };
   const mk = (id, tag, c, l) => { const e = document.createElement(tag); e.id = id; e.className = c; if (l) e.setAttribute('aria-label', l); document.body.appendChild(e); return e; };
   const rl = mk('rl', 'nav', 'rail', 'Main'), rr = mk('rr', 'aside', 'rail', 'Threads');
 
+  // Threads start closed on every visit; one click opens them.
   // how wide each rail is; a phone gets the top menu
   function geo() {
-    const w = document.documentElement.clientWidth, A = w >= 700, wide = w >= 1240, lo = LAY.l === null ? wide && cur()[0] !== 'home' : LAY.l, ro = LAY.r === null ? wide : LAY.r;
+    const w = document.documentElement.clientWidth, A = w >= 700, wide = w >= 1240, lo = LAY.l === null ? wide && cur()[0] !== 'home' : LAY.l, ro = !!LAY.r;
     // an opened rail pushes the workspace when there is room, and floats over it when there is not
     return { A, w, lo, ro, L: !A ? 0 : lo && wide ? 204 : 68, R: !A ? 0 : ro && wide ? 256 : 62, top: BAR() };
   }
@@ -76,7 +77,7 @@ window.LAY = { l: null, r: null, pins: [], menu: 0 };
       ${T.wait.length ? `<p>Waiting for approval · ${T.wait.length}</p>${T.wait.slice(-4).reverse().map(x => dec(x, 1)).join('')}` : ''}
       <p style="text-transform:none;letter-spacing:0;font:600 13.5px/1.3 'Schibsted Grotesk',sans-serif;color:#051C2C;margin-bottom:0">${txt(T.t)}${T.here.length ? ' · ' + T.here.length : ''}</p>
       <div data-thr-for style="padding:2px 9px 5px;font-size:12px;line-height:1.35;color:#4D4D4D">${T.other || (T.seat ? 'For ' + esc(T.seat) : 'For all seats')}</div>
-      ${window.agentFor && AGT.can !== 'no' && T.here.length ? (() => { const id = agentFor(), l = ENG.byId[id]; return `<button class="ap" data-agt-now="${esc(id)}" title="It uses your own Claude account" style="margin:2px 9px 6px;width:auto;max-width:calc(100% - 18px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Run your agent${l ? ': ' + txt(clean(l.n)) : ''}</button>`; })() : ''}
+      ${window.agentFor && AGT.can !== 'no' && T.here.length ? `<button class="ap" data-agt-now="${esc(agentFor() || '')}" title="It uses your own Claude account" style="margin:2px 9px 6px;width:auto">Run your agent</button>` : ''}
       ${T.gates.map(i => `<button class="thr" data-th-gate="${i.id}" title="${esc(i.title)}"><b>${txt(clean(i.title))}</b><small class="nx">${i.go === 'capital' ? 'Set a status on each gate' : 'Name who moves the awards'}</small></button>`).join('')}
       ${T.here.slice(0, T.gates.length ? 4 : 6).map(c => `<button class="thr ${CASE.id === c.l.id && (now === 'run' || now === 'case') ? 'on' : ''}" data-th="${c.l.id}" title="${esc(c.l.n + ': ' + T.next(c))}"><b>${txt(clean(c.l.n))}</b><small class="nx">${txt(T.next(c))}</small><small>${T.date && T.due(c) ? T.due(c) + ' · ' : ''}${fm(c.annual)} a year</small><i style="width:${Math.max(3, 100 * c.annual / mx)}%;background:${c.l.k === 'un' ? '#B3B3B3' : C[c.l.k]}"></i></button>`).join('') || (T.gates.length ? '' : '<div style="padding:4px 9px;color:#4D4D4D">Nothing is open here for this seat.</div>')}
       <button data-r="cases" style="color:#051C2C;font-weight:600">All cases</button>

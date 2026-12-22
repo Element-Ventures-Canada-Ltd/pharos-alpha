@@ -11,7 +11,7 @@
   const OPEN = {
     home: s => { GAME.seat = s; },
     watchtower: s => { if (!s || s === CA || s === GV) { WTB.mode = 'gap'; WTB.part = 's27'; } else { const id = NECK[s](); if (id) { WTB.mode = 'lines'; WTB.sel = id; } } },
-    products: s => { PRD.sel = 'sb:' + (s ? PROD[s] : 'training'); },
+    products: s => { PRD.sel = 'sb:' + (s ? PROD[s] : 'training'); PRD.mode = 'jobs'; PRD.job = null; },
     cases: s => { TODO.d = s && DEC[s] && DECS.by(DEC[s]) ? DEC[s] : null; },
     stake: () => { STK.c = null; STK.sel = null; STK.v = STK.v === 'flow' ? 'flow' : STK.v; },
     impact: () => { TOC.sel = null; },
@@ -22,6 +22,6 @@
   const draw = window.render, rest = window.restore;
   window.restore = s => { moved = true; return rest(s); };
   removeEventListener('hashchange', draw);
-  window.render = function () { const s = seat(), r = cur()[0]; if (!moved && !window.__back && (s !== last || (rail && r !== window.__secR))) openFor(r); last = s; rail = false; moved = false; window.__secR = r; const g = layGeo(), k = g.L + '|' + g.R; if (k !== window.__geo) { window.__geo = k; fit(); } return draw.apply(this, arguments); };
+  window.render = function () { const s = seat(), r = cur()[0]; if (!moved && !window.__back && (s !== last || (rail && r !== window.__secR))) openFor(r); last = s; rail = false; moved = false; window.__secR = r; const g = layGeo(), k = g.L + '|' + g.R + '|' + (r === 'home'); if (k !== window.__geo) { window.__geo = k; fit(); } return draw.apply(this, arguments); };
   addEventListener('hashchange', () => render());
 })();
