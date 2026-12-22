@@ -55,7 +55,7 @@ window.RR = window.RR || { id: null, done: {} };
     const fallback = ov.find(o => o.n > 0); const shareAll = hits.length / E.screened;
     const checks = [
       ['Has an owning seat', !!R.seat, R.seat ? 'Owned by ' + R.seat + '.' : 'The rule names no owning seat. Lines it leads fall to ' + (Array.from(new Set(hits.filter(x => x.rs[0] === R).map(x => x.seat))).slice(0, 2).join(' or ') || 'no seat today') + '.'],
-      ['Has an Annex B family', !!R.fam, R.fam ? 'Family: ' + R.fam + '.' : 'No family is set.'],
+      ['Has a DND specification family', !!R.fam, R.fam ? 'Family: ' + R.fam + '.' : 'No family is set.'],
       ['Hits at least one line', hits.length >= 1, pl(hits.length, 'line') + ' hit of ' + E.screened + ' screened.'],
       ['Hits under half of all lines', shareAll < BREADTH_MAX, 'It hits ' + pc(shareAll) + ' of screened lines; the limit is under ' + pc(BREADTH_MAX) + ', so it is not a blanket rule.'],
       ['Noise at or under 60%', hits.length > 0 && clr / hits.length <= NOISE_MAX, hits.length ? 'The agent cleared ' + clr + ' of ' + hits.length + ' hits (' + pc(clr / hits.length) + ') without a person; the limit is ' + pc(NOISE_MAX) + '.' : 'No hits, so noise cannot be measured.'],
