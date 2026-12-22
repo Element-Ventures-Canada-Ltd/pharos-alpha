@@ -41,9 +41,9 @@ window.THR = (function () {
     if (r === 'cases' && window.DECS && TODO.d) { const d = DECS.by(TODO.d); return { t: d.t, f: c => d.C.includes(c), pick: 1 }; }
     if (r === 'cases' || r === 'late' || r === 'quarters') return { t: 'Must be ordered first', order: L => L.slice().sort(soon), date: 1 };
     if (r === 'sources') return { t: 'Weakest evidence', f: c => un(c) || has(c, 'nosrc') };
-    if (r === 'training' || (r === 'products' && /training/.test(PRD.sel || ''))) return { t: 'Waiting on trained crews', f: c => has(c, 'hum') };
+    if (r === 'training' || (r === 'products' && PRD.mode === 'one' && /training/.test(PRD.sel || ''))) return { t: 'Waiting on trained crews', f: c => has(c, 'hum') };
     if (r === 'cyber') return { t: 'Software and electronics from abroad', f: c => has(c, 'tech') };
-    if (r === 'products') return { t: 'Work a product could take on', f: c => c.call[0] !== 'Buy' };
+    if (r === 'products') { const p = PRD.mode === 'one' && PALL().find(x => x.id === PRD.sel); return p && p.f ? { t: 'Work for: ' + p.n, f: p.f } : { t: 'Work the products take on' }; }
     if (r === 'trade') { const h = window.TRADE && TR.sel && new Set(TRADE.lines.filter(l => l[2] === TR.sel || l[3] === TR.sel).map(l => l[0])); return h && h.size && ENG.cases.some(c => h.has(c.l.id)) ? { t: 'Lines in the class you picked', f: c => h.has(c.l.id), pick: 1 } : { t: 'Bought outside Canada and its allies', f: away }; }
     if (r === 'legal') return { t: 'Needs a permit or an owner check', f: c => has(c, 'permit') || un(c) };
     if (r === 'science') return { t: 'Waiting on a test', f: c => has(c, 'infra', 'qual', 'tech') };

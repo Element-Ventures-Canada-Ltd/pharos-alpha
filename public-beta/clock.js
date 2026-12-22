@@ -12,18 +12,14 @@
     ['Flight to medium Earth orbit carrying ESCP-P', 2030.83, ['gov:fid', 'bn:capital-to-first-launch']]];
   const ym = y => { const yr = Math.floor(y), mo = Math.min(11, Math.round((y - yr) * 12)); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo] + ' ' + yr; };
   // slip: each open mission pushes its milestone by up to 6 months, in proportion to the money still at risk on it
-  window.clockHTML = function (done) {
-    const I = {}; issuesAll().forEach(i => { const tot = i.cases.reduce((a, r) => a + r.annual, 0) || 1, got = i.cases.filter(r => done.has(r.l.id)).reduce((a, r) => a + r.annual, 0); I[i.id] = { t: i.title, left: Math.max(0, 1 - got / tot) }; });
+  // the same clock for the picture on Home: [short name, planned, waits on, seat]. The investment decision date comes from the capital model's stages
+  const SQ = { S: 'Science and engineering', O: 'Operations and supply chain', H: 'Human capital and IP', L: 'Legal and regulatory', C: 'Capital and commercial', G: 'Governance and project management' };
+  const HM = [['Gas-generator test', MS[0][1], [], SQ.S], ['Investment decision', 2027.95, ['gov:fid', 'bn:capital-to-first-launch'], SQ.C], ['First turbopump', MS[1][1], MS[1][2], SQ.S], ['Engine with turbopump', MS[2][1], MS[2][2], SQ.O], ['Suborbital flight', MS[3][1], MS[3][2], SQ.G], ['Large test stand', MS[4][1], MS[4][2], SQ.S], ['Crews trained', MS[5][1], ['bn:skilled-workforce'], SQ.H], ['Launch licence', MS[5][1], ['bn:export-control-flow-down', 'bn:ownership-blind-spot'], SQ.L], ['Orbit', MS[6][1], MS[6][2], null]];
+  window.CLOCK = { ym, rows: function (done) {
+    const I = {}; issuesAll().forEach(i => { const tot = i.cases.reduce((a, r) => a + r.annual, 0) || 1, got = i.cases.filter(r => done.has(r.l.id)).reduce((a, r) => a + r.annual, 0); I[i.id] = { id: i.id, t: i.title, i, left: Math.max(0, 1 - got / tot) }; });
     let carry = 0;
-    const rows = MS.map(m => { const own = m[2].reduce((a, id) => Math.max(a, I[id] ? 6 * I[id].left : 0), 0) / 12; carry = Math.max(carry, own); const d = m[1] + carry, late = d - m[1]; return { n: m[0], plan: m[1], d, late, deps: m[2].filter(id => I[id]) }; });
-    const end = rows[rows.length - 1], ok = end.d <= 2030.99;
-    return `<div class="lab" style="margin:14px 0 6px">THE 2030 CLOCK · MILESTONES SLIP WHILE GAPS STAY OPEN</div>
-      <div style="position:relative;padding-left:16px;border-left:2px solid #8FB0FF;margin-left:6px">${rows.map(r => `<div style="position:relative;margin-bottom:9px"><span style="position:absolute;left:-23px;top:3px;width:10px;height:10px;border-radius:50%;background:${r.late > 0.05 ? '#C9D6FF' : '#C9D6FF'};border:2px solid #fff"></span>
-        <b style="font-weight:600;font-size:12.5px;color:#051C2C">${r.n}</b><div style="font-size:11.5px;color:${r.late > 0.05 ? '#051C2C' : '#051C2C'}">${ym(r.d)}${r.late > 0.05 ? ' · ' + Math.round(r.late * 12) + ' months late' : ' · on plan'}</div>
-        ${r.deps.length ? `<div style="font-size:11px;color:#4D4D4D;line-height:1.3">waits on ${r.deps.map(id => `<span data-g-mis="${id}" style="color:${I[id].left > 0.05 ? '#051C2C' : '#051C2C'};cursor:pointer">${esc(I[id].t)}</span>`).join(', ')}</div>` : ''}</div>`).join('')}</div>
-      <div style="font-size:12px;color:#051C2C;line-height:1.4;margin-top:4px">${ok ? '<b style="color:#051C2C">On track for 2030.</b>' : `<b style="color:#051C2C">The attempt slides to ${ym(end.d)}.</b>`} Close gaps to pull it back. Odds today: a test flight in 2030, ${Math.round(CAP.attempt['2030'] * 100)}%; the satellite in medium Earth orbit, ${Math.round(CAP.meoOdds['2031'] * 100)}% by 2031 and ${Math.round(CAP.meoOdds['2032'] * 100)}% by 2032.</div>
-      <div style="font-size:10.5px;color:#9A9A9A;margin-top:4px">Milestones: Element Ventures (Canada) Ltd. interim report v0.3; attempt date and odds: medium-launch capital model, 21 Dec 2026. Slip rule: Pharos view.</div>`;
-  };
+    return HM.map(m => { const own = m[2].reduce((a, id) => Math.max(a, I[id] ? 6 * I[id].left : 0), 0) / 12; carry = Math.max(carry, own); return { n: m[0], seat: m[3], plan: m[1], d: m[1] + carry, late: Math.round(carry * 12), on: m[2].map(id => I[id]).filter(x => x && x.left > .02) }; });
+  } };
   // RFI radial: a spoke for every Annex A line (length = how complete) and every Annex B family (fills as your decisions clear its lines)
   window.rfiRadial = function (done, mini) {
     const A = (typeof RFI_A !== 'undefined' ? RFI_A : []), B = (typeof RFI_B !== 'undefined' ? RFI_B : []), SA = { Built: 1, Partial: 0.6, Gap: 0.25, 'Not testable': 0.12 };

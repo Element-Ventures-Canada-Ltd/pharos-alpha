@@ -34,7 +34,7 @@ window.LAY = { l: null, r: null, pins: [], menu: 0 };
     const o = JSON.parse(s), v = o.v, r = ROUTES.find(x => x[0] === o.r); if (!r) return null; let t = '';
     if (o.r === 'run' || o.r === 'case') t = line(v.CASE.id); else if (o.r === 'object') { const x = REG.o.find(x => x.id === v.OBJ.id); t = x && x.n; }
     else if (o.r === 'constellation' && v.CON.sel) { const x = REG.o.find(x => x.id === v.CON.sel); t = x && x.n; }
-    else if (o.r === 'watchtower' && v.WTB && v.WTB.mode === 'time') t = 'Timeline'; else if (o.r === 'watchtower' && v.WTB && v.WTB.mode === 'gap') t = 'Investment gap'; else if (o.r === 'watchtower' && v.WTB && v.WTB.sel) t = (issuesAll().find(i => i.id === v.WTB.sel) || {}).title;
+    else if (o.r === 'watchtower' && v.WTB && v.WTB.mode === 'time') t = 'Timeline'; else if (o.r === 'watchtower' && v.WTB && v.WTB.mode === 'gap') t = 'Investment gap'; else if (o.r === 'watchtower' && v.WTB && v.WTB.mode === 'rfi') t = 'The National Defence request'; else if (o.r === 'watchtower' && v.WTB && v.WTB.sel) t = (issuesAll().find(i => i.id === v.WTB.sel) || {}).title;
     else if (o.r === 'issues' && v.ISS.sel) t = (issuesAll().find(i => i.id === v.ISS.sel) || {}).title;
     else if (o.r === 'rule') t = (ENG.rules.find(x => x.id === v.RR.id) || {}).name;
     return { t: t ? clean(t) : r[1], r: o.r, sub: t ? r[1] : '' };
