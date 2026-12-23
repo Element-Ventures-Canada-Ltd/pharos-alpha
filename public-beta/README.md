@@ -14,7 +14,7 @@ An AI agent hosted by PHAROS (visitors use their own: they copy one case to any 
 
 ## Data
 
-Snapshot of 19 Dec 2026, built from public records and Element Ventures models: a registry of about 4,200 objects (including 1,174 Singapore companies from the ACRA open register, Singapore Open Data Licence) and about 6,600 links, signals checked against a named source on 20 Dec 2026, four reference bills of materials, the Harvard Atlas of Economic Complexity (open data, 2024), Government of Canada proactive disclosure of contracts, and modelled capital and workforce figures. Figures marked as modelled are estimates, not actuals. Readings are analyst judgment as at the snapshot date, not a determination. The legal notice at the foot of every screen says this once. To ask for a correction, open an issue.
+Registry refreshed 23 Dec 2026 from the Element Ventures registry (change 107): about 4,450 objects plus the 1,174 Singapore companies below, about 6,600 links. Models and signals are as at 19 and 20 Dec 2026. Built from public records and Element Ventures models: a registry (including 1,174 Singapore companies from the ACRA open register, Singapore Open Data Licence) and about 6,600 links, signals checked against a named source on 20 Dec 2026, four reference bills of materials, the Harvard Atlas of Economic Complexity (open data, 2024), Government of Canada proactive disclosure of contracts, and modelled capital and workforce figures. Figures marked as modelled are estimates, not actuals. Readings are analyst judgment as at the snapshot date, not a determination. The legal notice at the foot of every screen says this once. To ask for a correction, open an issue.
 
 ## Scores
 
