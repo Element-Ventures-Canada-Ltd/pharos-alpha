@@ -21,6 +21,11 @@ class HostPageRules(unittest.TestCase):
                 with self.subTest(file=f.name, rule=name):
                     self.assertIsNone(pat.search(text))
 
+    def test_the_public_name_carries_no_internal_build_number(self):
+        for f in [BETA / "index.html", *sorted(BETA.glob("*.js"))]:
+            with self.subTest(file=f.name):
+                self.assertIsNone(re.search(r"alpha\.\d", f.read_text(encoding="utf-8")))
+
     def test_patterns_catch_the_old_page(self):
         self.assertTrue(BLOCKED["stylesheet file"].search('<link rel="stylesheet" href="mock.css">'))
         self.assertTrue(BLOCKED["image file"].search('<img src="ev-mark.svg">'))
