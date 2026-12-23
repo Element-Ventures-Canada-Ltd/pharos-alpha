@@ -15,8 +15,8 @@ const STK_CSV = [
   ["Heather Sheehy - ADM(Materiel)","Department of National Defence","government_stakeholder","contracting; gatekeeper","High","https://www.canada.ca/en/department-national-defence/corporate/organizational-structure/assistant-deputy-minister-materiel/biography.html","P","2025-09-25"],
   ["Ross Ermel - ADM(Digital Services) and Defence Chief Digital Officer","Department of National Defence","government_stakeholder","gatekeeper (digital)","Med-High","https://www.canada.ca/en/department-national-defence/corporate/organizational-structure/digital-services-group-dsg/biography.html","P","2025-08-08"],
   ["ADM(Finance) and CFO (name not found)","Department of National Defence","government_stakeholder","gatekeeper","Med","https://www.canada.ca/en/department-national-defence/corporate/organizational-structure.html","P","2026-10-09"],
-  ["Commander CANSOFCOM (name not checked)","Canadian Armed Forces","government_stakeholder","user","Med","https://thedeepdive.ca/canada-spent-46-8-million-on-secret-palantir-contract-for-special-forces-records-show/","AS","2026-06-02"],
-  ["Commander CJOC and Strategic Joint Staff (names not checked)","Canadian Armed Forces","government_stakeholder","user; influencer","Med","https://www.canada.ca/content/dam/dnd-mdn/documents/org-chart/orgchart2026-en.pdf","P","2026"],
+  ["Commander CANSOFCOM (name as published)","Canadian Armed Forces","government_stakeholder","user","Med","https://thedeepdive.ca/canada-spent-46-8-million-on-secret-palantir-contract-for-special-forces-records-show/","AS","2026-06-02"],
+  ["Commander CJOC and Strategic Joint Staff (names as published)","Canadian Armed Forces","government_stakeholder","user; influencer","Med","https://www.canada.ca/content/dam/dnd-mdn/documents/org-chart/orgchart2026-en.pdf","P","2026"],
   ["ADM(DRDC) and BOREALIS Joint Program Office","Department of National Defence","government_stakeholder","sponsor (innovation entry)","Med","https://www.canada.ca/en/department-national-defence/programs/borealis.html","P","2026-12-04"],
   ["Shared Services Canada","Shared Services Canada","government_stakeholder","contracting (supply arrangement owner)","Med","https://search.open.canada.ca/contracts/record/dnd-mdn%2CC-2026-2027-Q1-04464","P","2026"],
   ["Treasury Board Secretariat","Treasury Board Secretariat","government_stakeholder","oversight","Med","https://www.canada.ca/en/treasury-board-secretariat/services/policy-notice/2025-7.html","P","2025"],
@@ -97,7 +97,7 @@ function stkBuild() {
   const have = new Set(people.filter(p => p.reg).map(p => p.reg));
   regPeople.forEach((p, k) => {
     const ok = stkOrgKey(p.x && p.x.organisation); if (!ok || have.has(p.id)) return;
-    people.push({ id: 'p:r' + k, kind: 'p', title: p.x.role_title, who: /^not verified/i.test(p.n) ? 'name not verified' : p.n, org: ok, orgName: p.x.organisation, grp: 'reg', role: '', infl: '', url: (p.s || [])[0] || '', tier: '', asat: p.a || '', reg: p.id, src: 'reg', ord: 1000 + k });
+    people.push({ id: 'p:r' + k, kind: 'p', title: p.x.role_title, who: /^not verified/i.test(p.n) ? 'name as published' : p.n, org: ok, orgName: p.x.organisation, grp: 'reg', role: '', infl: '', url: (p.s || [])[0] || '', tier: '', asat: p.a || '', reg: p.id, src: 'reg', ord: 1000 + k });
   });
   const ir = { 'High': 0, 'Med-High': 1, 'Med': 2, 'Low-Med': 3, 'Low': 4 }, gp = { appr: 0, cont: 1, user: 2, over: 3, infl: 4, other: 5, reg: 6 };
   people.sort((a, b) => (gp[a.grp] > 3 && gp[b.grp] <= 3 ? 1 : gp[b.grp] > 3 && gp[a.grp] <= 3 ? -1 : 0) || ((ir[a.infl] ?? 9) - (ir[b.infl] ?? 9)) || (gp[a.grp] - gp[b.grp]) || (a.ord - b.ord));

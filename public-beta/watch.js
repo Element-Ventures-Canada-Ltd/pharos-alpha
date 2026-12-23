@@ -78,7 +78,7 @@ HOOKS.push((ev, q) => { let n;
 // [key, group, short name, requirement in plain words, score, evidence, route]
 const RFI_A = [
  ['2.1a','Sense','Sense','Sense risks across the supply chain','Partial','Rules flag on load; nothing pushes.','cases'],
- ['2.2c','Sense','Continuous sensing','Keep watching the supply chain without being asked','Partial','A feed of signals checked against a named source is refreshed by the daily research loop; nothing pushes between refreshes.','cases'],
+ ['2.2c','Sense','Continuous sensing','Keep watching the supply chain without being asked','Partial','A feed of signals, each with a named source, is refreshed by the daily research loop; nothing pushes between refreshes.','cases'],
  ['QA11','Sense','Automated alerts','Raise alerts automatically','Partial','Rules flag on load, nothing pushes.','watchtower'],
  ['QA12','Sense','Real time, predictive','Work in real time and look ahead','Partial','Predictive: forecast and odds are computed. Real time: no live feed.','forecast'],
  ['QA07','Sense','Sources, provenance','Show where each fact came from','Built','Data lineage traces every figure from source to screen; 294 of 3,035 records cite no source and the screen says so.','lineage'],

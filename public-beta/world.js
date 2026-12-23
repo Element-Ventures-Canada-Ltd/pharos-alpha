@@ -1,6 +1,6 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // Impact opens here: the problems of human endeavour, turning slowly, and then the way in. Space travel, Canada's launch, the control tower, and at the innermost level the open calls.
-// After a graphic in Lex Fridman Podcast #507; drawn by Pharos, and every point is a named problem. Solved and open were checked against public sources on 21 December 2026.
+// After a graphic in Lex Fridman Podcast #507; drawn by Pharos, and every point is a named problem. Solved and open are as cited in public sources, read 21 December 2026.
 // The ladder is the Kardashev scale. About 0.73 is world energy use (595 exajoules in 2021, 18.9 terawatts) in Sagan's formula, (log10 of watts - 6) / 10. Nothing here claims our work moves it.
 (function () {
   const NAVY = '#051C2C', WATER = '#8FB0FF', SLATE = '#4D4D4D', LINE = '#D9D9D9', W = 1440, CX = 868, CY = 286, RX = 404, RY = 222;

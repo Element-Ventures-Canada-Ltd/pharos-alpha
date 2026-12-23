@@ -3,7 +3,7 @@
 // Built from the open workforce E-File dataset (train_data.js). Public Beta 1.0
 window.TRN = window.TRN || { v: 'act', fam: null, sel: null, hired: [] }; TRN.hired = TRN.hired || [];
 (function () {
-  const RC = { present: ['#051C2C', 'training route in place'], thin: ['#5E6B7A', 'thin route'], unverified: ['#B3B3B3', 'route not yet checked'], none: ['#051C2C', 'no route'] };
+  const RC = { present: ['#051C2C', 'training route in place'], thin: ['#5E6B7A', 'thin route'], unverified: ['#B3B3B3', 'route not on record'], none: ['#051C2C', 'no route'] };
   const NAVY = '#051C2C', SLATE = '#4D4D4D', PALE = '#E8F1FD', MARK = '#8FB0FF', MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const NOW = 2026.97, CREW = 2029.9, FLY = 2030.83, n0 = x => Math.round(x).toLocaleString('en-CA'), my = y => MO[Math.min(11, Math.floor((y - Math.floor(y)) * 12 + .01))] + ' ' + Math.floor(y + .001), usd = v => v >= 1000 ? `C$${(v / 1000).toFixed(1)}B` : `C$${Math.round(v)}M`;
   // Who to call, by job family. Only institutions whose own public page was read; the rest say so.
