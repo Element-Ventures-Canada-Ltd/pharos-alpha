@@ -64,7 +64,10 @@ def merge(reg, exp):
             skip += 1
             continue
         key = norm(e["name"])
-        i = by.get(key) if len(key) > 2 else None
+        if len(key) <= 2:  # a one or two letter name is a truncated record, not a company
+            skip += 1
+            continue
+        i = by.get(key)
         if i is not None:
             o = reg["o"][i]
             if e["as_of"] > o.get("a", ""):
@@ -100,7 +103,7 @@ def main():
     reg = load()
     n0 = len(reg["o"])
     upd, add, skip = merge(reg, exp)
-    print(f"objects {n0} -> {len(reg['o'])}; updated {upd}, added {add}, skipped (ACRA, in sg.js) {skip}; as_of {reg['as_of']}")
+    print(f"objects {n0} -> {len(reg['o'])}; updated {upd}, added {add}, skipped (ACRA, in sg.js, or name too short) {skip}; as_of {reg['as_of']}")
     if not a.check:
         REG.write_text(HEAD + json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + ";", encoding="utf-8")
 
