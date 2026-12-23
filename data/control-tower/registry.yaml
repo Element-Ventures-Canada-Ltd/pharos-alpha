@@ -10600,23 +10600,6 @@
    "tags": []
   },
   {
-   "id": "gt-ms-cssca-final",
-   "name": "CSSCA final milestone (one milestone, not the horizon)",
-   "type": "milestone",
-   "description": "",
-   "layer": "public-record",
-   "evidence": "P",
-   "sources": [],
-   "as_of": "2026-11-19",
-   "start": "2027-03-15",
-   "due": "2027-03-15",
-   "lane": "milestones",
-   "clusters": [
-    "Gantt"
-   ],
-   "tags": []
-  },
-  {
    "id": "gt-ms-objective",
    "name": "Minister's objective stated",
    "type": "milestone",
@@ -17285,7 +17268,7 @@
    "type": "official",
    "role_title": "ADM(DRDC) / CEO",
    "organisation": "DRDC",
-   "description": "Owns IDEaS and the assessment's funding line",
+   "description": "Head of Defence Research and Development Canada",
    "layer": "public-record",
    "evidence": "reported",
    "sources": [
