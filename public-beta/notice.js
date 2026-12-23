@@ -6,6 +6,7 @@
   const P = [
     ['Estimates', 'Unless a source is named, values, dates, odds, scores and shares are Element Ventures’ own modelled estimates and judgment, from data on file at 19 Dec 2026. Actual results may differ.'],
     ['Not a determination', 'Nothing here is a finding about any organization’s ownership, conduct, security or compliance, and naming an organization does not mean it takes part or agrees. The score against the National Defence request is our own reading, not theirs. The launch in the challenge is a worked example: National Defence has not chosen a launcher.'],
+    ['Reported items', 'Entries in the signals feed are reported as stated by the linked source on the date shown. They are not a determination of fact, ownership or control.'],
     ['Not advice', 'This is not legal, investment, procurement or engineering advice. Check the source and ask a qualified adviser before you act.'],
     ['Right of correction', `If a record about you or your organization is wrong, ${a('/issues', 'open an issue')} with a source and we will review it.`],
     ['Your data', 'What you add is kept in this browser. If you run an AI agent, the facts you choose to send go to that AI service under its own terms.'],
