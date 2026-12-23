@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Dated signals from the research loop, checked against a named source before they enter the build.
+// Dated signals from the research loop, each carries a named source.
 // Claims graded Checked or Partly, and reported items with a named source, are listed. us: all sources, x: the item as reported. Each: d key date (ISO), w when label, n subject, t what changed, k control colour, o registry object id, seat, g grade, u source.
 window.SIG = [
   { d: "2026-12-18", w: "18 Dec", n: "Defence Investment Agency", t: "Prime Minister announces intended Executive Chair for the Defence Investment Agency", k: "ca", seat: "Legal and regulatory", g: 'Reported', u: "https://www.pm.gc.ca/en/news/news-releases/2026/12/18/prime-minister-carney-welcomes-royal-assent-strengthening-canadas", us: ["https://www.pm.gc.ca/en/news/news-releases/2026/12/18/prime-minister-carney-welcomes-royal-assent-strengthening-canadas"], x: "The Prime Minister announced the intention to appoint the Defence Investment Agency's current CEO, Doug Guzman, as Executive Chair once the agency becomes a Crown corporation." },
