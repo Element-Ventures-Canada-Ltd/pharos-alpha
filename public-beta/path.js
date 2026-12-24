@@ -14,10 +14,10 @@
   function find(t) {
     const ix = index(); let k = nz(t); if (k.length < 3 || k.length > 90) return null;
     if (ix.has(k)) return ix.get(k);
-    if (OB.has(k)) return ['data-obj', OB.get(k), 'Open Entity view'];
+    if (OB.has(k)) return ['data-obj', OB.get(k), 'Open Entity 360'];
     if (/ (mlv|escp-p)$/.test(k)) { const a = find(k.replace(/ (mlv|escp-p)$/, '')); if (a) return a; }
-    if (!/…$/.test(k) && k.length > 13) { for (const [n, a] of ix) if (n.startsWith(k)) return a; for (const [n, id] of OB) if (n.startsWith(k + ' ')) return ['data-obj', id, 'Open Entity view']; }
-    if (/…$/.test(k)) { k = k.slice(0, -1).trim(); if (k.length < 8) return null; for (const [n, a] of ix) if (n.startsWith(k)) return a; for (const [n, id] of OB) if (n.startsWith(k)) return ['data-obj', id, 'Open Entity view']; }
+    if (!/…$/.test(k) && k.length > 13) { for (const [n, a] of ix) if (n.startsWith(k)) return a; for (const [n, id] of OB) if (n.startsWith(k + ' ')) return ['data-obj', id, 'Open Entity 360']; }
+    if (/…$/.test(k)) { k = k.slice(0, -1).trim(); if (k.length < 8) return null; for (const [n, a] of ix) if (n.startsWith(k)) return a; for (const [n, id] of OB) if (n.startsWith(k)) return ['data-obj', id, 'Open Entity 360']; }
     return null;
   }
   const live = e => getComputedStyle(e).cursor === 'pointer';

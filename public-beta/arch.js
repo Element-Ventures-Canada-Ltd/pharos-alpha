@@ -36,7 +36,7 @@ window.ARC = { v: 'map', n: 'hub', st: 1 };
     S.forEach((n, i) => { g += bar(X[0], pS[n.id].y, pS[n.id].h) + lab(X[0] - 12, lS[i], n.name.replace('Harvard Atlas trade', 'Trade data').replace('Government of Canada', 'Government pages').replace('News and company pages', 'News and web pages'), null, { a: 'end' }); });
     Y.forEach((n, i) => { g += bar(X[1], pT[n.id].y, pT[n.id].h, BLUE) + lab(X[1] + 12, lT[i], n.name, n0(n.n)); });
     // objects are read straight by the screens
-    const rx = X[1] + 216, ry = T + recH * .42, sc = [['constellation', 'Galaxy', 'material'], ['object', 'Entity view', 'company'], ['dependencies', 'Dependencies', 'part']].filter(s => ROUTES.some(r => r[0] === s[0]));
+    const rx = X[1] + 216, ry = T + recH * .42, sc = [['constellation', 'Galaxy', 'material'], ['object', 'Entity 360', 'company'], ['dependencies', 'Dependencies', 'part']].filter(s => ROUTES.some(r => r[0] === s[0]));
     sc.forEach((s, i) => { const y = T + recH * (i + .5) / sc.length; e += band(rx + 4, T + recH * (i + .5) / sc.length, X[3] + 60, y, recH / sc.length - 2, 24, NAVY, .07) + pulse(curve(rx + 4, T + recH * (i + .5) / sc.length, X[3] + 60, y), NAVY, 4, i * .8, 2.4); g += `<g data-go="${s[0]}" data-t="${s[1]}" role="button" style="cursor:pointer"><rect x="${X[3] + 56}" y="${y - 24}" width="160" height="48" fill="#fff" fill-opacity=".01"/>${bezel(X[3] + 82, y, 19, '#fff')}<g transform="translate(${X[3] + 73} ${y - 9}) scale(.9)"><path d="${IC[s[2]]}" fill="none" stroke="${BLUE}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>${lab(X[3] + 110, y + 4, s[1])}</g>`; });
     g += bar(rx, T, recH) + lab(rx + 12, T + 20, 'read directly by');
     // cost lines through the rules to a person and the ledger

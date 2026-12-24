@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Entity view: every record is an entity, still, with no motion. Eight lines run from it, one for each question.
+// Entity 360: every record is an entity, still, with no motion. Eight lines run from it, one for each question.
 // A line is always whole and in one colour: green go, amber pay attention, red stop. The only dashed line is grey, and means nothing on record. The dots at the ends say who controls each one.
 (function () {
   const NAVY = '#051C2C', SLATE = '#3E4A52', PALE = '#F4F2ED', BL = '#47657A', OX = '#A61C28', E = window.ENT = { a: null };

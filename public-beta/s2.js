@@ -1,6 +1,6 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Screens 5 to 8: Entity view, Sources and federation, Impact, Against the RFI
-// ---------- 5 Entity view
+// Screens 5 to 8: Entity 360, Sources and federation, Impact, Against the RFI
+// ---------- 5 Entity 360
 S.push(() => {
   const g = `<svg width="900" height="520">
   ${['Feedstock', 'The firm', 'Lines it is named on', 'Systems', 'Missions and value'].map((t, i) => `<text x="${[70, 250, 450, 650, 800][i]}" y="22" text-anchor="middle" class="l" font-size="10.5" fill="#3E4A52">${t}</text>`).join('')}
@@ -31,7 +31,7 @@ S.push(() => {
    ${[['Hot-section printing', 'Partner with a Canadian-controlled print cell', 'Waiting for the approver', 'c-per'], ['Ownership-and-control blind spot', 'No public record of a review of the sale', 'Escalated to Legal and regulatory', 'c-per'], ['Nickel powder supply', 'Canadian-controlled source on record', 'Cleared 12 Dec', 'c-clr']].map(c => `<div style="display:flex;align-items:center;gap:10px;padding:0 14px;height:52px;border-bottom:1px solid #F4F2ED"><div style="flex:1"><b class="h">${c[0]}</b><br><span style="font-size:12px;color:#3E4A52">${c[1]}</span></div><span class="chip ${c[3]}">${c[2]}</span></div>`).join('')}</div>
   <div class="pane vr" style="left:940px;top:664px;width:500px;bottom:26px"><div class="ph"><span class="h">Actions</span></div><div style="padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap"><span class="btn">Open a case</span><span class="btn gh">Propose a rule from this</span><span class="btn gh">Ask an agent</span><span class="btn gh">Request a correction</span></div>
    <div style="padding:0 14px;font-size:12px;color:#3E4A52;line-height:1.45">As at 20 Dec 2026, on six public sources. Not a determination; the firm may ask for its record to be corrected.</div></div>
-  ${foot(9, 'Entity view, any entity is a way in', 'RFI 2.2(b) multi-tier mapping, Annex A Q2 illumination, Q4 mapping by item, Q5 and RFI 2.3 all 13 Annex B risk families')}`;
+  ${foot(9, 'Entity 360, any entity is a way in', 'RFI 2.2(b) multi-tier mapping, Annex A Q2 illumination, Q4 mapping by item, Q5 and RFI 2.3 all 13 Annex B risk families')}`;
 });
 
 // ---------- 6 Sources and federation
@@ -115,7 +115,7 @@ S.push(() => {
 
 // ---------- 8 Against the RFI
 S.push(() => {
-  const scr = [['Cases', 'bolt'], ['Investigation', 'eye'], ['Case and write-back', 'out'], ['Watchtower and rule review', 'rule'], ['Entity view', 'company'], ['Sources and federation', 'db'], ['Impact and seat boards', 'money'], ['Home and macro dashboard', 'mission'], ['Products', 'part'], ['Galaxy', 'material'], ['Instance', 'agency']];
+  const scr = [['Cases', 'bolt'], ['Investigation', 'eye'], ['Case and write-back', 'out'], ['Watchtower and rule review', 'rule'], ['Entity 360', 'company'], ['Sources and federation', 'db'], ['Impact and seat boards', 'money'], ['Home and macro dashboard', 'mission'], ['Products', 'part'], ['Galaxy', 'material'], ['Instance', 'agency']];
   // [label, statusToday, statusAlphaTarget, screens]
   const req = [['Sense', 'P', 'B', [0]], ['Make sense', 'P', 'B', [1, 4, 9]], ['Decide', 'P', 'B', [2]], ['Act', 'G', 'P', [2]],
   ['Q1 Overview, workflow, advantage', 'P', 'B', [0, 7]], ['Q2 Illumination', 'P', 'B', [4, 9]], ['Q3 Tier depth and confidence', 'P', 'P', [1, 4]], ['Q4 Mapping by item', 'P', 'B', [1, 4]], ['Q5 All Annex B risks', 'P', 'P', [0, 3, 4]], ['Q6 French and other languages', 'G', 'P', []], ['Q7 Sources, provenance, refresh', 'P', 'B', [5]], ['Q8 Confidence testing', 'G', 'P', [3]], ['Q9 Customisation, new feeds, metrics', 'G', 'B', [3, 5, 6, 8]], ['Q10 Dashboards', 'P', 'B', [6, 7, 10]], ['Q11 Automated sensing and alerts', 'G', 'P', [0]], ['Q12 Predictive analytics', 'G', 'P', [3, 6]], ['Q13 Mitigation, risk register', 'G', 'B', [2]], ['Q14 Data and digital sovereignty', 'P', 'P', [5]], ['Q15 Security', 'G', 'G', [5]], ['Q16 Trainable AI', 'G', 'P', [1, 3]], ['Q17 Specialist support', 'G', 'G', []], ['Q18 IP terms', 'G', 'G', []], ['Q19 Accessibility', 'P', 'P', []], ['Q20 Data into DND systems', 'G', 'P', [2, 5]]];

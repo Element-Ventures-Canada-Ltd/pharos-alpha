@@ -27,6 +27,7 @@ window.THR = (function () {
     if (r === 'home' || r === 'record' || r === 'path' || r === 'macro') return { t: 'Where to start', order: spread };
     if (r === 'watchtower') { const i = iss(WTB.sel); return WTB.mode === 'lines' && i ? byI(i) : WTB.mode === 'time' ? { t: 'Must be ordered first', order: L => L.slice().sort(soon), date: 1 } : WTB.mode === 'gap' ? { t: 'Waiting on money', f: c => has(c, 'fin', 'infra', 'econ') } : { t: 'Holding up the most spending' }; }
     if (r === 'issues') { const i = iss(ISS.sel); return i ? byI(i) : { t: 'One from each bottleneck', order: spread }; }
+    if (r === 'constellation' && CON.mode === 'value' && !CON.sel) return REGV.scope();
     if (r === 'constellation') return (CON.sel && rec(CON.sel)) || { t: 'Missing a link: no supplier on record', f: c => !c.l.cd.some(d => d[2] === 'company') };
     if (r === 'object' && window.RISK && OBJ.id) { const i = REG.o.findIndex(o => o.id === OBJ.id); if (i >= 0) { const L = RISK.of(i).L; return { t: 'Open cases for ' + clean(REG.o[i].n), f: c => L.includes(c), pick: 1 }; } }
     if (r === 'object') return rec(OBJ.id) || { t: 'Where to start', order: spread };

@@ -229,7 +229,7 @@ function stkPanel(s, M) {
   const src = u => { u = stkSafeUrl(u); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="color:#051C2C;word-break:break-all;font-size:12px">${esc(u.replace(/^https:\/\//, '').slice(0, 70))}${u.length > 78 ? '…' : ''}</a>` : '<span style="color:#3E4A52">No public source on file.</span>'; };
   const regId = s.kind === 'p' ? s.reg : s.kind === 'o' ? s.reg : s.kind === 'g' ? s.rid : s.repId;
   const ro = regId && M.byId[regId] ? M.byId[regId] : null;
-  const btn = ro ? `<div style="padding:12px 16px;position:sticky;bottom:0;background:#fff;border-top:1px solid #ECE9E1"><button data-obj="${esc(ro.id)}" class="btn" style="cursor:pointer;background:#E2DED3;color:#051C2C;border:0;border-radius:6px;padding:8px 14px;font:600 12.5px 'Schibsted Grotesk'">Open in Entity view</button></div>` : `<div style="padding:12px 16px;color:#3E4A52;font-size:12px">No registry object for this one yet.</div>`;
+  const btn = ro ? `<div style="padding:12px 16px;position:sticky;bottom:0;background:#fff;border-top:1px solid #ECE9E1"><button data-obj="${esc(ro.id)}" class="btn" style="cursor:pointer;background:#E2DED3;color:#051C2C;border:0;border-radius:6px;padding:8px 14px;font:600 12.5px 'Schibsted Grotesk'">Open in Entity 360</button></div>` : `<div style="padding:12px 16px;color:#3E4A52;font-size:12px">No registry object for this one yet.</div>`;
   let head, body = '';
   const people = arr => arr.length ? arr.slice(0, 6).map(p => link(p.id, p.title, p.who ? '· ' + p.who : '')).join('') + (arr.length > 6 ? `<div style="color:#3E4A52">and ${arr.length - 6} more</div>` : '') : '<span style="color:#3E4A52">No one on record.</span>';
   if (s.kind === 'p') {

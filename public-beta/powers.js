@@ -123,7 +123,7 @@
     if ((n = q('[data-h-issue]'))) { ISS.seat = null; ISS.sel = n.dataset.hIssue; go('issues'); return true; }
     if ((n = q('[data-h-case]'))) { (window.CASE || (window.CASE = { id: null, sent: {} })).id = n.dataset.hCase; go('run'); return true; }
     if ((n = q('[data-h-tier]'))) { Object.assign(CON, { mode: 'tiers', lv: +n.dataset.hTier, sel: null, trail: [], tz: 1, tx: 0, ty: 0 }); go('constellation'); return true; }
-    if (q('[data-gx-reg]')) { Object.assign(CON, { mode: 'canada', sel: null, trail: [], fit: undefined }); go('constellation'); return true; }
+    if (q('[data-gx-reg]')) { Object.assign(CON, { mode: 'value', bn: null, sel: null, trail: [] }); go('constellation'); return true; }
     if (q('[data-mp-canada]')) { canadaHome(); render(); return true; }
     if (q('[data-mp-thumb]')) { CON.mode = 'mid'; CON.sel = null; Object.assign(WSC, { grp: null, c: null, p: null, m: null }); go('constellation'); return true; }
     return false;
