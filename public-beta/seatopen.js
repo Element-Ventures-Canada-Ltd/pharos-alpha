@@ -15,7 +15,7 @@
     watchtower: s => { const id = s && NECK[s] && NECK[s](), stay = window.__secR === 'watchtower' && WTB.mode !== 'rfi'; if (!stay) WTB.mode = 'rfi'; if (id && !(stay && WTB.rows.some(x => x.id === WTB.sel))) WTB.sel = id; },
     constellation: () => { CON.mode = 'mid'; CON.sel = null; Object.assign(WSC, { grp: null, c: null, p: null }); },
     products: () => { PRD.mode = 'all'; },
-    cases: s => { TODO.d = s && DEC[s] && DECS.by(DEC[s]) ? DEC[s] : null; },
+    cases: () => { TODO.d = null; if (window.CDS) Object.assign(CDS, { v: 'dash', f: null, k: 0, s: null }); },
     stake: () => { STK.c = null; STK.sel = null; STK.v = 'map'; },
     impact: () => { TOC.go(null); },
     sources: s => { ARC.v = s === LG || s === GV ? 'map' : 'flow'; } };
@@ -25,6 +25,6 @@
   const draw = window.render, rest = window.restore;
   window.restore = s => { moved = true; return rest(s); };
   removeEventListener('hashchange', draw);
-  window.render = function () { const s = seat(), r = cur()[0]; if (!moved && !window.__back && (s !== last || (rail && r !== window.__secR))) openFor(r); last = s; rail = false; moved = false; window.__secR = r; const g = layGeo(), k = g.L + '|' + g.R + '|' + (r === 'home') + '|' + (window.SIXH ? SIXH() : 0); if (k !== window.__geo) { window.__geo = k; fit(); } return draw.apply(this, arguments); };
+  window.render = function () { const s = seat(), r = cur()[0]; if (!moved && !window.__back && ((s !== last && r === 'home') || (rail && r !== window.__secR))) openFor(r); last = s; rail = false; moved = false; window.__secR = r; const g = layGeo(), k = g.L + '|' + g.R + '|' + (r === 'home') + '|' + (window.SIXH ? SIXH() : 0); if (k !== window.__geo) { window.__geo = k; fit(); } return draw.apply(this, arguments); };
   addEventListener('hashchange', () => render());
 })();

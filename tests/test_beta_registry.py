@@ -37,7 +37,7 @@ class BetaRegistry(unittest.TestCase):
         n, uncited = len(self.reg["o"]), sum(not o.get("s") for o in self.reg["o"])
         watch = (BETA / "watch.js").read_text(encoding="utf-8")
         self.assertIn(f"{uncited} of {n:,} records cite no source", watch)
-        self.assertIn(f"{n:,} registry objects", watch)
+        self.assertIn(f"{n:,} entities", watch)
         self.assertEqual(int(re.search(r'"objects":(\d+)', (BETA / "data.js").read_text(encoding="utf-8")).group(1)), n)
 
     def test_no_internal_codes_in_registry_files(self):

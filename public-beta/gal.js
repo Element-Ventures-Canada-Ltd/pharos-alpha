@@ -6,7 +6,7 @@ const GX = (() => {
   const KN = { ca: 'Canada', al: 'an ally or middle power', us: 'the United States', of: 'another foreign country' };
   const STATED = { part_of: 1, supplies: 1, feeds: 1, funds: 1, gates: 1, owns: 1, child_of: 1 };
   const REL = { part_of: 'part of', child_of: 'part of', supplies: 'supplies', feeds: 'feeds', funds: 'funds', gates: 'gates', owns: 'owns', could_supply: 'named as a possible source', related: 'related to', staffs: 'staffs', located_at: 'located at' };
-  const ICO = { company: 'company', part: 'part', 'material/input': 'material', system: 'system', mission: 'mission', 'government body': 'agency', jurisdiction: 'agency', person: 'person', 'occupation/crew': 'person', policy: 'rule', agreement: 'rule', programme: 'money', facility: 'company', bottleneck: 'test', indicator: 'eye', 'risk card': 'eye', service: 'check', 'chain role': 'out', project: 'bolt', segment: 'db', 'data source': 'db', milestone: 'check', 'mission area': 'mission' };
+  const ICO = { company: 'company', part: 'part', 'material/input': 'material', system: 'system', mission: 'mission', 'government body': 'agency', jurisdiction: 'agency', person: 'person', 'occupation/crew': 'person', policy: 'rule', agreement: 'rule', programme: 'money', facility: 'company', bottleneck: 'test', indicator: 'eye', 'risk card': 'eye', service: 'check', 'chain role': 'out', project: 'bolt', segment: 'db', 'data source': 'db', milestone: 'check', 'mission area': 'mission', role: 'person', question: 'eye', workflow: 'bolt', decision: 'rule', event: 'clock', assumption: 'rule' };
   const PL = { company: 'companies', person: 'people', facility: 'facilities', policy: 'policies', 'material/input': 'materials', 'government body': 'government bodies', 'occupation/crew': 'occupations', 'bill line': 'bill lines', assembly: 'assemblies', jurisdiction: 'jurisdictions', 'chain role': 'chain roles', 'risk card': 'risk cards', 'data source': 'data sources', 'mission area': 'mission areas' };
   const pl = (t, n) => n === 1 ? t : (PL[t] || t + 's');
   const art = t => /^[aeiou]/i.test(t) ? 'an ' + t : 'a ' + t;
@@ -52,7 +52,7 @@ const GX = (() => {
       if (l.p) out.push({ key: 'b:' + l.p, dir: 'd', type: 'part_of', v: bl(l.p).m });
     } else if (t === 'r') {
       const i = +id;
-      d.adj[i].forEach(j => { const l = REG.l[j], other = l[0] === i ? l[1] : l[0]; if (other === i) return; out.push({ key: 'r:' + other, dir: l[0] === i ? 'd' : 'u', type: l[2], v: val(other) }); });
+      d.adj[i].forEach(j => { const l = REG.l[j], other = l[0] === i ? l[1] : l[0]; if (other === i) return; out.push({ key: 'r:' + other, dir: l[0] === i ? 'd' : 'u', type: l[2], say: l[4], v: val(other) }); });
       (d.named[i] || []).forEach(lid => out.push({ key: 'b:' + lid, dir: 'd', type: 'could_supply', v: 1e6 + bl(lid).m }));
     } else {
       for (const b of Object.values(PD.bills)) for (const l of b.lines) if (l.cd.some(c => c[0] === id)) out.push({ key: 'b:' + l.id, dir: 'd', type: 'could_supply', v: 1e6 + l.m });
@@ -77,9 +77,9 @@ const GX = (() => {
         n.total = all.length;
         take.forEach(x => {
           const c = n.c + (x.dir === 'u' ? -1 : 1);
-          if (!G.nodes[x.key]) add(x.key, c, k, x.type);
+          if (!G.nodes[x.key]) add(x.key, c, k, x.say || REL[x.type]);
           const m = G.nodes[x.key];
-          if (m.c === c) G.links.push(x.dir === 'u' ? { a: x.key, b: k, type: x.type } : { a: k, b: x.key, type: x.type });
+          if (m.c === c) G.links.push(x.dir === 'u' ? { a: x.key, b: k, type: x.type, say: x.say } : { a: k, b: x.key, type: x.type, say: x.say });
         });
         ['u', 'd'].forEach(dir => {
           const r = rest.filter(x => x.dir === dir); if (!r.length) return;
@@ -128,25 +128,25 @@ const GX = (() => {
     Object.keys(P).forEach(k => { const c = P[k].c; P[k].vis = true; P[k].x = x0 + (c - vis[0]) * CW + 19; });
     return { P, maxY };
   }
-  function linkPath(p, q, type, hot) {
+  function linkPath(p, q, type, hot, say) {
     const x1 = p.x + KW, y1 = p.y, x2 = q.x - 5, y2 = q.y, mx = (x1 + x2) / 2;
     const dash = type === 'could_supply', soft = type === 'related' || type === 'staffs' || type === 'located_at', stub = type === 'stub';
-    const col = hot ? '#051C2C' : stub ? '#C4C9D0' : dash ? '#9AA6B4' : soft ? '#AEB8C4' : '#5E6B7A';
-    return `<path d="M${x1} ${y1}H${mx}V${y2}H${x2}" fill="none" stroke="${col}" stroke-width="${hot ? 1.9 : stub ? 1 : 1.3}" ${dash || stub ? 'stroke-dasharray="4 3"' : ''} marker-end="url(#ga-${hot ? 'h' : stub ? 's' : 'n'})"><title>${esc(REL[type] || 'more not shown')}</title></path>`;
+    const col = hot ? '#051C2C' : stub ? '#C4BFB2' : dash ? '#9A9A9A' : soft ? '#B3B3B3' : '#3E4A52';
+    return `<path d="M${x1} ${y1}H${mx}V${y2}H${x2}" fill="none" stroke="${col}" stroke-width="${hot ? 1.9 : stub ? 1 : 1.3}" ${dash || stub ? 'stroke-dasharray="4 3"' : ''} marker-end="url(#ga-${hot ? 'h' : stub ? 's' : 'n'})"><title>${esc(say || REL[type] || 'more not shown')}</title></path>`;
   }
   function card(n, p, sel) {
     const i = n.i, x = p.x, y = p.y;
     if (n.stub) {
       const [a, b] = [fit(i.label, KW - 30, F1), fit(i.sub2, KW - 30, F2)];
-      return `<g data-gal-more="${esc(n.par)}" style="cursor:pointer"><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="#FAFAFA" stroke="#B3B3B3" stroke-dasharray="3 3"/><text x="${x + 18}" y="${y - 5}" font-size="11" font-weight="600" fill="#051C2C">${esc(a)}</text><text x="${x + 18}" y="${y + 8}" font-size="9.5" fill="#4D4D4D">${esc(b)}</text><text x="${x + 18}" y="${y + 19}" font-size="9.5" fill="#051C2C" font-weight="600">Show more</text><title>${esc(i.label + ': ' + i.sub2)}</title></g>`;
+      return `<g data-gal-more="${esc(n.par)}" style="cursor:pointer"><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="#FBFAF7" stroke="#B3B3B3" stroke-dasharray="3 3"/><text x="${x + 18}" y="${y - 5}" font-size="11" font-weight="600" fill="#051C2C">${esc(a)}</text><text x="${x + 18}" y="${y + 8}" font-size="9.5" fill="#3E4A52">${esc(b)}</text><text x="${x + 18}" y="${y + 19}" font-size="9.5" fill="#051C2C" font-weight="600">Show more</text><title>${esc(i.label + ': ' + i.sub2)}</title></g>`;
     }
     const open = GAL.open[n.key], lines = wrap2(i.label, KW - 46, F1), sub = fit(i.sub || '', KW - 46, F2);
     const ty = lines.length === 1 ? [y - 2] : [y - 8, y + 5];
-    let g = `<g data-gal-node="${esc(n.key)}" style="cursor:pointer"><title>${esc(i.name)}</title><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="${sel ? '#F2F6FF' : '#fff'}" stroke="${sel ? '#051C2C' : '#D9D9D9'}" stroke-width="${sel ? 1.8 : 1}"/>`;
+    let g = `<g data-gal-node="${esc(n.key)}" style="cursor:pointer"><title>${esc(i.name)}</title><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="${sel ? '#F8F7F3' : '#fff'}" stroke="${sel ? '#051C2C' : '#DAD5C8'}" stroke-width="${sel ? 1.8 : 1}"/>`;
     if (open) g += `<rect x="${x + KW - 5}" y="${y - 10}" width="3" height="20" rx="1.5" fill="#051C2C"/>`;
     g += N(x + 18, y, { c: i.col ? undefined : i.k, col: i.col, i: i.i, s: 22, red: i.red });
     lines.forEach((ln, j) => { g += `<text x="${x + 35}" y="${ty[j]}" font-size="11" font-weight="600" fill="#051C2C">${esc(ln)}</text>`; });
-    g += `<text x="${x + 35}" y="${(lines.length === 1 ? y + 11 : y + 17)}" font-size="9.5" fill="#4D4D4D">${esc(sub)}</text></g>`;
+    g += `<text x="${x + 35}" y="${(lines.length === 1 ? y + 11 : y + 17)}" font-size="9.5" fill="#3E4A52">${esc(sub)}</text></g>`;
     return g;
   }
   function ctlText(k) { return k && KN[k] ? 'controlled in ' + KN[k] : 'with who controls it not on record'; }
@@ -168,7 +168,7 @@ const GX = (() => {
       if (o.t === 'bottleneck') { const gs = js.filter(l => l[2] === 'gates' && l[0] === idx); s += gs.length ? ` It gates ${gs.length} object${gs.length === 1 ? '' : 's'}, including ${d.O[gs[0][1]].n}.` : ' No gated object is on record.'; }
       if (m.gated_cad_year) s += ` Gated value on record: ${ENG.fmt(m.gated_cad_year)} a year${m.lines_named ? ', named on ' + m.lines_named + ' bill lines' : ''}.`;
       const st = js.filter(l => STATED[l[2]]).length, cs = js.filter(l => l[2] === 'could_supply').length;
-      s += ` It has ${js.length} link${js.length === 1 ? '' : 's'} on record: ${st} stated relation${st === 1 ? '' : 's'}, ${cs} named as a possible source.`;
+      s += ` It has ${js.length} link${js.length === 1 ? '' : 's'} on record${st || cs ? `: ${st} direct, ${cs} named as a possible source` : ''}.`;
       return s;
     }
     return `${i.name} is named on a bill line but is not in the registry.`;
@@ -186,7 +186,7 @@ const GX = (() => {
     const show = ch.length > 5 ? [ch[0], null, ...ch.slice(-3)] : ch;
     return show.map((k, j) => {
       if (!k) return `<span style="color:#9A9A9A">… ${ch.length - 4} more</span>`;
-      const n = G.nodes[k], via = j > 0 && n.via ? `<span style="color:#6B6B6B;font-size:11px"> ${REL[n.via] ? '· ' + REL[n.via] : ''}</span>` : '';
+      const n = G.nodes[k], via = j > 0 && n.via ? `<span style="color:#5B646A;font-size:11px"> · ${esc(n.via)}</span>` : '';
       return `<div data-gal-node="${esc(k)}" style="cursor:pointer;padding:3px 0;display:flex;gap:6px;align-items:baseline"><span style="color:#9A9A9A;flex:none">${j ? '›' : '●'}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b style="font-weight:600;color:#051C2C">${esc(n.i.label)}</b>${via}</span></div>`;
     }).join('');
   }
@@ -218,37 +218,37 @@ function galaxyView() {
   const { P, maxY } = GX.layout(G, vis, x0);
   const H = Math.max(640, maxY + 40), sel = G.nodes[GAL.sel];
   const trailSet = {}; { let k = GAL.sel; while (k && G.nodes[k]) { trailSet[k] = 1; k = G.nodes[k].par; } }
-  let svg = `<defs>${[['n', '#5E6B7A'], ['h', '#051C2C'], ['s', '#C4C9D0']].map(m => `<marker id="ga-${m[0]}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="${m[1]}"/></marker>`).join('')}</defs>`;
+  let svg = `<defs>${[['n', '#3E4A52'], ['h', '#051C2C'], ['s', '#C4BFB2']].map(m => `<marker id="ga-${m[0]}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="${m[1]}"/></marker>`).join('')}</defs>`;
   for (let c = vis[0]; c <= vis[1]; c++) {
     const x = x0 + (c - vis[0]) * GX.CW + 19, t = c === 0 ? 'Start' : c < 0 ? (-c) + ' hop' + (c < -1 ? 's' : '') + ' upstream' : c + ' hop' + (c > 1 ? 's' : '') + ' downstream';
-    svg += `<text x="${x}" y="20" font-size="10.5" fill="#6B6B6B" font-weight="600" letter-spacing=".04em">${t.toUpperCase()}</text>`;
+    svg += `<text x="${x}" y="20" font-size="10.5" fill="#5B646A" font-weight="600" letter-spacing=".04em">${t.toUpperCase()}</text>`;
   }
-  G.links.forEach(l => { const p = P[l.a], q = P[l.b]; if (!p || !q || !p.vis || !q.vis) return; svg += GX.linkPath(p, q, l.type, trailSet[l.a] && trailSet[l.b]); });
+  G.links.forEach(l => { const p = P[l.a], q = P[l.b]; if (!p || !q || !p.vis || !q.vis) return; svg += GX.linkPath(p, q, l.type, trailSet[l.a] && trailSet[l.b], l.say); });
   Object.values(G.nodes).forEach(n => { const p = P[n.key]; if (p && p.vis) svg += GX.card(n, p, n.key === GAL.sel); });
   const leftOff = vis[0] - minC, rightOff = maxC - vis[1];
   const offTxt = [leftOff ? `${leftOff} column${leftOff > 1 ? 's' : ''} off to the left` : '', rightOff ? `${rightOff} off to the right` : ''].filter(Boolean).join(' · ');
   const nn = Object.values(G.nodes).filter(n => !n.stub).length;
   // left rail
-  const startRow = (key, name, sub, ic, col) => `<div data-gal-start="${esc(key)}" style="display:flex;gap:9px;align-items:center;padding:6px 14px;cursor:pointer;${GAL.start === key ? 'background:#E8F1FD' : ''}">${ico(ic, col, 15)}<div style="min-width:0;line-height:1.2"><div style="font-weight:600;color:#051C2C;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div><div style="font-size:11px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sub)}</div></div></div>`;
+  const startRow = (key, name, sub, ic, col) => `<div data-gal-start="${esc(key)}" style="display:flex;gap:9px;align-items:center;padding:6px 14px;cursor:pointer;${GAL.start === key ? 'background:#F4F2ED' : ''}">${ico(ic, col, 15)}<div style="min-width:0;line-height:1.2"><div style="font-weight:600;color:#051C2C;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div><div style="font-size:11px;color:#3E4A52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sub)}</div></div></div>`;
   const bills = Object.values(PD.bills).map(b => startRow('b:' + b.lines[0].id, b.name, ENG.fmt(b.top) + ' · ' + b.lines.length + ' bill lines', 'system', '#051C2C')).join('');
-  const regs = d.picks.map(i => { const o = d.O[i]; return startRow('r:' + i, o.n, o.t + ' · ' + d.deg[i] + ' links', ({ company: 'company', part: 'part', 'material/input': 'material', person: 'person', 'government body': 'agency', 'chain role': 'out', 'occupation/crew': 'person' })[o.t] || 'db', o.k && C[o.k] && o.k !== 'un' ? C[o.k] : '#4D4D4D'); }).join('');
+  const regs = d.picks.map(i => { const o = d.O[i]; return startRow('r:' + i, o.n, o.t + ' · ' + d.deg[i] + ' links', ({ company: 'company', part: 'part', 'material/input': 'material', person: 'person', 'government body': 'agency', 'chain role': 'out', 'occupation/crew': 'person' })[o.t] || 'db', o.k && C[o.k] && o.k !== 'un' ? C[o.k] : '#3E4A52'); }).join('');
   const here = GAL.sel !== GAL.start && sel && !sel.stub ? `<div style="padding:6px 14px 2px"><span class="btn gh" data-gal-start="${esc(GAL.sel)}" style="width:100%;justify-content:center;padding:6px 0;font-size:12px">Start from ${esc(GX.fit(sel.i.label, 150, '600 12px "Schibsted Grotesk", sans-serif'))}</span></div>` : '';
-  const legend = `<svg width="232" height="138" style="display:block;margin:4px 14px 0">${[['ca', 'Canada', 0, 0], ['of', 'Other foreign', 0, 18], ['un', 'Not on record', 0, 36], ['al', 'Ally or middle power', 100, 0], ['us', 'United States', 100, 18]].map(k => `<g transform="translate(${k[2]},${k[3]})">${k[0] === 'un' ? '<rect x="0" y="0" width="12" height="12" rx="3" fill="#fff" stroke="#9A9A9A" stroke-dasharray="2 2"/>' : `<rect width="12" height="12" rx="3" fill="${C[k[0]]}"/>`}<text x="18" y="10.5" font-size="11" fill="#4D4D4D">${k[1]}</text></g>`).join('')}
-    <g transform="translate(100,36)"><rect width="12" height="12" rx="3" fill="#051C2C"/><text x="18" y="10.5" font-size="11" fill="#4D4D4D">Bill assembly</text></g>
-    <path d="M0 66H28" stroke="#5E6B7A" stroke-width="1.3" marker-end="url(#gl-a)"/><text x="38" y="70" font-size="11" fill="#4D4D4D">stated: part of, supplies, feeds,</text><text x="38" y="83" font-size="11" fill="#4D4D4D">funds, gates, owns</text>
-    <path d="M0 100H28" stroke="#9AA6B4" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#gl-a)"/><text x="38" y="104" font-size="11" fill="#4D4D4D">named as a possible source</text>
-    <rect x="2" y="118" width="16" height="16" rx="5" fill="none" stroke="#051C2C" stroke-width="2"/><text x="38" y="130" font-size="11" fill="#4D4D4D">sent to a person, or a bottleneck</text>
-    <defs><marker id="gl-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#5E6B7A"/></marker></defs></svg>`;
-  const holds = `The Galaxy holds ${d.O.length.toLocaleString('en-CA')} registry objects joined by ${REG.l.length.toLocaleString('en-CA')} links, and ${d.lines} bill lines across ${Object.keys(PD.bills).length} bills.`;
+  const legend = `<svg width="232" height="138" style="display:block;margin:4px 14px 0">${[['ca', 'Canada', 0, 0], ['of', 'Other foreign', 0, 18], ['un', 'Not on record', 0, 36], ['al', 'Ally or middle power', 100, 0], ['us', 'United States', 100, 18]].map(k => `<g transform="translate(${k[2]},${k[3]})">${k[0] === 'un' ? '<rect x="0" y="0" width="12" height="12" rx="3" fill="#fff" stroke="#9A9A9A" stroke-dasharray="2 2"/>' : `<rect width="12" height="12" rx="3" fill="${C[k[0]]}"/>`}<text x="18" y="10.5" font-size="11" fill="#3E4A52">${k[1]}</text></g>`).join('')}
+    <g transform="translate(100,36)"><rect width="12" height="12" rx="3" fill="#051C2C"/><text x="18" y="10.5" font-size="11" fill="#3E4A52">Bill assembly</text></g>
+    <path d="M0 66H28" stroke="#3E4A52" stroke-width="1.3" marker-end="url(#gl-a)"/><text x="38" y="70" font-size="11" fill="#3E4A52">direct: part of, supplies, feeds,</text><text x="38" y="83" font-size="11" fill="#3E4A52">funds, gates, owns</text>
+    <path d="M0 100H28" stroke="#9A9A9A" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#gl-a)"/><text x="38" y="104" font-size="11" fill="#3E4A52">named as a possible source</text>
+    <rect x="2" y="118" width="16" height="16" rx="5" fill="none" stroke="#051C2C" stroke-width="2"/><text x="38" y="130" font-size="11" fill="#3E4A52">sent to a person, or a bottleneck</text>
+    <defs><marker id="gl-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#3E4A52"/></marker></defs></svg>`;
+  const holds = `The Galaxy holds ${d.O.length.toLocaleString('en-CA')} entities joined by ${REG.l.length.toLocaleString('en-CA')} links, and ${d.lines} bill lines across ${Object.keys(PD.bills).length} bills.`;
   // right panel
   const si = sel.i, isLine = !!si.line, r = isLine ? d.cases[si.line.id] : null, nAll = sel.stub ? 0 : GX.nbrs(GAL.sel).length;
   const kn = { ca: 'Canada', al: 'Ally or middle power', us: 'United States', of: 'Other foreign', un: 'Not on record' };
   const facts = sel.stub ? [] : [
     ['What it is', isLine ? (si.kind === 'bill' ? 'A bill of materials, ' + si.line.n : si.kind + ' in ' + PD.bills[si.line.bill].name) : si.kind],
     ['Who controls it', kn[si.k] || 'Not on record'],
-    isLine ? ['Should-cost', ENG.fmt(si.line.m) + (si.line.c ? ' (' + ENG.fmt(si.line.c[0]) + ' to ' + ENG.fmt(si.line.c[1]) + ')' : '')] : si.o ? ['Legible evidence', (si.o.s || []).length + ' source' + ((si.o.s || []).length === 1 ? '' : 's') + (si.o.a ? ', as of ' + si.o.a : '') + (si.o.g ? ', grade ' + si.o.g : '')] : null,
+    isLine ? ['Should-cost', ENG.fmt(si.line.m) + (si.line.c ? ' (' + ENG.fmt(si.line.c[0]) + ' to ' + ENG.fmt(si.line.c[1]) + ')' : '')] : si.o ? ['Source', PUBSRC.text(si.o)] : null,
     ['Neighbours', nAll + (nAll ? (GAL.open[GAL.sel] ? ', drawn' : ', not drawn yet') : '')]].filter(Boolean)
-    .map(f => `<div style="padding:7px 18px;border-bottom:1px solid #F0F0F0"><span class="lab">${f[0]}</span><div style="font-size:13px;color:#051C2C;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f[1])}</div></div>`).join('');
+    .map(f => `<div style="padding:7px 18px;border-bottom:1px solid #F4F2ED"><span class="lab">${f[0]}</span><div style="font-size:13px;color:#051C2C;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f[1])}</div></div>`).join('');
   const acts = [];
   if (!sel.stub && nAll) acts.push(`<span class="btn" data-gal-exp="${esc(GAL.sel)}" style="justify-content:center">${GAL.open[GAL.sel] ? 'Collapse this hop' : 'Expand one hop'}</span>`);
   if (sel.stub) acts.push(`<span class="btn" data-gal-more="${esc(sel.par)}" style="justify-content:center">Show eight more</span>`);
@@ -257,15 +257,15 @@ function galaxyView() {
   if (si.o) acts.push(`<span class="btn gh" data-gal-obj="${si.ri}" style="justify-content:center">Open the object</span>`);
   window.LIVE = 1;
   const h = `${topbar('Galaxy')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #D9D9D9"><span class="lab" style="flex:none">Galaxy</span><b class="h" style="font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(GX.head(sel))}</b><span style="flex:1"></span>${fedchip('Pharos public node')}</div>
+  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #DAD5C8"><span class="lab" style="flex:none">Galaxy</span><b class="h" style="font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(GX.head(sel))}</b><span style="flex:1"></span>${fedchip('Pharos public node')}</div>
   <div class="pane" style="left:0;top:110px;width:260px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Start from</span></div>
    <div style="padding:6px 0 2px"><div class="lab" style="padding:2px 14px 2px">Bills</div>${bills}<div class="lab" style="padding:8px 14px 2px">Most connected in the registry</div>${regs}${here}</div>
-   <div class="ph" style="border-top:1px solid #D9D9D9;margin-top:6px"><span class="h">Legend</span></div>${legend}
-   <div style="padding:8px 14px;font-size:12px;color:#4D4D4D;line-height:1.4">${holds}</div></div>
-  <div class="pane vr" style="left:260px;top:110px;width:800px;bottom:26px;border-top:0"><div class="ph"><span class="h">Investigation</span><span class="pill" data-go="lineage" style="cursor:pointer;flex:none;padding:2px 10px;font-size:12px">Data lineage ›</span><span style="font-size:12px;color:#4D4D4D;white-space:nowrap">${nn} named node${nn === 1 ? '' : 's'}, ${span} column${span === 1 ? '' : 's'}${offTxt ? ' · ' + offTxt : ''}</span><span style="flex:1"></span>${span > 5 ? `<span class="btn gh" data-gal-pan="-1" style="padding:3px 9px;font-size:12px;${leftOff ? '' : 'opacity:.4'}">‹</span><span class="btn gh" data-gal-pan="1" style="padding:3px 9px;font-size:12px;${rightOff ? '' : 'opacity:.4'}">›</span>` : ''}<span class="btn gh" data-gal-fit="1" style="padding:3px 10px;font-size:12px">Fit</span></div>
+   <div class="ph" style="border-top:1px solid #DAD5C8;margin-top:6px"><span class="h">Legend</span></div>${legend}
+   <div style="padding:8px 14px;font-size:12px;color:#3E4A52;line-height:1.4">${holds}</div></div>
+  <div class="pane vr" style="left:260px;top:110px;width:800px;bottom:26px;border-top:0"><div class="ph"><span class="h">Investigation</span><span class="pill" data-go="lineage" style="cursor:pointer;flex:none;padding:2px 10px;font-size:12px">Data lineage ›</span><span style="font-size:12px;color:#3E4A52;white-space:nowrap">${nn} named node${nn === 1 ? '' : 's'}, ${span} column${span === 1 ? '' : 's'}${offTxt ? ' · ' + offTxt : ''}</span><span style="flex:1"></span>${span > 5 ? `<span class="btn gh" data-gal-pan="-1" style="padding:3px 9px;font-size:12px;${leftOff ? '' : 'opacity:.4'}">‹</span><span class="btn gh" data-gal-pan="1" style="padding:3px 9px;font-size:12px;${rightOff ? '' : 'opacity:.4'}">›</span>` : ''}<span class="btn gh" data-gal-fit="1" style="padding:3px 10px;font-size:12px">Fit</span></div>
    <div id="gal-ws" style="position:absolute;left:0;right:0;top:34px;bottom:28px;overflow-y:auto;overflow-x:hidden"><svg width="800" height="${H}" style="display:block">${svg}</svg></div>
-   <div style="position:absolute;left:20px;right:20px;bottom:6px;font-size:11.5px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Arrows run from the source to what it goes into. Click to select, click again to expand one hop: the eight largest by value.</div></div>
-  <div class="pane vr" style="left:1060px;top:110px;width:380px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Selected</span>${r ? '<span class="chip" style="background:#F0F0F0;color:#051C2C">case with a person</span>' : si.red ? '<span class="chip" style="background:#F0F0F0;color:#051C2C">bottleneck</span>' : ''}</div>
+   <div style="position:absolute;left:20px;right:20px;bottom:6px;font-size:11.5px;color:#3E4A52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Arrows run from the source to what it goes into. Click to select, click again to expand one hop: the eight largest by value.</div></div>
+  <div class="pane vr" style="left:1060px;top:110px;width:380px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Selected</span>${r ? '<span class="chip" style="background:#F4F2ED;color:#051C2C">case with a person</span>' : si.red ? '<span class="chip" style="background:#F4F2ED;color:#051C2C">bottleneck</span>' : ''}</div>
    <div style="padding:14px 18px 10px"><div style="font-size:16px;font-weight:700;color:#051C2C;line-height:1.25;max-height:40px;overflow:hidden">${esc(si.name)}</div><div class="ser" style="font-size:15px;color:#222;line-height:1.42;margin-top:8px;max-height:192px;overflow:hidden">${esc(GX.answer(sel))}</div></div>
    ${facts}
    <div style="padding:10px 18px 4px"><span class="lab">Trail from the start</span><div style="font-size:12.5px;margin-top:4px;line-height:1.3">${GX.trail(G, GAL.sel)}</div></div>

@@ -2,7 +2,7 @@
 // PHAROS Public Beta 1.0 Products: discover and install. Everything is derived from PD, ENG, REG, TRADE, CAP and FCD.
 window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], inst: {}, n: 0 };
 (function () {
-  const NAVY = '#051C2C', BLUE = '#051C2C', PALE = '#E8F1FD', SLATE = '#4D4D4D';
+  const NAVY = '#051C2C', BLUE = '#051C2C', PALE = '#F4F2ED', SLATE = '#3E4A52';
   const SHORT = { 'Foreign ownership, control and influence': 'Foreign ownership and control', 'Technology and cyber': 'Technology and cyber', 'Manufacturing and supply': 'Manufacturing and supply' };
   const fshort = f => SHORT[f] || f;
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
@@ -109,9 +109,9 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     // ---------- left: catalogue map
     const rowY = i => 54 + i * 30;
     let g = '';
-    const hit = (id, x, y, w, inner) => `<g data-prd="${id}" style="cursor:pointer"><rect x="${x}" y="${y - 14}" width="${w}" height="28" rx="6" fill="${PRD.sel === id ? PALE : rel.includes(id) ? '#F3F7FE' : 'transparent'}" ${PRD.sel === id ? `stroke="${BLUE}" stroke-width="1.4"` : ''}/>${inner}</g>`;
+    const hit = (id, x, y, w, inner) => `<g data-prd="${id}" style="cursor:pointer"><rect x="${x}" y="${y - 14}" width="${w}" height="28" rx="6" fill="${PRD.sel === id ? PALE : rel.includes(id) ? '#F8F7F3' : 'transparent'}" ${PRD.sel === id ? `stroke="${BLUE}" stroke-width="1.4"` : ''}/>${inner}</g>`;
     const nodeRow = (p2, x, y, w, i, o = {}) => hit(p2.id, x - 12, y, w, N(x + 2, y, Object.assign({ col: NAVY, i, s: 20, t: [cut(o.label || p2.name, o.n || 29)], side: 'r', fs: 11.5 }, o.n2 || {})));
-    const head = (x, y, t, n) => `<text x="${x}" y="${y}" class="l" font-size="11" fill="${SLATE}" font-weight="600" letter-spacing=".8">${t.toUpperCase()} · ${n}</text><line x1="${x}" y1="${y + 8}" x2="${x + 190}" y2="${y + 8}" stroke="#D9D9D9"/>`;
+    const head = (x, y, t, n) => `<text x="${x}" y="${y}" class="l" font-size="11" fill="${SLATE}" font-weight="600" letter-spacing=".8">${t.toUpperCase()} · ${n}</text><line x1="${x}" y1="${y + 8}" x2="${x + 190}" y2="${y + 8}" stroke="#DAD5C8"/>`;
     g += head(22, 26, 'Rule packs', M.fams.length);
     M.fams.forEach((f, i) => g += nodeRow(f, 30, rowY(i), 196, 'rule', { label: fshort(f.name) }));
     const py = rowY(M.fams.length) + 20;
@@ -129,7 +129,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     g += head(226, dy, 'Data packs', M.data.length);
     M.data.forEach((d, i) => g += nodeRow(d, 234, dy + 28 + i * 28, 196, d.key === 'bills' ? 'part' : d.key === 'reg' ? 'company' : d.key === 'cap' ? 'money' : d.key === 'fcd' ? 'bolt' : 'db', { n: 29 }));
     const ly = Math.max(740, dy + 28 + M.data.length * 28 + 14);
-    g += `<g transform="translate(22,${ly})"><rect x="0" y="-9" width="10" height="10" rx="2.5" fill="#8FB0FF"/><text x="16" y="0" font-size="11" fill="${SLATE}">published by Pharos, installed</text><rect x="206" y="-9" width="10" height="10" rx="2.5" fill="#fff" stroke="#9A9A9A" stroke-dasharray="2 2"/><text x="222" y="0" font-size="11" fill="${SLATE}">outside firm, not installed</text></g>`;
+    g += `<g transform="translate(22,${ly})"><rect x="0" y="-9" width="10" height="10" rx="2.5" fill="#47657A"/><text x="16" y="0" font-size="11" fill="${SLATE}">published by Pharos, installed</text><rect x="206" y="-9" width="10" height="10" rx="2.5" fill="#fff" stroke="#9A9A9A" stroke-dasharray="2 2"/><text x="222" y="0" font-size="11" fill="${SLATE}">outside firm, not installed</text></g>`;
     const left = `<div class="pane" style="left:0;top:110px;width:430px;bottom:26px;border-top:0;overflow:auto"><div class="ph"><span class="h">Catalogue</span><span style="font-size:12px;color:${SLATE}">${total} products, grouped by kind</span></div><svg width="430" height="${ly + 16}" style="display:block">${g}</svg></div>`;
     // ---------- middle: selected product page
     const rows = B.it.length, pitch = Math.min(64, 380 / Math.max(rows, 1)), y0 = Math.max(52, 200 - (rows - 1) * pitch / 2), midY = y0 + (rows - 1) * pitch / 2;
@@ -140,7 +140,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     B.it.forEach((x, i) => { const y = y0 + i * pitch; h += hot(x.to, N(205, y, { col: NAVY, i: x.i, s: 26, t: wrap(x.t, 31), side: 'r', fs: 11.5, sub: cut(x.sub, 34) })); });
     outs.forEach((s, i) => { const y = oy0 + i * op; h += hot(B.outTo ? B.outTo[i] : ['seatTile', s], N(490, y, { col: BLUE, i: B.boards ? 'system' : 'person', s: 30, t: wrap(s, 18, 3), side: 'r', fs: 11.5 })); });
     if (!outs.length) h += `<text x="490" y="${midY}" font-size="11.5" fill="${SLATE}">No seat is named for it.</text>`;
-    h += `<g data-popen="${p.id}" style="cursor:pointer">` + N(50, midY, { col: p.kind === 'pp' ? '#6B6B6B' : NAVY, c: p.kind === 'pp' && !isInst(p) ? 'un' : undefined, i: p.kind === 'rp' || p.kind === 'pp' ? 'rule' : p.kind === 'sb' ? 'system' : 'db', s: 40, halo: 1, t: [], side: 'b' }) + '</g>';
+    h += `<g data-popen="${p.id}" style="cursor:pointer">` + N(50, midY, { col: p.kind === 'pp' ? '#5B646A' : NAVY, c: p.kind === 'pp' && !isInst(p) ? 'un' : undefined, i: p.kind === 'rp' || p.kind === 'pp' ? 'rule' : p.kind === 'sb' ? 'system' : 'db', s: 40, halo: 1, t: [], side: 'b' }) + '</g>';
     const svgH = Math.max(y0 + (rows - 1) * pitch + 50, 400);
     const inst = isInst(p), partner = p.kind === 'pp';
     const desc = p.kind === 'rp' ? `${p.rules.length} rule${p.rules.length === 1 ? ' that screens' : 's that screen'} ${E.screened} bill lines and flag ${p.flagged}. ${p.seats.length ? 'Owned by ' + p.seats.join(' and ') + '.' : ''}`
@@ -148,16 +148,16 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
       : p.kind === 'dp' ? `Data on file in this instance: ${B.it.map(x => x.t).slice(0, 3).join(', ')}.`
       : `A screen of ${p.fams.map(fshort).join(', ')} on the ${p.bill.name} bill. It flags ${p.flagged} lines. Published by an outside firm, entered by ${p.by}; not reviewed by Pharos.`;
     const unc = B.noSeat ? `${B.noSeat} of its rules ${B.noSeat === 1 ? 'has' : 'have'} no owning seat on file; the cases they raise go to the seat on the case.` : (p.kind === 'dp' || p.kind === 'sb' ? 'Version history and install counts are not in the data yet.' : '');
-    const btn = partner ? `<span class="btn ${inst ? 'gh' : ''}" data-pinst="${p.id}">${inst ? 'Remove' : 'Install'}</span>` : `<span class="chip" style="background:#F0F0F0;color:${SLATE}">✓ Installed</span>`;
+    const btn = partner ? `<span class="btn ${inst ? 'gh' : ''}" data-pinst="${p.id}">${inst ? 'Remove' : 'Install'}</span>` : `<span class="chip" style="background:#F4F2ED;color:${SLATE}">✓ Installed</span>`;
     const mid = `<div class="pane vr" style="left:430px;top:110px;width:640px;bottom:26px;border-top:0"><div class="ph"><span class="h">${KIND[p.kind]}</span><span style="font-size:12px;color:${SLATE}">what it installs and who uses it</span></div>
       <div style="padding:14px 22px 0"><div style="display:flex;align-items:center;gap:12px"><b class="h" style="font-size:21px;line-height:1.2;flex:1">${esc(p.kind === 'rp' ? fshort(p.name) + ' rules' : p.kind === 'pp' ? p.name : p.title || p.name)}</b>${btn}<span class="btn" data-popen="${p.id}">Open</span></div>
-      <div style="margin:5px 0 4px;font-size:12px;color:${SLATE};display:flex;gap:8px;align-items:center">Published by ${partner ? 'an outside firm' : '<b style="color:#051C2C">Pharos</b>'} ${partner ? `<span class="chip" style="background:#FFF4D6;color:#6B4A00">not reviewed by Pharos</span>` : ''} ${inst ? '<span class="chip c-clr">installed</span>' : '<span class="chip" style="background:#F0F0F0;color:#4D4D4D">not installed</span>'}</div>
+      <div style="margin:5px 0 4px;font-size:12px;color:${SLATE};display:flex;gap:8px;align-items:center">Published by ${partner ? 'an outside firm' : '<b style="color:#051C2C">Pharos</b>'} ${partner ? `<span class="chip" style="background:#F3ECDD;color:#6B4A00">not reviewed by Pharos</span>` : ''} ${inst ? '<span class="chip c-clr">installed</span>' : '<span class="chip" style="background:#F4F2ED;color:#3E4A52">not installed</span>'}</div>
       <div style="font-size:13.5px;color:#051C2C;line-height:1.45;max-width:590px">${esc(desc)}</div></div>
       <svg width="640" height="${svgH}" style="display:block;margin-top:8px">${h}</svg>
       <div style="padding:2px 22px;font-size:12px;color:${SLATE};line-height:1.4">${esc(unc)}</div></div>`;
     // ---------- right: publish
-    const famChip = f => { const on = PRD.fams[f.name]; return `<span data-pfam="${esc(f.name)}" style="cursor:pointer;display:inline-flex;margin:0 6px 6px 0;padding:4px 9px;border-radius:14px;font-size:12px;font-weight:600;border:1px solid ${on ? BLUE : '#D9D9D9'};background:${on ? '#C9D6FF' : '#fff'};color:${on ? '#051C2C' : NAVY}">${esc(fshort(f.name))}</span>`; };
-    const billChip = b => { const on = PRD.bill === b.id; return `<span data-pbill="${b.id}" style="cursor:pointer;display:inline-flex;margin:0 6px 6px 0;padding:4px 9px;border-radius:14px;font-size:12px;font-weight:600;border:1px solid ${on ? BLUE : '#D9D9D9'};background:${on ? '#C9D6FF' : '#fff'};color:${on ? '#051C2C' : NAVY}">${esc(b.name)}</span>`; };
+    const famChip = f => { const on = PRD.fams[f.name]; return `<span data-pfam="${esc(f.name)}" style="cursor:pointer;display:inline-flex;margin:0 6px 6px 0;padding:4px 9px;border-radius:14px;font-size:12px;font-weight:600;border:1px solid ${on ? BLUE : '#DAD5C8'};background:${on ? '#E2DED3' : '#fff'};color:${on ? '#051C2C' : NAVY}">${esc(fshort(f.name))}</span>`; };
+    const billChip = b => { const on = PRD.bill === b.id; return `<span data-pbill="${b.id}" style="cursor:pointer;display:inline-flex;margin:0 6px 6px 0;padding:4px 9px;border-radius:14px;font-size:12px;font-weight:600;border:1px solid ${on ? BLUE : '#DAD5C8'};background:${on ? '#E2DED3' : '#fff'};color:${on ? '#051C2C' : NAVY}">${esc(b.name)}</span>`; };
     const pf = M.fams.filter(f => PRD.fams[f.name]), pb = PD.bills[PRD.bill], ready = pf.length && pb;
     const gen = ready ? genName(pf, pb) : '';
     const right = `<div class="pane vr" style="left:1070px;top:110px;width:370px;bottom:26px;border-top:0"><div class="ph"><span class="h">Publish a product</span></div>
@@ -166,10 +166,10 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
       <div class="lab" style="margin:12px 0 6px">1. Pick one or more rule families</div>${M.fams.map(famChip).join('')}
       <div class="lab" style="margin:10px 0 6px">2. Pick one bill</div>${M.bills.map(billChip).join('')}
       <div class="lab" style="margin:10px 0 4px">3. Name, made from the picks</div><div style="font-size:13px;color:${ready ? '#051C2C' : '#9A9A9A'};min-height:36px;line-height:1.35;font-weight:600">${ready ? esc(gen) : 'Pick a family and a bill.'}</div>
-      <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><span class="btn" data-ppub="1" style="${ready ? '' : 'background:#D9D9D9;color:#6B6B6B;cursor:default'}">Publish</span><span style="font-size:11.5px;color:${SLATE};line-height:1.35">It appears in the catalogue at once, marked not reviewed by Pharos. Kept for this session only.</span></div></div></div>`;
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><span class="btn" data-ppub="1" style="${ready ? '' : 'background:#DAD5C8;color:#5B646A;cursor:default'}">Publish</span><span style="font-size:11.5px;color:${SLATE};line-height:1.35">It appears in the catalogue at once, marked not reviewed by Pharos. Kept for this session only.</span></div></div></div>`;
     window.LIVE = 1;
     const out = `${topbar('Products')}
-    <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid #D9D9D9;gap:18px"><div style="flex:none"><b class="h" style="font-size:17px">Discover and install PHAROS products</b></div><div style="font-size:13.5px;color:#051C2C;line-height:1.35">${esc(find1)}</div></div>
+    <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid #DAD5C8;gap:18px"><div style="flex:none"><b class="h" style="font-size:17px">Discover and install PHAROS products</b></div><div style="font-size:13.5px;color:#051C2C;line-height:1.35">${esc(find1)}</div></div>
     ${left}${mid}${right}${foot(3, 'Products, discover and install', 'Annex A Q9 customisation, new feeds and defined metrics, RFI 2.2(f) refreshes, Q16 trainable AI')}`;
     window.LIVE = 0; return out;
   }

@@ -28,6 +28,7 @@ window.THR = (function () {
     if (r === 'watchtower') { const i = iss(WTB.sel); return WTB.mode === 'lines' && i ? byI(i) : WTB.mode === 'time' ? { t: 'Must be ordered first', order: L => L.slice().sort(soon), date: 1 } : WTB.mode === 'gap' ? { t: 'Waiting on money', f: c => has(c, 'fin', 'infra', 'econ') } : { t: 'Holding up the most spending' }; }
     if (r === 'issues') { const i = iss(ISS.sel); return i ? byI(i) : { t: 'One from each bottleneck', order: spread }; }
     if (r === 'constellation') return (CON.sel && rec(CON.sel)) || { t: 'Missing a link: no supplier on record', f: c => !c.l.cd.some(d => d[2] === 'company') };
+    if (r === 'object' && window.RISK && OBJ.id) { const i = REG.o.findIndex(o => o.id === OBJ.id); if (i >= 0) { const L = RISK.of(i).L; return { t: 'Open cases for ' + clean(REG.o[i].n), f: c => L.includes(c), pick: 1 }; } }
     if (r === 'object') return rec(OBJ.id) || { t: 'Where to start', order: spread };
     if (r === 'run' || r === 'case') { const i = issuesAll().find(x => x.cases.some(c => c.l.id === CASE.id)); return i ? { t: 'Same bottleneck: ' + i.title, f: c => i.cases.includes(c) && c.l.id !== CASE.id, pick: 1 } : { t: 'Next to decide' }; }
     if (r === 'rule' && RR.id) return { t: 'Raised by this rule', f: c => has(c, RR.id), pick: 1 };
@@ -40,7 +41,7 @@ window.THR = (function () {
     if (r === 'alpha' || r === 'cfo') return { t: 'Biggest effect if decided' };
     if (r === 'cases' && window.DECS && TODO.d) { const d = DECS.by(TODO.d); return { t: d.t, f: c => d.C.includes(c), pick: 1 }; }
     if (r === 'cases' || r === 'late' || r === 'quarters') return { t: 'Must be ordered first', order: L => L.slice().sort(soon), date: 1 };
-    if (r === 'sources') return { t: 'Weakest evidence', f: c => un(c) || has(c, 'nosrc') };
+    if (r === 'sources') return { t: 'Who controls the source is not known', f: c => un(c) || has(c, 'nosrc') };
     if (r === 'training' || (r === 'products' && PRD.mode === 'one' && /training/.test(PRD.sel || ''))) return { t: 'Waiting on trained crews', f: c => has(c, 'hum') };
     if (r === 'cyber') return { t: 'Software and electronics from abroad', f: c => has(c, 'tech') };
     if (r === 'products') { const p = PRD.mode === 'one' && PALL().find(x => x.id === PRD.sel); return p && p.f ? { t: 'Work for: ' + p.n, f: p.f } : { t: 'Work the products take on' }; }
