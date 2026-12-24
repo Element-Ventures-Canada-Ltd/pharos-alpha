@@ -472,7 +472,7 @@
     "role": "Adjacent powertrain and assembly capacity; candidate retooling partner",
     "influence": "M",
     "interest": "L",
-    "signal": "Oakville retooled for F-Series Super Duty, with production starting in the second half of 2026; new V8 line added at Windsor’s Essex Engine Plant (2025). Named in EV’s working thesis as a candidate licence and retooling partner for a shared turbopump facility",
+    "signal": "Oakville retooled for F-Series Super Duty, with production starting in the second half of 2026; new V8 line added at Windsor’s Essex Engine Plant (2025). Named by Element Ventures as a candidate licence and retooling partner for a shared turbopump facility",
     "confidence": "M"
    },
    "ultimate_parent": "Ford Motor Company",
@@ -8652,7 +8652,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "claude/black_sheep_20261218 thesis and model v0.1",
+   "source_note": "Element Ventures scenario model, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8671,7 +8671,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8690,7 +8690,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8709,7 +8709,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8728,7 +8728,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8747,7 +8747,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8766,7 +8766,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8785,7 +8785,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8804,7 +8804,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8823,7 +8823,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8842,7 +8842,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Bottlenecks"
@@ -8939,10 +8939,10 @@
    "name": "Modelled capital need to end-2027: C$53M to C$109M",
    "type": "funding",
    "control": "Modelled range, not a determination.",
-   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures investment note spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
+   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures capital model spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -8956,10 +8956,10 @@
    "name": "Modelled capital need to end-2028: C$153M to C$313M",
    "type": "funding",
    "control": "Modelled range, not a determination.",
-   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures investment note spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
+   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures capital model spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -8973,10 +8973,10 @@
    "name": "Modelled capital need to end-2029: C$256M to C$524M",
    "type": "funding",
    "control": "Modelled range, not a determination.",
-   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures investment note spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
+   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures capital model spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -8990,10 +8990,10 @@
    "name": "Modelled capital need to end-2030: C$340M to C$696M",
    "type": "funding",
    "control": "Modelled range, not a determination.",
-   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures investment note spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
+   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures capital model spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -9007,10 +9007,10 @@
    "name": "Modelled capital need to end-2031: C$468M to C$958M",
    "type": "funding",
    "control": "Modelled range, not a determination.",
-   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures investment note spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
+   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures capital model spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -9024,10 +9024,10 @@
    "name": "Modelled capital need to end-2032: C$633M to C$1,296M",
    "type": "funding",
    "control": "Modelled range, not a determination.",
-   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures investment note spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
+   "description": "Element Ventures model, tier S (self-assessed). Cumulative capital need to year-end, low to high case. Not a company statement or forecast. Assumptions: the three cases of the Element Ventures capital model spread over the years by a base profile; yearly low and high are Element Ventures scaling.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -13916,7 +13916,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -13933,7 +13933,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -13950,7 +13950,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -13967,7 +13967,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -13984,7 +13984,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -14001,7 +14001,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -14018,7 +14018,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -14035,7 +14035,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -14052,7 +14052,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -14069,7 +14069,7 @@
    "description": "Inferred from CRC job postings. Not a CRC statement.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM, tier I",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -15079,7 +15079,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Interventions"
@@ -15098,7 +15098,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Interventions"
@@ -15117,7 +15117,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Interventions"
@@ -15136,7 +15136,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Interventions"
@@ -15155,7 +15155,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Interventions"
@@ -15174,7 +15174,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Interventions"
@@ -15193,7 +15193,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Interventions"
@@ -15212,7 +15212,7 @@
    "layer": "ev-analysis",
    "evidence": "speculative",
    "sources": [],
-   "source_note": "DRDC comprehensive report v1.5 Exh 7.1 and 7.3",
+   "source_note": "Element Ventures analysis, Dec 2026",
    "as_of": "2026-12-18",
    "clusters": [
     "Interventions"
@@ -15772,7 +15772,7 @@
    "description": "Assumed definition, tier S. A window set by Element Ventures against public programme statements, not a company statement.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled); MLV year: company statement (AS)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled); MLV year: company statement (AS)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -15789,7 +15789,7 @@
    "description": "Assumed definition, tier S. A window set by Element Ventures against public programme statements, not a company statement.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled); MLV year: company statement (AS)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled); MLV year: company statement (AS)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -15806,7 +15806,7 @@
    "description": "Assumed definition, tier S. A window set by Element Ventures against public programme statements, not a company statement.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled); MLV year: company statement (AS)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled); MLV year: company statement (AS)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -15826,7 +15826,7 @@
    "description": "Assumed definition, tier S. A window set by Element Ventures against public programme statements, not a company statement.",
    "layer": "modelled",
    "evidence": "speculative",
-   "source_note": "Element Ventures investment note on CRC, 3 Dec 2026 (tier S, modelled); MLV year: company statement (AS)",
+   "source_note": "Element Ventures capital model, 3 Dec 2026 (tier S, modelled); MLV year: company statement (AS)",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [
@@ -19884,7 +19884,7 @@
    "description": "Machinists, test technicians, cleared engineers and test-stand time.",
    "layer": "ev-analysis",
    "evidence": "inferred",
-   "source_note": "INFER_CRC_BOM §6",
+   "source_note": "Reference model: parts read from CRC job postings",
    "sources": [],
    "as_of": "3 Dec 2026",
    "clusters": [

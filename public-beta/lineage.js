@@ -16,10 +16,10 @@ const LX = (() => {
   const SG = [
     ['atlas', 'Harvard Atlas trade', /atlas of economic complexity|harvard growth lab/i],
     ['contracts', 'Federal contracts', /open\.canada\.ca|canadabuys|buyandsell|federal contracts and grants/i],
-    ['ref', 'Reference models', /reference model|tp-mlv-ref|space-supply-chain-galaxy|INFER_|registry\.yaml|stress_|backbone registry|registry extract|registry records in this repository|core repository/i],
+    ['ref', 'Reference models', /reference model|tp-mlv-ref|space-supply-chain-galaxy|registry\.yaml|stress_|backbone registry|registry extract|registry records in this repository|core repository/i],
     ['work', 'Workforce sources', /workforce|occupation|job bank|job board|careers|COPS|OaSIS|roles file|WF-[A-Z]/i],
     ['gov', 'Government of Canada', /canada\.ca|gc\.ca|\.gov\.|gouv|drdc|parl\.ca|statcan|DND release/i],
-    ['research', 'Pharos research', /element ventures|\bEV\b|intake|analyst|rocks to rockets|interim report|investment note|thesis|planning-grade/i],
+    ['research', 'Pharos research', /element ventures|\bEV\b|intake|analyst|rocks to rockets|interim report|planning-grade/i],
     ['market', 'Market reports', /marketsandmarkets|sphericalinsights|gii\.tw|meticulous|marketresearch|marketpublishers|faxiang|brycetech|mordorintel|grandviewresearch/i],
     ['news', 'News and company pages', /^https?:|\b(spaceq|betakit|globenewswire|space\.com|newswire|company)\b/i],
     ['other', 'Other named sources', /./]];
