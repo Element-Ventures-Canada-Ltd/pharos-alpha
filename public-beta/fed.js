@@ -17,7 +17,7 @@ const FX = (() => {
     if (/Atlas of Economic Complexity|Harvard Growth Lab/i.test(s)) return 'Harvard Atlas, trade by product';
     if (/search\.open\.canada\.ca\/contracts|proactive disclosure/i.test(s)) return 'Federal contracts over C$10,000';
     if (/search\.open\.canada\.ca/i.test(s)) return 'Open Government records';
-    if (/SOI reference model|tp-mlv-ref|INFER_CRC_BOM|registry\.yaml|stress_mlv/i.test(s)) return 'Reference bills and models';
+    if (/SOI reference model|tp-mlv-ref|from CRC job postings|registry\.yaml|stress_mlv/i.test(s)) return 'Reference bills and models';
     if (/budget\.canada\.ca/i.test(s)) return 'Federal Budget 2026';
     if (/workforce|occupation|careers page|job board|COPS|OaSIS|roles file/i.test(s)) return 'Workforce data and job postings';
     if (/Element Ventures|\bEV\b|ev-operations/.test(s)) return 'Pharos research and intake';
