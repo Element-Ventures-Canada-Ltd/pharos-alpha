@@ -4,7 +4,7 @@
 window.LIN = window.LIN || { sel: null };
 const LX = (() => {
   let M = null;
-  const FED = { pub: ['Pharos public node', '#00A9F4'], crc: ['Canada Rocket Company node', '#5F7A96'], nsv: ['NordSpace node', '#C9D6FF'], dnd: ['DND node', '#051C2C'] };
+  const FED = { pub: ['Pharos public node', '#00A9F4'], crc: ['Canada Rocket Company node', '#47657A'], nsv: ['NordSpace node', '#E2DED3'], dnd: ['DND node', '#051C2C'] };
   const BILLFED = { mlv: 'crc', escpp: 'dnd', tundra: 'nsv', wayfinder: 'nsv' };
   const OWNER = { mlv: 'Canada Rocket Company', escpp: '3 Canadian Space Division', tundra: 'NordSpace Ventures', wayfinder: 'NordSpace Ventures' };
   const MON = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
@@ -32,8 +32,8 @@ const LX = (() => {
     ['pp', 'People and crews', 'person', ['person', 'occupation/crew']],
     ['cr', 'Chain roles and services', 'out', ['chain role', 'service', 'segment', 'facility']],
     ['np', 'Narrow points, signals', 'test', ['bottleneck', 'indicator', 'risk card', 'data source']]];
-  const SCR = [['cases', 'Cases'], ['ops', 'Operations board'], ['cfo', 'CFO board'], ['capital', 'Capital to first orbit'], ['trade', 'Trade board'], ['forecast', 'Funding forecast'], ['issues', 'Open issues by seat'], ['macro', 'Macro dashboard'], ['galaxy', 'Galaxy, supply chain'], ['object', 'Object 360'], ['watchtower', 'Watchtower']];
-  const COLS = ['Sources', 'Datasets and object types', 'Rules and models', 'Outputs', 'Screens that show them'];
+  const SCR = [['cases', 'Cases'], ['ops', 'Operations board'], ['cfo', 'Finance'], ['trade', 'Trade board'], ['forecast', 'Funding forecast'], ['issues', 'Open issues by seat'], ['macro', 'Macro dashboard'], ['galaxy', 'Galaxy, supply chain'], ['object', 'Entity view'], ['watchtower', 'Watchtower']];
+  const COLS = ['Sources', 'Datasets and entities', 'Rules and models', 'Outputs', 'Screens that show them'];
 
   function build() {
     if (M) return M;
@@ -139,12 +139,12 @@ const LX = (() => {
       return `${n.full} rules flagged ${n.flagged} of ${ENG.screened} bill lines; ${n.cases} became open cases${fe ? ', most for the ' + m.by[fe.b].seat + ' seat (' + fe.v + ')' : ''}.`; }
     if (n.kind === 'bill') { const rs = ENG.runs.filter(r => r.bill === n.bill);
       return `The ${n.bill.name} bill from ${m.OWNER[n.bill.id]} lives in the ${FED[m.BILLFED[n.bill.id]][0]}: ${n.lines} costed lines, ${rs.length} flagged by a rule and ${rs.filter(r => !r.cleared).length} open cases.`; }
-    if (n.kind === 'source') return `${n0(n.recs)} registry records cite ${n.name.toLowerCase().replace('harvard', 'Harvard').replace('government of canada', 'Government of Canada').replace('pharos', 'Pharos')}${n.asof ? ', latest ' + day(n.asof) : ''}; they feed the Galaxy and Object 360, not the rules engine, which reads bill lines only.`;
-    if (n.kind === 'type') return `${n0(n.n)} registry records are ${n.name.toLowerCase()}, drawn from ${pl(m.inn[n.id].length, 'named source')}; they show on the Galaxy and Object 360.`;
+    if (n.kind === 'source') return `${n0(n.recs)} registry records cite ${n.name.toLowerCase().replace('harvard', 'Harvard').replace('government of canada', 'Government of Canada').replace('pharos', 'Pharos')}${n.asof ? ', latest ' + day(n.asof) : ''}; they feed the Galaxy and Entity view, not the rules engine, which reads bill lines only.`;
+    if (n.kind === 'type') return `${n0(n.n)} registry records are ${n.name.toLowerCase()}, drawn from ${pl(m.inn[n.id].length, 'named source')}; they show on the Galaxy and Entity view.`;
     if (n.kind === 'links') { const top = big(Object.keys(n.parts), k => n.parts[k]); return `${n0(n.n)} links join the registry records; the largest kind is ${top.replace('_', ' ')} with ${n0(n.parts[top])}${top === 'could_supply' ? ', each a firm named as a possible source, not a supplier' : ''}.`; }
     if (n.kind === 'lines') return `${ENG.screened} costed bill lines from ${Object.keys(PD.bills).length} bills were screened by ${ENG.rules.length} rules; ${ENG.flagged} were flagged and ${ENG.cases.length} are open cases waiting on a person.`;
     if (n.kind === 'trade' || n.kind === 'trule') return `The trade supply rule reads ${TRADE.lines.length} bill lines mapped to ${n0(M.by['d:trade'].hs)} Atlas products (data year ${TRADE.meta.year}) to say where each line is bought, and feeds the Trade board.`;
-    if (n.kind === 'cap' || n.kind === 'capd' || n.kind === 'cmodel') return `The capital model, as of ${day(CAP.asat)}, sets a C$${n0(CAP.budget)}M budget with C$${n0(CAP.committed)}M committed; a first test flight in 2030 lands in ${Math.round(CAP.attempt['2030'] * 100)}% of simulated programmes.`;
+    if (n.kind === 'cap' || n.kind === 'capd' || n.kind === 'cmodel') return `The capital model, as of ${day(CAP.asat)}, sets a C$${n0(CAP.budget)}M budget with no build money committed yet; a first test flight in 2030 lands in ${Math.round(CAP.attempt['2030'] * 100)}% of simulated programmes.`;
     if (n.kind === 'fcd' || n.kind === 'streams' || n.kind === 'frule') return window.FC_FIT ? `${M.by['r:fc'].short} of ${FCD.d.length} defence and space spending streams fall short of the ${Math.round(FC_FIT.ca * 100)}% Canadian share target, read from ${n0(FCD.meta.procurements)} federal awards, ${FCD.meta.fy_range}.` : `${FCD.d.length} spending streams are read from ${n0(FCD.meta.procurements)} federal awards; the verdict thresholds are not loaded on this page.`;
     if (n.kind === 'calls') { const c = big(FCD.calls, x => x.v); return `${FCD.calls.length} upcoming calls worth C$${(FCD.calls.reduce((a, x) => a + x.v, 0) / 1000).toFixed(1)}B are on the demand radar; the largest is the ${c.t} at C$${n0(c.v)}M.`; }
     if (n.kind === 'issues') { const i = n.list[0]; return `${n.list.length} open issues roll up the cases and models; the largest, ${i.title.toLowerCase()}, holds C$${i.annual.toFixed(1)}M a year of cases.`; }
@@ -191,8 +191,8 @@ function lineageView() {
   for (let c = 0; c < 5; c++) { const col = m.nodes.filter(n => n.c === c), k = col.length, pitch = Math.min(60, (BOT - TOP - BH) / Math.max(1, k - 1)), y0 = TOP + (BOT - TOP - BH - pitch * (k - 1)) / 2;
     col.forEach((n, i) => pos[n.id] = [X0 + c * ST, y0 + i * pitch]); }
   const fit = (s, px, fs) => { const mx = Math.floor(px / (fs * (fs > 11 ? 0.53 : 0.5))); return s.length > mx ? s.slice(0, mx - 1).trim() + '…' : s; };
-  let g = `<defs><marker id="lin-a" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#9AA6B2"/></marker><marker id="lin-b" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#051C2C"/></marker></defs>`;
-  LX.COLS.forEach((c, i) => g += `<text x="${X0 + i * ST}" y="16" font-family="Sofia Sans Condensed" font-weight="600" letter-spacing="1" font-size="10.5" fill="#4D4D4D">${c.toUpperCase()}</text>`);
+  let g = `<defs><marker id="lin-a" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#9A9A9A"/></marker><marker id="lin-b" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#051C2C"/></marker></defs>`;
+  LX.COLS.forEach((c, i) => g += `<text x="${X0 + i * ST}" y="16" font-family="Sofia Sans Condensed" font-weight="600" letter-spacing="1" font-size="10.5" fill="#3E4A52">${c.toUpperCase()}</text>`);
   const W = () => 1.3;
   // edges: dim first, traced on top
   const path = e => { const a = pos[e.a], b = pos[e.b], x1 = a[0] + BW, y1 = a[1] + BH / 2, x2 = b[0] - 2, y2 = b[1] + BH / 2, mx = x1 + Math.max(24, (x2 - x1) / 2); return [`M${x1} ${y1}L${x2} ${y2}`, x1, y1, x2, y2]; };
@@ -211,17 +211,17 @@ function lineageView() {
   m.nodes.forEach(n => { const [x, y] = pos[n.id], lt = on(n.id), isSel = n.id === LIN.sel, rule = n.c === 2, scr = n.c === 4, out = n.c === 3;
     const tot = n.fed.reduce((a, f) => a + f[1], 0); let band = '', yy = y;
     if (!scr) n.fed.forEach(f => { const h = BH * f[1] / tot; band += `<rect x="${x}" y="${yy.toFixed(1)}" width="7" height="${h.toFixed(1)}" fill="${FED[f[0]][1]}"/>`; yy += h; });
-    const fill = scr ? '#F5F6F8' : '#fff', stroke = isSel ? '#051C2C' : rule ? '#051C2C' : '#D9D9D9';
-    g += `<g data-lin-node="${esc(n.id)}" style="cursor:pointer" opacity="${lt ? 1 : 0.32}"><title>${esc(n.name)}</title>${isSel ? `<rect x="${x - 4}" y="${y - 4}" width="${BW + 8}" height="${BH + 8}" rx="9" fill="#E8F1FD"/>` : ''}
+    const fill = scr ? '#F8F7F3' : '#fff', stroke = isSel ? '#051C2C' : rule ? '#051C2C' : '#DAD5C8';
+    g += `<g data-lin-node="${esc(n.id)}" style="cursor:pointer" opacity="${lt ? 1 : 0.32}"><title>${esc(n.name)}</title>${isSel ? `<rect x="${x - 4}" y="${y - 4}" width="${BW + 8}" height="${BH + 8}" rx="9" fill="#F4F2ED"/>` : ''}
     <clipPath id="lc-${n.c}-${m.nodes.indexOf(n)}"><rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="6"/></clipPath>
     <rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="6" fill="${fill}"/><g clip-path="url(#lc-${n.c}-${m.nodes.indexOf(n)})">${scr ? '' : band}</g>
     <rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="6" fill="none" stroke="${stroke}" stroke-width="${isSel ? 2 : rule ? 1.1 : 1}"/>
     <g transform="translate(${x + (scr ? 8 : 13)},${y + 11}) scale(.7)"><path d="${IC[n.i] || IC.db}" fill="none" stroke="#051C2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
     <text x="${x + (scr ? 26 : 31)}" y="${y + 15}" font-size="12" font-weight="600" fill="#051C2C">${esc(fit(n.name, BW - (scr ? 30 : 36), 12))}</text>
-    <text x="${x + (scr ? 26 : 31)}" y="${y + 29}" font-size="10.5" fill="#4D4D4D">${esc(fit(n.sub, BW - (scr ? 30 : 36), 10.5))}</text></g>`; });
+    <text x="${x + (scr ? 26 : 31)}" y="${y + 29}" font-size="10.5" fill="#3E4A52">${esc(fit(n.sub, BW - (scr ? 30 : 36), 10.5))}</text></g>`; });
   // legend strip
   const cnt = k => m.nodes.filter(n => n.fed.some(f => f[0] === k) && n.c < 4).length;
-  const leg = Object.keys(FED).map(k => `<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><span style="width:12px;height:12px;border-radius:3px;background:${FED[k][1]}"></span>${FED[k][0]} <span class="mono" style="color:#6B6B6B;font-size:11px">${cnt(k)}</span></span>`).join('');
+  const leg = Object.keys(FED).map(k => `<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><span style="width:12px;height:12px;border-radius:3px;background:${FED[k][1]}"></span>${FED[k][0]} <span class="mono" style="color:#5B646A;font-size:11px">${cnt(k)}</span></span>`).join('');
   // chain of custody
   const ids = [...T.up, LIN.sel, ...T.dn], byCol = c => ids.filter(k => m.by[k].c === c).map(k => m.by[k]);
   const edgeIn = n => m.inn[n.id].filter(eOn).reduce((a, e) => a + tv(e)[0], 0);
@@ -246,8 +246,8 @@ function lineageView() {
     if (c > 0 && n.id !== LIN.sel) { const es = m.inn[n.id].filter(e => eOn(e) && tv(e)[0]), v = es.reduce((a, e) => a + tv(e)[0], 0); if (v && es.length) return `${n.name}: ${LX.n0(v)} ${unit(tv(es[0])[1], v)}.`; }
     return `${n.name}: ${n.sub}.`;
   };
-  let sn = 0; const steps = [0, 1, 2, 3, 4].map(c => { const ns = byCol(c); if (!ns.length) return ''; sn++; const rows = ns.slice(0, 3).map(n => `<div style="margin-top:2px${n.id === LIN.sel ? ';color:#051C2C;font-weight:600' : ''}">${esc(say(n, c))}</div>`).join('') + (ns.length > 3 ? `<div style="color:#6B6B6B;margin-top:2px">and ${ns.length - 3} more</div>` : '');
-    return `<div style="display:flex;gap:10px;padding:0 16px 10px"><span class="mono" style="flex:none;width:20px;height:20px;border-radius:50%;background:#C9D6FF;color:#051C2C;font-size:10.5px;display:flex;align-items:center;justify-content:center">${sn}</span><div style="font-size:12px;color:#051C2C;line-height:1.35;min-width:0"><span class="lab">${STEP[c]}</span>${rows}</div></div>`; }).join('');
+  let sn = 0; const steps = [0, 1, 2, 3, 4].map(c => { const ns = byCol(c); if (!ns.length) return ''; sn++; const rows = ns.slice(0, 3).map(n => `<div style="margin-top:2px${n.id === LIN.sel ? ';color:#051C2C;font-weight:600' : ''}">${esc(say(n, c))}</div>`).join('') + (ns.length > 3 ? `<div style="color:#5B646A;margin-top:2px">and ${ns.length - 3} more</div>` : '');
+    return `<div style="display:flex;gap:10px;padding:0 16px 10px"><span class="mono" style="flex:none;width:20px;height:20px;border-radius:50%;background:#E2DED3;color:#051C2C;font-size:10.5px;display:flex;align-items:center;justify-content:center">${sn}</span><div style="font-size:12px;color:#051C2C;line-height:1.35;min-width:0"><span class="lab">${STEP[c]}</span>${rows}</div></div>`; }).join('');
   const srcIds = [...T.up].concat([LIN.sel]).filter(k => m.by[k].c === 0), lat = LX.latest(srcIds);
   const scrs = sel.kind === 'screen' ? [sel] : byCol(4).sort((a, b) => edgeIn(b) - edgeIn(a));
   const acts = [];
@@ -257,16 +257,16 @@ function lineageView() {
   const head = LX.finding(sel, T);
   window.LIVE = 1;
   const h = `${topbar('Galaxy')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #D9D9D9"><span class="lab" style="flex:none">Galaxy</span><span class="chip c-src" data-go="galaxy" style="padding:5px 10px;cursor:pointer;flex:none">Supply chain</span><span class="chip" style="padding:5px 10px;background:#C9D6FF;color:#051C2C;flex:none">Data lineage</span>
+  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #DAD5C8"><span class="lab" style="flex:none">Galaxy</span><span class="chip c-src" data-go="galaxy" style="padding:5px 10px;cursor:pointer;flex:none">Supply chain</span><span class="chip" style="padding:5px 10px;background:#E2DED3;color:#051C2C;flex:none">Data lineage</span>
    <b class="h" style="font-size:14px;line-height:1.3;min-width:0;max-height:38px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-left:6px">${esc(head)}</b><span style="flex:1"></span>${fedchip('Pharos public node')}</div>
-  <div class="pane" style="left:0;top:110px;width:${GW}px;bottom:26px;border-top:0"><div class="ph"><span class="h">Lineage</span><span style="font-size:12px;color:#4D4D4D;white-space:nowrap">${m.nodes.length} named nodes, ${m.E.length} links, counts on the traced path · click any node to trace it</span></div>
+  <div class="pane" style="left:0;top:110px;width:${GW}px;bottom:26px;border-top:0"><div class="ph"><span class="h">Lineage</span><span style="font-size:12px;color:#3E4A52;white-space:nowrap">${m.nodes.length} named nodes, ${m.E.length} links, counts on the traced path · click any node to trace it</span></div>
    <svg width="${GW}" height="${BOT + 12}" style="display:block">${g}</svg>
-   <div style="position:absolute;left:16px;right:16px;bottom:8px;font-size:11.5px;color:#4D4D4D;line-height:1.4"><div style="display:flex;gap:18px;align-items:center;flex-wrap:nowrap"><span class="lab" style="flex:none">Where the data lives</span>${leg}</div>
-   <div style="margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">The band shows the federation node the data lives in, split by share for mixed nodes. It is not the control colour used elsewhere for who controls a firm. ${LX.n0(m.noSrc)} registry records cite no source and do not appear in the source column.</div></div></div>
+   <div style="position:absolute;left:16px;right:16px;bottom:8px;font-size:11.5px;color:#3E4A52;line-height:1.4"><div style="display:flex;gap:18px;align-items:center;flex-wrap:nowrap"><span class="lab" style="flex:none">Where the data lives</span>${leg}</div>
+   <div style="margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">The band shows the federation node the data lives in, split by share for mixed nodes. It is not the control colour used elsewhere for who controls a firm. </div></div></div>
   <div class="pane vr" style="left:${GW}px;top:110px;right:0;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Chain of custody</span>${lat ? `<span class="chip c-run">latest ${LX.day(lat)}</span>` : ''}</div>
-   <div style="padding:10px 16px 8px"><div style="font-size:15px;font-weight:700;color:#051C2C;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sel.kind === 'fam' ? sel.full : sel.name)}</div><div style="font-size:11.5px;color:#4D4D4D;margin-top:2px">${esc(LX.COLS[sel.c])} · ${sel.c >= 3 ? 'draws on data in ' + esc([...new Set([...T.up].filter(k => m.by[k].c === 0).map(k => FED[m.by[k].fed[0][0]][0]))].join(', ') || 'no node on file') : 'lives in ' + esc([...new Set(sel.fed.map(f => FED[f[0]][0]))].join(', '))}</div></div>
+   <div style="padding:10px 16px 8px"><div style="font-size:15px;font-weight:700;color:#051C2C;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sel.kind === 'fam' ? sel.full : sel.name)}</div><div style="font-size:11.5px;color:#3E4A52;margin-top:2px">${esc(LX.COLS[sel.c])} · ${sel.c >= 3 ? 'draws on data in ' + esc([...new Set([...T.up].filter(k => m.by[k].c === 0).map(k => FED[m.by[k].fed[0][0]][0]))].join(', ') || 'no node on file') : 'lives in ' + esc([...new Set(sel.fed.map(f => FED[f[0]][0]))].join(', '))}</div></div>
    <div style="max-height:572px;overflow:hidden">${steps}</div>
-   <div style="position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:7px">${more ? `<div style="font-size:12px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Also on ${more}</div>` : ''}${acts.join('')}</div></div>
+   <div style="position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:7px">${more ? `<div style="font-size:12px;color:#3E4A52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Also on ${more}</div>` : ''}${acts.join('')}</div></div>
   ${foot(5, 'Galaxy, data lineage', 'Annex A Q7 sources, provenance and refresh, Q14 data and digital sovereignty, Q9 new feeds, Q20 data into DND systems')}`;
   window.LIVE = 0;
   return h;

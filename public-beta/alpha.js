@@ -109,41 +109,41 @@ function alphaView() {
   const short = (t, n) => { t = String(t); return t.length > n ? t.slice(0, n - 1).trim() + '…' : t; };
   const wrap = (t, n, max = 2) => { const w = String(t).split(' '), o = []; let c = ''; w.forEach(x => { if ((c + ' ' + x).trim().length > n && c) { o.push(c); c = x; } else c = (c + ' ' + x).trim(); }); if (c) o.push(c); if (o.length > max) { o.length = max; o[max - 1] = short(o[max - 1] + ' …', n); } return o.map(x => short(x, n)); };
   const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" fill="${o.c || '#051C2C'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 500}" ${o.cl ? `class="${o.cl}"` : ''} paint-order="stroke" stroke="#fff" stroke-width="${o.sw == null ? 3 : o.sw}">${esc(t)}</text>`;
-  const lab = (x, y, t, o = {}) => T(x, y, t, Object.assign({ fs: 10.5, c: '#4D4D4D', cl: 'l', sw: 0 }, o));
+  const lab = (x, y, t, o = {}) => T(x, y, t, Object.assign({ fs: 10.5, c: '#3E4A52', cl: 'l', sw: 0 }, o));
   // default participant from the acting seat
   const SEATMAP = { 'Capital and commercial': 'prime', 'Operations and supply chain': 'supplier', 'Trade and cooperation': 'supplier', 'Science and engineering': 'supplier', 'Governance and project management': 'gov', 'Legal and regulatory': 'gov', 'Human capital and IP': 'gov' };
   if (S.seat !== (window.SEAT || null) || !S.p) { S.seat = window.SEAT || null; S.p = SEATMAP[S.seat] || 'prime'; }
   const P0 = [['prime', 'The prime'], ['investor', 'An investor, by layer'], ['supplier', 'A supplier on the bill'], ['gov', 'The Government (DND as buyer)']];
-  const pill = (attr, v, label, on) => `<span class="pill" ${attr}="${v}" style="cursor:pointer;padding:4px 10px;${on ? 'background:#C9D6FF;border-color:#051C2C;color:#051C2C;font-weight:600' : ''}">${esc(label)}</span>`;
+  const pill = (attr, v, label, on) => `<span class="pill" ${attr}="${v}" style="cursor:pointer;padding:4px 10px;${on ? 'background:#E2DED3;border-color:#051C2C;color:#051C2C;font-weight:600' : ''}">${esc(label)}</span>`;
   const FIRMS = A.firms(), topF = FIRMS.slice(0, 8); if (S.firm >= topF.length) S.firm = 0;
   const CS = A.caseOf(), cases = ENG.cases;
   const RULES = [], ACT = [];
   let head = '', left = '', leftTitle = '', row2 = '', movesTitle = 'What moves it', moves = '', action = '', primary = 'cfo';
   let rip = { from: '', lines: [], exclude: null, gov: false };
   const mlvCases = cases.filter(r => r.bill.id === 'mlv').map(r => r.l);
-  const hasPrice = CAP.anchor[`${s}|8|${h}`] != null;
+  const hasPrice = CAP.anchor[`${s}|8|${h}`] != null, hs = CAP.counted && s === .4 && h === .15, toll8 = hs ? CAP.rec.price : CAP.anchor[`${s}|8|${h}`], pre = !CAP.counted ? '' : hs ? ', failures counted' : ', if every flight succeeds';
 
   if (S.p === 'prime' || S.p === 'investor') {
     row2 = `<span class="lab">${S.p === 'prime' ? 'Anchor flights a year at the C$95M parity price' : 'Flights at C$95M'}</span>${[3, 6, 8].map(f => pill('data-alp-f', f, f + (f === 6 && S.p === 'prime' ? ' (parity case)' : ''), S.f === f)).join('')}`;
   }
   if (S.p === 'prime') {
     const P = A.prime(h, s, S.f), inst = 'Canada Rocket Company';
-    head = P.eq == null ? `The equity return for ${inst} at this mix is not on file.` : `${inst} on the MLV bill earns ${pc(P.eq)} on private equity at the C$95M parity price with ${S.f} anchor flights a year: alpha ${pts(P.alpha)} against the ${pc0(h)} hurdle.${hasPrice ? ` At ${A.MP(P.price8)} a flight for eight flights, alpha reaches zero.` : ` The price that earns ${pc0(h)} is not on file.`}`;
+    head = P.eq == null ? `The equity return for ${inst} at this mix is not on file.` : `${inst} on the MLV bill earns ${pc(P.eq)} on private equity at the C$95M parity price${CAP.counted ? ', before failures,' : ''} with ${S.f} anchor flights a year: alpha ${pts(P.alpha)} against the ${pc0(h)} hurdle.${hasPrice ? ` At ${A.MP(toll8)} a flight for eight flights${pre}, alpha reaches zero.` : ` The price that earns ${pc0(h)} is not on file.`}`;
     leftTitle = 'Return build-up against the hurdle';
     // bars: equity IRR at 3/6/8 flights, toll, then project IRR parity and toll
-    const bars = [[`3 flights at C$95M`, P.eqF(3), 'eq', 3], [`6 flights at C$95M`, P.eqF(6), 'eq', 6], [`8 flights at C$95M`, P.eqF(8), 'eq', 8], [hasPrice ? `8 flights at ${A.MP(P.price8)}` : 'Price for the hurdle', hasPrice ? h : null, 'toll'], ['Parity, six at C$95M', P.pirrPar, 'pirr'], [`Toll, eight at ${A.MP(P.recPrice)}`, P.pirrRec, 'pirr']];
+    const bars = [[`3 flights at C$95M`, P.eqF(3), 'eq', 3], [`6 flights at C$95M`, P.eqF(6), 'eq', 6], [`8 flights at C$95M`, P.eqF(8), 'eq', 8], [hasPrice ? `8 flights at ${A.MP(toll8)}` : 'Price for the hurdle', hasPrice ? h : null, 'toll'], ['Parity, six at C$95M', P.pirrPar, 'pirr'], [`Toll, eight at ${A.MP(P.recPrice)}`, P.pirrRec, 'pirr']];
     const top = Math.max(0.2, h + 0.03), Y = v => 300 - v / top * 240, bw = 44, X = i => 24 + i * 60 + (i >= 4 ? 14 : 0);
     const neg = Math.max(0, ...bars.map(b => b[1] < 0 ? Y(b[1]) - 300 : 0)); // a loss hangs under the line, so the names move down
     let g = lab(20, 26, 'Private equity IRR after the waterfall') + lab(278, 26, 'Project IRR, 40% public');
-    [0.05, 0.1, 0.15, 0.2].filter(v => v <= top).forEach(v => { g += `<line x1="16" x2="384" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEF0F2"/>`; });
-    g += `<line x1="16" x2="384" y1="${Y(0)}" y2="${Y(0)}" stroke="#4D4D4D"/>`;
+    [0.05, 0.1, 0.15, 0.2].filter(v => v <= top).forEach(v => { g += `<line x1="16" x2="384" y1="${Y(v)}" y2="${Y(v)}" stroke="#F4F2ED"/>`; });
+    g += `<line x1="16" x2="384" y1="${Y(0)}" y2="${Y(0)}" stroke="#3E4A52"/>`;
     bars.forEach((b, i) => { const x = X(i), v = b[1], on = b[2] === 'eq' && b[3] === S.f;
-      if (v == null) g += `<rect x="${x}" y="${Y(h)}" width="${bw}" height="${Y(0) - Y(h)}" fill="#fff" stroke="#9A9A9A" stroke-dasharray="3 3"/>` + T(x + bw / 2, Y(h) - 6, 'not on file', { fs: 10, a: 'middle', c: '#4D4D4D' });
-      else g += `<rect x="${x}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.max(1, Math.abs(Y(0) - Y(v)))}" fill="${on ? '#051C2C' : b[2] === 'toll' ? '#8FB0FF' : b[2] === 'pirr' ? '#9AA6B2' : '#C9D6FF'}"/>` + T(x + bw / 2, Math.min(Y(v), Y(0)) - 6, pc(v), { fs: 11, a: 'middle', w: 700, cl: 'm', c: on ? '#051C2C' : '#051C2C' });
-      wrap(b[0], 11, 3).forEach((t, k) => { g += T(x + bw / 2, 318 + neg + k * 12, t, { fs: 10, a: 'middle', c: on ? '#051C2C' : '#4D4D4D', w: on ? 600 : 500, sw: 0 }); }); });
+      if (v == null) g += `<rect x="${x}" y="${Y(h)}" width="${bw}" height="${Y(0) - Y(h)}" fill="#fff" stroke="#9A9A9A" stroke-dasharray="3 3"/>` + T(x + bw / 2, Y(h) - 6, 'not on file', { fs: 10, a: 'middle', c: '#3E4A52' });
+      else g += `<rect x="${x}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.max(1, Math.abs(Y(0) - Y(v)))}" fill="${v < h ? (on ? '#A61C28' : '#D39AA0') : (on ? '#1F7A5C' : '#8DB8A8')}"/>` + T(x + bw / 2, Math.min(Y(v), Y(0)) - 6, pc(v), { fs: 11, a: 'middle', w: 700, cl: 'm', c: on ? '#051C2C' : '#051C2C' });
+      wrap(b[0], 11, 3).forEach((t, k) => { g += T(x + bw / 2, 318 + neg + k * 12, t, { fs: 10, a: 'middle', c: on ? '#051C2C' : '#3E4A52', w: on ? 600 : 500, sw: 0 }); }); });
     g += `<line x1="16" x2="384" y1="${Y(h)}" y2="${Y(h)}" stroke="#051C2C" stroke-width="1.6" stroke-dasharray="6 4"/>` + T(20, Y(h) - 5, `hurdle ${pc0(h)}`, { fs: 11, w: 700 });
-    if (P.eq != null) { const i = [3, 6, 8].indexOf(S.f), x = X(i) + bw + 4; g += `<path d="M${x} ${Y(P.eq)}h5V${Y(h)}h-5" fill="none" stroke="#051C2C" stroke-width="1.2"/>` + T(20, 384 + neg, `Alpha at ${S.f} flights: ${pts(P.alpha)}`, { fs: 15, w: 700, c: '#051C2C', sw: 0 }) + T(20, 402 + neg, `${pc(P.eq)} earned less the ${pc0(h)} hurdle, private equity after the waterfall`, { fs: 11, c: '#4D4D4D', sw: 0 }); }
-    g += `<line x1="270" x2="270" y1="40" y2="350" stroke="#D9D9D9"/>`;
+    if (P.eq != null) { const i = [3, 6, 8].indexOf(S.f), x = X(i) + bw + 4; g += `<path d="M${x} ${Y(P.eq)}h5V${Y(h)}h-5" fill="none" stroke="#051C2C" stroke-width="1.2"/>` + T(20, 384 + neg, `Alpha at ${S.f} flights: ${pts(P.alpha)}`, { fs: 15, w: 700, c: '#051C2C', sw: 0 }) + T(20, 402 + neg, `${pc(P.eq)} earned less the ${pc0(h)} hurdle, private equity after the waterfall`, { fs: 11, c: '#3E4A52', sw: 0 }); }
+    g += `<line x1="270" x2="270" y1="40" y2="350" stroke="#DAD5C8"/>`;
     left = `<svg width="400" height="412" style="display:block">${g}</svg>`;
     RULES.push(`Alpha = private equity IRR after the waterfall minus the hurdle. The hurdle applies to equity, as in the waterfall on file (${CAP.tiers.join('; ')}).`,
       `Equity IRR at C$95M by public share and flights, and the anchor price that earns 12% or 15%, are read from the capital model grid as at ${CAP.asat}. An 18% price is not in the grid.`,
@@ -151,15 +151,15 @@ function alphaView() {
     const tor = CAP.tornado.slice().sort((a, b) => (b.up - b.down) - (a.up - a.down)).slice(0, 5), mx = Math.max(...tor.map(t => Math.max(t.up, -t.down))), ax = 200, k = 150 / mx;
     let tg = lab(0, 12, 'NPV at FID moves, C$M (capital model tornado)');
     tor.forEach((t, i) => { const y = 24 + i * 34, dw = -t.down * k, uw = t.up * k; tg += T(0, y + 9, short(t.name, 34), { fs: 11, sw: 0 });
-      if (dw) tg += `<rect x="${ax - dw}" y="${y + 14}" width="${dw}" height="10" fill="#9AA6B2"/>` + T(ax - dw - 3, y + 23, M(t.down), { fs: 9.5, a: 'end', c: '#4D4D4D', cl: 'm', sw: 0 });
-      if (uw) tg += `<rect x="${ax}" y="${y + 14}" width="${uw}" height="10" fill="#8FB0FF"/>` + T(ax + uw + 3, y + 23, '+' + M(t.up), { fs: 9.5, c: '#051C2C', cl: 'm', sw: 0 }); });
-    tg += `<line x1="${ax}" x2="${ax}" y1="34" y2="${24 + tor.length * 34}" stroke="#4D4D4D"/>`;
+      if (dw) tg += `<rect x="${ax - dw}" y="${y + 14}" width="${dw}" height="10" fill="#9A9A9A"/>` + T(ax - dw - 3, y + 23, M(t.down), { fs: 9.5, a: 'end', c: '#3E4A52', cl: 'm', sw: 0 });
+      if (uw) tg += `<rect x="${ax}" y="${y + 14}" width="${uw}" height="10" fill="#47657A"/>` + T(ax + uw + 3, y + 23, '+' + M(t.up), { fs: 9.5, c: '#051C2C', cl: 'm', sw: 0 }); });
+    tg += `<line x1="${ax}" x2="${ax}" y1="34" y2="${24 + tor.length * 34}" stroke="#3E4A52"/>`;
     const prices = [3, 6, 8].map(f => [f, P.price(f)]);
     moves = `<svg width="370" height="${30 + tor.length * 34}" style="display:block">${tg}</svg>
-      <div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:8px"><span class="lab">Anchor price that earns ${pc0(h)}, ${pc0(s)} public</span><br>${prices.some(p => p[1] != null) ? prices.map(p => `${p[0]} flights: <b class="mono">${p[1] != null ? A.MP(p[1]) : 'not on file'}</b>`).join(' · ') : 'Not in the capital model grid for this hurdle.'}</div>`;
+      <div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:8px"><span class="lab">Anchor price that earns ${pc0(h)}, ${pc0(s)} public${CAP.counted ? ', if every flight succeeds' : ''}</span><br>${prices.some(p => p[1] != null) ? prices.map(p => `${p[0]} flights: <b class="mono">${p[1] != null ? A.MP(p[1]) : 'not on file'}</b>`).join(' · ') : 'Not in the capital model grid for this hurdle.'}</div>`;
     const nm = n => (n < 0 ? '\u2212' : '') + 'C$' + Math.abs(n).toLocaleString('en-CA') + 'M';
-    moves += `<div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:10px"><span class="lab">Measures on file, 40% public</span><br>NPV at FID: <b class="mono">${nm(CAP.parity.npv)}</b> at parity, <b class="mono">${nm(CAP.rec.npv)}</b> at the toll. Payback year ${CAP.parity.pay} at parity, ${CAP.rec.payback} at the toll.</div>`;
-    action = hasPrice ? `Price the anchor as a toll at <b>${A.MP(P.price8)}</b> a flight for eight flights a year; at C$95M every flight case stays below the hurdle.` : `The grid gives no anchor price for a ${pc0(h)} return. Set the hurdle at 12% or 15% to read one, or ask the capital model for it.`;
+    moves += `<div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:10px"><span class="lab">Measures on file, 40% public</span><br>NPV at FID: <b class="mono">${nm(CAP.parity.npv)}</b> at parity${CAP.counted ? ', before failures' : ''}, <b class="mono">${nm(CAP.rec.npv)}</b> at the toll. Payback year ${CAP.parity.pay} at parity, ${CAP.rec.payback} at the toll.</div>`;
+    action = hasPrice ? `Price the anchor as a toll at <b>${A.MP(toll8)}</b> a flight for eight flights a year${pre}; at C$95M every flight case stays below the hurdle.` : `The grid gives no anchor price for a ${pc0(h)} return. Set the hurdle at 12% or 15% to read one, or ask the capital model for it.`;
     primary = 'cfo';
     rip = { from: inst, lines: mlvCases, exclude: inst };
   }
@@ -175,17 +175,17 @@ function alphaView() {
     leftTitle = 'Required and earned, by layer';
     const X0 = 140, XW = 210, top = 0.27, X = v => X0 + v / top * XW;
     let g = lab(0, 18, 'Required (band) and earned (bar), this case');
-    [0, 0.1, 0.2].forEach(v => { g += `<line x1="${X(v)}" x2="${X(v)}" y1="30" y2="${30 + LY.length * 48}" stroke="#EEF0F2"/>` + T(X(v), 44 + LY.length * 48, pc0(v), { fs: 9.5, a: 'middle', c: '#9A9A9A', cl: 'm', sw: 0 }); });
-    g += `<rect x="-14" y="${32 + S.layer * 48}" width="400" height="44" fill="#E8F1FD"/>`;
+    [0, 0.1, 0.2].forEach(v => { g += `<line x1="${X(v)}" x2="${X(v)}" y1="30" y2="${30 + LY.length * 48}" stroke="#F4F2ED"/>` + T(X(v), 44 + LY.length * 48, pc0(v), { fs: 9.5, a: 'middle', c: '#9A9A9A', cl: 'm', sw: 0 }); });
+    g += `<rect x="-14" y="${32 + S.layer * 48}" width="400" height="44" fill="#F4F2ED"/>`;
     g += `<line x1="${X(h)}" x2="${X(h)}" y1="28" y2="${30 + LY.length * 48}" stroke="#051C2C" stroke-width="1.4" stroke-dasharray="5 4"/>` + T(X(h), 26, `hurdle ${pc0(h)}`, { fs: 10.5, a: 'middle', w: 700 });
     LY.forEach((x, i) => { const y = 34 + i * 48, on = i === S.layer;
       g += `<g data-alp-layer="${i}" style="cursor:pointer"><rect x="-14" y="${y - 2}" width="400" height="44" fill="transparent"/>`;
       wrap(x.name, 21, 2).forEach((t, k2) => { g += T(4, y + 14 + k2 * 13, t, { fs: 11, w: on ? 700 : 500, sw: 0 }); });
-      g += T(4, y + 40, M(x.amt) + ' · ' + (x.pub ? 'public' : 'private'), { fs: 9.5, c: '#4D4D4D', sw: 0 });
-      if (x.req) g += `<rect x="${X(x.req[0])}" y="${y + 4}" width="${Math.max(3, X(x.req[1]) - X(x.req[0]))}" height="12" fill="#C9D6FF"/>` + T(X(x.req[1]) + 4, y + 14, x.req[0] === x.req[1] ? pc0(x.req[0]) : pc0(x.req[0]) + '-' + pc0(x.req[1]), { fs: 9.5, c: '#4D4D4D', cl: 'm', sw: 3 });
-      else g += T(X0, y + 14, 'no required return on file', { fs: 10, c: '#4D4D4D', sw: 3 });
+      g += T(4, y + 40, M(x.amt) + ' · ' + (x.pub ? 'public' : 'private'), { fs: 9.5, c: '#3E4A52', sw: 0 });
+      if (x.req) g += `<rect x="${X(x.req[0])}" y="${y + 4}" width="${Math.max(3, X(x.req[1]) - X(x.req[0]))}" height="12" fill="#E2DED3"/>` + T(X(x.req[1]) + 4, y + 14, x.req[0] === x.req[1] ? pc0(x.req[0]) : pc0(x.req[0]) + '-' + pc0(x.req[1]), { fs: 9.5, c: '#3E4A52', cl: 'm', sw: 3 });
+      else g += T(X0, y + 14, 'no required return on file', { fs: 10, c: '#3E4A52', sw: 3 });
       if (x.earned != null) g += `<rect x="${X0}" y="${y + 21}" width="${Math.max(2, X(x.earned) - X0)}" height="12" fill="${on ? '#051C2C' : '#051C2C'}"/>` + T(X(x.earned) + 4, y + 31, pc(x.earned) + (x.alpha != null && x.kind === 'equity' ? ' · alpha ' + pts(x.alpha) : ''), { fs: 9.5, c: on ? '#051C2C' : '#051C2C', w: 600, cl: 'm', sw: 3 });
-      else g += `<rect x="${X0}" y="${y + 21}" width="60" height="12" fill="#fff" stroke="#9A9A9A" stroke-dasharray="3 3"/>` + T(X0 + 66, y + 31, 'earned return not on file', { fs: 9.5, c: '#4D4D4D', sw: 3 });
+      else g += `<rect x="${X0}" y="${y + 21}" width="60" height="12" fill="#fff" stroke="#9A9A9A" stroke-dasharray="3 3"/>` + T(X0 + 66, y + 31, 'earned return not on file', { fs: 9.5, c: '#3E4A52', sw: 3 });
       g += '</g>'; });
     left = `<svg width="400" height="${52 + LY.length * 48}" style="display:block"><g transform="translate(14,0)">${g}</g></svg>`;
     RULES.push('Alpha for a layer = what it earns minus the low end of its required return on file; with no required return on file, minus the selected hurdle.', 'Equity layers earn the private equity IRR after the waterfall from the capital model grid. Debt earns its coupon when serviced. Grants earn nothing by design.', `Layer sizes are the capital stack on file at ${pc0(s)} Government of Canada share.`);
@@ -193,10 +193,10 @@ function alphaView() {
     const amtAt = v => (CAP.stack[String(v)].src[z.i] || [0, 0, 0])[2], sh = Object.keys(CAP.stack).map(Number).sort(), mx = Math.max(...sh.map(amtAt));
     let sg = lab(0, 12, `${short(z.name, 30)}, C$M, by public share`);
     sh.forEach((v, i) => { const a = amtAt(v), hh = mx ? a / mx * 70 : 0, x = 10 + i * 70, on = v === s;
-      sg += `<rect x="${x}" y="${100 - hh}" width="40" height="${Math.max(1, hh)}" fill="${on ? '#051C2C' : '#C9D6FF'}"/>` + T(x + 20, 96 - hh, M(a), { fs: 9.5, a: 'middle', cl: 'm', sw: 0 }) + T(x + 20, 116, pc0(v), { fs: 10, a: 'middle', c: '#4D4D4D', sw: 0 }); });
+      sg += `<rect x="${x}" y="${100 - hh}" width="40" height="${Math.max(1, hh)}" fill="${on ? '#051C2C' : '#E2DED3'}"/>` + T(x + 20, 96 - hh, M(a), { fs: 9.5, a: 'middle', cl: 'm', sw: 0 }) + T(x + 20, 116, pc0(v), { fs: 10, a: 'middle', c: '#3E4A52', sw: 0 }); });
     const eqs = [3, 6, 8].map(f => [f, (CAP.at95[`${s}|${f}`] || {}).eq]);
     moves = `<svg width="370" height="124" style="display:block">${sg}</svg><div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:6px">${esc(z.note)}</div><div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:6px"><span class="lab">Equity return by anchor flights, ${pc0(s)} public</span><br>${eqs.map(e => `${e[0]} flights: <b class="mono">${e[1] != null ? pc(e[1]) : 'not on file'}</b>`).join(' · ')}</div>`;
-    action = z.kind === 'equity' ? `Commit on a priced anchor, not at parity: eight flights at ${hasPrice ? A.MP(CAP.anchor[`${s}|8|${h}`]) : 'a price not on file'} brings equity to the ${pc0(h)} hurdle.` : z.kind === 'debt' ? 'Debt clears on cover, not on alpha: test the case on minimum debt cover in the capital model.' : z.kind === 'grant' ? 'Judge this layer on the fiscal return: open Impact for Canadian-controlled content per public dollar.' : 'Ask the capital model for the InfraCo equity return before sizing this layer.';
+    action = z.kind === 'equity' ? `Commit on a priced anchor, not at parity: eight flights at ${hasPrice ? A.MP(toll8) + pre : 'a price not on file'} brings equity to the ${pc0(h)} hurdle.` : z.kind === 'debt' ? 'Debt clears on cover, not on alpha: test the case on minimum debt cover in the capital model.' : z.kind === 'grant' ? 'Judge this layer on the fiscal return: open Impact for Canadian-controlled content per public dollar.' : 'Ask the capital model for the InfraCo equity return before sizing this layer.';
     primary = 'capital';
     const vehicle = l => { let p = ENG.byId[l.p], top = l; while (p && p.p) { top = p; p = ENG.byId[p.p]; } return top; };
     const infra = l => /Launch operations/i.test(vehicle(l).n) || (CS[l.id] && A.has(CS[l.id], 'infra'));
@@ -211,16 +211,16 @@ function alphaView() {
     leftTitle = 'Payback in years of line revenue';
     const rows = X.rows.slice(0, 7), raw = Math.max(...rows.map(r => r.hi / r.a), X.pbHi), stepY = raw <= 2 ? 0.5 : raw <= 5 ? 1 : raw <= 12 ? 2 : 5, mxY = Math.ceil(raw * 1.15 / stepY) * stepY, X0 = 196, XW = 140, PX = v => X0 + Math.min(v, mxY) / mxY * XW;
     let g = lab(0, 18, 'Each line: investment its course needs ÷ line revenue');
-    Array.from({ length: Math.round(mxY / stepY) + 1 }, (_, k) => +(k * stepY).toFixed(1)).filter((v, k, a) => k % Math.ceil(a.length / 5) === 0).forEach(v => { g += `<line x1="${PX(v)}" x2="${PX(v)}" y1="28" y2="${44 + (rows.length + 1) * 40}" stroke="#EEF0F2"/>` + T(PX(v), 58 + (rows.length + 1) * 40, v + ' yr', { fs: 9.5, a: 'middle', c: '#9A9A9A', cl: 'm', sw: 0 }); });
-    const rowG = (y, name, sub, lo, hi, bold, id) => `<g ${id ? `data-alp-line="${id}" style="cursor:pointer"` : ''}>${T(0, y + 12, short(name, 28), { fs: 11, w: bold ? 700 : 600, sw: 0 })}${T(0, y + 26, short(sub, 36), { fs: 9.5, c: '#4D4D4D', sw: 0 })}<rect x="${PX(lo)}" y="${y + 6}" width="${Math.max(3, PX(hi) - PX(lo))}" height="14" fill="${bold ? '#051C2C' : '#8FB0FF'}"/>${T(Math.min(PX(hi) + 4, 346), y + 17, yr(lo) + '-' + yr(hi), { fs: 9.5, cl: 'm', c: '#051C2C', sw: 3 })}</g>`;
+    Array.from({ length: Math.round(mxY / stepY) + 1 }, (_, k) => +(k * stepY).toFixed(1)).filter((v, k, a) => k % Math.ceil(a.length / 5) === 0).forEach(v => { g += `<line x1="${PX(v)}" x2="${PX(v)}" y1="28" y2="${44 + (rows.length + 1) * 40}" stroke="#F4F2ED"/>` + T(PX(v), 58 + (rows.length + 1) * 40, v + ' yr', { fs: 9.5, a: 'middle', c: '#9A9A9A', cl: 'm', sw: 0 }); });
+    const rowG = (y, name, sub, lo, hi, bold, id) => `<g ${id ? `data-alp-line="${id}" style="cursor:pointer"` : ''}>${T(0, y + 12, short(name, 28), { fs: 11, w: bold ? 700 : 600, sw: 0 })}${T(0, y + 26, short(sub, 36), { fs: 9.5, c: '#3E4A52', sw: 0 })}<rect x="${PX(lo)}" y="${y + 6}" width="${Math.max(3, PX(hi) - PX(lo))}" height="14" fill="${bold ? '#051C2C' : '#47657A'}"/>${T(Math.min(PX(hi) + 4, 346), y + 17, yr(lo) + '-' + yr(hi), { fs: 9.5, cl: 'm', c: '#051C2C', sw: 3 })}</g>`;
     g += rowG(30, 'All lines named', `${M(X.rev)} a year · ${M(X.lo)} to ${M(X.hi)}`, X.pbLo, X.pbHi, 1);
     rows.forEach((r, i) => { g += rowG(30 + (i + 1) * 40, r.l.n, `${r.course}${r.flagged ? '' : ' (no flag)'} · ${M(r.a)} a year`, r.lo / r.a, r.hi / r.a, 0, r.l.id); });
-    if (X.rows.length > rows.length) g += T(0, 46 + (rows.length + 1) * 40, `and ${X.rows.length - rows.length} more line${X.rows.length - rows.length > 1 ? 's' : ''}`, { fs: 10.5, c: '#4D4D4D', sw: 0 });
+    if (X.rows.length > rows.length) g += T(0, 46 + (rows.length + 1) * 40, `and ${X.rows.length - rows.length} more line${X.rows.length - rows.length > 1 ? 's' : ''}`, { fs: 10.5, c: '#3E4A52', sw: 0 });
     left = `<svg width="400" height="${66 + (rows.length + 1) * 40}" style="display:block"><g transform="translate(14,0)">${g}</g></svg>`;
     RULES.push('Planning rule, not a quote: investment = annual line value times Build 4 to 8 (floor C$2M to C$6M), Partner 0.4 to 1.5 (floor C$0.3M to C$1M), Buy 0.25 to 0.9 (floor C$0.2M to C$0.6M).', 'The course is the engine\u2019s call on each line; a line the engine did not flag is treated as Buy. Revenue assumes the firm wins every line it is named on.', `Margin is not on file (the should-cost carries overhead and margin together). To clear ${pc0(h)} over ${A.HORIZON} years it would need ${pc0(X.mLo)} to ${pc0(X.mHi)} of line revenue.`);
     movesTitle = 'What moves it';
     moves = `<div style="font-size:12px;color:#051C2C;line-height:1.45"><span class="lab">Margin needed to earn ${pc0(h)} over ${A.HORIZON} years</span><div class="mono" style="font-size:20px;color:#051C2C;font-weight:600;margin:2px 0">${pc0(X.mLo)} to ${pc0(X.mHi)}</div>of line revenue, on the planning rule. ${X.mLo > 1 ? 'Above 100%: the courses cost more than the lines can repay in that time.' : X.mHi < 0.3 ? 'Within reach for most manufacturers if the lines are won.' : 'Possible on the low case; the high case needs a larger share of the lines.'}</div>
-      <div class="lab" style="margin-top:12px">Its largest lines, by the call</div>${X.rows.slice(0, 4).map(r => `<div data-alp-line="${r.l.id}" style="cursor:pointer;padding:5px 0;border-bottom:1px solid #F0F0F0;font-size:12px;line-height:1.3"><b style="color:#051C2C;font-weight:600">${esc(short(r.l.n, 44))}</b><br><span style="color:#4D4D4D">${r.course} · ${M(r.a)} a year · ${PD.bills[r.l.bill].name}</span></div>`).join('')}`;
+      <div class="lab" style="margin-top:12px">Its largest lines, by the call</div>${X.rows.slice(0, 4).map(r => `<div data-alp-line="${r.l.id}" style="cursor:pointer;padding:5px 0;border-bottom:1px solid #F4F2ED;font-size:12px;line-height:1.3"><b style="color:#051C2C;font-weight:600">${esc(short(r.l.n, 44))}</b><br><span style="color:#3E4A52">${r.course} · ${M(r.a)} a year · ${PD.bills[r.l.bill].name}</span></div>`).join('')}`;
     action = `Win the largest line first: ${esc(short(X.rows[0].l.n, 40))} carries ${pc0(X.rows[0].a / X.rev)} of the revenue on file. Open it on the Operations board.`;
     primary = 'ops';
     rip = { from: f.n, lines: f.ls, exclude: f.n };
@@ -231,20 +231,20 @@ function alphaView() {
     leftTitle = 'What the public share buys';
     const BW = 360, bar = (y, segs) => { let x = 0; return segs.map(q => { const w = q[0] * BW, o = `<rect x="${20 + x}" y="${y}" width="${Math.max(0, w - 1)}" height="20" fill="${q[1]}" ${q[2] ? 'stroke="#051C2C" stroke-dasharray="3 2"' : ''}/>`; x += w; return o; }).join(''); };
     let g = lab(20, 18, 'Each dollar spent on the four bills, by demand on file');
-    g += bar(30, [[G.today, '#051C2C'], [G.after - G.today, '#C9D6FF', 1], [1 - G.after, '#E3E6EA']]);
-    g += T(20, 66, `${c(G.today)} Canadian-controlled today`, { fs: 11, w: 600, sw: 0 }) + T(20, 80, `+${c(G.after - G.today)} if the Build and Partner calls land · ${c(1 - G.after)} stays abroad or unsourced`, { fs: 10, c: '#4D4D4D', sw: 0 });
+    g += bar(30, [[G.today, '#051C2C'], [G.after - G.today, '#E2DED3', 1], [1 - G.after, '#E2DED3']]);
+    g += T(20, 66, `${c(G.today)} Canadian-controlled today`, { fs: 11, w: 600, sw: 0 }) + T(20, 80, `+${c(G.after - G.today)} if the Build and Partner calls land · ${c(1 - G.after)} stays abroad or unsourced`, { fs: 10, c: '#3E4A52', sw: 0 });
     g += lab(20, 114, `Capital at ${pc0(s)} public`);
-    const tot = G.goc + G.priv; g += bar(124, [[G.goc / tot, '#051C2C'], [G.priv / tot, '#8FB0FF']]);
-    g += T(20, 160, `${M(G.goc)} public brings ${M(G.priv)} private: ${c(G.lev)} per public dollar`, { fs: 11, w: 600, sw: 0 }) + T(20, 174, `Public upside above the hurdle on file: ${M(G.upside)} in both modelled cases`, { fs: 10, c: '#4D4D4D', sw: 0 });
+    const tot = G.goc + G.priv; g += bar(124, [[G.goc / tot, '#051C2C'], [G.priv / tot, '#47657A']]);
+    g += T(20, 160, `${M(G.goc)} public brings ${M(G.priv)} private: ${c(G.lev)} per public dollar`, { fs: 11, w: 600, sw: 0 }) + T(20, 174, `Public upside above the hurdle on file: ${M(G.upside)} in both cases`, { fs: 10, c: '#3E4A52', sw: 0 });
     g += lab(20, 208, 'Cost-down against target price, a year');
-    const mxC = Math.max(G.target, G.offer); g += `<rect x="20" y="218" width="${G.target / mxC * BW}" height="16" fill="#9AA6B2"/><rect x="20" y="240" width="${G.offer / mxC * BW}" height="16" fill="#8FB0FF"/>`;
+    const mxC = Math.max(G.target, G.offer); g += `<rect x="20" y="218" width="${G.target / mxC * BW}" height="16" fill="#9A9A9A"/><rect x="20" y="240" width="${G.offer / mxC * BW}" height="16" fill="#47657A"/>`;
     g += T(24, 230, `Target asks ${M(G.target)}`, { fs: 10.5, c: '#fff', w: 600, sw: 0 }) + T(G.offer / mxC * BW > 170 ? 24 : 26 + G.offer / mxC * BW, 252, `Open cases offer ${M(G.offer)}`, { fs: 10.5, c: G.offer / mxC * BW > 170 ? '#fff' : '#051C2C', w: 600, sw: 0 });
     g += lab(20, 290, 'Awards that must move to Canadian-controlled firms');
     g += T(20, 314, G.shift == null ? 'Not on file' : `C$${G.shift}B over FY2027-28 to FY2030-31`, { fs: 15, w: 700, cl: 'm', sw: 0 });
     left = `<svg width="400" height="330" style="display:block">${g}</svg>`;
-    RULES.push('Canadian-controlled content as Impact defines it: share of each bill\u2019s leaf-line cost with a Canadian-controlled source today; after the calls adds lines with a Build or Partner call. Weighted by each bill\u2019s demand on file.', 'Cost-down: the bills\u2019 top price less target price, at demand; the cases offer the gap to the low end of each should-cost range.', 'The grants layer is 0% and non-dilutive; the public share above the 15% tier is C$0 in both modelled cases, so no public IRR is given.');
+    RULES.push('Canadian-controlled content as Impact defines it: share of each bill\u2019s leaf-line cost with a Canadian-controlled source today; after the calls adds lines with a Build or Partner call. Weighted by each bill\u2019s demand on file.', 'Cost-down: the bills\u2019 top price less target price, at demand; the cases offer the gap to the low end of each should-cost range.', 'The grants layer is 0% and non-dilutive; the public share above the 15% tier is C$0 in both cases, so no public IRR is given.');
     movesTitle = 'Bill by bill';
-    moves = `<div class="lab">Canadian-controlled share by cost, today to after the calls</div>` + G.bs.map(x => `<div style="padding:6px 0;border-bottom:1px solid #F0F0F0"><div style="display:flex;justify-content:space-between;font-size:12px"><b style="color:#051C2C">${esc(x.b.name)}</b><span style="color:#4D4D4D">${M(x.d)} a year</span></div><svg width="370" height="16" style="display:block;margin-top:3px"><rect x="0" y="2" width="260" height="11" fill="#E3E6EA"/><rect x="0" y="2" width="${x.a * 260}" height="11" fill="#C9D6FF" stroke="#051C2C" stroke-dasharray="3 2"/><rect x="0" y="2" width="${x.t * 260}" height="11" fill="#8FB0FF"/><text x="368" y="12" font-size="10.5" class="m" fill="#051C2C" text-anchor="end">${Math.round(x.t * 100)}% to ${Math.round(x.a * 100)}%</text></svg></div>`).join('');
+    moves = `<div class="lab">Canadian-controlled share by cost, today to after the calls</div>` + G.bs.map(x => `<div style="padding:6px 0;border-bottom:1px solid #F4F2ED"><div style="display:flex;justify-content:space-between;font-size:12px"><b style="color:#051C2C">${esc(x.b.name)}</b><span style="color:#3E4A52">${M(x.d)} a year</span></div><svg width="370" height="16" style="display:block;margin-top:3px"><rect x="0" y="2" width="260" height="11" fill="#E2DED3"/><rect x="0" y="2" width="${x.a * 260}" height="11" fill="#E2DED3" stroke="#051C2C" stroke-dasharray="3 2"/><rect x="0" y="2" width="${x.t * 260}" height="11" fill="#47657A"/><text x="368" y="12" font-size="10.5" class="m" fill="#051C2C" text-anchor="end">${Math.round(x.t * 100)}% to ${Math.round(x.a * 100)}%</text></svg></div>`).join('');
     action = `Back the Build and Partner calls: they move ${c(G.after - G.today)} of every dollar on the bills to Canadian-controlled firms. Open Impact for the calls by seat.`;
     primary = 'impact';
     rip = { from: 'DND as buyer', lines: cases.filter(r => r.call[0] !== 'Buy').map(r => r.l), exclude: null, gov: true };
@@ -275,11 +275,11 @@ function alphaView() {
       ['Which seats act', 'person', seats.length ? seats.map(st => [st, `${rc.filter(r => r.seat === st).length} open cases, ${M(sv[st])} a year`, 0]) : [['No open case', '', 2]]]].concat(nat.length ? [['What Canada gets', 'agency', nat.map(n => [n.t.join(' '), n.sub, 1])]] : []);
     const tot = BR.reduce((q, z) => q + z[2].length, 0), rh = Math.min(42, (572 - 16 * (BR.length - 1)) / tot); let y = Math.max(8, (588 - rh * tot - 16 * (BR.length - 1)) / 2), g = '', ln = '';
     BR.forEach(z => { z.y = z[2].map(() => { const q = y + rh / 2; y += rh; return q; }); y += 16; z.m = (z.y[0] + z.y[z.y.length - 1]) / 2; });
-    const r0 = (BR[0].m + BR[BR.length - 1].m) / 2, L0 = d => `<path data-alp-ln d="${d}" fill="none" stroke="#B9C4D0" stroke-width="1.4"/>`; ln += L0(`M72 ${r0}H104M104 ${BR[0].m}V${BR[BR.length - 1].m}`);
+    const r0 = (BR[0].m + BR[BR.length - 1].m) / 2, L0 = d => `<path data-alp-ln d="${d}" fill="none" stroke="#BDB8AB" stroke-width="1.4"/>`; ln += L0(`M72 ${r0}H104M104 ${BR[0].m}V${BR[BR.length - 1].m}`);
     BR.forEach(z => { ln += L0(`M104 ${z.m}H124`) + L0(`M${166 + z[0].length * 7.6} ${z.m}H326M326 ${z.y[0]}V${z.y[z.y.length - 1]}` + z.y.map(q => `M326 ${q}H344`).join(''));
-      g += `<circle cx="140" cy="${z.m}" r="15" fill="#E8F1FD" stroke="#8FB0FF" stroke-width="1.5"/><g transform="translate(131.5 ${z.m - 8.5}) scale(.85)"><path d="${IC[z[1]]}" fill="none" stroke="#051C2C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>` + T(162, z.m + 5, z[0], { fs: 14, w: 600 });
-      z[2].forEach((q, i) => { const v2 = z.y[i]; g += `<circle cx="352" cy="${v2}" r="6.5" fill="${q[2] === 1 ? '#8FB0FF' : '#fff'}" stroke="${q[2] === 1 ? '#8FB0FF' : '#8A8A8A'}" stroke-width="1.5"${q[2] === 2 ? ' stroke-dasharray="3 3"' : ''}/>` + T(367, v2 - 1, q[0], { fs: 13.5, w: 600, sw: 0 }) + T(367, v2 + 14, q[1], { fs: 12, c: '#4D4D4D', sw: 0 }); }); });
-    g += `<circle cx="46" cy="${r0}" r="26" fill="#E8F1FD" stroke="#051C2C" stroke-width="1.6"/><g transform="translate(32 ${r0 - 14}) scale(1.4)"><path d="${IC[S.p === 'gov' ? 'agency' : S.p === 'investor' ? 'money' : 'company'] || IC.company}" fill="none" stroke="#051C2C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>` + wrap(S.p === 'prime' ? 'The prime' : rip.from, 12, 3).map((t, i) => T(48, r0 + 44 + i * 15, t, { fs: 12.5, a: 'middle', w: 600 })).join(''); g = ln + g;
+      g += `<circle cx="140" cy="${z.m}" r="15" fill="#F4F2ED" stroke="#47657A" stroke-width="1.5"/><g transform="translate(131.5 ${z.m - 8.5}) scale(.85)"><path d="${IC[z[1]]}" fill="none" stroke="#051C2C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>` + T(162, z.m + 5, z[0], { fs: 14, w: 600 });
+      z[2].forEach((q, i) => { const v2 = z.y[i]; g += `<circle cx="352" cy="${v2}" r="6.5" fill="${q[2] === 1 ? '#1F7A5C' : q[2] === 2 ? '#fff' : '#B07F2C'}" stroke="${q[2] === 1 ? '#1F7A5C' : q[2] === 2 ? '#8A8A8A' : '#B07F2C'}" stroke-width="1.5"${q[2] === 2 ? ' stroke-dasharray="3 3"' : ''}/>` + T(367, v2 - 1, q[0], { fs: 13.5, w: 600, sw: 0 }) + T(367, v2 + 14, q[1], { fs: 12, c: '#3E4A52', sw: 0 }); }); });
+    g += `<circle cx="46" cy="${r0}" r="26" fill="#F4F2ED" stroke="#051C2C" stroke-width="1.6"/><g transform="translate(32 ${r0 - 14}) scale(1.4)"><path d="${IC[S.p === 'gov' ? 'agency' : S.p === 'investor' ? 'money' : 'company'] || IC.company}" fill="none" stroke="#051C2C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>` + wrap(S.p === 'prime' ? 'The prime' : rip.from, 12, 3).map((t, i) => T(48, r0 + 44 + i * 15, t, { fs: 12.5, a: 'middle', w: 600 })).join(''); g = ln + g;
     return { svg: `<svg data-alp-tree width="${W}" height="588" style="display:block">${g}</svg>`, n: Ls.length, cases: rc.length };
   })();
 
@@ -289,17 +289,17 @@ function alphaView() {
   const links = [['cfo', 'CFO board'], ['capital', 'Capital to first orbit'], ['ops', 'Operations board'], ['impact', 'Impact']];
   window.LIVE = 1;
   const html = `${topbar('Impact')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:74px;padding:9px 20px 0;border-bottom:1px solid #D9D9D9"><div class="h" style="font-size:18px;line-height:1.25;white-space:nowrap">What does taking part earn, above the return it needs?</div><div data-keep style="font-size:13px;line-height:1.35;color:#222222;margin-top:3px">${esc(head)}</div></div>
-  <div style="position:absolute;left:0;right:0;top:126px;height:36px;display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid #ECECEC;white-space:nowrap"><span class="lab">Participant</span>${pillsP}<span style="flex:1"></span><span class="lab">Hurdle</span>${pillsH}<span style="width:12px"></span><span class="lab">Public share</span>${pillsS}</div>
-  <div style="position:absolute;left:0;right:0;top:162px;height:34px;display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid #D9D9D9;white-space:nowrap;overflow:hidden">${row2 || `<span style="font-size:12px;color:#4D4D4D">${S.p === 'gov' ? 'The Government\u2019s return reads off the four bills on file, the capital stack at the selected public share and the funding forecast.' : ''}</span>`}</div>
-  <div class="pane" style="left:0;top:196px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">${leftTitle}</span><span class="chip c-src">modelled</span></div><div style="padding:8px 0 0">${left}</div>
-   <div style="position:absolute;left:14px;right:14px;bottom:8px;font-size:11px;color:#4D4D4D;line-height:1.38"><span class="lab">Rules used</span>${RULES.map(r => `<div style="margin-top:3px">${esc(r)}</div>`).join('')}</div></div>
-  <div class="pane vr" style="left:400px;top:196px;width:640px;bottom:26px;border-top:0"><div class="ph"><span class="h">Who else gains</span><span style="font-size:12px;color:#4D4D4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">how ${esc(short(rip.from, 34))}\u2019s decision travels · ${RG.n} lines, ${RG.cases} open cases</span></div>${RG.svg}
-   <div style="position:absolute;left:16px;right:16px;bottom:8px;font-size:11px;color:#4D4D4D;line-height:1.35">Organizations are named as possible sources, not stated suppliers. Money is C$ a year of bill lines.</div></div>
+  <div style="position:absolute;left:0;right:0;top:52px;height:74px;padding:9px 20px 0;border-bottom:1px solid #DAD5C8"><div class="h" style="font-size:18px;line-height:1.25;white-space:nowrap">What does taking part earn, above the return it needs?</div><div data-keep style="font-size:13px;line-height:1.35;color:#222222;margin-top:3px">${esc(head)}</div></div>
+  <div style="position:absolute;left:0;right:0;top:126px;height:36px;display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid #ECE9E1;white-space:nowrap"><span class="lab">Participant</span>${pillsP}<span style="flex:1"></span><span class="lab">Hurdle</span>${pillsH}<span style="width:12px"></span><span class="lab">Public share</span>${pillsS}</div>
+  <div style="position:absolute;left:0;right:0;top:162px;height:34px;display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid #DAD5C8;white-space:nowrap;overflow:hidden">${row2 || `<span style="font-size:12px;color:#3E4A52">${S.p === 'gov' ? 'The Government\u2019s return reads off the four bills on file, the capital stack at the selected public share and the funding forecast.' : ''}</span>`}</div>
+  <div class="pane" style="left:0;top:196px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">${leftTitle}</span></div><div style="padding:8px 0 0">${left}</div>
+   <div style="position:absolute;left:14px;right:14px;bottom:8px;font-size:11px;color:#3E4A52;line-height:1.38"><span class="lab">Rules used</span>${RULES.map(r => `<div style="margin-top:3px">${esc(r)}</div>`).join('')}</div></div>
+  <div class="pane vr" style="left:400px;top:196px;width:640px;bottom:26px;border-top:0"><div class="ph"><span class="h">Who else gains</span><span style="font-size:12px;color:#3E4A52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">how ${esc(short(rip.from, 34))}\u2019s decision travels · ${RG.n} lines, ${RG.cases} open cases</span></div>${RG.svg}
+   <div style="position:absolute;left:16px;right:16px;bottom:8px;font-size:11px;color:#3E4A52;line-height:1.35">Organizations are named as possible sources, not stated suppliers. Money is C$ a year of bill lines.</div></div>
   <div class="pane vr" style="left:1040px;top:196px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">${movesTitle}</span></div><div style="padding:10px 16px 0">${moves}</div>
    <div style="position:absolute;left:16px;right:16px;bottom:10px"><span class="lab">What to do on Monday</span><div style="font-size:12.5px;color:#051C2C;line-height:1.4;margin:3px 0 8px">${action}</div>
    <div style="display:flex;flex-wrap:wrap;gap:6px">${links.map(k => `<span class="btn ${k[0] === primary ? '' : 'gh'}" data-go="${k[0]}" style="padding:5px 10px;font-size:12px">${k[1]}</span>`).join('')}</div>
-   <div style="font-size:10.5px;color:#6B6B6B;margin-top:7px">Modelled figures, not investment advice. Capital model as at ${CAP.asat}.</div></div></div>
+   <div style="font-size:10.5px;color:#5B646A;margin-top:7px">Capital model as at ${CAP.asat}.</div></div></div>
   ${foot(12, 'Return from taking part', 'RFI 2.2(d) likelihood, impact and scenarios, Annex A Q9 DND-defined metrics')}`;
   window.LIVE = 0; return html;
 }
