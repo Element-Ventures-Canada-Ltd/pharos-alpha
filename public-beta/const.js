@@ -1,6 +1,6 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // Galaxy, the constellation of the ecosystem: every registry record as a named, linked, zoomable dot, coloured by who controls it. Public Beta 1.0
-// Records sit in clusters by kind; links are the registry's own links. Click a dot to read it, open its Entity view, or follow a link.
+// Records sit in clusters by kind; links are the registry's own links. Click a dot to read it, open its Entity 360, or follow a link.
 window.CON = { mode: 'canada', sel: null, trail: [], z: 0.6, x: 208, y: 164, moved: 0 };
 (function () {
   const COL = { ca: '#1F7A5C', al: '#8DB8A8', us: '#C9A45C', of: '#A61C28', un: '#E2DED3' };

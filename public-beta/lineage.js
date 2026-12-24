@@ -32,7 +32,7 @@ const LX = (() => {
     ['pp', 'People and crews', 'person', ['person', 'occupation/crew']],
     ['cr', 'Chain roles and services', 'out', ['chain role', 'service', 'segment', 'facility']],
     ['np', 'Narrow points, signals', 'test', ['bottleneck', 'indicator', 'risk card', 'data source']]];
-  const SCR = [['cases', 'Cases'], ['ops', 'Operations board'], ['cfo', 'Finance'], ['trade', 'Trade board'], ['forecast', 'Funding forecast'], ['issues', 'Open issues by seat'], ['macro', 'Macro dashboard'], ['galaxy', 'Galaxy, supply chain'], ['object', 'Entity view'], ['watchtower', 'Watchtower']];
+  const SCR = [['cases', 'Cases'], ['ops', 'Operations board'], ['cfo', 'Finance'], ['trade', 'Trade board'], ['forecast', 'Funding forecast'], ['issues', 'Open issues by seat'], ['macro', 'Macro dashboard'], ['galaxy', 'Galaxy, supply chain'], ['object', 'Entity 360'], ['watchtower', 'Watchtower']];
   const COLS = ['Sources', 'Datasets and entities', 'Rules and models', 'Outputs', 'Screens that show them'];
 
   function build() {
@@ -139,8 +139,8 @@ const LX = (() => {
       return `${n.full} rules flagged ${n.flagged} of ${ENG.screened} bill lines; ${n.cases} became open cases${fe ? ', most for the ' + m.by[fe.b].seat + ' seat (' + fe.v + ')' : ''}.`; }
     if (n.kind === 'bill') { const rs = ENG.runs.filter(r => r.bill === n.bill);
       return `The ${n.bill.name} bill from ${m.OWNER[n.bill.id]} lives in the ${FED[m.BILLFED[n.bill.id]][0]}: ${n.lines} costed lines, ${rs.length} flagged by a rule and ${rs.filter(r => !r.cleared).length} open cases.`; }
-    if (n.kind === 'source') return `${n0(n.recs)} registry records cite ${n.name.toLowerCase().replace('harvard', 'Harvard').replace('government of canada', 'Government of Canada').replace('pharos', 'Pharos')}${n.asof ? ', latest ' + day(n.asof) : ''}; they feed the Galaxy and Entity view, not the rules engine, which reads bill lines only.`;
-    if (n.kind === 'type') return `${n0(n.n)} registry records are ${n.name.toLowerCase()}, drawn from ${pl(m.inn[n.id].length, 'named source')}; they show on the Galaxy and Entity view.`;
+    if (n.kind === 'source') return `${n0(n.recs)} registry records cite ${n.name.toLowerCase().replace('harvard', 'Harvard').replace('government of canada', 'Government of Canada').replace('pharos', 'Pharos')}${n.asof ? ', latest ' + day(n.asof) : ''}; they feed the Galaxy and Entity 360, not the rules engine, which reads bill lines only.`;
+    if (n.kind === 'type') return `${n0(n.n)} registry records are ${n.name.toLowerCase()}, drawn from ${pl(m.inn[n.id].length, 'named source')}; they show on the Galaxy and Entity 360.`;
     if (n.kind === 'links') { const top = big(Object.keys(n.parts), k => n.parts[k]); return `${n0(n.n)} links join the registry records; the largest kind is ${top.replace('_', ' ')} with ${n0(n.parts[top])}${top === 'could_supply' ? ', each a firm named as a possible source, not a supplier' : ''}.`; }
     if (n.kind === 'lines') return `${ENG.screened} costed bill lines from ${Object.keys(PD.bills).length} bills were screened by ${ENG.rules.length} rules; ${ENG.flagged} were flagged and ${ENG.cases.length} are open cases waiting on a person.`;
     if (n.kind === 'trade' || n.kind === 'trule') return `The trade supply rule reads ${TRADE.lines.length} bill lines mapped to ${n0(M.by['d:trade'].hs)} Atlas products (data year ${TRADE.meta.year}) to say where each line is bought, and feeds the Trade board.`;
