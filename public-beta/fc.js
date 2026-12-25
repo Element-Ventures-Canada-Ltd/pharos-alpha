@@ -85,16 +85,16 @@ function fcStrip(f) {
     : st === 'fail' ? `<circle cx="${x}" cy="${y}" r="8" fill="#E2DED3"/><path d="M${x - 3.5} ${y - 3.5}l7 7M${x + 3.5} ${y - 3.5}l-7 7" stroke="#fff" stroke-width="1.8"/>`
     : `<circle cx="${x}" cy="${y}" r="7.5" fill="#fff" stroke="#9A9A9A" stroke-dasharray="2.5 2"/><path d="M${x - 3} ${y}h6" stroke="#9A9A9A" stroke-width="1.5"/>`;
   const word = st => st === 'pass' ? 'pass' : st === 'fail' ? 'fail' : 'not tested';
-  const col = st => st === 'pass' ? '#051C2C' : st === 'fail' ? '#051C2C' : '#5B646A';
+  const col = st => st === 'pass' ? '#051C2C' : st === 'fail' ? '#051C2C' : '#3E4A52';
   const r1 = f.tests.filter(t => !['cap', 'cost', 'time'].includes(t.k)), r2 = f.tests.filter(t => ['cap', 'cost', 'time'].includes(t.k));
   let g = '';
   const cw1 = W / Math.max(1, r1.length);
   if (r1.length) g += `<line x1="${cw1 / 2}" y1="11" x2="${W - cw1 / 2}" y2="11" stroke="#DAD5C8"/>`;
   r1.forEach((t, i) => { const x = cw1 * i + cw1 / 2;
-    g += `<g data-fc-test="${t.k}">${glyph(x, 11, t.st)}<text x="${x}" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="#051C2C">${esc(t.name)}</text><text x="${x}" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="${col(t.st)}">${word(t.st)}</text><text x="${x}" y="59" text-anchor="middle" font-size="10.5" fill="${t.st === 'none' ? '#5B646A' : '#3E4A52'}" ${t.st === 'none' ? '' : 'class="mono"'}>${t.st === 'none' ? 'no data on file' : esc(t.fig)}</text></g>`; });
+    g += `<g data-fc-test="${t.k}">${glyph(x, 11, t.st)}<text x="${x}" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="#051C2C">${esc(t.name)}</text><text x="${x}" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="${col(t.st)}">${word(t.st)}</text><text x="${x}" y="59" text-anchor="middle" font-size="10.5" fill="${t.st === 'none' ? '#3E4A52' : '#3E4A52'}" ${t.st === 'none' ? '' : 'class="mono"'}>${t.st === 'none' ? 'no data on file' : esc(t.fig)}</text></g>`; });
   const y2 = r1.length ? 76 : 4, cw2 = W / Math.max(1, r2.length);
   r2.forEach((t, i) => { const x = cw2 * i;
-    g += `<g data-fc-test="${t.k}">${glyph(x + 9, y2 + 9, 'none')}<text x="${x + 22}" y="${y2 + 7}" font-size="10.5" font-weight="700" fill="#051C2C">${esc(t.name)}</text><text x="${x + 22}" y="${y2 + 20}" font-size="10" fill="#5B646A">not tested:</text><text x="${x + 22}" y="${y2 + 32}" font-size="10" fill="#5B646A">no data on file</text></g>`; });
+    g += `<g data-fc-test="${t.k}">${glyph(x + 9, y2 + 9, 'none')}<text x="${x + 22}" y="${y2 + 7}" font-size="10.5" font-weight="700" fill="#051C2C">${esc(t.name)}</text><text x="${x + 22}" y="${y2 + 20}" font-size="10" fill="#3E4A52">not tested:</text><text x="${x + 22}" y="${y2 + 32}" font-size="10" fill="#3E4A52">no data on file</text></g>`; });
   return `<svg width="${W}" height="${y2 + (r2.length ? 38 : 0)}" style="display:block;margin-top:8px;overflow:visible">${g}</svg>`;
 }
 
@@ -134,7 +134,7 @@ function fcView() {
     const fx = i => 62 + i * 8;
     g += `<path d="M${s.f.map((r, i) => fx(i) + ' ' + y(r[3]).toFixed(1)).join('L')}L${s.f.map((r, i) => fx(3 - i) + ' ' + y(s.f[3 - i][1]).toFixed(1)).join('L')}Z" fill="#F4F2ED" stroke="#47657A" stroke-width=".8"/>`;
     g += `<path d="M${s.f.map((r, i) => fx(i) + ' ' + y(r[2]).toFixed(1)).join('L')}" fill="none" stroke="#051C2C" stroke-width="1.3"/>` + s.f.map((r, i) => `<circle cx="${fx(i)}" cy="${y(r[2]).toFixed(1)}" r="1.9" fill="#fff" stroke="#051C2C" stroke-width="1.1"/>`).join('');
-    return `<svg width="90" height="22" style="flex:none;overflow:visible"><line x1="57.5" y1="0" x2="57.5" y2="22" stroke="#B3B3B3" stroke-dasharray="2 2"/>${g}</svg>`;
+    return `<svg width="90" height="22" style="flex:none;overflow:visible"><line x1="57.5" y1="0" x2="57.5" y2="22" stroke="#BDB8AB" stroke-dasharray="2 2"/>${g}</svg>`;
   };
   const rail = D.d.map(s => { const on = s.n === S.n, r = s.f[fy.indexOf(F.year)] || s.f[0];
     return `<div data-fc-stream="${esc(s.n)}" style="display:flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 ${on ? 11 : 14}px;cursor:pointer;border-bottom:1px solid #F4F2ED;${on ? 'background:#F4F2ED;border-left:3px solid #051C2C' : ''}"><div style="flex:1;min-width:0;line-height:1.2"><div style="font-size:12.5px;font-weight:600;color:#051C2C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.s)}</div><div style="display:flex;align-items:center;gap:6px;font-size:10.5px;color:#3E4A52;white-space:nowrap;margin-top:1px"><span>${money(r[2])} in ${fyl(F.year).slice(2)}</span>${fcMark(fits[s.n], 9.5)}</div></div>${spark(s)}</div>`; }).join('');
@@ -152,12 +152,12 @@ function fcView() {
   const title1 = `${money(last)} awarded in FY${fyl(yrs[yrs.length - 1])}; middle case ${money(fr[2])} in FY${fyl(F.year)}, with a 1-in-10 chance above ${money(fr[3])}`;
   let g = `<text x="20" y="22" font-size="13.5" font-weight="700" fill="#051C2C">${esc(cut(title1, 100))}</text><text x="20" y="40" font-size="11.5" fill="#3E4A52">C$ millions a year, log scale (each gridline is ten times the one below). Filled bars: awards on record. Band: P10 to P90 forecast; line: P50.</text>`;
   const fs = F.year; g += `<rect x="${cx(fs) - SW / 2}" y="${PT - 8}" width="${SW}" height="${352 - PT + 8}" fill="#F8F7F3"/>`;
-  for (let p = lo; p <= hi * 1.001; p *= 10) g += `<line x1="${X0}" y1="${Y(p)}" x2="${X0 + 16 * SW}" y2="${Y(p)}" stroke="#ECE9E1"/><text x="${X0 - 6}" y="${Y(p) + 3.5}" text-anchor="end" font-size="10" fill="#5B646A" class="mono">${money(p).replace('C$', '')}</text>`;
-  S.v.forEach((v, i) => { const x = cx(yrs[i]); g += v > 0 ? `<rect x="${x - 11}" y="${Y(v)}" width="22" height="${PB - Y(v)}" fill="#47657A"/>` : `<text x="${x}" y="${PB - 4}" text-anchor="middle" font-size="9.5" fill="#5B646A">none</text>`; });
+  for (let p = lo; p <= hi * 1.001; p *= 10) g += `<line x1="${X0}" y1="${Y(p)}" x2="${X0 + 16 * SW}" y2="${Y(p)}" stroke="#ECE9E1"/><text x="${X0 - 6}" y="${Y(p) + 3.5}" text-anchor="end" font-size="10" fill="#3E4A52" class="mono">${money(p).replace('C$', '')}</text>`;
+  S.v.forEach((v, i) => { const x = cx(yrs[i]); g += v > 0 ? `<rect x="${x - 11}" y="${Y(v)}" width="22" height="${PB - Y(v)}" fill="#47657A"/>` : `<text x="${x}" y="${PB - 4}" text-anchor="middle" font-size="9.5" fill="#3E4A52">none</text>`; });
   const blab = (i, txt) => `<text x="${cx(yrs[i])}" y="${Y(S.v[i]) - 5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3">${txt}</text>`;
   if (imx !== S.v.length - 1) g += blab(imx, money(mx)); g += blab(S.v.length - 1, money(last));
   // divide
-  const dx = cx(2026); g += `<line x1="${dx}" y1="${PT - 14}" x2="${dx}" y2="${PB}" stroke="#3E4A52" stroke-dasharray="3 3"/><text x="${dx - 6}" y="${PT - 4}" text-anchor="end" font-size="10.5" font-weight="600" fill="#051C2C">Record</text><text x="${dx + 6}" y="${PT - 4}" font-size="10.5" font-weight="600" fill="#051C2C">Forecast</text><text x="${dx}" y="${PB + 30}" text-anchor="middle" font-size="9" fill="#5B646A">in progress</text>`;
+  const dx = cx(2026); g += `<line x1="${dx}" y1="${PT - 14}" x2="${dx}" y2="${PB}" stroke="#3E4A52" stroke-dasharray="3 3"/><text x="${dx - 6}" y="${PT - 4}" text-anchor="end" font-size="10.5" font-weight="600" fill="#051C2C">Record</text><text x="${dx + 6}" y="${PT - 4}" font-size="10.5" font-weight="600" fill="#051C2C">Forecast</text><text x="${dx}" y="${PB + 30}" text-anchor="middle" font-size="9" fill="#3E4A52">in progress</text>`;
   const fxs = S.f.map(r => cx(r[0]));
   g += `<path d="M${S.f.map((r, i) => fxs[i] + ' ' + Y(r[3]).toFixed(1)).join('L')}L${S.f.map((r, i) => fxs[3 - i] + ' ' + Y(S.f[3 - i][1]).toFixed(1)).join('L')}Z" fill="#F4F2ED" stroke="#47657A" stroke-dasharray="4 3"/>`;
   g += `<path d="M${S.f.map((r, i) => fxs[i] + ' ' + Y(r[2]).toFixed(1)).join('L')}" fill="none" stroke="#051C2C" stroke-width="2"/>` + S.f.map((r, i) => `<circle cx="${fxs[i]}" cy="${Y(r[2])}" r="4.5" fill="#fff" stroke="#051C2C" stroke-width="2"/>`).join('');
@@ -165,22 +165,22 @@ function fcView() {
   const lr = S.f[3], lx = fxs[3] + 26; let ly = [Y(lr[3]), Y(lr[2]), Y(lr[1])];
   for (let k = 1; k < 3; k++) if (ly[k] - ly[k - 1] < 13) ly[k] = ly[k - 1] + 13;
   [['P90', lr[3]], ['P50', lr[2]], ['P10', lr[1]]].forEach((a, k) => { g += `<text x="${lx}" y="${ly[k] + 4}" font-size="11" fill="${k === 1 ? '#051C2C' : '#3E4A52'}" font-weight="${k === 1 ? 700 : 500}">${a[0]} ${money(a[1])}</text>`; });
-  g += `<text x="${lx}" y="${Math.min(...ly) - 10}" font-size="10" fill="#5B646A">in FY${fyl(lr[0])}</text>`;
+  g += `<text x="${lx}" y="${Math.min(...ly) - 10}" font-size="10" fill="#3E4A52">in FY${fyl(lr[0])}</text>`;
   // x labels
   for (let y = 2015; y <= 2030; y++) { if (y === 2026) { g += `<text x="${cx(y)}" y="${PB + 16}" text-anchor="middle" font-size="10" fill="#9A9A9A" class="mono">${fyl(y).slice(2)}</text>`; continue; }
     const f = fy.includes(y); g += `<text ${f ? `data-fc-year="${y}" style="cursor:pointer"` : ''} x="${cx(y)}" y="${PB + 16}" text-anchor="middle" font-size="10" fill="${f ? (y === fs ? '#051C2C' : '#051C2C') : '#3E4A52'}" font-weight="${f ? 700 : 500}" class="mono">${fyl(y).slice(2)}</text>`; }
-  g += `<text x="${X0}" y="${PB + 30}" font-size="9.5" fill="#5B646A">Fiscal years, April to March. Click a forecast year to read it.</text>`;
+  g += `<text x="${X0}" y="${PB + 30}" font-size="9.5" fill="#3E4A52">Fiscal years, April to March. Click a forecast year to read it.</text>`;
   // probability lines
   const P0 = 286, P1 = 346, PY = p => P1 - (P1 - P0) * p;
   g += `<text x="20" y="${P0 + 6}" font-size="12" font-weight="700" fill="#051C2C">Chance of at least one award above each size</text><text x="20" y="${P0 + 22}" font-size="11" fill="#3E4A52">per forecast year, from 4,000 simulated years of awards.</text><text x="20" y="${P0 + 37}" font-size="11" fill="#3E4A52">Odds rise with policy multipliers drawn</text><text x="20" y="${P0 + 52}" font-size="11" fill="#3E4A52">from the Defence Industrial Strategy and Budget 2025.</text>`;
-  [0, 0.5, 1].forEach(p => { g += `<line x1="${fxs[0] - 14}" y1="${PY(p)}" x2="${fxs[3] + 14}" y2="${PY(p)}" stroke="#ECE9E1"/><text x="${fxs[0] - 18}" y="${PY(p) + 3.5}" text-anchor="end" font-size="9.5" fill="#5B646A" class="mono">${pct(p)}</text>`; });
+  [0, 0.5, 1].forEach(p => { g += `<line x1="${fxs[0] - 14}" y1="${PY(p)}" x2="${fxs[3] + 14}" y2="${PY(p)}" stroke="#ECE9E1"/><text x="${fxs[0] - 18}" y="${PY(p) + 3.5}" text-anchor="end" font-size="9.5" fill="#3E4A52" class="mono">${pct(p)}</text>`; });
   const PL = [['above C$10M', 4, '#051C2C', ''], ['above C$100M', 5, '#051C2C', ''], ['above C$1B', 6, '#47657A', '4 3']];
   const si = fy.indexOf(fs); let pl = PL.map(a => PY(S.f[3][a[1]]));
   const ord = [0, 1, 2].sort((a, b) => pl[a] - pl[b]); for (let k = 1; k < 3; k++) if (pl[ord[k]] - pl[ord[k - 1]] < 13) pl[ord[k]] = pl[ord[k - 1]] + 13;
   const over = Math.max(...pl) - 354; if (over > 0) pl = pl.map(v => v - over);
   PL.forEach((a, k) => { g += `<path d="M${S.f.map((r, i) => fxs[i] + ' ' + PY(r[a[1]]).toFixed(1)).join('L')}" fill="none" stroke="${a[2]}" stroke-width="1.8" ${a[3] ? `stroke-dasharray="${a[3]}"` : ''}/>` + S.f.map((r, i) => `<circle cx="${fxs[i]}" cy="${PY(r[a[1]])}" r="3" fill="#fff" stroke="${a[2]}" stroke-width="1.6"/>`).join('');
     g += `<text x="${fxs[3] + 26}" y="${pl[k] + 4}" font-size="11" fill="${a[2] === '#47657A' ? '#3E4A52' : a[2]}" font-weight="600">${a[0]}: ${pct(S.f[si][a[1]])}</text>`; });
-  g += `<text x="${fxs[3] + 26}" y="${Math.min(...pl) - 10}" font-size="10" fill="#5B646A">in FY${fyl(fs)}</text>`;
+  g += `<text x="${fxs[3] + 26}" y="${Math.min(...pl) - 10}" font-size="10" fill="#3E4A52">in FY${fyl(fs)}</text>`;
 
   // ---------- drawing 2: named calls on a quarter timeline ----------
   const QX0 = 104, QS = 72, qx = q => QX0 + ((Math.floor(q) - 2027) * 4 + Math.round((q % 1) * 10) - 1) * QS, T0 = 58, T1 = 268, ty = p => T1 - (T1 - T0) * (p - 0.25) / 0.75;
@@ -188,7 +188,7 @@ function fcView() {
   const top = calls.slice().sort((a, b) => b.p - a.p)[0];
   const title2 = calls.length ? `${calls.length} named call${calls.length > 1 ? 's' : ''} for ${S.s}; the most likely is ${cut(top.t, 40)} at ${pct(top.p)}` : `No named call is on file for ${S.s} yet`;
   let h2 = `<text x="20" y="22" font-size="14" font-weight="700" fill="#051C2C">${esc(cut(title2, 112))}</text><text x="20" y="40" font-size="11.5" fill="#3E4A52">Each call placed by the quarter it is expected to open and by our probability. Size shows the estimated value. Hollow: forecast.</text>`;
-  [0.25, 0.5, 0.75, 1].forEach(p => { h2 += `<line x1="${QX0 - 14}" y1="${ty(p)}" x2="${QX0 + 7 * QS + 40}" y2="${ty(p)}" stroke="#ECE9E1"/><text x="${QX0 - 18}" y="${ty(p) + 3.5}" text-anchor="end" font-size="9.5" fill="#5B646A" class="mono">${pct(p)}</text>`; });
+  [0.25, 0.5, 0.75, 1].forEach(p => { h2 += `<line x1="${QX0 - 14}" y1="${ty(p)}" x2="${QX0 + 7 * QS + 40}" y2="${ty(p)}" stroke="#ECE9E1"/><text x="${QX0 - 18}" y="${ty(p) + 3.5}" text-anchor="end" font-size="9.5" fill="#3E4A52" class="mono">${pct(p)}</text>`; });
   for (let k = 0; k < 8; k++) { const q = 2027 + Math.floor(k / 4) + ((k % 4) + 1) / 10; h2 += `<line x1="${QX0 + k * QS}" y1="${T1}" x2="${QX0 + k * QS}" y2="${T1 + 4}" stroke="#9A9A9A"/><text x="${QX0 + k * QS}" y="${T1 + 17}" text-anchor="middle" font-size="10" fill="#3E4A52" class="mono">${ql(q)}</text>`; }
   const boxes = [], marks = calls.map(c => ({ x: qx(c.q), y: ty(c.p), r: rad(c.v) }));
   const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
@@ -207,10 +207,10 @@ function fcView() {
     h2 += `</g>`; boxes.push({ x: m.x - m.r, y: m.y - m.r, w: 2 * m.r, h: 2 * m.r });
   });
   if (!calls.length) h2 += `<text x="${QX0 + 3.5 * QS}" y="${ty(0.62)}" text-anchor="middle" font-size="13" fill="#3E4A52">No named call is on file for this stream. The base-rate forecast above still applies.</text>`;
-  h2 += `<text x="20" y="${T1 + 40}" font-size="10.5" fill="#5B646A">Quarters as in the named-call ledger; axis starts at 25%. The base-rate model does not see one-off programmes, so a named call overrides it.</text>`;
+  h2 += `<text x="20" y="${T1 + 40}" font-size="10.5" fill="#3E4A52">Quarters as in the named-call ledger; axis starts at 25%. The base-rate model does not see one-off programmes, so a named call overrides it.</text>`;
 
   // ---------- right panel ----------
-  const fitBody = (lead) => `<div style="font-size:12.5px;line-height:1.4;color:#051C2C;font-weight:600">${lead}${esc(FIT.say)}</div>${fcStrip(FIT)}<div style="font-size:12px;color:#051C2C;margin-top:6px;line-height:1.36"><b>What would change it:</b> ${esc(FIT.change)}</div><div style="font-size:10.5px;color:#5B646A;margin-top:5px;line-height:1.32">${esc(FIT.how)} Shares of value since FY2019-20; re-wins: C$1M+ contracts ending FY2019-20 to FY2022-23, re-awarded to the same firm and buyer within two years.</div>`;
+  const fitBody = (lead) => `<div style="font-size:12.5px;line-height:1.4;color:#051C2C;font-weight:600">${lead}${esc(FIT.say)}</div>${fcStrip(FIT)}<div style="font-size:12px;color:#051C2C;margin-top:6px;line-height:1.36"><b>What would change it:</b> ${esc(FIT.change)}</div><div style="font-size:10.5px;color:#3E4A52;margin-top:5px;line-height:1.32">${esc(FIT.how)} Shares of value since FY2019-20; re-wins: C$1M+ contracts ending FY2019-20 to FY2022-23, re-awarded to the same firm and buyer within two years.</div>`;
   const watched = C0 && F.watch[C0.i];
   const sec = (t, body, mt = 14) => `<div style="margin-top:${mt}px"><span class="lab">${t}</span><div style="font-size:12.5px;color:#051C2C;line-height:1.42;margin-top:3px">${body}</div></div>`;
   const right = C0 ? `<div style="padding:12px 18px 0">
@@ -233,7 +233,7 @@ function fcView() {
   const h = `${topbar('Impact', 'Governance and project management')}
   <div style="position:absolute;left:0;right:0;top:52px;height:62px;padding:9px 20px 0;border-bottom:1px solid #DAD5C8"><div class="ser" style="font-size:${afs}px;color:#051C2C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(answer)}</div><div style="font-size:11.5px;color:#3E4A52;margin-top:3px">Source: ${esc(D.meta.source.replace(/ \(open\.canada\.ca\).*/, ''))}, ${esc(D.meta.fy_range)}, ${D.meta.procurements.toLocaleString('en-CA')} procurements. Forecasts and named calls are probabilities, not commitments.</div></div>
   <div class="pane" style="left:0;top:114px;width:280px;bottom:26px;border-top:0"><div class="ph"><span class="h">Technology streams</span><span style="font-size:11px;color:#3E4A52;margin-left:auto">record | forecast</span></div>${rail}
-   <div style="padding:10px 14px 0;border-top:1px solid #DAD5C8"><span class="lab">The C$${FC_SHIFT.value_b}B shift</span><div style="font-size:11.5px;color:#051C2C;line-height:1.35;margin:3px 0 6px">${esc(FC_SHIFT.sentence)}</div>${shiftRows}<div style="font-size:10px;color:#5B646A;margin-top:3px">Bar: Canadian-controlled share by stream, red tick at 70%. The file holds no single national share.</div></div></div>
+   <div style="padding:10px 14px 0;border-top:1px solid #DAD5C8"><span class="lab">The C$${FC_SHIFT.value_b}B shift</span><div style="font-size:11.5px;color:#051C2C;line-height:1.35;margin:3px 0 6px">${esc(FC_SHIFT.sentence)}</div>${shiftRows}<div style="font-size:10px;color:#3E4A52;margin-top:3px">Bar: Canadian-controlled share by stream, red tick at 70%. The file holds no single national share.</div></div></div>
   <div class="pane vr" style="left:280px;top:114px;width:760px;bottom:26px;border-top:0"><div class="ph"><span class="h">History and trajectory</span><span style="font-size:12px;color:#3E4A52">${esc(S.b)}</span></div><svg width="760" height="362" style="display:block">${g}</svg>
    <div class="ph" style="border-top:1px solid #DAD5C8"><span class="h">Named calls</span><span style="font-size:12px;color:#3E4A52">click a call to read it</span></div><svg width="760" height="320" style="display:block">${h2}</svg></div>
   <div class="pane vr" style="left:1040px;top:114px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">The call</span>${C0 ? `<span class="chip c-run">${pct(C0.p)}</span>` : ''}<span style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:#3E4A52">stream reading ${fcMark(FIT, 10)}</span></div>${right}</div>

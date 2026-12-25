@@ -23,7 +23,7 @@
     A.forEach((r, i) => { const w = r[2] * sc, cx = x + w / 2; g += `<rect x="${x}" y="130" width="${Math.max(1, w - 1)}" height="26" fill="${C[r[4]] || C.un}"><title>${esc(r[0])}: ${NOTE[r[4]]}</title></rect>`;
       const ly = 190 + i * 42, lx = Math.min(Math.max(cx, X0), X0 + BW);
       g += `<rect x="${X0}" y="${ly - 10}" width="8" height="24" fill="${C[r[4]] || C.un}"/>
-        <text x="${X0 + 16}" y="${ly}" font-size="13" font-weight="600" fill="#051C2C">${esc(r[0])} <tspan fill="${r[4] === 'ca' ? '#17604A' : '#051C2C'}">${f(r[2])}</tspan></text>
+        <text x="${X0 + 16}" y="${ly}" font-size="13" font-weight="600" fill="#051C2C">${esc(r[0])} <tspan fill="${r[4] === 'ca' ? '#1F7A5C' : '#051C2C'}">${f(r[2])}</tspan></text>
         <text x="${X0 + 16}" y="${ly + 16}" font-size="11.5" fill="#3E4A52">${esc(r[1])} · resident in ${r[3]} · ${NOTE[r[4]]}</text>`; x += w; });
     const html = `${topbar('Home', window.SEAT || 'Governance and project management')}
   <div style="position:absolute;left:0;right:0;top:52px;bottom:26px;padding:16px 24px;overflow:auto">

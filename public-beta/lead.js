@@ -122,7 +122,7 @@
     counts: { lines: all.length, onRecord: cnt(x => x.basis === 'on record'), calibrated: cnt(x => x.basis === 'calibrated rule'), planning: cnt(x => x.basis === 'planning rule'), late: cnt(x => x.status === 'late'), now: cnt(x => x.status === 'order now'), onTime: cnt(x => x.status === 'on time') } };
   window.leadChip = id => { const x = by[id]; if (!x) return ''; const m = Math.round(Math.abs(x.slack));
     const txt = x.status === 'late' ? 'late by ' + Math.max(1, m) + ' mo · order by ' + fmtT(x.order_by) : x.status === 'order now' ? 'order now · by ' + fmtT(x.order_by) : 'order by ' + fmtT(x.order_by) + ' · ' + m + ' mo slack';
-    const st = x.status === 'late' ? 'background:#F5E6E6;color:#A61C28' : x.status === 'order now' ? 'background:#F3ECDD;color:#7A5516' : 'background:#E3EEE9;color:#17604A';
+    const st = x.status === 'late' ? 'background:#F5E6E6;color:#A61C28' : x.status === 'order now' ? 'background:#F3ECDD;color:#8A6420' : 'background:#E3EEE9;color:#1F7A5C';
     return `<span class="chip" title="${esc(x.basis + ': ' + x.lead + ' months lead' + (x.qual ? ' plus ' + x.qual + ' months qualification' : '') + '; needed ' + fmtT(x.need))}" style="${st}">${txt}</span>`; };
   window.leadSort = runs => runs.slice().sort((a, b) => { const A = by[(a.l || a).id], B = by[(b.l || b).id]; return ((A ? A.slack : 1e9) - (B ? B.slack : 1e9)) || ((b.annual || (B && B.annual) || 0) - (a.annual || (A && A.annual) || 0)); });
 })();
@@ -153,13 +153,13 @@ function lateView() {
   tmin = Math.floor(tmin / 6) * 6; tmax = Math.ceil(tmax / 6) * 6;
   const sx = t => x0 + (t - tmin) / (tmax - tmin) * (x1 - x0), rowH = 34, y0 = 64;
   let g = '';
-  for (let t = Math.ceil(tmin / 12) * 12; t <= tmax; t += 12) g += `<line x1="${sx(t)}" y1="${y0 - 14}" x2="${sx(t)}" y2="${y0 + shown.length * rowH}" stroke="#F4F2ED"/><text x="${sx(t)}" y="${y0 - 20}" font-size="10.5" fill="#5B646A" text-anchor="middle" class="m">${Math.floor(t / 12)}</text>`;
+  for (let t = Math.ceil(tmin / 12) * 12; t <= tmax; t += 12) g += `<line x1="${sx(t)}" y1="${y0 - 14}" x2="${sx(t)}" y2="${y0 + shown.length * rowH}" stroke="#F4F2ED"/><text x="${sx(t)}" y="${y0 - 20}" font-size="10.5" fill="#3E4A52" text-anchor="middle" class="m">${Math.floor(t / 12)}</text>`;
   shown.forEach((x, i) => { const L0 = E.byId[x.id], y = y0 + i * rowH, on = x.id === LATE.id, a = sx(x.order_by), b = sx(x.need), late = x.status === 'late';
     g += `<g data-late-line="${x.id}" style="cursor:pointer"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="${on ? '#F4F2ED' : 'transparent'}"/>
-      <text x="16" y="${y + 15}" font-size="12" fill="#051C2C" font-weight="600">${esc(short(L0.n, 34))}</text><text x="16" y="${y + 28}" font-size="10.5" fill="#5B646A">${esc(short(E.fmt(L0.m) + ' a set · ' + x.basis, 40))}</text>`;
+      <text x="16" y="${y + 15}" font-size="12" fill="#051C2C" font-weight="600">${esc(short(L0.n, 34))}</text><text x="16" y="${y + 28}" font-size="10.5" fill="#3E4A52">${esc(short(E.fmt(L0.m) + ' a set · ' + x.basis, 40))}</text>`;
     if (late) g += `<rect x="${a}" y="${y + 10}" width="${Math.max(2, sx(T) - a)}" height="14" rx="3" fill="#A61C28"/><rect x="${sx(T)}" y="${y + 10}" width="${Math.max(2, b - sx(T))}" height="14" rx="3" fill="#DAD5C8"/>`;
     else g += `<rect x="${a}" y="${y + 10}" width="${Math.max(2, b - a)}" height="14" rx="3" fill="${x.status === 'order now' ? '#B07F2C' : '#1F7A5C'}"/>`;
-    g += `<circle cx="${b}" cy="${y + 17}" r="3.5" fill="#E2DED3"/><text x="${W - 14}" y="${y + 21}" text-anchor="end" font-size="11" fill="${late ? '#A61C28' : x.status === 'order now' ? '#7A5516' : '#17604A'}" font-weight="600">${late ? 'late ' + Math.max(1, Math.round(-x.slack)) + ' mo' : x.status === 'order now' ? 'order in ' + Math.round(x.slack) + ' mo' : Math.round(x.slack) + ' mo slack'}</text></g>`; });
+    g += `<circle cx="${b}" cy="${y + 17}" r="3.5" fill="#E2DED3"/><text x="${W - 14}" y="${y + 21}" text-anchor="end" font-size="11" fill="${late ? '#A61C28' : x.status === 'order now' ? '#8A6420' : '#1F7A5C'}" font-weight="600">${late ? 'late ' + Math.max(1, Math.round(-x.slack)) + ' mo' : x.status === 'order now' ? 'order in ' + Math.round(x.slack) + ' mo' : Math.round(x.slack) + ' mo slack'}</text></g>`; });
   const yEnd = y0 + shown.length * rowH;
   g += `<line x1="${sx(T)}" y1="${y0 - 12}" x2="${sx(T)}" y2="${yEnd + 4}" stroke="#051C2C" stroke-width="1.6"/><text x="${sx(T)}" y="${yEnd + 18}" font-size="11" fill="#051C2C" text-anchor="middle" font-weight="600">today ${fm(T)}</text>`;
   g += `<line x1="${sx(ms.t)}" y1="${y0 - 12}" x2="${sx(ms.t)}" y2="${yEnd + 4}" stroke="#051C2C" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${sx(ms.t) + 4}" y="${yEnd + 32}" font-size="11" fill="#051C2C" text-anchor="end" font-weight="600">${esc(ms.what)}, ${ms.when}</text>`;
@@ -174,7 +174,7 @@ function lateView() {
   const BW = 270, bx = 20; let acc = 0, bu = '';
   terms.forEach((t, i) => { const y = 16 + i * 46, a = bx + acc / tot * BW, w = Math.max(3, t[1] / tot * BW); acc += t[1];
     const col = i === 0 ? (S.basis === 'on record' ? '#051C2C' : '#051C2C') : /Qualification/.test(t[0]) ? '#47657A' : '#3E4A52';
-    bu += `<text x="${bx}" y="${y + 11}" font-size="11.5" fill="#051C2C" font-weight="600">${esc(short(t[0], 54))}</text><rect x="${a}" y="${y + 18}" width="${w}" height="14" rx="3" fill="${col}"/>${i ? `<line x1="${a}" y1="${y - 4}" x2="${a}" y2="${y + 32}" stroke="#B3B3B3" stroke-dasharray="2 3"/>` : ''}<text x="${Math.min(a + w + 6, bx + BW + 4)}" y="${y + 29}" font-size="11.5" fill="#3E4A52" class="m">${t[1]} mo</text>`; });
+    bu += `<text x="${bx}" y="${y + 11}" font-size="11.5" fill="#051C2C" font-weight="600">${esc(short(t[0], 54))}</text><rect x="${a}" y="${y + 18}" width="${w}" height="14" rx="3" fill="${col}"/>${i ? `<line x1="${a}" y1="${y - 4}" x2="${a}" y2="${y + 32}" stroke="#BDB8AB" stroke-dasharray="2 3"/>` : ''}<text x="${Math.min(a + w + 6, bx + BW + 4)}" y="${y + 29}" font-size="11.5" fill="#3E4A52" class="m">${t[1]} mo</text>`; });
   const yT = 16 + terms.length * 46;
   bu += `<line x1="${bx}" y1="${yT}" x2="${bx + BW}" y2="${yT}" stroke="#051C2C"/><text x="${bx}" y="${yT + 18}" font-size="12.5" fill="#051C2C" font-weight="700">${r1(tot)} months from order to on dock</text>`;
   const buH = yT + 30;
@@ -185,7 +185,7 @@ function lateView() {
   const placed = []; ticks.forEach(k => { k.lx = mx(k[0]); }); const byRow = { '-1': [], '1': [] };
   ticks.forEach(k => { const r = byRow[k[4]]; r.forEach(p => { if (Math.abs(p.lx - k.lx) < 62) k.lx = p.lx + 62 * (k.lx >= p.lx ? 1 : -1); }); k.lx = Math.max(30, Math.min(318, k.lx)); r.push(k); });
   let tl = `<line x1="24" y1="44" x2="314" y2="44" stroke="#DAD5C8" stroke-width="2"/><rect x="${Math.min(mx(S.order_by), mx(S.need))}" y="40" width="${Math.abs(mx(S.need) - mx(S.order_by))}" height="8" rx="3" fill="${S.status === 'late' ? '#A61C28' : S.status === 'order now' ? '#C9A45C' : '#1F7A5C'}"/>`;
-  ticks.forEach(k => { const up = k[4] < 0; tl += `<line x1="${mx(k[0])}" y1="36" x2="${mx(k[0])}" y2="52" stroke="${k[3]}" stroke-width="1.8"/><text x="${k.lx}" y="${up ? 14 : 70}" font-size="10" fill="#5B646A" text-anchor="middle" class="l">${k[1]}</text><text x="${k.lx}" y="${up ? 28 : 84}" font-size="11.5" fill="${k[3]}" text-anchor="middle" font-weight="600">${k[2]}</text>`; });
+  ticks.forEach(k => { const up = k[4] < 0; tl += `<line x1="${mx(k[0])}" y1="36" x2="${mx(k[0])}" y2="52" stroke="${k[3]}" stroke-width="1.8"/><text x="${k.lx}" y="${up ? 14 : 70}" font-size="10" fill="#3E4A52" text-anchor="middle" class="l">${k[1]}</text><text x="${k.lx}" y="${up ? 28 : 84}" font-size="11.5" fill="${k[3]}" text-anchor="middle" font-weight="600">${k[2]}</text>`; });
 
   // right: facts, call, coverage
   const facts = [['Status', `${leadChip(S.id)}`], ['Need date', `${fm(S.need)} <span style="font-weight:500;color:#3E4A52">· ${esc(S.needRule)}</span>`], ['Milestone', `${esc(S.milestone.what)}, ${S.milestone.when} <span style="font-weight:500;color:#3E4A52">· ${esc(S.milestone.from)}</span>`],

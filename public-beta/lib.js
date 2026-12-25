@@ -1,9 +1,9 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 window.HOOKS = window.HOOKS || []; // views push (ev, q) => true when they handled a click
 // one strong-to-weak scale wherever a score is drawn; the number always sits beside the colour
-window.scoreCol = s => s == null ? '#B3B3B3' : s >= 75 ? '#1F7A5C' : s >= 50 ? '#8DB8A8' : s >= 25 ? '#C9A45C' : '#A61C28';
+window.scoreCol = s => s == null ? '#BDB8AB' : s >= 75 ? '#1F7A5C' : s >= 50 ? '#8DB8A8' : s >= 25 ? '#C9A45C' : '#A61C28';
 // Stop, pay attention, go: one rule for every open case, on every screen. Green = cleared by the rules or decided. Red = its order is late or due within six months, or no organization is named as a source. Amber = a source is named and a decision waits.
-window.SGN = { go: ['#1F7A5C', '#E3EEE9', '#17604A', 'Go'], wait: ['#B07F2C', '#F3ECDD', '#7A5516', 'Pay attention'], stop: ['#A61C28', '#F5E6E6', '#A61C28', 'Stop'], none: ['#B3B3B3', '#fff', '#3E4A52', 'Not assessed'], RK: { stop: 0, wait: 1, go: 2, none: 3 },
+window.SGN = { go: ['#1F7A5C', '#E3EEE9', '#1F7A5C', 'Go'], wait: ['#B07F2C', '#F3ECDD', '#8A6420', 'Pay attention'], stop: ['#A61C28', '#F5E6E6', '#A61C28', 'Stop'], none: ['#BDB8AB', '#fff', '#3E4A52', 'Not assessed'], RK: { stop: 0, wait: 1, go: 2, none: 3 },
   decided: r => !!((window.CASE && CASE.sent && CASE.sent[r.l.id]) || (window.CWB && CWB.rows.some(x => x.id === r.l.id)) || (window.OPS && OPS.ledger && OPS.ledger.some(x => x.id === r.l.id))),
   soon: r => { const L = window.LEAD && LEAD.by[r.l.id]; return !!L && L.slack <= 6; }, sourced: r => (r.l.cd || []).some(c => c[2] === 'company'),
   of: r => r.cleared || SGN.decided(r) ? 'go' : SGN.soon(r) || !SGN.sourced(r) ? 'stop' : 'wait',
@@ -46,7 +46,7 @@ function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // a round push button: soft shadow, raised rim, flat face in the exact colour. Leaves its group open so the icon presses with it
 function bezel(x, y, r, col, un) {
   const w = Math.min(4, Math.max(1.6, r * 0.13)); if (col === '#051C2C') col = '#E2DED3';
-  return `<g class="bz"><circle cx="${x}" cy="${y + Math.min(3, r * 0.09)}" r="${r + 0.6}" fill="#051C2C" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#rim)" stroke="#B3B3B3" stroke-width=".7"/><circle class="face" cx="${x}" cy="${y}" r="${r - w}" fill="${col}"${un ? ' stroke="#9A9A9A" stroke-dasharray="3 3" stroke-width="1.3"' : ''}/>`;
+  return `<g class="bz"><circle cx="${x}" cy="${y + Math.min(3, r * 0.09)}" r="${r + 0.6}" fill="#051C2C" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#rim)" stroke="#BDB8AB" stroke-width=".7"/><circle class="face" cx="${x}" cy="${y}" r="${r - w}" fill="${col}"${un ? ' stroke="#9A9A9A" stroke-dasharray="3 3" stroke-width="1.3"' : ''}/>`;
 }
 // the Canadian flag as a round badge, with the eleven-point leaf in the official red
 const LEAF = 'M4890 4430l-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z';
@@ -82,7 +82,7 @@ function N(x, y, o) {
 function L(x1, y1, x2, y2, o = {}) {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
   const d = o.v ? `M${x1} ${y1}L${x2} ${y2}` : `M${x1} ${y1}L${x2} ${y2}`;
-  let g = `<path d="${d}" fill="none" stroke="${o.red ? '#051C2C' : (o.col || '#B3B3B3')}" stroke-width="${o.w || (o.red ? 2.2 : 1.4)}" ${o.dash ? 'stroke-dasharray="4 4"' : ''} stroke-linecap="round"/>`;
+  let g = `<path d="${d}" fill="none" stroke="${o.red ? '#051C2C' : (o.col || '#BDB8AB')}" stroke-width="${o.w || (o.red ? 2.2 : 1.4)}" ${o.dash ? 'stroke-dasharray="4 4"' : ''} stroke-linecap="round"/>`;
   if (o.lab) g += `<text x="${mx + (o.dx || 0)}" y="${my - 5 + (o.dy || 0)}" text-anchor="middle" font-size="10.5" fill="${o.red ? '#051C2C' : '#3E4A52'}" paint-order="stroke" stroke="#fff" stroke-width="3.5">${esc(o.lab)}</text>`;
   return g;
 }
@@ -126,7 +126,7 @@ function foot(n, name, rfi) {
 function fedchip(where) { return `<span class="chip c-node">${ico('lock', '#051C2C', 11)} lives in ${where}</span>`; }
 
 // a soft band of flow between two bars: height h1 at the left end, h2 at the right
-const band = (x1, y1, x2, y2, h1, h2, col, op) => { const m = (x1 + x2) / 2, on = op >= .45, pale = /^#(C9D6FF|E8F1FD|D9D9D9|F0F0F0)$/i.test(col); return `<path d="M${x1} ${(+y1).toFixed(1)}L${x2} ${(+y2).toFixed(1)}" fill="none" stroke="${pale ? '#B3B3B3' : col}" stroke-width="${on ? 2.2 : 1.3}" stroke-opacity="${op === undefined ? 1 : op < .12 ? .3 : on ? 1 : .6}"/>`; };
+const band = (x1, y1, x2, y2, h1, h2, col, op) => { const m = (x1 + x2) / 2, on = op >= .45, pale = /^#(C9D6FF|E8F1FD|D9D9D9|F0F0F0)$/i.test(col); return `<path d="M${x1} ${(+y1).toFixed(1)}L${x2} ${(+y2).toFixed(1)}" fill="none" stroke="${pale ? '#BDB8AB' : col}" stroke-width="${on ? 2.2 : 1.3}" stroke-opacity="${op === undefined ? 1 : op < .12 ? .3 : on ? 1 : .6}"/>`; };
 const curve = (x1, y1, x2, y2) => `M${x1} ${y1.toFixed(1)}L${x2} ${y2.toFixed(1)}`;
 const extraH = () => Math.max(0, Math.min(340, (parseFloat(scr.style.height) || 900) - 900));
 const credit = (x, y) => `<text x="${x}" y="${y}" text-anchor="end" font-size="11" fill="#8A8A8A">${window.STYLE_CREDIT || ''}</text>`;

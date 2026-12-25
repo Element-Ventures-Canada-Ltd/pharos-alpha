@@ -5,8 +5,8 @@
   const C = window.COR = { L: [] }, find = id => REG.o.find(o => o.id === id); let box = null, back = null;
   const shut = () => { if (!box) return; box.remove(); box = null; const b = document.querySelector('[data-cor-open]'); if (b) b.focus(); };
   const pub = o => { try { const s = PUBSRC.list(o); return s.u.length > 0 ; } catch (e) { return false; } };
-  const fld = 'width:100%;box-sizing:border-box;border:1px solid #CFCABD;border-radius:8px;padding:9px 11px;font:400 14.5px \'Schibsted Grotesk\',sans-serif;color:#051C2C;background:#fff;margin:4px 0 12px';
-  const btn = (a, t, g) => `<button type="button" ${a} style="cursor:pointer;border-radius:8px;padding:10px 16px;font:600 14px 'Schibsted Grotesk',sans-serif;border:1px solid ${g ? '#CFCABD' : '#2251FF'};background:${g ? '#fff' : '#2251FF'};color:${g ? '#051C2C' : '#fff'}">${t}</button>`;
+  const fld = 'width:100%;box-sizing:border-box;border:1px solid #DAD5C8;border-radius:8px;padding:9px 11px;font:400 14.5px \'Schibsted Grotesk\',sans-serif;color:#051C2C;background:#fff;margin:4px 0 12px';
+  const btn = (a, t, g) => `<button type="button" ${a} style="cursor:pointer;border-radius:8px;padding:10px 16px;font:600 14px 'Schibsted Grotesk',sans-serif;border:1px solid ${g ? '#DAD5C8' : '#2251FF'};background:${g ? '#fff' : '#2251FF'};color:${g ? '#051C2C' : '#fff'}">${t}</button>`;
   const text = r => `Record: ${r.n} (${r.id})\nWhat is wrong: ${r.k}\nWhat it should say: ${r.t}\nPublic source: ${r.u || 'none given'}\nRegistry date: ${REG.as_of}`;
   function open(o) {
     shut(); box = document.createElement('div'); box.id = 'cor'; back = o;

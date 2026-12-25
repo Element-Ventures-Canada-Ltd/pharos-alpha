@@ -131,14 +131,14 @@ const GX = (() => {
   function linkPath(p, q, type, hot, say) {
     const x1 = p.x + KW, y1 = p.y, x2 = q.x - 5, y2 = q.y, mx = (x1 + x2) / 2;
     const dash = type === 'could_supply', soft = type === 'related' || type === 'staffs' || type === 'located_at', stub = type === 'stub';
-    const col = hot ? '#051C2C' : stub ? '#C4BFB2' : dash ? '#9A9A9A' : soft ? '#B3B3B3' : '#3E4A52';
+    const col = hot ? '#051C2C' : stub ? '#BDB8AB' : dash ? '#9A9A9A' : soft ? '#BDB8AB' : '#3E4A52';
     return `<path d="M${x1} ${y1}H${mx}V${y2}H${x2}" fill="none" stroke="${col}" stroke-width="${hot ? 1.9 : stub ? 1 : 1.3}" ${dash || stub ? 'stroke-dasharray="4 3"' : ''} marker-end="url(#ga-${hot ? 'h' : stub ? 's' : 'n'})"><title>${esc(say || REL[type] || 'more not shown')}</title></path>`;
   }
   function card(n, p, sel) {
     const i = n.i, x = p.x, y = p.y;
     if (n.stub) {
       const [a, b] = [fit(i.label, KW - 30, F1), fit(i.sub2, KW - 30, F2)];
-      return `<g data-gal-more="${esc(n.par)}" style="cursor:pointer"><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="#FBFAF7" stroke="#B3B3B3" stroke-dasharray="3 3"/><text x="${x + 18}" y="${y - 5}" font-size="11" font-weight="600" fill="#051C2C">${esc(a)}</text><text x="${x + 18}" y="${y + 8}" font-size="9.5" fill="#3E4A52">${esc(b)}</text><text x="${x + 18}" y="${y + 19}" font-size="9.5" fill="#051C2C" font-weight="600">Show more</text><title>${esc(i.label + ': ' + i.sub2)}</title></g>`;
+      return `<g data-gal-more="${esc(n.par)}" style="cursor:pointer"><rect x="${x}" y="${y - KH / 2}" width="${KW}" height="${KH}" rx="${KH / 2}" fill="#FBFAF7" stroke="#BDB8AB" stroke-dasharray="3 3"/><text x="${x + 18}" y="${y - 5}" font-size="11" font-weight="600" fill="#051C2C">${esc(a)}</text><text x="${x + 18}" y="${y + 8}" font-size="9.5" fill="#3E4A52">${esc(b)}</text><text x="${x + 18}" y="${y + 19}" font-size="9.5" fill="#051C2C" font-weight="600">Show more</text><title>${esc(i.label + ': ' + i.sub2)}</title></g>`;
     }
     const open = GAL.open[n.key], lines = wrap2(i.label, KW - 46, F1), sub = fit(i.sub || '', KW - 46, F2);
     const ty = lines.length === 1 ? [y - 2] : [y - 8, y + 5];
@@ -186,7 +186,7 @@ const GX = (() => {
     const show = ch.length > 5 ? [ch[0], null, ...ch.slice(-3)] : ch;
     return show.map((k, j) => {
       if (!k) return `<span style="color:#9A9A9A">… ${ch.length - 4} more</span>`;
-      const n = G.nodes[k], via = j > 0 && n.via ? `<span style="color:#5B646A;font-size:11px"> · ${esc(n.via)}</span>` : '';
+      const n = G.nodes[k], via = j > 0 && n.via ? `<span style="color:#3E4A52;font-size:11px"> · ${esc(n.via)}</span>` : '';
       return `<div data-gal-node="${esc(k)}" style="cursor:pointer;padding:3px 0;display:flex;gap:6px;align-items:baseline"><span style="color:#9A9A9A;flex:none">${j ? '›' : '●'}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b style="font-weight:600;color:#051C2C">${esc(n.i.label)}</b>${via}</span></div>`;
     }).join('');
   }
@@ -218,10 +218,10 @@ function galaxyView() {
   const { P, maxY } = GX.layout(G, vis, x0);
   const H = Math.max(640, maxY + 40), sel = G.nodes[GAL.sel];
   const trailSet = {}; { let k = GAL.sel; while (k && G.nodes[k]) { trailSet[k] = 1; k = G.nodes[k].par; } }
-  let svg = `<defs>${[['n', '#3E4A52'], ['h', '#051C2C'], ['s', '#C4BFB2']].map(m => `<marker id="ga-${m[0]}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="${m[1]}"/></marker>`).join('')}</defs>`;
+  let svg = `<defs>${[['n', '#3E4A52'], ['h', '#051C2C'], ['s', '#BDB8AB']].map(m => `<marker id="ga-${m[0]}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="${m[1]}"/></marker>`).join('')}</defs>`;
   for (let c = vis[0]; c <= vis[1]; c++) {
     const x = x0 + (c - vis[0]) * GX.CW + 19, t = c === 0 ? 'Start' : c < 0 ? (-c) + ' hop' + (c < -1 ? 's' : '') + ' upstream' : c + ' hop' + (c > 1 ? 's' : '') + ' downstream';
-    svg += `<text x="${x}" y="20" font-size="10.5" fill="#5B646A" font-weight="600" letter-spacing=".04em">${t.toUpperCase()}</text>`;
+    svg += `<text x="${x}" y="20" font-size="12" fill="#3E4A52" font-weight="600">${t}</text>`;
   }
   G.links.forEach(l => { const p = P[l.a], q = P[l.b]; if (!p || !q || !p.vis || !q.vis) return; svg += GX.linkPath(p, q, l.type, trailSet[l.a] && trailSet[l.b], l.say); });
   Object.values(G.nodes).forEach(n => { const p = P[n.key]; if (p && p.vis) svg += GX.card(n, p, n.key === GAL.sel); });
@@ -266,7 +266,7 @@ function galaxyView() {
    <div id="gal-ws" style="position:absolute;left:0;right:0;top:34px;bottom:28px;overflow-y:auto;overflow-x:hidden"><svg width="800" height="${H}" style="display:block">${svg}</svg></div>
    <div style="position:absolute;left:20px;right:20px;bottom:6px;font-size:11.5px;color:#3E4A52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Arrows run from the source to what it goes into. Click to select, click again to expand one hop: the eight largest by value.</div></div>
   <div class="pane vr" style="left:1060px;top:110px;width:380px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Selected</span>${r ? '<span class="chip" style="background:#F4F2ED;color:#051C2C">case with a person</span>' : si.red ? '<span class="chip" style="background:#F4F2ED;color:#051C2C">bottleneck</span>' : ''}</div>
-   <div style="padding:14px 18px 10px"><div style="font-size:16px;font-weight:700;color:#051C2C;line-height:1.25;max-height:40px;overflow:hidden">${esc(si.name)}</div><div class="ser" style="font-size:15px;color:#222;line-height:1.42;margin-top:8px;max-height:192px;overflow:hidden">${esc(GX.answer(sel))}</div></div>
+   <div style="padding:14px 18px 10px"><div style="font-size:16px;font-weight:700;color:#051C2C;line-height:1.25;max-height:40px;overflow:hidden">${esc(si.name)}</div><div class="ser" style="font-size:15px;color:#051C2C;line-height:1.42;margin-top:8px;max-height:192px;overflow:hidden">${esc(GX.answer(sel))}</div></div>
    ${facts}
    <div style="padding:10px 18px 4px"><span class="lab">Trail from the start</span><div style="font-size:12.5px;margin-top:4px;line-height:1.3">${GX.trail(G, GAL.sel)}</div></div>
    <div style="position:absolute;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:8px">${acts.join('')}</div></div>

@@ -122,7 +122,7 @@ function fedView() {
   const rowY = i => 24 + i * 47;
   top.concat(rest.length ? [{ n: 'and ' + rest.length + ' more sources', c: restC, a: restA, more: 1 }] : []).forEach((g, i) => {
     const y = rowY(i);
-    gl += L(266, y, 330, HUBY, { col: g.n === 'Synthetic workforce dataset' ? '#C9CED6' : '#B3B3B3', dash: g.n === 'Synthetic workforce dataset' || g.more });
+    gl += L(266, y, 330, HUBY, { col: g.n === 'Synthetic workforce dataset' ? '#C9CED6' : '#BDB8AB', dash: g.n === 'Synthetic workforce dataset' || g.more });
     gl += bezel(32, y, 15, g.more ? '#fff' : '#F4F2ED', g.more) + '</g>';
     gl += `<g transform="translate(23,${y - 9}) scale(.9)"><path d="${IC.db}" fill="none" stroke="${g.more ? '#7A7A7A' : '#051C2C'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
     gl += `<text x="56" y="${y - 2}" font-size="12.5" font-weight="600" fill="#051C2C">${esc(cut(g.n, 31))}</text>`;

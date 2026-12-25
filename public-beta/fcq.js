@@ -128,23 +128,23 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
     // fiscal-year band
     let fyRuns = []; COLS.forEach(k => { const l = fyRuns[fyRuns.length - 1]; if (l && l.fy === k.fyl) l.n++; else fyRuns.push({ fy: k.fyl, n: 1, c: k.c }); });
     fyRuns.forEach(r => { const x = X0 + r.c * CW, w = r.n * CW; g += `<rect x="${x + 1}" y="2" width="${w - 2}" height="17" rx="3" fill="${r.fy === 'FY2027-2028' ? '#051C2C' : '#D9E2EE'}"/><text x="${x + w / 2}" y="14.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="${r.fy === 'FY2027-2028' ? '#051C2C' : '#051C2C'}">${r.n < 3 ? r.fy.replace('FY20', 'FY').replace('-20', '-') : r.fy.replace('-20', '-')}${r.n < 4 ? (r.n === 1 ? '' : '') : ''}</text>`; });
-    g += `<text x="12" y="14.5" font-size="10.5" fill="#3E4A52">Fiscal year</text><text x="12" y="38" font-size="10.5" fill="#3E4A52">Fiscal quarter</text><text x="12" y="50" font-size="10" fill="#5B646A">and its months</text>`;
+    g += `<text x="12" y="14.5" font-size="10.5" fill="#3E4A52">Fiscal year</text><text x="12" y="38" font-size="10.5" fill="#3E4A52">Fiscal quarter</text><text x="12" y="50" font-size="10" fill="#3E4A52">and its months</text>`;
     // quarter headers (click to select)
     COLS.forEach(k => { const x = X0 + k.c * CW, on = k.c === sq;
-      g += `<g data-fcq-q="${k.c}" style="cursor:pointer"><rect x="${x}" y="22" width="${CW}" height="${H - 22}" fill="transparent"/><text x="${x + CW / 2}" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="${on ? '#051C2C' : '#051C2C'}">Q${k.fq}</text><text x="${x + CW / 2}" y="48" text-anchor="middle" font-size="10" fill="#3E4A52">${k.mon}</text><text x="${x + CW / 2}" y="60" text-anchor="middle" font-size="10" fill="#5B646A" class="mono">${k.y}</text></g>`;
+      g += `<g data-fcq-q="${k.c}" style="cursor:pointer"><rect x="${x}" y="22" width="${CW}" height="${H - 22}" fill="transparent"/><text x="${x + CW / 2}" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="${on ? '#051C2C' : '#051C2C'}">Q${k.fq}</text><text x="${x + CW / 2}" y="48" text-anchor="middle" font-size="10" fill="#3E4A52">${k.mon}</text><text x="${x + CW / 2}" y="60" text-anchor="middle" font-size="10" fill="#3E4A52" class="mono">${k.y}</text></g>`;
       g += `<line x1="${x}" y1="22" x2="${x}" y2="${H - 4}" stroke="${k.fq === 1 ? '#9A9A9A' : '#E2DED3'}"/>`; });
     g += `<line x1="${XE}" y1="22" x2="${XE}" y2="${H - 4}" stroke="#E2DED3"/>`;
     // lane titles and separators
-    const lane = (yy, hh, t1, t2) => `<line x1="8" y1="${yy}" x2="${XE}" y2="${yy}" stroke="#DAD5C8"/><text x="12" y="${yy + 16}" font-size="12" font-weight="700" fill="#051C2C">${t1}</text><text x="12" y="${yy + 29}" font-size="10" fill="#5B646A">${t2}</text>`;
+    const lane = (yy, hh, t1, t2) => `<line x1="8" y1="${yy}" x2="${XE}" y2="${yy}" stroke="#DAD5C8"/><text x="12" y="${yy + 16}" font-size="12" font-weight="700" fill="#051C2C">${t1}</text><text x="12" y="${yy + 29}" font-size="10" fill="#3E4A52">${t2}</text>`;
     g += lane(yCalls, callH, 'Named calls', 'size is value, shade is odds');
     g += lane(yGate, gateH, 'Financing gates', 'to a 2030 first attempt');
     g += lane(yMs, msH, 'Programme milestones', 'from the lead-time rules');
     g += lane(yEv, evH, 'Expected value', 'of named calls, p times value');
     g += lane(yMod, modH, 'Split by season', 'FY2027-28, P50 by season');
     // named calls
-    if (!plC.length) g += `<text x="${X0 + 10}" y="${yCalls + 20}" font-size="11.5" fill="#5B646A">No named call on file for this stream.</text>`;
+    if (!plC.length) g += `<text x="${X0 + 10}" y="${yCalls + 20}" font-size="11.5" fill="#3E4A52">No named call on file for this stream.</text>`;
     plC.forEach(p => { const yy = yCalls + 14 + p.row * 14.5, c = p.c;
-      g += `<g data-fcq-q="${c.col}" style="cursor:pointer"><title>${esc(c.t)}, ${pct(c.p)}, ${money(c.v)}</title><circle cx="${p.x}" cy="${yy}" r="${p.r}" fill="#E2DED3" fill-opacity="${(0.2 + 0.8 * c.p).toFixed(2)}" stroke="#051C2C"/><text x="${p.fl ? p.x - p.r - 6 : p.x + p.r + 6}" text-anchor="${p.fl ? 'end' : 'start'}" y="${yy + 3.5}" font-size="10" fill="#222">${esc(p.txt)}</text></g>`; });
+      g += `<g data-fcq-q="${c.col}" style="cursor:pointer"><title>${esc(c.t)}, ${pct(c.p)}, ${money(c.v)}</title><circle cx="${p.x}" cy="${yy}" r="${p.r}" fill="#E2DED3" fill-opacity="${(0.2 + 0.8 * c.p).toFixed(2)}" stroke="#051C2C"/><text x="${p.fl ? p.x - p.r - 6 : p.x + p.r + 6}" text-anchor="${p.fl ? 'end' : 'start'}" y="${yy + 3.5}" font-size="10" fill="#051C2C">${esc(p.txt)}</text></g>`; });
     // financing stages (bars) and gates (diamonds)
     const gyBase = yGate + 24;
     plG.forEach(p => { const yy = gyBase + p.row * 16 + 8, d = 6, gt = p.gt;
@@ -153,32 +153,32 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
     m.stages.forEach(s => { const x = X0 + s.a * CW + 2, w = (s.b - s.a + 1) * CW - 4, fit = Math.max(3, Math.floor((w - 8) / 5.4));
       g += `<g><rect x="${x}" y="${yGate + 3}" width="${w}" height="15" rx="3" fill="#F4F2ED" stroke="#47657A"/><text x="${x + 4}" y="${yGate + 14}" font-size="9.5" fill="#051C2C">${esc(cut(s.name, fit))}</text></g>`; });
     // programme milestones
-    if (!m.hasLead) g += `<text x="${X0 + 70}" y="${yMs + 22}" font-size="11.5" fill="#5B646A">The lead-time module is not loaded, so no programme milestone is drawn here.</text>`;
-    else if (!plM.length) g += `<text x="${X0 + 70}" y="${yMs + 22}" font-size="11.5" fill="#5B646A">No programme milestone on file falls between 2027 and 2030.</text>`;
+    if (!m.hasLead) g += `<text x="${X0 + 70}" y="${yMs + 22}" font-size="11.5" fill="#3E4A52">The lead-time module is not loaded, so no programme milestone is drawn here.</text>`;
+    else if (!plM.length) g += `<text x="${X0 + 70}" y="${yMs + 22}" font-size="11.5" fill="#3E4A52">No programme milestone on file falls between 2027 and 2030.</text>`;
     plM.forEach(p => { const yy = yMs + 10 + p.row * 16 + 4, it = p.it;
-      g += `<g data-fcq-q="${it.c}" style="cursor:pointer"><title>${esc(it.bill + ': ' + it.what + ', ' + it.when + '. ' + (it.from || ''))}</title><rect x="${p.x - 5.5}" y="${yy - 5.5}" width="11" height="11" rx="2" fill="${it.modelled ? '#fff' : '#051C2C'}" stroke="#051C2C" stroke-width="1.5"/><text x="${p.fl ? p.x - 11 : p.x + 11}" text-anchor="${p.fl ? 'end' : 'start'}" y="${yy + 3.7}" font-size="10.5" fill="#222">${esc(p.txt)}</text></g>`; });
+      g += `<g data-fcq-q="${it.c}" style="cursor:pointer"><title>${esc(it.bill + ': ' + it.what + ', ' + it.when + '. ' + (it.from || ''))}</title><rect x="${p.x - 5.5}" y="${yy - 5.5}" width="11" height="11" rx="2" fill="${it.modelled ? '#fff' : '#051C2C'}" stroke="#051C2C" stroke-width="1.5"/><text x="${p.fl ? p.x - 11 : p.x + 11}" text-anchor="${p.fl ? 'end' : 'start'}" y="${yy + 3.7}" font-size="10.5" fill="#051C2C">${esc(p.txt)}</text></g>`; });
     if (window.CAP && CAP.attempt) g += `<text x="${XE - 4}" y="${yMs + msH - 6}" text-anchor="end" font-size="10.5" fill="#051C2C">Test flight odds on file: ${pct(CAP.attempt['2030'])} for 2030, ${pct(CAP.attempt['2031'])} for 2031</text>`;
     // expected-value bars
     const maxE = Math.max(...e, 0), last = Math.max(-1, ...list.map(c => c.col)), base = yEv + evH - 6, bh = evH - 26;
     COLS.forEach(k => { const x = X0 + k.c * CW + 10, w = CW - 20, v = e[k.c];
       if (v > 0) { const h = Math.max(2, v / maxE * bh);
         g += `<g data-fcq-q="${k.c}" style="cursor:pointer"><rect x="${x}" y="${base - h}" width="${w}" height="${h}" fill="${k.c === sq ? '#051C2C' : '#47657A'}"/><text x="${x + w / 2}" y="${base - h - 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#051C2C">${money(v)}</text></g>`; }
-      else if (k.c <= last || last < 0 && k.c < 5) g += `<text x="${x + w / 2}" y="${base - 3}" text-anchor="middle" font-size="9.5" fill="#5B646A">none</text>`; });
+      else if (k.c <= last || last < 0 && k.c < 5) g += `<text x="${x + w / 2}" y="${base - 3}" text-anchor="middle" font-size="9.5" fill="#3E4A52">none</text>`; });
     g += `<line x1="${X0}" y1="${base}" x2="${XE}" y2="${base}" stroke="#9A9A9A"/>`;
-    if (last >= 0 && last < NQ - 1) g += `<text x="${X0 + (last + 1) * CW + 8}" y="${base - 3}" font-size="10.5" fill="#5B646A">no named call on file after ${COLS[last].fq === 1 ? '' : ''}${COLS[last].cal}</text>`;
+    if (last >= 0 && last < NQ - 1) g += `<text x="${X0 + (last + 1) * CW + 8}" y="${base - 3}" font-size="10.5" fill="#3E4A52">no named call on file after ${COLS[last].fq === 1 ? '' : ''}${COLS[last].cal}</text>`;
     // modelled split, with the seasonality it rests on
     const mb = yMod + modH - 6, mh = modH - 34, sh = m.seas.shareV;
     if (mod) { const maxM = Math.max(...mod.q.map(z => z.v), 1e-9);
       mod.q.forEach(z => { const k = COLS[z.c], x = X0 + z.c * CW + 10, w = CW - 20, h = Math.max(2, z.v / maxM * mh);
         g += `<g data-fcq-q="${z.c}" style="cursor:pointer"><rect x="${x}" y="${mb - h}" width="${w}" height="${h}" fill="#fff" stroke="#051C2C" stroke-dasharray="3 2" stroke-width="1.5"/><text x="${x + w / 2}" y="${mb - h - 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#051C2C">${money(z.v)}</text></g>`; });
       g += `<line x1="${X0 + CW}" y1="${mb}" x2="${X0 + 5 * CW}" y2="${mb}" stroke="#9A9A9A"/>`;
-      g += `<text x="12" y="${yMod + 43}" font-size="10" fill="#3E4A52">${S ? 'P50' : 'Sum of stream P50s'} ${money(mod.p50)}</text><text x="12" y="${yMod + 55}" font-size="10" fill="#5B646A">split by season</text>`;
-    } else g += `<text x="${X0 + 8}" y="${yMod + 22}" font-size="11.5" fill="#5B646A">No yearly forecast on file for this stream.</text>`;
+      g += `<text x="12" y="${yMod + 43}" font-size="10" fill="#3E4A52">${S ? 'P50' : 'Sum of stream P50s'} ${money(mod.p50)}</text><text x="12" y="${yMod + 55}" font-size="10" fill="#3E4A52">split by season</text>`;
+    } else g += `<text x="${X0 + 8}" y="${yMod + 22}" font-size="11.5" fill="#3E4A52">No yearly forecast on file for this stream.</text>`;
     // seasonality strip, right of the split
     const sx = X0 + 5 * CW + 22, sw = XE - sx - 6, gw = sw / 4;
     g += `<text x="${sx}" y="${yMod + 12}" font-size="10.5" fill="#3E4A52">Seasonality: share of award value (solid) and count (hollow), ${m.seas.n} dated awards</text>`;
     [0, 1, 2, 3].forEach(k => { const x = sx + k * gw, hv = sh[k] * (mh + 4) / 0.5, hc = m.seas.shareC[k] * (mh + 4) / 0.5;
-      g += `<rect x="${x}" y="${mb - hv}" width="22" height="${hv}" fill="#47657A"/><rect x="${x + 25}" y="${mb - hc}" width="22" height="${hc}" fill="#fff" stroke="#051C2C" stroke-width="1.5"/><text x="${x + 11}" y="${mb - hv - 3}" text-anchor="middle" font-size="9.5" fill="#051C2C">${pct(sh[k])}</text><text x="${x + 36}" y="${mb - hc - 3}" text-anchor="middle" font-size="9.5" fill="#051C2C">${pct(m.seas.shareC[k])}</text><text x="${x + 52}" y="${mb - 13}" font-size="10" fill="#051C2C" font-weight="600">Q${k + 1}</text><text x="${x + 52}" y="${mb - 3}" font-size="9.5" fill="#5B646A">${MON[(k + 1) % 4].replace('-', ' to ')}</text>`; });
+      g += `<rect x="${x}" y="${mb - hv}" width="22" height="${hv}" fill="#47657A"/><rect x="${x + 25}" y="${mb - hc}" width="22" height="${hc}" fill="#fff" stroke="#051C2C" stroke-width="1.5"/><text x="${x + 11}" y="${mb - hv - 3}" text-anchor="middle" font-size="9.5" fill="#051C2C">${pct(sh[k])}</text><text x="${x + 36}" y="${mb - hc - 3}" text-anchor="middle" font-size="9.5" fill="#051C2C">${pct(m.seas.shareC[k])}</text><text x="${x + 52}" y="${mb - 13}" font-size="10" fill="#051C2C" font-weight="600">Q${k + 1}</text><text x="${x + 52}" y="${mb - 3}" font-size="9.5" fill="#3E4A52">${MON[(k + 1) % 4].replace('-', ' to ')}</text>`; });
     g += `<line x1="${sx}" y1="${mb}" x2="${XE - 6}" y2="${mb}" stroke="#9A9A9A"/>`;
 
     // ---- stream picker ----
@@ -193,14 +193,14 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
       return `<div style="padding:9px 18px;border-bottom:1px solid #F4F2ED"><div style="display:flex;gap:8px;align-items:flex-start"><b style="font-size:13px;color:#051C2C;line-height:1.3;flex:1">${esc(c.t)}</b>${f && typeof fcMark === 'function' ? fcMark(f, 10) : ''}</div><div style="font-size:12px;color:#3E4A52;margin-top:2px;line-height:1.35">${esc(c.b)} · ${esc(st ? st.s || st.n : c.d)}</div><div style="font-size:12px;color:#051C2C;margin-top:3px"><span class="mono">${pct(c.p)}</span> odds · <span class="mono">${money(c.v)}</span> value · expected <b class="mono">${money(c.ev)}</b></div></div>`; }).join('')
       : `<div style="padding:12px 18px;font-size:12.5px;color:#3E4A52">No named call is on file for ${F.stream === 'All streams' ? 'this quarter' : 'this stream in this quarter'}.</div>`;
     const seen = {}, fits = inQ.filter(c => !seen[c.d] && (seen[c.d] = 1)).map(c => ({ c, f: fitOf(c.d) })).filter(x => x.f);
-    const fitHtml = fits.length ? `<div style="padding:8px 18px 4px"><span class="lab">The stream${fits.length > 1 ? 's' : ''}</span>${fits.slice(0, 3).map(x => `<div style="font-size:12px;color:#222;margin-top:5px;line-height:1.4"><b>${esc((streams().find(s => s.n === x.c.d) || {}).s || x.c.d)}:</b> ${esc(x.f.say)}</div>`).join('')}${fits.length > 3 ? `<div style="font-size:11.5px;color:#5B646A;margin-top:4px">and ${fits.length - 3} more streams in this quarter</div>` : ''}</div>` : '';
+    const fitHtml = fits.length ? `<div style="padding:8px 18px 4px"><span class="lab">The stream${fits.length > 1 ? 's' : ''}</span>${fits.slice(0, 3).map(x => `<div style="font-size:12px;color:#051C2C;margin-top:5px;line-height:1.4"><b>${esc((streams().find(s => s.n === x.c.d) || {}).s || x.c.d)}:</b> ${esc(x.f.say)}</div>`).join('')}${fits.length > 3 ? `<div style="font-size:11.5px;color:#3E4A52;margin-top:4px">and ${fits.length - 3} more streams in this quarter</div>` : ''}</div>` : '';
     // what must be decided for 2030 this quarter
     const dec = [];
-    m.gates.filter(x => x.c === sq).forEach(x => dec.push(`<div style="margin-top:7px"><b style="color:#051C2C">${esc(x.label)}</b> <span style="color:#3E4A52">(${esc(x.stage.name)}, ${x.exact ? 'dated in the stage plan' : 'inside the window ' + esc(x.stage.win) + ', shown at its end'})</span><div style="font-size:12px;color:#222;margin-top:2px;line-height:1.4">${esc(x.text)}</div></div>`));
-    if (m.gates.some(x => x.c === sq && /^FID 1/.test(x.text)) && window.CAP && CAP.fid) dec.push(`<div style="margin-top:7px;font-size:12px;color:#222;line-height:1.4"><b>Criteria on file for the first investment decision:</b> ${CAP.fid.map(esc).join('; ')}.</div>`);
+    m.gates.filter(x => x.c === sq).forEach(x => dec.push(`<div style="margin-top:7px"><b style="color:#051C2C">${esc(x.label)}</b> <span style="color:#3E4A52">(${esc(x.stage.name)}, ${x.exact ? 'dated in the stage plan' : 'inside the window ' + esc(x.stage.win) + ', shown at its end'})</span><div style="font-size:12px;color:#051C2C;margin-top:2px;line-height:1.4">${esc(x.text)}</div></div>`));
+    if (m.gates.some(x => x.c === sq && /^FID 1/.test(x.text)) && window.CAP && CAP.fid) dec.push(`<div style="margin-top:7px;font-size:12px;color:#051C2C;line-height:1.4"><b>Criteria on file for the first investment decision:</b> ${CAP.fid.map(esc).join('; ')}.</div>`);
     m.ms.filter(x => x.c === sq).forEach(x => dec.push(`<div style="margin-top:7px"><b style="color:#051C2C">${esc(x.bill)}: ${esc(x.what)}</b> <span style="color:#3E4A52">(${esc(x.when)})</span><div style="font-size:12px;color:#3E4A52;margin-top:2px;line-height:1.4">${esc(x.from || '')}</div></div>`));
     const act = m.stages.filter(s => s.a <= sq && s.b >= sq);
-    const actHtml = act.length ? `<div style="font-size:12px;color:#222;margin-top:7px">Financing stage in progress: <b>${act.map(s => esc(s.name)).join(', ')}</b> (${act.map(s => esc(s.win)).join(', ')}).</div>` : '';
+    const actHtml = act.length ? `<div style="font-size:12px;color:#051C2C;margin-top:7px">Financing stage in progress: <b>${act.map(s => esc(s.name)).join(', ')}</b> (${act.map(s => esc(s.win)).join(', ')}).</div>` : '';
     const decHtml = dec.length ? dec.join('') : `<div style="font-size:12.5px;color:#3E4A52;margin-top:7px">No financing gate or programme milestone on file falls in this quarter.</div>`;
     const modQ = mod && sq >= 1 && sq <= 4 ? mod.q.find(z => z.c === sq) : null;
     const sumE = e[sq];

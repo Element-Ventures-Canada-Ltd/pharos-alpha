@@ -3,7 +3,7 @@
 // 'flow' reads it as a model, 'map' lights the boundaries, 'src' is the source register with the share dial. Line thickness carries no meaning; every count is read from the data on file.
 ARC.o = null; ARC.q = ''; ARC.sp = 0;
 (function () {
-  const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#051C2C', SLATE = '#3E4A52', GREY = '#B3B3B3', W = 1040, n0 = x => Math.round(x).toLocaleString('en-CA'), pc = x => (x > 0 && x < .01 ? 'under 1' : x > .99 && x < 1 ? 'over 99' : Math.round(x * 100)) + '%';
+  const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#051C2C', SLATE = '#3E4A52', GREY = '#BDB8AB', W = 1040, n0 = x => Math.round(x).toLocaleString('en-CA'), pc = x => (x > 0 && x < .01 ? 'under 1' : x > .99 && x < 1 ? 'over 99' : Math.round(x * 100)) + '%';
   const cut = (s, n) => s.length > n ? CUT(s, n) : s, HH = () => (parseFloat(scr.style.height) || 900) - 136;
   // object types people read, each made of the finer types on file
   const TY = [
