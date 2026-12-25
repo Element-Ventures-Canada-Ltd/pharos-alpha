@@ -2,7 +2,7 @@
 // Four risks, one rule each, for every entity and every open case: foreign ownership, control or influence (FOCI), value, supply chain and timing.
 // Each reads stop, pay attention or go. The Risk ranking tab of Watchtower puts them side by side, worst first. Nothing here counts records.
 (function () {
-  const NAVY = '#051C2C', SLATE = '#3E4A52', BL = '#47657A', W = 1060, money = v => 'C$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M'), sum = L => L.reduce((a, r) => a + r.annual, 0), clean = s => String(s).replace(/ \([^)]*\)/g, ''), cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const NAVY = '#051C2C', SLATE = '#3E4A52', BL = '#47657A', W = 1060, money = v => 'C$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M'), sum = L => L.reduce((a, r) => a + r.annual, 0), clean = s => String(s).replace(/ \([^)]*\)/g, ''), cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const src = r => (r.l.cd || []).filter(c => c[2] === 'company'), home = r => src(r).some(c => c[1] === 'ca' || c[1] === 'al'), late = r => { const x = LEAD.by[r.l.id]; return !!x && x.order_by != null && x.order_by < LEAD.today; };
   const RK = window.RISK = { DIM: [['foci', 'Foreign control (FOCI)', 'Who can switch it off?'], ['value', 'Value at risk', 'How much waits on a decision?'], ['supply', 'Supply chain at risk', 'Is there another source we can trust?'], ['timing', 'Timing at risk', 'Will it arrive in time?']] };
   const FOCI = { ca: ['go', 'Low', 'Canadian-controlled'], al: ['go', 'Low', 'Controlled by an ally'], us: ['wait', 'Medium', 'US-controlled'], of: ['stop', 'High', 'Other foreign control'] }, NA = ['none', 'Not assessed', ''];

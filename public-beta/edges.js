@@ -14,7 +14,7 @@
     e.dataset.edge = y ? 'y' : 'x'; if (!e.hasAttribute('tabindex')) e.tabIndex = 0; L.push({ e, y, at, left, size });
   }
   function draw() {
-    L = []; document.querySelectorAll(PICK).forEach(look);
+    if (window.PHONE && PHONE()) { pg.innerHTML = ''; return; } L = []; document.querySelectorAll(PICK).forEach(look);
     pg.innerHTML = L.map((o, i) => { const r = o.e.getBoundingClientRect(); if (o.e.id === 'ov-l' || !r.width || (window.ov && document.getElementById('ov').classList.contains('open'))) return '';
       const b = (d, t, on) => `<button data-pg="${i}:${d}" ${on ? '' : 'disabled'} style="cursor:pointer;border:1px solid #47657A;background:#fff;color:#051C2C;border-radius:6px;padding:3px 10px;font:600 12px 'Schibsted Grotesk',sans-serif;${on ? '' : 'visibility:hidden'}">${t}</button>`;
       return `<div style="position:fixed;z-index:8;left:${r.left + r.width / 2}px;top:${Math.min(r.bottom, innerHeight) - 30}px;transform:translateX(-50%);display:flex;gap:6px;white-space:nowrap">${b(-1, '‹ Back', o.at > 2)}${b(1, 'More ›', o.left > 2)}</div>`; }).join('');

@@ -12,7 +12,7 @@ const TRX = (() => {
   const fm = v => v >= 1000 ? 'C$' + (v / 1000).toFixed(1) + 'B' : v >= 10 ? 'C$' + Math.round(v) + 'M' : v >= 0.1 ? 'C$' + v.toFixed(1) + 'M' : 'C$' + Math.round(v * 1000) + 'K';
   const pc = v => (v >= 0.1 || v === 0 ? Math.round(v * 100) : (v * 100).toFixed(1)) + '%';
   const tw = (s, fs) => String(s).length * fs * 0.55;
-  const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const THE = new Set(['United States', 'United Kingdom', 'Netherlands', 'Philippines', 'Czechia', 'United Arab Emirates', 'Dominican Republic']);
   const the = n => THE.has(n) ? 'the ' + n : n, lc = s => s.charAt(0).toLowerCase() + s.slice(1);
   const norm = s => String(s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();

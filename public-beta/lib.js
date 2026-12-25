@@ -86,8 +86,10 @@ function L(x1, y1, x2, y2, o = {}) {
   if (o.lab) g += `<text x="${mx + (o.dx || 0)}" y="${my - 5 + (o.dy || 0)}" text-anchor="middle" font-size="10.5" fill="${o.red ? '#051C2C' : '#3E4A52'}" paint-order="stroke" stroke="#fff" stroke-width="3.5">${esc(o.lab)}</text>`;
   return g;
 }
+// a name cut to fit a picture remembers the whole name, so the phone list can say it in full
+const CUT = (s, n) => { const t = s.slice(0, n - 1).trim() + '…'; CUT.all.set(t, s); return t; }; CUT.all = new Map();
 // Back, in the same place on every screen, says where it goes. It returns to exactly what was there.
-const shortTo = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; };
+const shortTo = (s, n) => { s = String(s); return s.length > n ? CUT(s, n) : s; };
 function navBtns() {
   const at = typeof NAV === 'undefined' ? 0 : window.NAVI || 0; if (at < 1 || !window.placeOf) return ''; const a = placeOf(NAV[at - 1].s), b = placeOf(NAV[at].s), to = a && b && placeKey(a) !== placeKey(b) ? a.t : '';
   return `<span data-back role="button" tabindex="0" title="${to ? 'Back to ' + esc(to) : 'Undo the last step here'}" style="flex:none;cursor:pointer;color:#2251FF;font-weight:600;font-size:13.5px;padding:8px 5px;white-space:nowrap;margin:0 -4px">‹ Back</span>`;

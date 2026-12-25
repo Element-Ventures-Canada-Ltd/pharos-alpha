@@ -6,7 +6,7 @@ window.WTB = window.WTB || { sel: null, pick: {}, rows: [], n: 0 };
   const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#A61C28', SLATE = '#3E4A52', COURSES = ['Build', 'Partner', 'Buy'];
   const CTL = [['us', 'United States'], ['of', 'Other foreign'], ['un', 'Control not on record'], ['al', 'Allied or middle power'], ['ca', 'Canada']];
   const fm = v => 'C$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M', pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
-  const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const row = id => WTB.rows.find(r => r.id === id), approved = r => !!(r && typeof APPR !== 'undefined' && APPR[r.ref]);
 
   function read(i) {

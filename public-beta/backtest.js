@@ -185,7 +185,7 @@ window.BTV = window.BTV || { sel: null };
   };
 
   // ---------- view ----------
-  const short = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; };
+  const short = (s, n) => { s = String(s); return s.length > n ? CUT(s, n) : s; };
   const money = m => m >= 1000 ? 'C$' + (m / 1000).toFixed(1) + 'B' : 'C$' + (m >= 10 ? Math.round(m) : m.toFixed(1)) + 'M';
   function backtestView() {
     const B = BT, F = B.forecast, rs = E.rules;

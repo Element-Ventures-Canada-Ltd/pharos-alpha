@@ -6,7 +6,7 @@ window.GAME = window.GAME || { seat: null };
   const OCC = ["Propulsion test technician", "Liquid rocket engine assembly technician", "Cleanroom / payload integration technician", "Range safety officer", "Launch conductor / launch operations", "Mission operations controller", "Avionics integration technician", "Aerospace welder — cryogenic / pressure vessel", "Composite structures technician", "NDT inspector (aerospace)", "Additive manufacturing technician", "Test stand instrumentation technician", "Propellant handling / hazmat specialist", "Ground support equipment technician", "Launch vehicle systems engineer", "GNC engineer", "Flight software engineer", "Propulsion engineer", "Quality assurance / AS9100 auditor", "Space regulatory & licensing specialist", "Simulation & synthetic environment engineer", "Cybersecurity specialist (space systems)"]; // 22 launch occupations, Canada Space Workforce Model v2.5 (C-Occupations22)
   const PR = [['mlv', 'Medium-lift vehicle'], ['escpp', 'ESCP-P satellite']];
   const m = v => !v ? 'C$0' : v >= 1 ? 'C$' + Math.round(v) + 'M' : 'C$' + Math.round(v * 1000) + 'K';
-  const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+  const cut = (s, n) => s.length > n ? CUT(s, n) : s;
   function months() { const d = new Date(), t = new Date(2030, 5, 30); return Math.max(0, (t.getFullYear() - d.getFullYear()) * 12 + t.getMonth() - d.getMonth()); }
   function view() {
     window.LIVE = 1;

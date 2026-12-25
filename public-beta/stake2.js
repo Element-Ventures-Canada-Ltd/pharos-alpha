@@ -3,7 +3,7 @@
 // Contracts: buys_data.js. No name is guessed: a role nobody has checked reads "not on record yet".
 (function () {
   const m = v => v >= 1000 ? `C$${(v / 1000).toFixed(1)}B` : v >= 10 ? `C$${Math.round(v)}M` : v >= 1 ? `C$${v.toFixed(1)}M` : `C$${Math.round(v * 1000)}K`, MO = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), ym = s => `${MO[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`, yr = s => +s.slice(0, 4) + (+s.slice(5, 7) - 1) / 12, now = 2026.97;
-  const NAVY = '#051C2C', SLATE = '#3E4A52', cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s, the = n => /^(United|Netherlands|Czech)/.test(n) ? 'the ' + n : n, cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const NAVY = '#051C2C', SLATE = '#3E4A52', cut = (s, n) => s.length > n ? CUT(s, n) : s, the = n => /^(United|Netherlands|Czech)/.test(n) ? 'the ' + n : n, cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
   const ROLES = [['Approves', 'signs off the purchase', 'The Minister of National Defence', 'p:0'], ['Funds', 'puts the money in', 'The Canadian Space Agency and National Defence', 'reg:csa'], ['Buys', 'signs the contract', 'The Defence Investment Agency', 'p:2'], ['Uses', 'flies on it or needs its data', '3 Canadian Space Division', 'p:6'], ['Oversees', 'checks the spend', 'Treasury Board and the Auditor General', 'p:14']];
   let R;
   // one rule for every country: its average place on four counts we hold on record

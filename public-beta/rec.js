@@ -4,7 +4,7 @@
 window.REC = window.REC || { id: 'mlv' };
 (function () {
   const m = v => v >= 1 ? 'C$' + (Math.round(v * 10) / 10) + 'M' : 'C$' + Math.round(v * 1000) + 'K';
-  const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+  const cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const KN = { ca: 'Canadian-controlled', al: 'allied', us: 'US-controlled', of: 'other foreign', un: 'control not on record' };
   function under(lid, id) { let x = ENG.byId[lid]; while (x) { if (x.id === id) return true; x = ENG.byId[x.p]; } return false; }
   function view() {

@@ -7,6 +7,7 @@ const ROUTES = [['home', 'Home', live(S0[0])], ['macro', 'Macro dashboard', live
 const TABS = { Home: 'home', Cases: 'cases', Watchtower: 'macro', Galaxy: 'galaxy', Sources: 'sources', 'Data architecture': 'sources', Data: 'sources', Impact: 'impact', Projects: 'products', Products: 'products', Workflows: 'products', Endeavours: 'products', 'Entity 360': 'object', Entity: 'object', Stakeholders: 'stake' };
 const app = document.getElementById('app'), scr = document.getElementById('scr');
 function fit() {
+  if (window.PHONE && PHONE()) return PHONE.fit();
   const g = window.layGeo ? layGeo() : { L: 0, R: 0, top: 0, A: 0 }, w = document.documentElement.clientWidth - g.L - g.R, h = (window.innerHeight || 900) - g.top - (window.SIXH ? SIXH() : 0), k = g.A ? Math.min(w / 1440, h / 900) : w / 1440, sh = Math.max(900, Math.floor(h / k)), sw = g.A && cur()[0] === 'home' ? Math.max(1440, Math.floor(w / k)) : 1440; // the whole screen fits the window; a phone scrolls
   scr.style.transform = `scale(${k})`; scr.style.height = sh + 'px'; scr.style.width = sw + 'px'; // Home uses the full width
   app.style.height = sh * k + 'px'; app.style.width = sw * k + 'px';

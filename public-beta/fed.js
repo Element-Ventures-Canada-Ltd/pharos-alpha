@@ -8,7 +8,7 @@ const FX = (() => {
   const fd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? (+m[3]) + ' ' + MO[+m[2] - 1] + ' ' + m[1] : (s ? String(s).slice(0, 4) : 'no date'); };
   const n0 = x => Math.round(x).toLocaleString('en-CA');
   const pc = x => (x * 100).toFixed(x < 0.1 ? 1 : 0) + '%';
-  const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const noEV = s => s.replace(/\bEV\b/g, 'Pharos');
   // Named source groups: each REG source string lands in one group.
   const DEPT = { 'department-national-defence': 'National Defence releases', 'air-force': 'National Defence releases', 'privy-council': 'Major Projects Office', 'natural-resources-canada': 'Natural Resources Canada', 'innovation-science-economic-development': 'Innovation, Science and Economic Development', 'space-agency': 'Canadian Space Agency' };

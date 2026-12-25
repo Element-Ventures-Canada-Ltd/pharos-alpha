@@ -30,6 +30,7 @@ window.MATTER = (function () {
 
   // the tree: root, up to six branches, up to fifteen leaves; every line a straight elbow that stops before the words
   function tree(root, B, H) {
+    if (window.PHONE && PHONE()) return PHONE.tree(root, B);
     const X0 = 74, XT = 158, XB = 196, XL = 548, tot = B.reduce((a, b) => a + b.L.length, 0), gapB = 18, rh = Math.min(50, (H - 44 - gapB * (B.length - 1)) / Math.max(1, tot)), h0 = rh * tot + gapB * (B.length - 1); let y = Math.max(22, (H - h0) / 2 - 6), l = '', g = '';
     const bars = B.some(b => b.L.some(q => q.bar)), bx = v => 868 + (Math.max(2019, Math.min(2035, v)) - 2019) / 16 * 144;
     B.forEach(b => { b.ys = b.L.map(() => { const v = y + rh / 2; y += rh; return v; }); y += gapB; b.y = (b.ys[0] + b.ys[b.ys.length - 1]) / 2; });

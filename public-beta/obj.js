@@ -8,7 +8,7 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
   const ISV = { could_supply: 1, part_of: 1, child_of: 1, related: 1, located_at: 1 };
   const TI = { company: 'company', part: 'part', 'material/input': 'material', system: 'system', person: 'person', 'occupation/crew': 'person', 'government body': 'agency', jurisdiction: 'agency', agreement: 'rule', policy: 'rule', programme: 'rule', bottleneck: 'bolt', 'risk card': 'bolt', indicator: 'eye', facility: 'test', milestone: 'check', 'mission area': 'mission', mission: 'mission', 'data source': 'db', 'chain role': 'part', service: 'out', segment: 'system', project: 'money', role: 'person', question: 'eye', workflow: 'bolt', decision: 'check', event: 'bolt', assumption: 'eye' };
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const short = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; };
+  const short = (s, n) => { s = String(s); return s.length > n ? CUT(s, n) : s; };
   const two = (s, n) => { s = String(s); if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i > 0 ? i : n), short(s.slice(i > 0 ? i + 1 : n), n)]; };
   const day = a => { if (!a) return ''; if (+String(a).split('-')[1] > 12) return String(a); const p = String(a).split('-'); if (p.length === 3) return +p[2] + ' ' + MON[+p[1] - 1] + ' ' + p[0]; if (p.length === 2) return MON[+p[1] - 1] + ' ' + p[0]; return a; };
   const cad = v => ENG.fmt(v / 1e6), yr = v => 'C$' + v.toFixed(v < 1 ? 2 : 1) + 'M';

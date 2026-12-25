@@ -9,7 +9,7 @@ function runView() {
   const path = []; let p = l.p; while (p && E.byId[p]) { path.push(E.byId[p]); p = E.byId[p].p; }
   const shown = path.length > 3 ? [path[0], path[path.length - 2], path[path.length - 1]] : path, skipped = path.length - shown.length;
   const cd = l.cd.slice(0, 5), pick = r.call[1], cy = i => cd.length === 1 ? 300 : 300 - (cd.length - 1) * 39 + i * 78;
-  const short = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s, two = (s, n) => { s = s.replace(/ \(.*\)/, ''); if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i > 0 ? i : n), short(s.slice(i > 0 ? i + 1 : n), n)]; };
+  const short = (s, n) => s.length > n ? CUT(s, n) : s, two = (s, n) => { s = s.replace(/ \(.*\)/, ''); if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i > 0 ? i : n), short(s.slice(i > 0 ? i + 1 : n), n)]; };
   let g = `<text x="110" y="28" class="l" font-size="10.5" fill="#3E4A52" text-anchor="middle">Named on the line</text><text x="330" y="28" class="l" font-size="10.5" fill="#3E4A52" text-anchor="middle">Bill line</text><text x="555" y="28" class="l" font-size="10.5" fill="#3E4A52" text-anchor="middle">What it goes into</text>`;
   cd.forEach((c, i) => { const chosen = pick.includes(c[0]); g += L(128, cy(i), 308, 300, chosen ? { col: '#051C2C', w: 2.2, lab: r.call[0] } : { dash: 1 }); });
   if (!cd.length) g += `<text x="110" y="296" text-anchor="middle" font-size="12.5" fill="#051C2C" font-weight="600">No firm named</text><text x="110" y="313" text-anchor="middle" font-size="11.5" fill="#3E4A52">on this line</text>`;

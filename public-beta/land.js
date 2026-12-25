@@ -2,7 +2,7 @@
 // Entity 360, from the whole picture down to one item: everything, then a kind of thing with all of it on one screen, then a group by name, then the entity itself.
 // No search box stands in the way. Every dot is one real entity, coloured by the same four risks as the rest of the site.
 (function () {
-  const NAVY = '#051C2C', SLATE = '#3E4A52', BLUE = '#2251FF', V = window.LND = { c: null, g: null, az: false }, clean = s => String(s).replace(/ \((?![A-Z]{2,}\))[^)]*\)/g, '').replace(/^Class: /, '').replace(/ · HS \d+$/, '').replace(/^DG-\d (.*): double gap$/, '$1'), cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s, big = v => 'C$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : v >= 10 ? Math.round(v) + 'M' : v.toFixed(1) + 'M'), num = n => n.toLocaleString('en-CA');
+  const NAVY = '#051C2C', SLATE = '#3E4A52', BLUE = '#2251FF', V = window.LND = { c: null, g: null, az: false }, clean = s => String(s).replace(/ \((?![A-Z]{2,}\))[^)]*\)/g, '').replace(/^Class: /, '').replace(/ · HS \d+$/, '').replace(/^DG-\d (.*): double gap$/, '$1'), cut = (s, n) => s.length > n ? CUT(s, n) : s, big = v => 'C$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : v >= 10 ? Math.round(v) + 'M' : v.toFixed(1) + 'M'), num = n => n.toLocaleString('en-CA');
   const RKS = { stop: 0, wait: 1, go: 2, none: 3 }, CC = k => k === 'none' ? '#CFCABD' : SGN[k][0], KN = [['stop', 'Stop'], ['wait', 'Pay attention'], ['go', 'Go'], ['none', 'Not assessed']];
   const id = o => o.id, eng = /^(part:TP|line:mlv-1\.1\.1|line:mlv-1\.2\.1|line:nt-1\.1\.[123]|line:nt-1\.2\.1)/;
   const CAT = [

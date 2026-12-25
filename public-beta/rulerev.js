@@ -33,7 +33,7 @@ window.RR = window.RR || { id: null, done: {} };
   const KN = { ca: 'Canada', al: 'Allied or middle power', us: 'United States', of: 'Other foreign', un: 'Not on record' };
   const pc = v => Math.round(v * 100) + '%', pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const cm = v => 'C$' + (v >= 100 ? Math.round(v) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + 'M';
-  const short = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const short = (s, n) => s.length > n ? CUT(s, n) : s;
   const two = (s, n) => { s = s.replace(/ \(.*\)/, ''); if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); const a = s.slice(0, i > 0 ? i : n), b = s.slice(i > 0 ? i + 1 : n); return [a, short(b, n)]; };
   const hasF = (l, f) => f === 'b' ? !!l.b : f === 'cd' ? Array.isArray(l.cd) : l[f] !== undefined && l[f] !== null && l[f] !== '';
 

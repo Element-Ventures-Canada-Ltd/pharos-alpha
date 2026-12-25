@@ -3,7 +3,7 @@
 // then what comes next and who has to decide. The full list of checks is one click away. Investigation is the agent's work laid out to check:
 // what it read, the chain and where it breaks, the rule it breaks, and the call: build, partner or buy.
 (function () {
-  const NAVY = '#051C2C', SLATE = '#3E4A52', LINE = '#E2DED3', CD = window.CDS = { v: 'dash', f: null, k: 0, s: null, q: null, qn: '' }, R = id => ROUTES.find(r => r[0] === id), clean = s => String(s).replace(/ \([^)]*\)/g, ''), cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s, money = v => 'C$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M';
+  const NAVY = '#051C2C', SLATE = '#3E4A52', LINE = '#E2DED3', CD = window.CDS = { v: 'dash', f: null, k: 0, s: null, q: null, qn: '' }, R = id => ROUTES.find(r => r[0] === id), clean = s => String(s).replace(/ \([^)]*\)/g, ''), cut = (s, n) => s.length > n ? CUT(s, n) : s, money = v => 'C$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M';
   const seat = () => CD.s || (window.SEAT && THR.MINE[window.SEAT] ? window.SEAT : null), plain = t => cut(String(t).replace(/\bfirm(s?)\b/g, 'organization$1'), 120), cap = s => s[0].toUpperCase() + s.slice(1);
   const list = () => RISK.rank(ENG.cases.filter(r => !SGN.decided(r) && !CASE.sent[r.l.id] && (!seat() || THR.MINE[seat()](r)))), card = 'background:#fff;border:1px solid ' + LINE + ';border-radius:12px;box-shadow:0 1px 3px rgba(5,28,44,.07)';
   // Previous and Next walk the list the person came from, in the order it was in, and it does not reshuffle when a case is decided

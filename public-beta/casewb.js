@@ -8,7 +8,7 @@ function caseView() {
   const r = E.runs.find(x => x.l.id === CS.id) || list[0], l = r.l, b = r.bill, idx = list.indexOf(r);
   CS.id = l.id;
   const rec = r.call[0], row = st.rows.find(x => x.id === l.id), pick = row ? row.course : (st.pick[l.id] || rec), reason = row ? row.reason : st.reason[l.id];
-  const short = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const short = (s, n) => s.length > n ? CUT(s, n) : s;
   const wrap3 = (s, n) => { const out = []; let rest = s; while (rest.length > n && out.length < 2) { const i = rest.lastIndexOf(' ', n); out.push(rest.slice(0, i > 0 ? i : n)); rest = rest.slice(i > 0 ? i + 1 : n); } out.push(short(rest, n)); return out; };
   const two = (s, n) => { if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i > 0 ? i : n), short(s.slice(i > 0 ? i + 1 : n), n)]; };
   const node = ({ mlv: 'CRC node', escpp: 'DND node' })[b.id] || 'NordSpace node';

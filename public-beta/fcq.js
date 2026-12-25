@@ -9,7 +9,7 @@ window.FCQ = window.FCQ || { stream: 'All streams', q: null };
   const MON = ['Jan-Mar', 'Apr-Jun', 'Jul-Sep', 'Oct-Dec'];
   const money = m => m >= 1000 ? `C$${(m / 1000).toFixed(m >= 10000 ? 0 : 1)}B` : m >= 100 ? `C$${Math.round(m)}M` : m >= 10 ? `C$${Math.round(m)}M` : m >= 1 ? `C$${m.toFixed(1)}M` : `C$${m.toFixed(2)}M`;
   const pct = x => Math.round(x * 100) + '%';
-  const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const colOf = (y, q) => (y - AX0) * 4 + (q - 1);
   const col = c => { const y = AX0 + Math.floor(c / 4), q = (c % 4) + 1, fs = q === 1 ? y - 1 : y, fq = q === 1 ? 4 : q - 1;
     return { c, y, q, fs, fq, fy: `FY${fs}-${String(fs + 1).slice(2)}`, fyl: `FY${fs}-${fs + 1}`, mon: MON[q - 1], cal: `${y} Q${q}`, label: `FY${fs}-${String(fs + 1).slice(2)} Q${fq}` }; };

@@ -53,7 +53,7 @@ function stkOrgKey(s) {
   return null;
 }
 function stkMoney(v) { return v >= 1e9 ? 'C$' + (v / 1e9).toFixed(1) + 'B' : v >= 1e6 ? 'C$' + (v / 1e6).toFixed(v >= 1e8 ? 0 : 1) + 'M' : v >= 1e3 ? 'C$' + Math.round(v / 1e3) + 'K' : 'C$' + Math.round(v); }
-function stkShort(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; }
+function stkShort(s, n) { s = String(s); return s.length > n ? CUT(s, n) : s; }
 function stkWrap(s, n, max) {
   const w = String(s).split(' '), out = []; let cur = '';
   w.forEach(x => { if ((cur + ' ' + x).trim().length <= n) cur = (cur + ' ' + x).trim(); else { if (cur) out.push(cur); cur = x; } });
