@@ -2,7 +2,7 @@
 // The FOCI score where a decision is made: first on an organization's page, with its rank and the rule behind it.
 // A buyer such as 3 Canadian Space Division has no score of its own. It sees the organizations it depends on, most foreign say first.
 (function () {
-  const NAVY = '#051C2C', SLATE = '#3E4A52', clean = s => String(s).replace(/ \([^)]*\)/g, ''), cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s, V = window.FOC = { open: false, all: false };
+  const NAVY = '#051C2C', SLATE = '#3E4A52', clean = s => String(s).replace(/ \([^)]*\)/g, ''), cut = (s, n) => s.length > n ? CUT(s, n) : s, V = window.FOC = { open: false, all: false };
   const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'), say = { stop: 'High', wait: 'Medium', go: 'Low' };
   const bar = (v, c, h) => `<span style="display:block;height:${h}px;border-radius:${h}px;background:#ECE9E1;overflow:hidden"><i style="display:block;height:100%;width:${Math.max(v ? 3 : 0, v)}%;background:${SGN[c][0]}"></i></span>`;
   const act = t => `<span data-foc-open role="button" tabindex="0" style="cursor:pointer;font-size:13.5px;font-weight:600;color:#2251FF">${t}</span>`;

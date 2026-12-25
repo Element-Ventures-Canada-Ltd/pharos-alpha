@@ -46,7 +46,7 @@ function issuesView() {
   const all = issuesAll(), seat = ISS.seat, sel = all.find(i => i.id === ISS.sel) || (window.issuesTop && issuesTop(seat)) || (seat && primeGap(seat)) || all[0];
   const BN = { mlv: 'MLV', escpp: 'ESCP-P', tundra: 'NordSpace Tundra', wayfinder: 'NordSpace Wayfinder' }, bills = Object.keys(BN);
   const ex = extraH(), SP = 1 + ex / 640, sy = i => 100 + i * 96 * SP, iy = i => 80 + i * (600 * SP / Math.max(1, all.length - 1)), by = i => 170 + i * 150 * SP;
-  const short = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s, two = (s, n) => { if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i), short(s.slice(i + 1), n)]; };
+  const short = (s, n) => s.length > n ? CUT(s, n) : s, two = (s, n) => { if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i), short(s.slice(i + 1), n)]; };
   const hd = (x, t) => `<text x="${x}" y="38" font-size="12.5" font-weight="600" fill="#3E4A52" text-anchor="middle">${t}</text>`, mx = Math.max(1, ...all.map(i => i.annual)), bh = it => 4 + 32 * Math.sqrt((it.annual || 0) / mx), so = {}, bo = {};
   let g = `<text x="470" y="16" font-size="14" font-weight="600" fill="#051C2C" text-anchor="middle">Every seat holds something the launch is waiting on</text>` + hd(200, 'Seat that owns it') + hd(580, 'Open issue') + hd(880, 'Programme it holds up'), dots = '';
   const sh = s => issuesFor(s).reduce((a, i) => a + bh(i), 0), bw = (it, b) => 2 + (bh(it) - 2) * Math.min(1, it.bills[b] / (it.annual || 1)), bt = b => all.reduce((a, it) => a + (it.bills[b] ? bw(it, b) : 0), 0);

@@ -5,7 +5,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
   const NAVY = '#051C2C', BLUE = '#051C2C', PALE = '#F4F2ED', SLATE = '#3E4A52';
   const SHORT = { 'Foreign ownership, control and influence': 'Foreign ownership and control', 'Technology and cyber': 'Technology and cyber', 'Manufacturing and supply': 'Manufacturing and supply' };
   const fshort = f => SHORT[f] || f;
-  const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const wrap = (s, n, k = 2) => { const w = s.split(' '), out = []; let cur = ''; w.forEach(x => { if ((cur + ' ' + x).trim().length > n && cur) { out.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) out.push(cur); if (out.length > k) { const r = out.slice(0, k); r[k - 1] = cut(out.slice(k - 1).join(' '), n); return r; } return out; };
   const num = x => Number(x).toLocaleString('en-CA');
   const BOARDS = window.PBOARDS = [

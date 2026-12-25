@@ -3,7 +3,7 @@
 // They open from the page of whoever they affect. Every chain is built from the parts lists.
 // Dots: who controls it. Lines: stop, pay attention, go. A red ring is a bottleneck. Click a step to see what stops with it.
 (function () {
-  const NAVY = '#051C2C', SLATE = '#3E4A52', BLUE = '#2251FF', W = 1040, clean = s => String(s).replace(/ \([^)]*\)/g, ''), cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const NAVY = '#051C2C', SLATE = '#3E4A52', BLUE = '#2251FF', W = 1040, clean = s => String(s).replace(/ \([^)]*\)/g, ''), cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const V = window.CHN = { v: null, sel: null }, idx = {}; REG.o.forEach((o, i) => { idx[o.id] = i; });
   const ln = id => ENG.byId[id];
   const KC = { ca: ['#1F7A5C', 'Controlled in Canada'], al: ['#8DB8A8', 'Controlled by an ally'], us: ['#C9A45C', 'Controlled in the United States'], of: ['#A61C28', 'Controlled in another country'], un: ['#fff', 'No source yet'] };

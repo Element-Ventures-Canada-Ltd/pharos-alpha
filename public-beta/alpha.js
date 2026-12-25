@@ -106,7 +106,7 @@ function alphaFor(seat) { return ALPM.alphaFor(seat); }
 function alphaView() {
   const A = ALPM, S = ALP, M = A.M, pc = A.pc, pts = A.pts, h = S.h, s = S.s;
   const pc0 = x => pc(x).replace('.0%', '%');
-  const short = (t, n) => { t = String(t); return t.length > n ? t.slice(0, n - 1).trim() + '…' : t; };
+  const short = (t, n) => { t = String(t); return t.length > n ? CUT(t, n) : t; };
   const wrap = (t, n, max = 2) => { const w = String(t).split(' '), o = []; let c = ''; w.forEach(x => { if ((c + ' ' + x).trim().length > n && c) { o.push(c); c = x; } else c = (c + ' ' + x).trim(); }); if (c) o.push(c); if (o.length > max) { o.length = max; o[max - 1] = short(o[max - 1] + ' …', n); } return o.map(x => short(x, n)); };
   const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" fill="${o.c || '#051C2C'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 500}" ${o.cl ? `class="${o.cl}"` : ''} paint-order="stroke" stroke="#fff" stroke-width="${o.sw == null ? 3 : o.sw}">${esc(t)}</text>`;
   const lab = (x, y, t, o = {}) => T(x, y, t, Object.assign({ fs: 10.5, c: '#3E4A52', cl: 'l', sw: 0 }, o));
@@ -121,17 +121,17 @@ function alphaView() {
   let head = '', left = '', leftTitle = '', row2 = '', movesTitle = 'What moves it', moves = '', action = '', primary = 'cfo';
   let rip = { from: '', lines: [], exclude: null, gov: false };
   const mlvCases = cases.filter(r => r.bill.id === 'mlv').map(r => r.l);
-  const hasPrice = CAP.anchor[`${s}|8|${h}`] != null, hs = CAP.counted && s === .4 && h === .15, toll8 = hs ? CAP.rec.price : CAP.anchor[`${s}|8|${h}`], pre = !CAP.counted ? '' : hs ? ', failures counted' : ', if every flight succeeds';
+  const hasPrice = CAP.anchor[`${s}|8|${h}`] != null, hs = CAP.counted && s === .4 && h === .15, price8 = hs ? CAP.rec.price : CAP.anchor[`${s}|8|${h}`], pre = !CAP.counted ? '' : hs ? ', failures counted' : ', if every flight succeeds';
 
   if (S.p === 'prime' || S.p === 'investor') {
     row2 = `<span class="lab">${S.p === 'prime' ? 'Anchor flights a year at the C$95M parity price' : 'Flights at C$95M'}</span>${[3, 6, 8].map(f => pill('data-alp-f', f, f + (f === 6 && S.p === 'prime' ? ' (parity case)' : ''), S.f === f)).join('')}`;
   }
   if (S.p === 'prime') {
     const P = A.prime(h, s, S.f), inst = 'Canada Rocket Company';
-    head = P.eq == null ? `The equity return for ${inst} at this mix is not on file.` : `${inst} on the MLV bill earns ${pc(P.eq)} on private equity at the C$95M parity price${CAP.counted ? ', before failures,' : ''} with ${S.f} anchor flights a year: alpha ${pts(P.alpha)} against the ${pc0(h)} hurdle.${hasPrice ? ` At ${A.MP(toll8)} a flight for eight flights${pre}, alpha reaches zero.` : ` The price that earns ${pc0(h)} is not on file.`}`;
+    head = P.eq == null ? `The equity return for ${inst} at this mix is not on file.` : `${inst} on the MLV bill earns ${pc(P.eq)} on private equity at the C$95M parity price${CAP.counted ? ', before failures,' : ''} with ${S.f} anchor flights a year: alpha ${pts(P.alpha)} against the ${pc0(h)} hurdle.${hasPrice ? ` At ${A.MP(price8)} a flight for eight flights${pre}, alpha reaches zero.` : ` The price that earns ${pc0(h)} is not on file.`}`;
     leftTitle = 'Return build-up against the hurdle';
-    // bars: equity IRR at 3/6/8 flights, toll, then project IRR parity and toll
-    const bars = [[`3 flights at C$95M`, P.eqF(3), 'eq', 3], [`6 flights at C$95M`, P.eqF(6), 'eq', 6], [`8 flights at C$95M`, P.eqF(8), 'eq', 8], [hasPrice ? `8 flights at ${A.MP(toll8)}` : 'Price for the hurdle', hasPrice ? h : null, 'toll'], ['Parity, six at C$95M', P.pirrPar, 'pirr'], [`Toll, eight at ${A.MP(P.recPrice)}`, P.pirrRec, 'pirr']];
+    // bars: equity IRR at 3/6/8 flights, then project IRR at parity and at the higher price
+    const bars = [[`3 flights at C$95M`, P.eqF(3), 'eq', 3], [`6 flights at C$95M`, P.eqF(6), 'eq', 6], [`8 flights at C$95M`, P.eqF(8), 'eq', 8], [hasPrice ? `8 flights at ${A.MP(price8)}` : 'Price for the hurdle', hasPrice ? h : null, 'price'], ['Parity, six at C$95M', P.pirrPar, 'pirr'], [`Eight flights at ${A.MP(P.recPrice)}`, P.pirrRec, 'pirr']];
     const top = Math.max(0.2, h + 0.03), Y = v => 300 - v / top * 240, bw = 44, X = i => 24 + i * 60 + (i >= 4 ? 14 : 0);
     const neg = Math.max(0, ...bars.map(b => b[1] < 0 ? Y(b[1]) - 300 : 0)); // a loss hangs under the line, so the names move down
     let g = lab(20, 26, 'Private equity IRR after the waterfall') + lab(278, 26, 'Project IRR, 40% public');
@@ -158,8 +158,8 @@ function alphaView() {
     moves = `<svg width="370" height="${30 + tor.length * 34}" style="display:block">${tg}</svg>
       <div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:8px"><span class="lab">Anchor price that earns ${pc0(h)}, ${pc0(s)} public${CAP.counted ? ', if every flight succeeds' : ''}</span><br>${prices.some(p => p[1] != null) ? prices.map(p => `${p[0]} flights: <b class="mono">${p[1] != null ? A.MP(p[1]) : 'not on file'}</b>`).join(' · ') : 'Not in the capital model grid for this hurdle.'}</div>`;
     const nm = n => (n < 0 ? '\u2212' : '') + 'C$' + Math.abs(n).toLocaleString('en-CA') + 'M';
-    moves += `<div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:10px"><span class="lab">Measures on file, 40% public</span><br>NPV at FID: <b class="mono">${nm(CAP.parity.npv)}</b> at parity${CAP.counted ? ', before failures' : ''}, <b class="mono">${nm(CAP.rec.npv)}</b> at the toll. Payback year ${CAP.parity.pay} at parity, ${CAP.rec.payback} at the toll.</div>`;
-    action = hasPrice ? `Price the anchor as a toll at <b>${A.MP(toll8)}</b> a flight for eight flights a year${pre}; at C$95M every flight case stays below the hurdle.` : `The grid gives no anchor price for a ${pc0(h)} return. Set the hurdle at 12% or 15% to read one, or ask the capital model for it.`;
+    moves += `<div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:10px"><span class="lab">Measures on file, 40% public</span><br>NPV at FID: <b class="mono">${nm(CAP.parity.npv)}</b> at parity${CAP.counted ? ', before failures' : ''}, <b class="mono">${nm(CAP.rec.npv)}</b> at ${A.MP(CAP.rec.price)} a flight. Payback year ${CAP.parity.pay} at parity, ${CAP.rec.payback} at the higher price.</div>`;
+    action = hasPrice ? `Price the anchor at <b>${A.MP(price8)}</b> a flight for eight flights a year${pre}; at C$95M every flight case stays below the hurdle.` : `The grid gives no anchor price for a ${pc0(h)} return. Set the hurdle at 12% or 15% to read one, or ask the capital model for it.`;
     primary = 'cfo';
     rip = { from: inst, lines: mlvCases, exclude: inst };
   }
@@ -196,7 +196,7 @@ function alphaView() {
       sg += `<rect x="${x}" y="${100 - hh}" width="40" height="${Math.max(1, hh)}" fill="${on ? '#051C2C' : '#E2DED3'}"/>` + T(x + 20, 96 - hh, M(a), { fs: 9.5, a: 'middle', cl: 'm', sw: 0 }) + T(x + 20, 116, pc0(v), { fs: 10, a: 'middle', c: '#3E4A52', sw: 0 }); });
     const eqs = [3, 6, 8].map(f => [f, (CAP.at95[`${s}|${f}`] || {}).eq]);
     moves = `<svg width="370" height="124" style="display:block">${sg}</svg><div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:6px">${esc(z.note)}</div><div style="font-size:12px;color:#051C2C;line-height:1.45;margin-top:6px"><span class="lab">Equity return by anchor flights, ${pc0(s)} public</span><br>${eqs.map(e => `${e[0]} flights: <b class="mono">${e[1] != null ? pc(e[1]) : 'not on file'}</b>`).join(' · ')}</div>`;
-    action = z.kind === 'equity' ? `Commit on a priced anchor, not at parity: eight flights at ${hasPrice ? A.MP(toll8) + pre : 'a price not on file'} brings equity to the ${pc0(h)} hurdle.` : z.kind === 'debt' ? 'Debt clears on cover, not on alpha: test the case on minimum debt cover in the capital model.' : z.kind === 'grant' ? 'Judge this layer on the fiscal return: open Impact for Canadian-controlled content per public dollar.' : 'Ask the capital model for the InfraCo equity return before sizing this layer.';
+    action = z.kind === 'equity' ? `Commit on a priced anchor, not at parity: eight flights at ${hasPrice ? A.MP(price8) + pre : 'a price not on file'} brings equity to the ${pc0(h)} hurdle.` : z.kind === 'debt' ? 'Debt clears on cover, not on alpha: test the case on minimum debt cover in the capital model.' : z.kind === 'grant' ? 'Judge this layer on the fiscal return: open Impact for Canadian-controlled content per public dollar.' : 'Ask the capital model for the InfraCo equity return before sizing this layer.';
     primary = 'capital';
     const vehicle = l => { let p = ENG.byId[l.p], top = l; while (p && p.p) { top = p; p = ENG.byId[p.p]; } return top; };
     const infra = l => /Launch operations/i.test(vehicle(l).n) || (CS[l.id] && A.has(CS[l.id], 'infra'));

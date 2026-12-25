@@ -33,7 +33,7 @@ function fidEval() {
   if (window.__fidCache && window.__fidCache.n === REG.o.length) return window.__fidCache.r;
   const A = CAP, O = REG.o, nf = n => n.toLocaleString('en-CA');
   const nCo = O.filter(o => o.t === 'company').length, nFac = O.filter(o => o.t === 'facility').length, nGov = O.filter(o => o.t === 'government body').length;
-  const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length > n) return s.slice(0, n - 1).trim() + '…'; return s.length >= 118 ? s.replace(/\s+\S*$/, '') + '…' : s; };
+  const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length > n) return CUT(s, n); return s.length >= 118 ? s.replace(/\s+\S*$/, '') + '…' : s; };
   const rec = o => `${o.n}: ${clip(o.d, 120)} (on record ${fidFmtDate(o.a)})`;
   const dated = o => FID_DATE.test(o.d || '');
   const stage = re => (A.stages.find(s => re.test(s[6])) || null);
@@ -123,7 +123,7 @@ function capView() {
   const fm = (v, d) => { d = d == null ? (Number.isInteger(v) ? 0 : 1) : d; return (v < 0 ? '\u2212' : '') + 'C$' + nf(v, d) + 'M'; };
   const pc = x => (Math.round(x * 1000 + 1e-9) / 10).toFixed(1) + '%', pc0 = x => Math.round(x * 100) + '%';
   const xx = v => v.toFixed(2).replace(/0$/, '') + 'x';
-  const short = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const short = (s, n) => s.length > n ? CUT(s, n) : s;
   const wrap = (s, n, max) => { const w = s.split(' '), out = []; let l = ''; w.forEach(x => { if ((l + ' ' + x).trim().length > n && l) { out.push(l); l = x; } else l = (l + ' ' + x).trim(); }); if (l) out.push(l); if (max && out.length > max) { out.length = max; out[max - 1] = short(out[max - 1] + ' …', n); } return out; };
   const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" fill="${o.c || '#051C2C'}" text-anchor="${o.a || 'start'}" ${o.w ? `font-weight="${o.w}"` : ''} ${o.cl ? `class="${o.cl}"` : ''} ${o.tr ? `transform="${o.tr}"` : ''}>${esc(s)}</text>`;
   const TL = (x, y, lines, o = {}) => lines.map((s, i) => T(x, y + i * (o.lh || (o.fs || 12) + 3), s, o)).join('');
@@ -251,10 +251,10 @@ function capView() {
     bars.push({ n: 'Eight anchor flights, not six', a: A.bridgeEnd, b: k8.npv, v: k8.npv - A.bridgeEnd });
     if (A.counted) { const lo = A.gridNpv + A.failNpv; bars.push({ n: `Anchor price to ${fm(A.gridPrice)} a flight`, a: k8.npv, b: A.gridNpv, v: A.gridNpv - k8.npv }, { n: 'Expected failures', a: A.gridNpv, b: lo, v: A.failNpv }, { n: `Price to ${fm(R.price)}`, a: lo, b: R.npv, v: R.npv - lo }); }
     else bars.push({ n: `Anchor price to ${fm(R.price)} a flight`, a: k8.npv, b: R.npv, v: R.npv - k8.npv });
-    bars.push({ n: 'Recommended toll', a: 0, b: R.npv, t: 1, rec: 1 });
+    bars.push({ n: 'Price that earns 15%', a: 0, b: R.npv, t: 1, rec: 1 });
     title = `Priced as a toll, NPV at FID rises from ${fm(P.npv)} to ${fm(R.npv)} and private equity earns ${pc(R.eq_irr)}; at parity it earns ${pc(P.eq)}`;
     const lo = Math.min(...bars.map(b => Math.min(b.a, b.b))), y = v => 50 + (-v) * 180 / -lo, cw = Math.min(125, 1000 / bars.length);
-    g += lab(20, 20, 'NPV at FID, C$M: from a 2033 launcher with no anchor to the recommended toll');
+    g += lab(20, 20, 'NPV at FID, C$M: from a 2033 launcher with no anchor to the price that earns 15%');
     g += `<line x1="20" x2="1020" y1="${y(0)}" y2="${y(0)}" stroke="#3E4A52"/>` + T(A.counted ? 40 : 1020, y(0) - 5, 'zero', { fs: 10.5, a: 'end', c: '#5B646A' });
     bars.forEach((b, i) => {
       const x = 20 + i * cw + (cw - 70) / 2, t = Math.min(y(b.a), y(b.b)), bt = Math.max(y(b.a), y(b.b)), col = b.t ? (b.rec ? '#051C2C' : '#051C2C') : b.v > 0 ? '#47657A' : '#9A9A9A';
@@ -267,7 +267,7 @@ function capView() {
     const disc = (A.measures.find(m => /NPV at FID/.test(m)) || '').replace(/^NPV at FID\s*/, '').replace(/[()]/g, '');
     g += lab(20, 318, `Both cases · discount rate for NPV at FID: ${disc} · hurdle in the waterfall: ${A.tiers[2].replace('Up to ', '')}`);
     const ms = [['NPV at FID', fm(P.npv), fm(R.npv)], ['Project IRR', pc(P.pirr), pc(R.pirr)], ['Private equity IRR', pc(P.eq), pc(R.eq_irr)], ['ROIC', pc(P.roic), pc(R.roic || 0)], ['MOIC', xx(P.moic), xx(R.moic || 0)], ['Minimum DSCR', xx(P.dscr), xx(R.dscr || 0)], ['Payback', String(P.pay), String(R.payback)]].filter(m => !A.counted || !/ROIC|MOIC|DSCR/.test(m[0]));
-    g += T(20, 362, A.counted ? 'Parity, no failures' : 'Parity, 6 at C$95M', { fs: 11.5, c: '#3E4A52', w: 600 }) + T(20, 386, `Toll, 8 at ${fm(R.price)}`, { fs: 11.5, c: '#051C2C', w: 700 });
+    g += T(20, 362, A.counted ? 'Parity, no failures' : 'Parity, 6 at C$95M', { fs: 11.5, c: '#3E4A52', w: 600 }) + T(20, 386, `Price for 15%, 8 at ${fm(R.price)}`, { fs: 11.5, c: '#051C2C', w: 700 });
     ms.forEach((m, i) => { const x = 175 + i * 121; g += T(x, 340, m[0], { fs: 11, c: '#3E4A52' }) + T(x, 362, m[1], { fs: 15, c: '#3E4A52', cl: 'm' }) + T(x, 386, m[2], { fs: 15, w: 600, c: '#051C2C', cl: 'm' }); });
     g += `<line x1="20" x2="1020" y1="402" y2="402" stroke="#ECE9E1"/>`;
     // tornado
@@ -337,7 +337,7 @@ function capView() {
     g += TL(948, le[0] - 6, ['Standard', fm(cost(Vn.cs[Vn.cs.length - 1]))], { fs: 11, w: 600, lh: 13 }) + TL(948, le[1] - 6, ['Lights-out', fm(cost(Vn.cv[Vn.cv.length - 1]))], { fs: 11, w: 600, c: '#051C2C', lh: 13 });
     // the option on the factory object
     g += `<line x1="20" x2="1020" y1="348" y2="348" stroke="#ECE9E1"/>` + lab(20, 372, 'The option on the factory object, same programme, same fund, eight anchor flights a year');
-    const fact = (x, yy, o, c) => TL(x, yy, [`NPV at FID ${fm(o.npv)}`, `toll for 15%: ${fm(o.price15)} a flight`, `project IRR ${pc(o.pirr)} · ROIC ${pc(o.roic)}`, `capital spent to 2031: ${fm(o.capex)}`], { fs: 11.5, c, lh: 15 });
+    const fact = (x, yy, o, c) => TL(x, yy, [`NPV at FID ${fm(o.npv)}`, `price for 15%: ${fm(o.price15)} a flight`, `project IRR ${pc(o.pirr)} · ROIC ${pc(o.roic)}`, `capital spent to 2031: ${fm(o.capex)}`], { fs: 11.5, c, lh: 15 });
     g += N(90, 470, { col: '#051C2C', i: 'company', s: 40, t: ['Standard factory'], side: 'b', fs: 12.5 }) + fact(40, 528, sd, '#3E4A52');
     g += L(118, 470, 372, 470, { col: '#9A9A9A', w: 1.6, lab: `+${fm(vv.capex - sd.capex)} capital` });
     g += `<path d="M366 465L374 470L366 475" fill="none" stroke="#9A9A9A" stroke-width="1.6"/>`;
@@ -348,7 +348,7 @@ function capView() {
     g += L(670, 430, 444, 462, { col: '#051C2C', w: 1.6, dash: 1 }) + L(670, 540, 444, 478, { col: '#051C2C', w: 1.6, dash: 1 });
     g += T(673, 610, `Either one lifts NPV at FID by about ${fm(P2.npvLift)}, above zero.`, { fs: 12, c: '#051C2C', w: 600 });
     g += T(20, 664, 'Outside-margin and flight-rate conditions, and the call, are stated in the model page; the JSON outputs carry the costs and returns.', { fs: 11, c: '#5B646A' });
-    reading = `Cost per flight falls ${fm(br[0][1] - Vn.end)}, but ${fm(-rateReuse)} of it is rate and reuse, which any factory gets; lights-out cells and the digital thread add ${fm(-auto)}. Built for one launcher, the extra ${fm(vv.capex - sd.capex)} of capital is not repaid: NPV at FID moves from ${fm(sd.npv)} to ${fm(vv.npv)} and the toll for a 15% return rises from ${fm(sd.price15)} to ${fm(vv.price15)}.`;
+    reading = `Cost per flight falls ${fm(br[0][1] - Vn.end)}, but ${fm(-rateReuse)} of it is rate and reuse, which any factory gets; lights-out cells and the digital thread add ${fm(-auto)}. Built for one launcher, the extra ${fm(vv.capex - sd.capex)} of capital is not repaid: NPV at FID moves from ${fm(sd.npv)} to ${fm(vv.npv)} and the price for a 15% return rises from ${fm(sd.price15)} to ${fm(vv.price15)}.`;
     decision = `Approve it only as a contract engine and hot-section plant, with the medium launcher as its anchor customer; it is not a launch-only case.`;
     recs = [[`Do not approve a launch-only lights-out factory: ${fm(vv.npv - sd.npv)} NPV at FID and ${fm(vv.capex - sd.capex)} more capital.`, 'Capital and commercial seat'],
       [`Line up about ${fm(P2.sales)} a year of outside sales (about ${fm(P2.margin)} margin) before the factory decision.`, 'Light launchers, allied programmes, satellite makers'],

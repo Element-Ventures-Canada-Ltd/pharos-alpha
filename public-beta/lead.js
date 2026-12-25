@@ -131,7 +131,7 @@
 window.LATE = window.LATE || { bill: null, id: null };
 function lateView() {
   const X = window.LEAD, E = ENG, fm = X.fmtT, T = X.today, kc = X.counts;
-  const short = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const short = (s, n) => s.length > n ? CUT(s, n) : s;
   const two = (s, n) => { if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i > 0 ? i : n), short(s.slice(i > 0 ? i + 1 : n), n)]; };
   const all = Object.values(X.by), late = all.filter(x => x.status === 'late'), lateVal = late.reduce((s, x) => s + x.annual, 0);
   const bills = Object.values(PD.bills);

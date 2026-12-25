@@ -2,7 +2,7 @@
 // Cases, opening on the decisions behind them. Each decision holds its cases, biggest money first; every case is one click away.
 window.TODO = { how: 0, d: null };
 (function () {
-  const m = v => 'C$' + (v >= 10 ? Math.round(v) : v.toFixed(1)) + 'M', clean = s => s.replace(/ \((TP|SAT|LV)-.*?\)/g, '').replace(/ \(shared design.*?\)/, ''), W = 1440, CC = { of: c => SGN[done(c) ? 'go' : SGN.of(c)][0] }, cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const m = v => 'C$' + (v >= 10 ? Math.round(v) : v.toFixed(1)) + 'M', clean = s => s.replace(/ \((TP|SAT|LV)-.*?\)/g, '').replace(/ \(shared design.*?\)/, ''), W = 1440, CC = { of: c => SGN[done(c) ? 'go' : SGN.of(c)][0] }, cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const done = c => (window.CASE && CASE.sent[c.l.id]) || CWB.rows.some(x => x.id === c.l.id) || OPS.ledger.some(x => x.id === c.l.id), key = () => SGN.key(['stop', 'wait', 'go'], { stop: 'order due, or no source', wait: 'a source, no decision', go: 'decided' });
   const PN = { mlv: 'Medium-lift rocket', escpp: 'Polar satellites', tundra: 'Light rocket', wayfinder: 'Observation satellites' }, progs = C => Object.keys(PN).map(k => [PN[k], C.filter(c => c.bill.id === k).length]).filter(x => x[1]);
   const rt = ROUTES.find(r => r[0] === 'cases'), old = rt[2], back = (a, t) => `<span class="pill" ${a} role="button" tabindex="0" style="cursor:pointer;color:#051C2C;font-weight:600">${t}</span>`;

@@ -35,7 +35,7 @@ function fcFit(S) {
       say: `${pct(S.nc)} of value is sole-sourced`, flip: `sole-source under ${pct(T.sole)} (now ${pct(S.nc)})`, rise: `sole-source rises to ${pct(T.sole)} (now ${pct(S.nc)})` },
     { k: 'hhi', name: 'Concentration', st: S.hh == null ? 'none' : S.hh >= T.hhi ? 'fail' : 'pass', fig: hh == null ? '' : `HHI ${hh}`, v: S.hh, line: T.hhi,
       say: `the field is concentrated (HHI ${hh})`, flip: `HHI under ${T.hhi.toFixed(2)} (now ${hh})`, rise: `HHI rises to ${T.hhi.toFixed(2)} (now ${hh})` },
-    { k: 'rewin', name: 'Same firm again', st: S.ret == null ? 'none' : S.ret >= T.rewin ? 'fail' : 'pass', fig: S.ret == null ? '' : `${pct(S.ret)} re-won`, v: S.ret, line: T.rewin,
+    { k: 'rewin', name: 'Repeat winner', st: S.ret == null ? 'none' : S.ret >= T.rewin ? 'fail' : 'pass', fig: S.ret == null ? '' : `${pct(S.ret)} re-won`, v: S.ret, line: T.rewin,
       say: `${pct(S.ret)} of C$1M+ contracts went back to the same firm`, flip: `re-wins under ${pct(T.rewin)} (now ${pct(S.ret)})`, rise: `re-wins rise to ${pct(T.rewin)} (now ${pct(S.ret)})` },
     { k: 'cap', name: 'Capacity', st: 'none' },
     { k: 'cost', name: 'Should-cost', st: 'none' },
@@ -104,7 +104,7 @@ function fcView() {
   const pct = x => Math.round(x * 100) + '%';
   const fyl = y => `${y}-${String(y + 1).slice(2)}`;
   const ql = q => `${Math.floor(q)} Q${Math.round((q % 1) * 10)}`;
-  const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+  const cut = (s, n) => s.length > n ? CUT(s, n) : s;
   const tw = (s, fs) => s.length * fs * 0.54;
   const wrap = (s, n, max) => { const w = s.split(' '), out = []; let l = ''; w.forEach(x => { if ((l + ' ' + x).trim().length > n) { out.push(l.trim()); l = x; } else l += ' ' + x; }); if (l.trim()) out.push(l.trim()); if (max && out.length > max) { out.length = max; out[max - 1] = cut(out[max - 1] + ' …', n); } return out; };
 
