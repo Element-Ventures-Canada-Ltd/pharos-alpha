@@ -18,6 +18,10 @@ class PhoneLayout(unittest.TestCase):
         for call in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "localStorage", "eval("):
             self.assertNotIn(call, SRC)
 
+    def test_no_picture_loses_its_words_on_a_phone(self):
+        self.assertNotRegex(SRC, r"querySelectorAll\('text'\)\.forEach\(t => \{ t\.style\.display = 'none'")
+        self.assertIn("PHONE() ? small(d)", (UI / "powers.js").read_text(encoding="utf-8"))
+
     def test_shortened_names_can_be_read_in_full(self):
         cut = re.compile(r"\.slice\(0, n - 1\)\.trim\(\) \+ '…'")
         for f in UI.glob("*.js"):
