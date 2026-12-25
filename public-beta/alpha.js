@@ -108,7 +108,7 @@ function alphaView() {
   const pc0 = x => pc(x).replace('.0%', '%');
   const short = (t, n) => { t = String(t); return t.length > n ? CUT(t, n) : t; };
   const wrap = (t, n, max = 2) => { const w = String(t).split(' '), o = []; let c = ''; w.forEach(x => { if ((c + ' ' + x).trim().length > n && c) { o.push(c); c = x; } else c = (c + ' ' + x).trim(); }); if (c) o.push(c); if (o.length > max) { o.length = max; o[max - 1] = short(o[max - 1] + ' …', n); } return o.map(x => short(x, n)); };
-  const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" fill="${o.c || '#051C2C'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 500}" ${o.cl ? `class="${o.cl}"` : ''} paint-order="stroke" stroke="#fff" stroke-width="${o.sw == null ? 3 : o.sw}">${esc(t)}</text>`;
+  const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" fill="${o.c || '#051C2C'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 500}" ${o.cl ? `class="${o.cl}"` : ''} paint-order="stroke" stroke="#fff" stroke-width="${o.sw == null ? 5 : o.sw}">${esc(t)}</text>`;
   const lab = (x, y, t, o = {}) => T(x, y, t, Object.assign({ fs: 10.5, c: '#3E4A52', cl: 'l', sw: 0 }, o));
   // default participant from the acting seat
   const SEATMAP = { 'Capital and commercial': 'prime', 'Operations and supply chain': 'supplier', 'Trade and cooperation': 'supplier', 'Science and engineering': 'supplier', 'Governance and project management': 'gov', 'Legal and regulatory': 'gov', 'Human capital and IP': 'gov' };
@@ -139,7 +139,7 @@ function alphaView() {
     g += `<line x1="16" x2="384" y1="${Y(0)}" y2="${Y(0)}" stroke="#3E4A52"/>`;
     bars.forEach((b, i) => { const x = X(i), v = b[1], on = b[2] === 'eq' && b[3] === S.f;
       if (v == null) g += `<rect x="${x}" y="${Y(h)}" width="${bw}" height="${Y(0) - Y(h)}" fill="#fff" stroke="#9A9A9A" stroke-dasharray="3 3"/>` + T(x + bw / 2, Y(h) - 6, 'not on file', { fs: 10, a: 'middle', c: '#3E4A52' });
-      else g += `<rect x="${x}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.max(1, Math.abs(Y(0) - Y(v)))}" fill="${v < h ? (on ? '#A61C28' : '#D39AA0') : (on ? '#1F7A5C' : '#8DB8A8')}"/>` + T(x + bw / 2, Math.min(Y(v), Y(0)) - 6, pc(v), { fs: 11, a: 'middle', w: 700, cl: 'm', c: on ? '#051C2C' : '#051C2C' });
+      else g += `<rect x="${x}" y="${Math.min(Y(v), Y(0))}" width="${bw}" height="${Math.max(1, Math.abs(Y(0) - Y(v)))}" fill="${v < h ? (on ? '#A61C28' : '#F5E6E6') : (on ? '#1F7A5C' : '#8DB8A8')}"/>` + T(x + bw / 2, Math.min(Y(v), Y(0)) - 6, pc(v), { fs: 11, a: 'middle', w: 700, cl: 'm', c: on ? '#051C2C' : '#051C2C' });
       wrap(b[0], 11, 3).forEach((t, k) => { g += T(x + bw / 2, 318 + neg + k * 12, t, { fs: 10, a: 'middle', c: on ? '#051C2C' : '#3E4A52', w: on ? 600 : 500, sw: 0 }); }); });
     g += `<line x1="16" x2="384" y1="${Y(h)}" y2="${Y(h)}" stroke="#051C2C" stroke-width="1.6" stroke-dasharray="6 4"/>` + T(20, Y(h) - 5, `hurdle ${pc0(h)}`, { fs: 11, w: 700 });
     if (P.eq != null) { const i = [3, 6, 8].indexOf(S.f), x = X(i) + bw + 4; g += `<path d="M${x} ${Y(P.eq)}h5V${Y(h)}h-5" fill="none" stroke="#051C2C" stroke-width="1.2"/>` + T(20, 384 + neg, `Alpha at ${S.f} flights: ${pts(P.alpha)}`, { fs: 15, w: 700, c: '#051C2C', sw: 0 }) + T(20, 402 + neg, `${pc(P.eq)} earned less the ${pc0(h)} hurdle, private equity after the waterfall`, { fs: 11, c: '#3E4A52', sw: 0 }); }
@@ -289,7 +289,7 @@ function alphaView() {
   const links = [['cfo', 'CFO board'], ['capital', 'Capital to first orbit'], ['ops', 'Operations board'], ['impact', 'Impact']];
   window.LIVE = 1;
   const html = `${topbar('Impact')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:74px;padding:9px 20px 0;border-bottom:1px solid #DAD5C8"><div class="h" style="font-size:18px;line-height:1.25;white-space:nowrap">What does taking part earn, above the return it needs?</div><div data-keep style="font-size:13px;line-height:1.35;color:#222222;margin-top:3px">${esc(head)}</div></div>
+  <div style="position:absolute;left:0;right:0;top:52px;height:74px;padding:9px 20px 0;border-bottom:1px solid #DAD5C8"><div class="h" data-keep style="font-size:16.5px;line-height:1.3">${esc(head)}</div></div>
   <div style="position:absolute;left:0;right:0;top:126px;height:36px;display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid #ECE9E1;white-space:nowrap"><span class="lab">Participant</span>${pillsP}<span style="flex:1"></span><span class="lab">Hurdle</span>${pillsH}<span style="width:12px"></span><span class="lab">Public share</span>${pillsS}</div>
   <div style="position:absolute;left:0;right:0;top:162px;height:34px;display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid #DAD5C8;white-space:nowrap;overflow:hidden">${row2 || `<span style="font-size:12px;color:#3E4A52">${S.p === 'gov' ? 'The Government\u2019s return reads off the four bills on file, the capital stack at the selected public share and the funding forecast.' : ''}</span>`}</div>
   <div class="pane" style="left:0;top:196px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">${leftTitle}</span></div><div style="padding:8px 0 0">${left}</div>
@@ -299,7 +299,7 @@ function alphaView() {
   <div class="pane vr" style="left:1040px;top:196px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">${movesTitle}</span></div><div style="padding:10px 16px 0">${moves}</div>
    <div style="position:absolute;left:16px;right:16px;bottom:10px"><span class="lab">What to do on Monday</span><div style="font-size:12.5px;color:#051C2C;line-height:1.4;margin:3px 0 8px">${action}</div>
    <div style="display:flex;flex-wrap:wrap;gap:6px">${links.map(k => `<span class="btn ${k[0] === primary ? '' : 'gh'}" data-go="${k[0]}" style="padding:5px 10px;font-size:12px">${k[1]}</span>`).join('')}</div>
-   <div style="font-size:10.5px;color:#5B646A;margin-top:7px">Capital model as at ${CAP.asat}.</div></div></div>
+   <div style="font-size:10.5px;color:#3E4A52;margin-top:7px">Capital model as at ${CAP.asat}.</div></div></div>
   ${foot(12, 'Return from taking part', 'RFI 2.2(d) likelihood, impact and scenarios, Annex A Q9 DND-defined metrics')}`;
   window.LIVE = 0; return html;
 }

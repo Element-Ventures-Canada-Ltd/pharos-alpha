@@ -140,8 +140,8 @@ function capView() {
   if (S.tab === 'gap') {
     const y = v => 640 - v * 600 / 8000;
     title = `Public money goes in first: ${fm(st.goc)} of ${fm(A.budget)}, and the budget covers about ${pc0(cov)} of simulated outcomes`;
-    [0, 2000, 4000, 6000, 8000].forEach(v => { g += `<line x1="70" x2="1020" y1="${y(v)}" y2="${y(v)}" stroke="#F4F2ED"/>` + T(62, y(v) + 4, nf(v, 0), { fs: 10.5, c: '#5B646A', a: 'end', cl: 'm' }); });
-    g += T(62, 26, 'C$M', { fs: 10.5, c: '#5B646A', a: 'end', cl: 'm' });
+    [0, 2000, 4000, 6000, 8000].forEach(v => { g += `<line x1="70" x2="1020" y1="${y(v)}" y2="${y(v)}" stroke="#F4F2ED"/>` + T(62, y(v) + 4, nf(v, 0), { fs: 10.5, c: '#3E4A52', a: 'end', cl: 'm' }); });
+    g += T(62, 26, 'C$M', { fs: 10.5, c: '#3E4A52', a: 'end', cl: 'm' });
     g += lab(150, 24, 'Who pays, cheapest money at the bottom') + lab(600, 24, `What it could cost: ${nf(tot, 0)} simulated programmes`);
     const order = [0, 1, 3, 2, 5, 4].filter(i => st.src[i]), pubC = ['#051C2C', '#5C7CFF'], prvC = ['#051C2C', '#243F55', '#48627A', '#6E8698'];
     let acc = 0, pi = 0, vi = 0; const segs = order.map(i => { const s = st.src[i], a0 = acc; acc += s[2]; return { s, i, a0, a1: acc, col: s[1] === 'public' ? pubC[pi++ % 2] : prvC[vi++ % 4] }; });
@@ -149,7 +149,7 @@ function capView() {
     segs.forEach((z, k) => {
       const on = sel && sel[0] === 'src' && +sel[1] === z.i, dim = sel && sel[0] === 'src' && !on;
       g += `<rect data-cp-sel="src:${z.i}" x="150" y="${y(z.a1)}" width="70" height="${y(z.a0) - y(z.a1) - 1}" fill="${z.col}" opacity="${dim ? .35 : 1}" style="cursor:pointer"/>`;
-      g += `<path d="M222 ${(y(z.a0) + y(z.a1)) / 2}L232 ${(y(z.a0) + y(z.a1)) / 2}L240 ${ly[k] - 4}L246 ${ly[k] - 4}" fill="none" stroke="#B3B3B3"/>`;
+      g += `<path d="M222 ${(y(z.a0) + y(z.a1)) / 2}L232 ${(y(z.a0) + y(z.a1)) / 2}L240 ${ly[k] - 4}L246 ${ly[k] - 4}" fill="none" stroke="#BDB8AB"/>`;
       g += `<g data-cp-sel="src:${z.i}" style="cursor:pointer">` + T(250, ly[k] - 6, short(z.s[0], 52), { fs: 11.5, w: 600, c: on ? '#051C2C' : '#051C2C' }) + T(250, ly[k] + 9, short(`${fm(z.s[2])} · ${z.s[4]} · ${z.s[3]}`, 60), { fs: 11, c: '#3E4A52' }) + '</g>';
     });
     const bx = 138, pubTop = y(st.goc);
@@ -163,17 +163,17 @@ function capView() {
     (A.hist || []).forEach(h => {
       const t = y(h[0] + 250) + 1, b = y(h[0]) - 1, len = h[1] / mx * bl;
       if (h[0] + 250 <= A.budget) g += `<rect x="${x0}" y="${t}" width="${len}" height="${b - t}" fill="#47657A"/>`;
-      else if (h[0] >= A.budget) g += `<rect x="${x0}" y="${t}" width="${len}" height="${b - t}" fill="#CFCABD"/>`;
-      else { const m = y(A.budget); g += `<rect x="${x0}" y="${t}" width="${len}" height="${m - t}" fill="#CFCABD"/><rect x="${x0}" y="${m}" width="${len}" height="${b - m}" fill="#47657A"/>`; }
+      else if (h[0] >= A.budget) g += `<rect x="${x0}" y="${t}" width="${len}" height="${b - t}" fill="#DAD5C8"/>`;
+      else { const m = y(A.budget); g += `<rect x="${x0}" y="${t}" width="${len}" height="${m - t}" fill="#DAD5C8"/><rect x="${x0}" y="${m}" width="${len}" height="${b - m}" fill="#47657A"/>`; }
     });
     g += `<rect x="572" y="${y(p90)}" width="12" height="${y(p10) - y(p90)}" fill="#F4F2ED" stroke="#47657A"/><line x1="578" x2="578" y1="${y(p99)}" y2="${y(p90)}" stroke="#3E4A52"/><line x1="572" x2="584" y1="${y(p99)}" y2="${y(p99)}" stroke="#3E4A52"/><line x1="568" x2="588" y1="${y(p50)}" y2="${y(p50)}" stroke="#051C2C" stroke-width="2"/>`;
     g += `<line x1="140" x2="908" y1="${y(A.budget)}" y2="${y(A.budget)}" stroke="#051C2C" stroke-width="1.3" stroke-dasharray="5 3"/>`;
     if (!A.counted) g += `<line x1="590" x2="908" y1="${y(A.path2033)}" y2="${y(A.path2033)}" stroke="#9A9A9A" stroke-dasharray="2 3"/>`;
-    const marks = [[p10, 'P10', '#3E4A52'], [p50, 'P50', '#051C2C'], [p90, 'P90', '#3E4A52'], [p99, 'P99', '#3E4A52'], [A.budget, 'Budget', '#051C2C']].concat(A.counted ? [] : [[A.path2033, '2033', '#5B646A']]);
+    const marks = [[p10, 'P10', '#3E4A52'], [p50, 'P50', '#051C2C'], [p90, 'P90', '#3E4A52'], [p99, 'P99', '#3E4A52'], [A.budget, 'Budget', '#051C2C']].concat(A.counted ? [] : [[A.path2033, '2033', '#3E4A52']]);
     const my = spread(marks.map(m => y(m[0]) + 4), 15, 40, 640);
-    marks.forEach((m, i) => { if (m[1] !== 'Budget' && m[1] !== '2033') g += `<line x1="590" x2="910" y1="${y(m[0])}" y2="${y(m[0])}" stroke="#B3B3B3" stroke-dasharray="1 3"/>`; g += T(918, my[i], m[1], { fs: 11, w: 600, c: m[2] }) + T(1020, my[i], fm(m[0]), { fs: 11, a: 'end', c: m[2], cl: 'm' }); });
+    marks.forEach((m, i) => { if (m[1] !== 'Budget' && m[1] !== '2033') g += `<line x1="590" x2="910" y1="${y(m[0])}" y2="${y(m[0])}" stroke="#BDB8AB" stroke-dasharray="1 3"/>`; g += T(918, my[i], m[1], { fs: 11, w: 600, c: m[2] }) + T(1020, my[i], fm(m[0]), { fs: 11, a: 'end', c: m[2], cl: 'm' }); });
     g += T(600, 470, pc0(cov), { fs: 38, c: '#051C2C', cl: 'ser' }) + TL(690, 452, [`of simulated programmes finish within the ${fm(A.budget)}`, `budget. Planning to P50 needs ${fm(p50 - A.budget)} more;`, `holding to P90 needs ${fm(p90 - A.budget)} more.`], { fs: 12, c: '#3E4A52', lh: 16 });
-    g += T(600, 512, A.counted ? 'Shaded band: P10 to P90. Whisker: to P99. Launch and test failures counted.' : 'Shaded band: P10 to P90. Whisker: to P99. Dotted: the 2033 path.', { fs: 11, c: '#5B646A' });
+    g += T(600, 512, A.counted ? 'Shaded band: P10 to P90. Whisker: to P99. Launch and test failures counted.' : 'Shaded band: P10 to P90. Whisker: to P99. Dotted: the 2033 path.', { fs: 11, c: '#3E4A52' });
     g += T(150, 664, `No build money is committed yet. Still to raise: ${fm(toRaise)}. The pad is rented, C$${A.rent.perYear}M a year.`, { fs: 12, c: '#3E4A52' });
     const src = i => st.src[i];
     reading = `Public money is ${fm(st.goc)} (${pc0(st.goc / A.budget)}), placed first through ${short(src(0)[0].replace('Government of Canada ', ''), 40)} at ${src(0)[4].split(' (')[0]} and junior debt from the Canada Infrastructure Bank at ${src(1)[4].split(',')[0]}. Private capital of ${fm(st.priv)} takes the rest, from senior debt at ${src(3)[4]} to growth equity at ${src(4)[4]}. The budget sits between P10 (${fm(p10)}) and P50 (${fm(p50)}).`;
@@ -205,10 +205,10 @@ function capView() {
       g += lab(x + 8, 206, short(s[5], 20)) + TL(x + 8, 221, wrap(s[7].replace(/,\s*([\d-]+x|\d+%)$/, ''), 21, 3), { fs: 11, c: '#3E4A52', lh: 14 }) + '</g>';
       const r = ret(s[7]);
       if (r && /%$/.test(r)) { const h = parseFloat(r) / 18 * 44; g += `<rect x="${x + 40}" y="${326 - h}" width="40" height="${h}" fill="#47657A"/>` + T(x + 60, 326 - h - 5, r, { fs: 12, a: 'middle', w: 700, cl: 'm' }); }
-      else g += T(x + 60, 320, r ? r + ' multiple' : 'no outside money', { fs: 11.5, a: 'middle', w: r ? 700 : 500, c: r ? '#051C2C' : '#5B646A' });
+      else g += T(x + 60, 320, r ? r + ' multiple' : 'no outside money', { fs: 11.5, a: 'middle', w: r ? 700 : 500, c: r ? '#051C2C' : '#3E4A52' });
       const a = atRisk[i];
       if (a) { const k = 70 / A.budget, hs = a.sp * k, he = a.eq * k; g += `<rect x="${x + 30}" y="${442 - hs}" width="44" height="${hs}" fill="#C5CED6"/><rect x="${x + 30}" y="${442 - he}" width="44" height="${he}" fill="#47657A"/>` + T(x + 52, 442 - hs - 5, fm(a.sp), { fs: 10.5, a: 'middle', w: 600, cl: 'm' }) + T(x + 78, 442 - he + 4, fm(a.eq), { fs: 10.5, c: '#051C2C', cl: 'm' }); }
-      else g += TL(x + 8, 424, i === 0 ? ['nothing spent yet'] : ['not on file mid-year;', `inside the ${fm(A.fidBudget)} to FID`], { fs: 10.5, c: '#5B646A', lh: 13 });
+      else g += TL(x + 8, 424, i === 0 ? ['nothing spent yet'] : ['not on file mid-year;', `inside the ${fm(A.fidBudget)} to FID`], { fs: 10.5, c: '#3E4A52', lh: 13 });
     });
     g += `<line x1="20" x2="1020" y1="326" y2="326" stroke="#DAD5C8"/><line x1="20" x2="1020" y1="442" y2="442" stroke="#DAD5C8"/>`;
     g += lab(20, 270, 'Required return of the money that funds each stage');
@@ -229,7 +229,7 @@ function capView() {
         g += `<g data-cp-obj="${esc(o.id)}" style="cursor:pointer"><rect x="${x - 10}" y="${yy - 12}" width="136" height="24" fill="transparent"/>` + N(x, yy, { c: o.k || 'un', i: o.t === 'facility' ? 'system' : o.t === 'bottleneck' ? 'bolt' : o.t === 'government body' ? 'agency' : 'company', s: 18, t: [short(o.n.replace(/\s*\(.*$/, ''), 15)], side: 'r', fs: 10.5, red: isB }) + '</g>';
       });
       if (more > 0) g += T(580 + 3 * 124, yy + 4, `and ${more} more`, { fs: 10.5, c: '#3E4A52' });
-      if (!show.length) g += T(580, yy + 4, 'no counterparty on record', { fs: 10.5, c: '#5B646A' });
+      if (!show.length) g += T(580, yy + 4, 'no counterparty on record', { fs: 10.5, c: '#3E4A52' });
     });
     g += `<rect x="20" y="654" width="76" height="20" rx="4" fill="#47657A"/>` + T(58, 668, 'FID 1', { fs: 11, a: 'middle', w: 700, c: '#fff' }) + T(106, 668, `${A.stages[f1][2]}: ${nMet} met, ${nIp} in progress, ${nOp} open. ${A.fid.length} criteria must be met before the decision.`, { fs: 11.5, c: '#051C2C', w: 600 });
     reading = `${A.stages.length} stages from ${A.stages[0][1].toLowerCase()} to ${A.stages[6][1].toLowerCase()}, with ${fidN} investment decisions. Risk moves from ${A.stages[1][4]} to ${A.stages[6][4]}, and each stage is funded by the investor class that prices that risk. By FID 2 (${A.stages[f2][2]}) ${fm(atRisk[f2].sp)} is spent, ${fm(atRisk[f2].eq)} of it VehicleCo equity. Required return falls from ${ret(A.stages[1][7])} to ${ret(A.stages[6][7])} as gates are passed. PHAROS reads the status of each FID criterion from the registry, the capital model and the named calls: ${nMet} met, ${nIp} in progress, ${nOp} open.`;
@@ -255,7 +255,7 @@ function capView() {
     title = `Priced as a toll, NPV at FID rises from ${fm(P.npv)} to ${fm(R.npv)} and private equity earns ${pc(R.eq_irr)}; at parity it earns ${pc(P.eq)}`;
     const lo = Math.min(...bars.map(b => Math.min(b.a, b.b))), y = v => 50 + (-v) * 180 / -lo, cw = Math.min(125, 1000 / bars.length);
     g += lab(20, 20, 'NPV at FID, C$M: from a 2033 launcher with no anchor to the price that earns 15%');
-    g += `<line x1="20" x2="1020" y1="${y(0)}" y2="${y(0)}" stroke="#3E4A52"/>` + T(A.counted ? 40 : 1020, y(0) - 5, 'zero', { fs: 10.5, a: 'end', c: '#5B646A' });
+    g += `<line x1="20" x2="1020" y1="${y(0)}" y2="${y(0)}" stroke="#3E4A52"/>` + T(A.counted ? 40 : 1020, y(0) - 5, 'zero', { fs: 10.5, a: 'end', c: '#3E4A52' });
     bars.forEach((b, i) => {
       const x = 20 + i * cw + (cw - 70) / 2, t = Math.min(y(b.a), y(b.b)), bt = Math.max(y(b.a), y(b.b)), col = b.t ? (b.rec ? '#051C2C' : '#051C2C') : b.v > 0 ? '#47657A' : '#9A9A9A';
       g += `<rect x="${x}" y="${t}" width="70" height="${Math.max(1, bt - t)}" fill="${col}"/>`;
@@ -273,7 +273,7 @@ function capView() {
     // tornado
     const tor = A.tornado.slice().sort((a, b) => (b.up - b.down) - (a.up - a.down)), ax = 360, tk = 140 / Math.max(...tor.map(t => Math.max(t.up, -t.down)));
     const nm = s => s.split(' ').slice(0, 2).join(' ').toLowerCase();
-    g += lab(20, 428, `What moves NPV at FID most: ${nm(tor[0].name)} and ${nm(tor[1].name)}`) + T(ax, 446, `parity case ${fm(P.npv)}`, { fs: 10.5, a: 'middle', c: '#5B646A' });
+    g += lab(20, 428, `What moves NPV at FID most: ${nm(tor[0].name)} and ${nm(tor[1].name)}`) + T(ax, 446, `parity case ${fm(P.npv)}`, { fs: 10.5, a: 'middle', c: '#3E4A52' });
     tor.forEach((t, i) => {
       const yy = 460 + i * 26, on = sel && sel[0] === 'tor' && +sel[1] === i, dw = -t.down * tk, uw = t.up * tk;
       g += `<g data-cp-sel="tor:${i}" style="cursor:pointer"><rect x="0" y="${yy - 3}" width="520" height="24" fill="${on ? '#F4F2ED' : 'transparent'}"/>` + T(ax - 150, yy + 13, t.name, { fs: 11.5, a: 'end', w: on ? 700 : 500 });
@@ -288,11 +288,11 @@ function capView() {
     const fx = f => 600 + (f - fls[0]) / (fls[fls.length - 1] - fls[0]) * 330, py = p => 640 - (p - pmin) / (pmax - pmin) * 170;
     const price = ap(S.share, S.flights, S.hurdle);
     g += lab(560, 428, `Anchor price for a ${pc(S.hurdle)} equity return, C$M a flight${A.counted ? ', if every flight succeeds' : ''}`);
-    [100, 150, 200, 250].filter(p => p >= pmin && p <= pmax).forEach(p => { g += `<line x1="600" x2="930" y1="${py(p)}" y2="${py(p)}" stroke="#F4F2ED"/>` + T(592, py(p) + 4, String(p), { fs: 10.5, a: 'end', c: '#5B646A', cl: 'm' }); });
+    [100, 150, 200, 250].filter(p => p >= pmin && p <= pmax).forEach(p => { g += `<line x1="600" x2="930" y1="${py(p)}" y2="${py(p)}" stroke="#F4F2ED"/>` + T(592, py(p) + 4, String(p), { fs: 10.5, a: 'end', c: '#3E4A52', cl: 'm' }); });
     g += `<line x1="600" x2="930" y1="${py(95)}" y2="${py(95)}" stroke="#3E4A52" stroke-dasharray="4 3"/>` + T(604, py(95) + 13, 'parity price C$95M', { fs: 10.5, c: '#3E4A52' });
     fls.forEach(f => { g += T(fx(f), 660, f + (f === fls[fls.length - 1] ? ' flights a year' : ''), { fs: 11, a: f === fls[fls.length - 1] ? 'end' : 'middle', c: '#3E4A52' }); });
     const ends = spread(shares.map(s => py(ap(s, fls[fls.length - 1], S.hurdle)) + 4), 12, 440, 648);
-    shares.forEach((s, j) => { const on = s === S.share; g += `<path d="${fls.map((f, i) => (i ? 'L' : 'M') + fx(f) + ' ' + py(ap(s, f, S.hurdle))).join('')}" fill="none" stroke="${on ? '#051C2C' : '#B3B3B3'}" stroke-width="${on ? 2.4 : 1.2}"/>` + T(938, ends[j], `${pc0(s)} public`, { fs: 10.5, c: on ? '#051C2C' : '#5B646A', w: on ? 700 : 500 }); });
+    shares.forEach((s, j) => { const on = s === S.share; g += `<path d="${fls.map((f, i) => (i ? 'L' : 'M') + fx(f) + ' ' + py(ap(s, f, S.hurdle))).join('')}" fill="none" stroke="${on ? '#051C2C' : '#BDB8AB'}" stroke-width="${on ? 2.4 : 1.2}"/>` + T(938, ends[j], `${pc0(s)} public`, { fs: 10.5, c: on ? '#051C2C' : '#3E4A52', w: on ? 700 : 500 }); });
     const sx = fx(S.flights), sy = py(price);
     g += `<circle cx="${sx}" cy="${sy}" r="5" fill="#E2DED3" stroke="#fff" stroke-width="2"/>` + `<text x="${sx + (S.flights === fls[fls.length - 1] ? -10 : 10)}" y="${sy - 10}" font-size="13" font-weight="700" fill="#051C2C" class="m" text-anchor="${S.flights === fls[fls.length - 1] ? 'end' : 'start'}" paint-order="stroke" stroke="#fff" stroke-width="5">${fm(price)}</text>`;
     if (A.counted && S.share === .4 && S.flights === 8 && S.hurdle === .15) { const fy = py(R.price); g += `<circle cx="${sx}" cy="${fy}" r="5" fill="#A61C28" stroke="#fff" stroke-width="2"/>` + `<text x="${sx - 10}" y="${fy - 26}" font-size="13" font-weight="700" fill="#A61C28" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="5">${fm(R.price)} counting failures</text>`; }
@@ -326,7 +326,7 @@ function capView() {
     // cost curves
     const fs = Vn.cs.map(c => c[0]), fx = f => 640 + (f - fs[0]) / (fs[fs.length - 1] - fs[0]) * 300, cy = v => 270 - v / top * 210;
     g += lab(600, 20, 'Cost per flight by flight rate, C$M');
-    [25, 50, 75, 100].filter(v => v <= top).forEach(v => { g += `<line x1="640" x2="940" y1="${cy(v)}" y2="${cy(v)}" stroke="#F4F2ED"/>` + T(632, cy(v) + 4, String(v), { fs: 10.5, a: 'end', c: '#5B646A', cl: 'm' }); });
+    [25, 50, 75, 100].filter(v => v <= top).forEach(v => { g += `<line x1="640" x2="940" y1="${cy(v)}" y2="${cy(v)}" stroke="#F4F2ED"/>` + T(632, cy(v) + 4, String(v), { fs: 10.5, a: 'end', c: '#3E4A52', cl: 'm' }); });
     g += `<rect x="${fx(8)}" y="50" width="${fx(12) - fx(8)}" height="220" fill="#F8F7F3"/>` + TL(fx(10), 64, ['one launcher,', '8 to 12 a year'], { fs: 10.5, a: 'middle', c: '#3E4A52', lh: 12 });
     g += `<line x1="640" x2="940" y1="270" y2="270" stroke="#3E4A52"/>`;
     fs.forEach(f => { g += T(fx(f), 286, String(f), { fs: 10.5, a: 'middle', c: '#3E4A52', cl: 'm' }); });
@@ -347,7 +347,7 @@ function capView() {
     g += N(690, 540, { col: '#051C2C', i: 'system', s: 34, t: [`Or ${P2.flights} flights a year`], side: 'r', fs: 12 }) + T(713, 566, `lights-out cost ${fm(cost(Vn.cv.find(c => c[0] === P2.flights) || Vn.cv[Vn.cv.length - 1]))} a flight`, { fs: 11, c: '#3E4A52' });
     g += L(670, 430, 444, 462, { col: '#051C2C', w: 1.6, dash: 1 }) + L(670, 540, 444, 478, { col: '#051C2C', w: 1.6, dash: 1 });
     g += T(673, 610, `Either one lifts NPV at FID by about ${fm(P2.npvLift)}, above zero.`, { fs: 12, c: '#051C2C', w: 600 });
-    g += T(20, 664, 'Outside-margin and flight-rate conditions, and the call, are stated in the model page; the JSON outputs carry the costs and returns.', { fs: 11, c: '#5B646A' });
+    g += T(20, 664, 'Outside-margin and flight-rate conditions, and the call, are stated in the model page; the JSON outputs carry the costs and returns.', { fs: 11, c: '#3E4A52' });
     reading = `Cost per flight falls ${fm(br[0][1] - Vn.end)}, but ${fm(-rateReuse)} of it is rate and reuse, which any factory gets; lights-out cells and the digital thread add ${fm(-auto)}. Built for one launcher, the extra ${fm(vv.capex - sd.capex)} of capital is not repaid: NPV at FID moves from ${fm(sd.npv)} to ${fm(vv.npv)} and the price for a 15% return rises from ${fm(sd.price15)} to ${fm(vv.price15)}.`;
     decision = `Approve it only as a contract engine and hot-section plant, with the medium launcher as its anchor customer; it is not a launch-only case.`;
     recs = [[`Do not approve a launch-only lights-out factory: ${fm(vv.npv - sd.npv)} NPV at FID and ${fm(vv.capex - sd.capex)} more capital.`, 'Capital and commercial seat'],
@@ -372,7 +372,7 @@ function capView() {
   <div style="position:absolute;left:0;right:0;top:126px;height:40px;display:flex;align-items:center;gap:8px;padding:0 20px">${pills}<span style="flex:1"></span>${levers}</div>
   <div class="pane" style="left:0;top:166px;width:${W}px;bottom:26px"><div class="ph"><span class="h" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(title)}</span></div><svg width="${W}" height="${SH}" style="display:block">${g}</svg></div>
   <div class="pane vr" style="left:${W}px;top:166px;width:400px;bottom:26px"><div class="ph"><span class="h">The reading</span><span class="chip c-run">Capital and commercial</span></div>
-   <div style="padding:10px 18px 0;font-size:12.5px;line-height:1.45;color:#222">${reading}</div>
+   <div style="padding:10px 18px 0;font-size:12.5px;line-height:1.45;color:#051C2C">${reading}</div>
    ${selText ? `<div style="margin:8px 18px 0;padding:8px 10px;background:#F4F2ED;border-radius:6px;font-size:12px;line-height:1.4;color:#051C2C;max-height:${sel && sel[0] === 'crit' ? 450 : 220}px;overflow:auto">${selText}</div>` : ''}
    <div style="padding:10px 18px 0"><span class="lab">The decision</span><div style="font-size:13.5px;font-weight:600;color:#051C2C;line-height:1.35;margin-top:3px">${decision}</div></div>
    ${sel && sel[0] === 'crit' ? '' : `<div style="padding:10px 18px 0"><span class="lab">Recommendations the model supports</span><div style="margin-top:4px">${recH}</div></div>`}

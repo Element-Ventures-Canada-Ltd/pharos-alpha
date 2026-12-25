@@ -140,7 +140,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     B.it.forEach((x, i) => { const y = y0 + i * pitch; h += hot(x.to, N(205, y, { col: NAVY, i: x.i, s: 26, t: wrap(x.t, 31), side: 'r', fs: 11.5, sub: cut(x.sub, 34) })); });
     outs.forEach((s, i) => { const y = oy0 + i * op; h += hot(B.outTo ? B.outTo[i] : ['seatTile', s], N(490, y, { col: BLUE, i: B.boards ? 'system' : 'person', s: 30, t: wrap(s, 18, 3), side: 'r', fs: 11.5 })); });
     if (!outs.length) h += `<text x="490" y="${midY}" font-size="11.5" fill="${SLATE}">No seat is named for it.</text>`;
-    h += `<g data-popen="${p.id}" style="cursor:pointer">` + N(50, midY, { col: p.kind === 'pp' ? '#5B646A' : NAVY, c: p.kind === 'pp' && !isInst(p) ? 'un' : undefined, i: p.kind === 'rp' || p.kind === 'pp' ? 'rule' : p.kind === 'sb' ? 'system' : 'db', s: 40, halo: 1, t: [], side: 'b' }) + '</g>';
+    h += `<g data-popen="${p.id}" style="cursor:pointer">` + N(50, midY, { col: p.kind === 'pp' ? '#3E4A52' : NAVY, c: p.kind === 'pp' && !isInst(p) ? 'un' : undefined, i: p.kind === 'rp' || p.kind === 'pp' ? 'rule' : p.kind === 'sb' ? 'system' : 'db', s: 40, halo: 1, t: [], side: 'b' }) + '</g>';
     const svgH = Math.max(y0 + (rows - 1) * pitch + 50, 400);
     const inst = isInst(p), partner = p.kind === 'pp';
     const desc = p.kind === 'rp' ? `${p.rules.length} rule${p.rules.length === 1 ? ' that screens' : 's that screen'} ${E.screened} bill lines and flag ${p.flagged}. ${p.seats.length ? 'Owned by ' + p.seats.join(' and ') + '.' : ''}`
@@ -166,7 +166,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
       <div class="lab" style="margin:12px 0 6px">1. Pick one or more rule families</div>${M.fams.map(famChip).join('')}
       <div class="lab" style="margin:10px 0 6px">2. Pick one bill</div>${M.bills.map(billChip).join('')}
       <div class="lab" style="margin:10px 0 4px">3. Name, made from the picks</div><div style="font-size:13px;color:${ready ? '#051C2C' : '#9A9A9A'};min-height:36px;line-height:1.35;font-weight:600">${ready ? esc(gen) : 'Pick a family and a bill.'}</div>
-      <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><span class="btn" data-ppub="1" style="${ready ? '' : 'background:#DAD5C8;color:#5B646A;cursor:default'}">Publish</span><span style="font-size:11.5px;color:${SLATE};line-height:1.35">It appears in the catalogue at once, marked not reviewed by Pharos. Kept for this session only.</span></div></div></div>`;
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><span class="btn" data-ppub="1" style="${ready ? '' : 'background:#DAD5C8;color:#3E4A52;cursor:default'}">Publish</span><span style="font-size:11.5px;color:${SLATE};line-height:1.35">It appears in the catalogue at once, marked not reviewed by Pharos. Kept for this session only.</span></div></div></div>`;
     window.LIVE = 1;
     const out = `${topbar('Products')}
     <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid #DAD5C8;gap:18px"><div style="flex:none"><b class="h" style="font-size:17px">Discover and install PHAROS products</b></div><div style="font-size:13.5px;color:#051C2C;line-height:1.35">${esc(find1)}</div></div>

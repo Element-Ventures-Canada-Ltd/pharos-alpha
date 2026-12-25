@@ -2,8 +2,8 @@
 // Who regulates AI and data: one entry a body, read from the public source named on it, 24 December 2026. A cell with no entry has not been looked up.
 window.GOVD = {
  "asOf": "2026-12-24",
- "title": "Who regulates AI and data?",
- "lead": "Chips, privacy and cyber security mostly have somebody in charge. AI models mostly do not: Canada has no AI law, and nobody there can certify or stop a model. Pick a box to read the rule.",
+ "title": "Canada has no AI law, and nobody there can certify or stop a model",
+ "lead": "Chips, privacy and cyber security mostly have somebody in charge. AI models mostly do not. Pick a box to read the rule.",
  "countries": {
   "ca": {
    "n": "Canada",

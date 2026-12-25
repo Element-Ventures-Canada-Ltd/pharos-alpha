@@ -196,7 +196,7 @@ window.BTV = window.BTV || { sel: null };
     const rowH = 34, row = (id, label, b, y, scale) => { const on = BTV.sel === id, sc = v => v * scale;
       const chip = b.pass ? 'pass' : !b.tested ? 'open' : b.independent < MIN_IND && id !== 'clear' ? 'thin' : 'fail';
       let s = `<g data-bt-rule="${id}" style="cursor:pointer"><rect x="0" y="${y - 4}" width="540" height="${rowH - 2}" fill="${on ? '#F4F2ED' : '#fff'}"/>${on ? `<rect x="0" y="${y - 4}" width="3" height="${rowH - 2}" fill="#47657A"/>` : ''}<text x="14" y="${y + 9}" font-size="12" font-weight="${on ? 700 : 600}" fill="#051C2C">${esc(short(label, 62))}</text>`;
-      if (!b.tested) s += `<text x="14" y="${y + 24}" font-size="10.5" fill="#5B646A">no independent record on file</text><text x="262" y="${y + 24}" font-size="11" fill="#5B646A">not tested</text>`;
+      if (!b.tested) s += `<text x="14" y="${y + 24}" font-size="10.5" fill="#3E4A52">no independent record on file</text><text x="262" y="${y + 24}" font-size="11" fill="#3E4A52">not tested</text>`;
       else { const wh = sc(b.hits), wm = sc(b.misses), sub = b.sub || (b.independent + ' in evidence' + (b.byConstruction ? ' · ' + b.byConstruction + ' by construction' : '') + (b.falseAlarms ? ' · ' + b.falseAlarms + ' outside' : ''));
         s += `<text x="14" y="${y + 24}" font-size="10.5" fill="#3E4A52">${esc(short(sub, 42))}</text>`;
         s += `<rect x="262" y="${y + 14}" width="${Math.max(b.hits ? 2 : 0, wh).toFixed(1)}" height="12" rx="2" fill="#47657A"/><rect x="${(262 + wh).toFixed(1)}" y="${y + 14}" width="${Math.max(b.misses ? 2 : 0, wm).toFixed(1)}" height="12" rx="2" fill="#fff" stroke="#051C2C" stroke-width="1.4" stroke-dasharray="3 2"/>`;
@@ -225,7 +225,7 @@ window.BTV = window.BTV || { sel: null };
       const vals = F.streams.flatMap(s => [s.p10, s.p90, s.actual, s.p50]).filter(v => v > 0), lo = Math.pow(10, Math.floor(Math.log10(Math.min(...vals)))), hi = Math.pow(10, Math.ceil(Math.log10(Math.max(...vals))));
       const X0 = 150, X1 = 440, X = v => X0 + (X1 - X0) * (Math.log10(Math.max(v, lo)) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo));
       let h = ''; const top0 = 30, rh = 26;
-      for (let p = lo; p <= hi * 1.001; p *= 10) h += `<line x1="${X(p).toFixed(1)}" y1="${top0 - 8}" x2="${X(p).toFixed(1)}" y2="${top0 + F.streams.length * rh}" stroke="#ECE9E1"/><text x="${X(p).toFixed(1)}" y="${top0 - 12}" text-anchor="middle" font-size="9.5" fill="#5B646A" class="mono">${money(p).replace('C$', '')}</text>`;
+      for (let p = lo; p <= hi * 1.001; p *= 10) h += `<line x1="${X(p).toFixed(1)}" y1="${top0 - 8}" x2="${X(p).toFixed(1)}" y2="${top0 + F.streams.length * rh}" stroke="#ECE9E1"/><text x="${X(p).toFixed(1)}" y="${top0 - 12}" text-anchor="middle" font-size="9.5" fill="#3E4A52" class="mono">${money(p).replace('C$', '')}</text>`;
       F.streams.forEach((s, i) => { const y = top0 + i * rh + 10;
         h += `<text x="12" y="${y + 4}" font-size="11.5" fill="#051C2C" font-weight="600">${esc(short(s.name, 22))}</text>`;
         h += `<rect x="${X(s.p10).toFixed(1)}" y="${y - 5}" width="${Math.max(2, X(s.p90) - X(s.p10)).toFixed(1)}" height="10" rx="2" fill="#F4F2ED" stroke="#47657A"/><line x1="${X(s.p50).toFixed(1)}" y1="${y - 7}" x2="${X(s.p50).toFixed(1)}" y2="${y + 7}" stroke="#051C2C" stroke-width="2.2"/>`;
@@ -239,12 +239,12 @@ window.BTV = window.BTV || { sel: null };
     } else p2 = `<div class="ph"><span class="h">Forecast hold-out</span></div><div style="padding:12px 14px;font-size:12.5px;color:#3E4A52">Not run: no award history is loaded.</div>`;
     // pane 3: threshold sensitivity
     const TH = B.thresholds, mm = Math.max(1, ...TH.map(t => Math.max(t.moves[0].changed, t.moves[1].changed))), bw = v => v / mm * 52;
-    const CXc = 163; let s3 = `<text x="${CXc + 73}" y="12" text-anchor="end" font-size="10" fill="#5B646A">lower</text><text x="${CXc + 81}" y="12" font-size="10" fill="#5B646A">higher</text>`;
+    const CXc = 163; let s3 = `<text x="${CXc + 73}" y="12" text-anchor="end" font-size="10" fill="#3E4A52">lower</text><text x="${CXc + 81}" y="12" font-size="10" fill="#3E4A52">higher</text>`;
     let yy = 24; let grp = '';
     TH.forEach(t => { const g2 = t.rule === 'clear' ? 'Case clearing · cases that move' : t.rule === 'fit' ? 'Forecast verdict · streams that flip, of 14' : 'Rule thresholds · lines that move';
       if (g2 !== grp) { grp = g2; s3 += `<text x="0" y="${yy + 10}" font-size="10.5" font-weight="700" fill="#3E4A52">${g2.toUpperCase()}</text>`; yy += 18; }
       const d = t.moves[0].changed, u = t.moves[1].changed;
-      s3 += `<text x="0" y="${yy + 9}" font-size="11" fill="#051C2C" font-weight="600">${esc(short(t.name, 27))}</text><text x="0" y="${yy + 21}" font-size="9.5" fill="#5B646A">${esc(short(t.what, 30))}</text>`;
+      s3 += `<text x="0" y="${yy + 9}" font-size="11" fill="#051C2C" font-weight="600">${esc(short(t.name, 27))}</text><text x="0" y="${yy + 21}" font-size="9.5" fill="#3E4A52">${esc(short(t.what, 30))}</text>`;
       s3 += `<rect x="${(CXc + 75 - bw(d)).toFixed(1)}" y="${yy + 3}" width="${bw(d).toFixed(1)}" height="11" rx="2" fill="${t.sensitive ? '#051C2C' : '#47657A'}"/><rect x="${CXc + 79}" y="${yy + 3}" width="${bw(u).toFixed(1)}" height="11" rx="2" fill="${t.sensitive ? '#051C2C' : '#47657A'}"/><line x1="${CXc + 77}" y1="${yy}" x2="${CXc + 77}" y2="${yy + 17}" stroke="#9A9A9A"/>`;
       s3 += `<text x="${(CXc + 71 - bw(d)).toFixed(1)}" y="${yy + 12}" text-anchor="end" font-size="10.5" fill="#051C2C">${d}</text><text x="${(CXc + 83 + bw(u)).toFixed(1)}" y="${yy + 12}" font-size="10.5" fill="#051C2C">${u}</text>`;
       s3 += `<text x="370" y="${yy + 12}" text-anchor="end" font-size="10.5" font-weight="700" fill="${t.sensitive ? '#051C2C' : '#051C2C'}">${t.sensitive ? 'sensitive' : 'stable'}</text>`;
@@ -257,7 +257,7 @@ window.BTV = window.BTV || { sel: null };
     window.LIVE = 1;
     const h = `${topbar('Watchtower')}
   <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #DAD5C8"><span data-go="watchtower" style="cursor:pointer;color:#051C2C;font-weight:600;font-size:12.5px;white-space:nowrap">Watchtower</span><span style="color:#9A9A9A">›</span><b class="h" style="font-size:15px;min-width:0;line-height:1.25">${esc(head)}</b></div>
-  <div class="pane" style="left:0;top:110px;width:540px;bottom:26px;border-top:0;overflow:hidden">${p1}<div style="position:absolute;left:14px;right:14px;bottom:8px;font-size:10.5px;color:#5B646A;line-height:1.35">Pass: at least ${MIN_IND} independent lines, ${pc(RECALL)} of them caught, no sensitive threshold. Hits outside the evidence are not held against a rule, as the evidence lists are not complete. Source of record against the registry: ${B.consistency.agree} of ${B.consistency.lines} agree, the same record, so not evidence.</div></div>
+  <div class="pane" style="left:0;top:110px;width:540px;bottom:26px;border-top:0;overflow:hidden">${p1}<div style="position:absolute;left:14px;right:14px;bottom:8px;font-size:10.5px;color:#3E4A52;line-height:1.35">Pass: at least ${MIN_IND} independent lines, ${pc(RECALL)} of them caught, no sensitive threshold. Hits outside the evidence are not held against a rule, as the evidence lists are not complete. Source of record against the registry: ${B.consistency.agree} of ${B.consistency.lines} agree, the same record, so not evidence.</div></div>
   <div class="pane vr" style="left:540px;top:110px;width:500px;bottom:26px;border-top:0;overflow:hidden">${p2}</div>
   <div class="pane vr" style="left:1040px;top:110px;width:400px;bottom:26px;border-top:0;overflow:hidden">${p3}</div>
   ${foot(12, 'Backtest of the rules', 'RFI 2.2(c) sensing rules, 2.2(d) predictive analytics, Annex A Q16 trainable rules')}`;

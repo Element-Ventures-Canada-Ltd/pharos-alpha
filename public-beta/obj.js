@@ -100,7 +100,7 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
     lay(IN, 1); lay(OUT, 0);
     let g = `<text x="12" y="20" class="l" font-size="10.5" fill="#9A9A9A">POINTS TO IT</text><text x="735" y="20" text-anchor="end" font-size="10.5" fill="#9A9A9A">IT POINTS TO</text>`;
     g += links + N(CX, CY, { c: k, i: TI[o.t] || 'company', s: 48, halo: 1, t: two(o.n, 26), fs: 13, sub: o.t }) + arrows + nodes + heads;
-    g += legend(14, 548) + `<g transform="translate(14,570)"><line x1="0" y1="0" x2="26" y2="0" stroke="#B3B3B3" stroke-width="1.4" stroke-dasharray="4 4"/><text x="32" y="4" font-size="11" fill="#3E4A52">named as a possible source, not as a supplier</text><line x1="330" y1="0" x2="356" y2="0" stroke="#B3B3B3" stroke-width="1.4"/>${arrow(362, 0)}<text x="370" y="4" font-size="11" fill="#3E4A52">arrow shows the direction of the link</text></g>`;
+    g += legend(14, 548) + `<g transform="translate(14,570)"><line x1="0" y1="0" x2="26" y2="0" stroke="#BDB8AB" stroke-width="1.4" stroke-dasharray="4 4"/><text x="32" y="4" font-size="11" fill="#3E4A52">named as a possible source, not as a supplier</text><line x1="330" y1="0" x2="356" y2="0" stroke="#BDB8AB" stroke-width="1.4"/>${arrow(362, 0)}<text x="370" y="4" font-size="11" fill="#3E4A52">arrow shows the direction of the link</text></g>`;
 
     // facts
     const sec = (lab, body) => body ? `<div style="padding:7px 16px 0"><span class="lab">${lab}</span><div style="font-size:12.5px;color:#051C2C;margin-top:2px;line-height:1.38">${body}</div></div>` : '';

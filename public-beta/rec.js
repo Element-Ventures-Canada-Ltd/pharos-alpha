@@ -20,7 +20,7 @@ window.REC = window.REC || { id: 'mlv' };
     const kr = k => { const c = ENG.cases.filter(r => under(r.l.id, k.id)); return [c.reduce((a, r) => a + r.annual, 0), c.length]; };
     let g = '';
     const ky = i => kids.length < 2 ? cy : 30 + i * ((GH - 60) / (kids.length - 1));
-    kids.forEach((k, i) => { const [ar] = kr(k); g += `<path d="M${X0 + 34} ${cy}H${(X0 + X1) / 2}V${ky(i)}H${X1 - 14}" fill="none" stroke="${ar ? '#051C2C' : '#B3B3B3'}" stroke-opacity="${ar ? .6 : 1}" stroke-width="${ar ? 2 : 1.3}"/>`; });
+    kids.forEach((k, i) => { const [ar] = kr(k); g += `<path d="M${X0 + 34} ${cy}H${(X0 + X1) / 2}V${ky(i)}H${X1 - 14}" fill="none" stroke="${ar ? '#051C2C' : '#BDB8AB'}" stroke-opacity="${ar ? .6 : 1}" stroke-width="${ar ? 2 : 1.3}"/>`; });
     kids.forEach((k, i) => { const [ar, nc] = kr(k), y = ky(i), r = 7 + Math.sqrt(k.m / n.m) * 16, un = !C[k.k] || k.k === 'un';
       g += `<g data-rec="${esc(k.id)}" style="cursor:pointer"><title>Open ${esc(k.n)}</title>${ar ? `<circle cx="${X1}" cy="${y}" r="${r + 5}" fill="none" stroke="#A61C28" stroke-width="2.5"/>` : ''}<circle cx="${X1}" cy="${y}" r="${r}" fill="${un ? '#fff' : C[k.k]}" stroke="${un ? '#9A9A9A' : 'none'}" stroke-dasharray="${un ? '3 3' : ''}"/>
       <text x="${X1 + r + 14}" y="${y - 2}" font-size="13" font-weight="600" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(cut(k.n.replace(/ \(.*\)/, ''), 34))}</text>
@@ -46,14 +46,14 @@ window.REC = window.REC || { id: 'mlv' };
    <div style="font-size:12px;color:#3E4A52">${crumb}</div>
    <div style="display:flex;align-items:baseline;gap:14px;margin-top:4px"><span class="h" style="font-size:22px">${n.p ? esc(n.n) : 'Canada’s medium-lift vehicle: medium Earth orbit by 2030'}</span><span class="mono" style="font-size:17px;color:#051C2C">${m(n.m)}</span><span style="font-size:13px;color:#3E4A52">${n.p ? 'a set' : 'a flight today, against ' + m(B.target) + ' to compete with any launcher'}</span></div>
    <div style="font-size:13px;color:#051C2C;margin-top:5px">${stake}</div></div>
-  <div style="position:absolute;left:0;top:148px;width:${GW}px;height:${GH + 40}px"><div style="padding:10px 24px 0" class="lab">WHAT IT IS MADE OF · circle size is cost · colour is who controls it · red ring is value at risk · click any part to open it</div><svg width="${GW}" height="${GH}" style="margin-top:4px">${g}</svg></div>
+  <div style="position:absolute;left:0;top:148px;width:${GW}px;height:${GH + 40}px"><div style="padding:10px 24px 0" class="lab">What it is made of · circle size is cost · colour is who controls it · red ring is value at risk · click any part to open it</div><svg width="${GW}" height="${GH}" style="margin-top:4px">${g}</svg></div>
   <div style="position:absolute;left:0;top:${148 + GH + 40}px;width:${GW}px;bottom:26px;border-top:1px solid #DAD5C8;display:flex">
-   <div style="padding:12px 24px;width:560px"><div class="lab" style="margin-bottom:6px">COST AGAINST TARGET</div>${bar}</div>
-   <div style="padding:12px 20px;flex:1;border-left:1px solid #ECE9E1;overflow:hidden"><div class="lab" style="margin-bottom:8px">NAMED AS POSSIBLE SOURCES · largest first · supply relationship to be determined</div>${sups}</div></div>
+   <div style="padding:12px 24px;width:560px"><div class="lab" style="margin-bottom:6px">Cost against target</div>${bar}</div>
+   <div style="padding:12px 20px;flex:1;border-left:1px solid #ECE9E1;overflow:hidden"><div class="lab" style="margin-bottom:8px">Named as possible sources · largest first · supply relationship to be determined</div>${sups}</div></div>
   <div style="position:absolute;left:${GW}px;top:148px;right:0;bottom:26px;border-left:1px solid #DAD5C8;padding:14px 20px;overflow:auto">
-   <div style="display:flex;align-items:baseline;gap:10px"><span class="lab">VALUE AT RISK</span><span class="mono" style="font-size:20px;color:${risk ? '#A61C28' : '#17604A'}">${m(risk)}</span><span style="font-size:12px;color:#3E4A52">a year, ${score} of 100 on this line’s value</span></div>
+   <div style="display:flex;align-items:baseline;gap:10px"><span class="lab">Value at risk</span><span class="mono" style="font-size:20px;color:${risk ? '#A61C28' : '#1F7A5C'}">${m(risk)}</span><span style="font-size:12px;color:#3E4A52">a year, ${score} of 100 on this line’s value</span></div>
    <div style="margin:8px 0 14px">${famRows}</div>
-   <div class="lab">WHAT TO DO · ${cs.length} call${cs.length === 1 ? '' : 's'} waiting${cs.length > 4 ? ', largest four' : ''}</div>${todo || '<div style="font-size:12.5px;color:#3E4A52;margin-top:6px">Nothing to decide here.</div>'}
+   <div class="lab">What to do · ${cs.length} call${cs.length === 1 ? '' : 's'} waiting${cs.length > 4 ? ', largest four' : ''}</div>${todo || '<div style="font-size:12.5px;color:#3E4A52;margin-top:6px">Nothing to decide here.</div>'}
    <div style="display:flex;flex-direction:column;gap:7px;margin-top:14px;font-size:12.5px;font-weight:600;color:#051C2C"><span data-go="path" style="cursor:pointer">Every gap between Canada and medium Earth orbit ›</span><span data-go="cases" style="cursor:pointer">All ${ENG.person} calls waiting ›</span>${n.p ? '' : `<span data-go="ops" style="cursor:pointer">The full bill of materials ›</span>`}</div></div>
   ${foot(0, 'Home: ' + (n.p ? n.n : 'medium-lift vehicle, medium Earth orbit by 2030'), 'RFI 2.2(a) one interface, Annex A Q1 overview, Q3 tier depth, Q13 mitigation advice')}`;
     window.LIVE = 0; return html;

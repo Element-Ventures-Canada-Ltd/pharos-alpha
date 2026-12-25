@@ -17,9 +17,9 @@ window.HOME = { sel: null };
     const wid = v => v ? 1.2 + Math.sqrt(v) * 0.9 : 1;
     let g = '';
     // gap -> goal
-    G.forEach((x, i) => { const y = gy(i), on = x === sel; g += `<path d="M${XG} ${y}L${XO - 40} ${oy}" fill="none" stroke="${on ? '#051C2C' : x.annual ? '#B3B3B3' : '#DAD5C8'}" stroke-opacity="${on ? 1 : .7}" stroke-width="${on ? 2.2 : 1.3}"${x.annual ? '' : ' stroke-dasharray="4 4"'}/>`; });
+    G.forEach((x, i) => { const y = gy(i), on = x === sel; g += `<path d="M${XG} ${y}L${XO - 40} ${oy}" fill="none" stroke="${on ? '#051C2C' : x.annual ? '#BDB8AB' : '#DAD5C8'}" stroke-opacity="${on ? 1 : .7}" stroke-width="${on ? 2.2 : 1.3}"${x.annual ? '' : ' stroke-dasharray="4 4"'}/>`; });
     // seat -> gap
-    G.forEach((x, i) => { const y = gy(i), y0 = seatY[x.seat]; if (y0 == null) return; g += `<path d="M${XS + 20} ${y0}L${XG - 10} ${y}" fill="none" stroke="${x === sel ? '#051C2C' : '#B3B3B3'}" stroke-width="${x === sel ? 1.8 : 1.1}"/>`; });
+    G.forEach((x, i) => { const y = gy(i), y0 = seatY[x.seat]; if (y0 == null) return; g += `<path d="M${XS + 20} ${y0}L${XG - 10} ${y}" fill="none" stroke="${x === sel ? '#051C2C' : '#BDB8AB'}" stroke-width="${x === sel ? 1.8 : 1.1}"/>`; });
     // selected gap -> its supply lines
     const cs = sel.cases.slice().sort((a, b) => b.annual - a.annual), shown = cs.slice(0, 9), y0 = gy(G.indexOf(sel));
     const top0 = Math.max(46, Math.min(H - 60 - (shown.length - 1) * 60, y0 - (shown.length - 1) * 30)), cy = k => top0 + k * 60;

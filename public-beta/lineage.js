@@ -4,7 +4,7 @@
 window.LIN = window.LIN || { sel: null };
 const LX = (() => {
   let M = null;
-  const FED = { pub: ['Pharos public node', '#00A9F4'], crc: ['Canada Rocket Company node', '#47657A'], nsv: ['NordSpace node', '#E2DED3'], dnd: ['DND node', '#051C2C'] };
+  const FED = { pub: ['Pharos public node', '#B3BDC6'], crc: ['Canada Rocket Company node', '#47657A'], nsv: ['NordSpace node', '#E2DED3'], dnd: ['DND node', '#051C2C'] };
   const BILLFED = { mlv: 'crc', escpp: 'dnd', tundra: 'nsv', wayfinder: 'nsv' };
   const OWNER = { mlv: 'Canada Rocket Company', escpp: '3 Canadian Space Division', tundra: 'NordSpace Ventures', wayfinder: 'NordSpace Ventures' };
   const MON = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
@@ -192,12 +192,12 @@ function lineageView() {
     col.forEach((n, i) => pos[n.id] = [X0 + c * ST, y0 + i * pitch]); }
   const fit = (s, px, fs) => { const mx = Math.floor(px / (fs * (fs > 11 ? 0.53 : 0.5))); return s.length > mx ? s.slice(0, mx - 1).trim() + '…' : s; };
   let g = `<defs><marker id="lin-a" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#9A9A9A"/></marker><marker id="lin-b" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z" fill="#051C2C"/></marker></defs>`;
-  LX.COLS.forEach((c, i) => g += `<text x="${X0 + i * ST}" y="16" font-family="Sofia Sans Condensed" font-weight="600" letter-spacing="1" font-size="10.5" fill="#3E4A52">${c.toUpperCase()}</text>`);
+  LX.COLS.forEach((c, i) => g += `<text x="${X0 + i * ST}" y="16" font-family="Schibsted Grotesk" font-weight="600" font-size="12" fill="#3E4A52">${c}</text>`);
   const W = () => 1.3;
   // edges: dim first, traced on top
   const path = e => { const a = pos[e.a], b = pos[e.b], x1 = a[0] + BW, y1 = a[1] + BH / 2, x2 = b[0] - 2, y2 = b[1] + BH / 2, mx = x1 + Math.max(24, (x2 - x1) / 2); return [`M${x1} ${y1}L${x2} ${y2}`, x1, y1, x2, y2]; };
   const lit = m.E.filter(eOn), dim = m.E.filter(e => !eOn(e));
-  dim.forEach(e => { const p = path(e); g += `<path d="${p[0]}" fill="none" stroke="#C3CBD3" stroke-opacity=".45" stroke-width="${W(e.v).toFixed(2)}" marker-end="url(#lin-a)"/>`; });
+  dim.forEach(e => { const p = path(e); g += `<path d="${p[0]}" fill="none" stroke="#DAD5C8" stroke-opacity=".7" stroke-width="${W(e.v).toFixed(2)}" marker-end="url(#lin-a)"/>`; });
   const labs = [];
   lit.forEach(e => { const p = path(e), v = tv(e)[0]; if (!v) return; g += `<path d="${p[0]}" fill="none" stroke="#051C2C" stroke-width="${(W(v) + 0.4).toFixed(2)}" marker-end="url(#lin-b)"/>`; });
   const into = {}; lit.forEach(e => { const v = tv(e)[0]; if (v) (into[e.b] = into[e.b] || []).push(e); });
@@ -206,13 +206,14 @@ function lineageView() {
   lit.forEach(e => { const v = tv(e)[0]; if (!v || busy && e.a !== LIN.sel && e.b !== LIN.sel) return; const p = path(e), t = LX.n0(v), tw = t.length * 6 + 4, atSrc = into[e.b].length > 3; let x = atSrc ? p[1] + 4 + tw / 2 : p[3] - 6 - tw / 2, y = (atSrc ? p[2] : p[4]) - 4;
     // place the count just before the arrow head; nudge if it collides
     let k = 0; while (k < 6 && labs.some(l => Math.abs(l[0] - x) < (l[2] + tw) / 2 && Math.abs(l[1] - y) < 11)) { k++; y += k % 2 ? -11 * k : 11 * k; }
-    if (k < 6) { labs.push([x, y, tw]); g += `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3.5">${t}</text>`; } });
+    if (k < 6) { labs.push([x, y, tw]); g += `<text x="${x}" y="${y}" text-anchor="middle" font-family="Schibsted Grotesk" font-size="10" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3.5">${t}</text>`; } });
   // nodes
   m.nodes.forEach(n => { const [x, y] = pos[n.id], lt = on(n.id), isSel = n.id === LIN.sel, rule = n.c === 2, scr = n.c === 4, out = n.c === 3;
     const tot = n.fed.reduce((a, f) => a + f[1], 0); let band = '', yy = y;
     if (!scr) n.fed.forEach(f => { const h = BH * f[1] / tot; band += `<rect x="${x}" y="${yy.toFixed(1)}" width="7" height="${h.toFixed(1)}" fill="${FED[f[0]][1]}"/>`; yy += h; });
     const fill = scr ? '#F8F7F3' : '#fff', stroke = isSel ? '#051C2C' : rule ? '#051C2C' : '#DAD5C8';
-    g += `<g data-lin-node="${esc(n.id)}" style="cursor:pointer" opacity="${lt ? 1 : 0.32}"><title>${esc(n.name)}</title>${isSel ? `<rect x="${x - 4}" y="${y - 4}" width="${BW + 8}" height="${BH + 8}" rx="9" fill="#F4F2ED"/>` : ''}
+    if (!lt) g += `<rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="6" fill="#fff"/>`; // links pass behind a faded box, never through its words
+    g += `<g data-lin-node="${esc(n.id)}" style="cursor:pointer" opacity="${lt ? 1 : 0.5}"><title>${esc(n.name)}</title>${isSel ? `<rect x="${x - 4}" y="${y - 4}" width="${BW + 8}" height="${BH + 8}" rx="9" fill="#F4F2ED"/>` : ''}
     <clipPath id="lc-${n.c}-${m.nodes.indexOf(n)}"><rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="6"/></clipPath>
     <rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="6" fill="${fill}"/><g clip-path="url(#lc-${n.c}-${m.nodes.indexOf(n)})">${scr ? '' : band}</g>
     <rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="6" fill="none" stroke="${stroke}" stroke-width="${isSel ? 2 : rule ? 1.1 : 1}"/>
@@ -221,7 +222,7 @@ function lineageView() {
     <text x="${x + (scr ? 26 : 31)}" y="${y + 29}" font-size="10.5" fill="#3E4A52">${esc(fit(n.sub, BW - (scr ? 30 : 36), 10.5))}</text></g>`; });
   // legend strip
   const cnt = k => m.nodes.filter(n => n.fed.some(f => f[0] === k) && n.c < 4).length;
-  const leg = Object.keys(FED).map(k => `<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><span style="width:12px;height:12px;border-radius:3px;background:${FED[k][1]}"></span>${FED[k][0]} <span class="mono" style="color:#5B646A;font-size:11px">${cnt(k)}</span></span>`).join('');
+  const leg = Object.keys(FED).map(k => `<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><span style="width:12px;height:12px;border-radius:3px;background:${FED[k][1]}"></span>${FED[k][0]} <span class="mono" style="color:#3E4A52;font-size:11px">${cnt(k)}</span></span>`).join('');
   // chain of custody
   const ids = [...T.up, LIN.sel, ...T.dn], byCol = c => ids.filter(k => m.by[k].c === c).map(k => m.by[k]);
   const edgeIn = n => m.inn[n.id].filter(eOn).reduce((a, e) => a + tv(e)[0], 0);
@@ -246,7 +247,7 @@ function lineageView() {
     if (c > 0 && n.id !== LIN.sel) { const es = m.inn[n.id].filter(e => eOn(e) && tv(e)[0]), v = es.reduce((a, e) => a + tv(e)[0], 0); if (v && es.length) return `${n.name}: ${LX.n0(v)} ${unit(tv(es[0])[1], v)}.`; }
     return `${n.name}: ${n.sub}.`;
   };
-  let sn = 0; const steps = [0, 1, 2, 3, 4].map(c => { const ns = byCol(c); if (!ns.length) return ''; sn++; const rows = ns.slice(0, 3).map(n => `<div style="margin-top:2px${n.id === LIN.sel ? ';color:#051C2C;font-weight:600' : ''}">${esc(say(n, c))}</div>`).join('') + (ns.length > 3 ? `<div style="color:#5B646A;margin-top:2px">and ${ns.length - 3} more</div>` : '');
+  let sn = 0; const steps = [0, 1, 2, 3, 4].map(c => { const ns = byCol(c); if (!ns.length) return ''; sn++; const rows = ns.slice(0, 3).map(n => `<div style="margin-top:2px${n.id === LIN.sel ? ';color:#051C2C;font-weight:600' : ''}">${esc(say(n, c))}</div>`).join('') + (ns.length > 3 ? `<div style="color:#3E4A52;margin-top:2px">and ${ns.length - 3} more</div>` : '');
     return `<div style="display:flex;gap:10px;padding:0 16px 10px"><span class="mono" style="flex:none;width:20px;height:20px;border-radius:50%;background:#E2DED3;color:#051C2C;font-size:10.5px;display:flex;align-items:center;justify-content:center">${sn}</span><div style="font-size:12px;color:#051C2C;line-height:1.35;min-width:0"><span class="lab">${STEP[c]}</span>${rows}</div></div>`; }).join('');
   const srcIds = [...T.up].concat([LIN.sel]).filter(k => m.by[k].c === 0), lat = LX.latest(srcIds);
   const scrs = sel.kind === 'screen' ? [sel] : byCol(4).sort((a, b) => edgeIn(b) - edgeIn(a));

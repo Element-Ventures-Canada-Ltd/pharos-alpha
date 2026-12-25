@@ -31,7 +31,7 @@
   // ---- the screen
   function view() {
     const H = (parseFloat(scr.style.height) || 900) - 52 - 58 - 66 - 26, W = 1010; if (!TABS.some(t => t[0] === S.v)) S.v = 'market'; window.LIVE = 1;
-    const tabs = TABS.map(([k, t]) => `<span data-fin-v="${k}" data-sib role="button" tabindex="0" aria-pressed="${S.v === k}" class="pill" style="cursor:pointer;padding:8px 14px;border-radius:18px;font-size:14px;font-weight:600;border:1px solid ${S.v === k ? INK : '#CFCABD'};background:${S.v === k ? '#E2DED3' : '#fff'};color:${INK}">${t}</span>`).join('');
+    const tabs = TABS.map(([k, t]) => `<span data-fin-v="${k}" data-sib role="button" tabindex="0" aria-pressed="${S.v === k}" class="pill" style="cursor:pointer;padding:8px 14px;border-radius:18px;font-size:14px;font-weight:600;border:1px solid ${S.v === k ? INK : '#DAD5C8'};background:${S.v === k ? '#E2DED3' : '#fff'};color:${INK}">${t}</span>`).join('');
     const M = S.v === 'market', E = S.v === 'earn' ? INV.parts(W, H) : null, body = M ? '' : S.v === 'pay' ? pay(H) : E.body, side = M ? '' : S.v === 'pay' ? paySide() : E.side;
     const o = `${topbar('Impact', 'Capital and commercial')}
     <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #DAD5C8">${tabs}<span style="flex:1"></span>${M ? MKT.clear() : E ? E.top : ''}</div>

@@ -5,7 +5,7 @@
 //   forecast = named calls for proposals, value times chance (FCD.calls)
 //   assumed  = what the 2030 launch would cost by year (capital gap model, 21 Dec 2026; adds up to CAP.spend)
 (function () {
-  const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#A61C28', SLATE = '#3E4A52', PALE = '#B3B3B3', NOW = 2026.97, FIRST = 2019, LAST = 2036;
+  const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#A61C28', SLATE = '#3E4A52', PALE = '#BDB8AB', NOW = 2026.97, FIRST = 2019, LAST = 2036;
   window.TL = { a: 2026, z: 2031, s: 2028, e: 2028, org: null, row: null };
   const Y0 = 2027, W = (id, n, bn, y) => ({ id, n, bn, y });
   // C$M by year from 2027. The medium-orbit additions sit in the vehicle (2028-30) and in flight test (2031)
@@ -38,7 +38,7 @@
   const sums = (D, y) => { const w = D.work.reduce((a, x) => a + wy(x, y), 0), direct = D.work.filter(x => x.id !== 'reserve'), t = direct.reduce((a, x) => a + wy(x, y), 0); return { act: D.aw.filter(a => a.y === y).reduce((a, x) => a + x.v, 0), fc: D.calls.filter(c => Math.floor(c.q) === y).reduce((a, c) => a + c.v * c.p, 0), as: w, risk: t ? direct.filter(open).reduce((a, x) => a + wy(x, y), 0) / t : null }; };
   // one straight bar a year, as tall as that year's money
   const ribbon = (w, X, a, z, cy, k, col, op) => w.y.map((v, i) => { const y = Y0 + i; if (!v || y < a || y >= z) return ''; const h = Math.max(2, v * k), x = X(y) + 2; return `<rect x="${x.toFixed(1)}" y="${(cy - h / 2).toFixed(1)}" width="${(X(y + 1) - X(y) - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${col}" fill-opacity="${op}"/>`; }).join('');
-  const pill = (attr, t, on, tip) => `<span ${attr} role="button"${tip ? ` title="${tip}"` : ''} class="pill" style="cursor:pointer;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:600;border:1px solid ${on ? BLUE : '#CFCABD'};background:${on ? '#E2DED3' : '#fff'};color:${on ? '#051C2C' : NAVY}">${t}</span>`;
+  const pill = (attr, t, on, tip) => `<span ${attr} role="button"${tip ? ` title="${tip}"` : ''} class="pill" style="cursor:pointer;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:600;border:1px solid ${on ? BLUE : '#DAD5C8'};background:${on ? '#E2DED3' : '#fff'};color:${on ? '#051C2C' : NAVY}">${t}</span>`;
 
   window.timeView = function () {
     const D = pick(TL.org), { a, z } = TL, H = (parseFloat(scr.style.height) || 900) - 136, X0 = 252, X1 = 962, px = (X1 - X0) / (z - a), X = y => X0 + (y - a) * px, inn = (t, m) => t >= a - (m || 0) && t <= z + (m || 0);
@@ -55,7 +55,7 @@
       c += `<text x="${cx}" y="${B + 18}" text-anchor="middle" font-size="${px < 46 ? 11 : 13}" font-weight="${sel ? 700 : 500}" fill="${sel ? BLUE : NAVY}">${y}</text>`; });
     // the other axis: share of that year's launch money that waits on an open bottleneck
     const rk = yrs.map((y, i) => [X(y + .5), S[i].risk]).filter(q => q[1] != null), ry = v => B - (B - T) * v;
-    if (!TL.org && rk.length > 1) { const d = rk.map((q, i) => i ? `C${(rk[i - 1][0] + q[0]) / 2} ${ry(rk[i - 1][1]).toFixed(1)} ${(rk[i - 1][0] + q[0]) / 2} ${ry(q[1]).toFixed(1)} ${q[0]} ${ry(q[1]).toFixed(1)}` : `M${q[0]} ${ry(q[1]).toFixed(1)}`).join('');
+    if (!TL.org && rk.length > 1) { const d = rk.map((q, i) => i ? `L${q[0]} ${ry(q[1]).toFixed(1)}` : `M${q[0]} ${ry(q[1]).toFixed(1)}`).join('');
       c += `<path d="${d}" fill="none" stroke="#fff" stroke-width="5"/><path d="${d}" fill="none" stroke="${RED}" stroke-width="2.4"/>${rk.map(q => `<circle cx="${q[0]}" cy="${ry(q[1]).toFixed(1)}" r="4" fill="#fff" stroke="${RED}" stroke-width="2.2"><title>${Math.round(q[1] * 100)}% waits on an open bottleneck</title></circle>`).join('')}${pulse(d, RED, 6, 0, 3)}`;
       c += [0, .5, 1].map(v => `<text x="${X1 + 8}" y="${ry(v) + 4}" font-size="12" fill="${RED}">${v * 100}%</text>`).join(''); }
     // rows
@@ -77,7 +77,7 @@
     const nowX = X(NOW), now = inn(NOW) ? `<line x1="${nowX}" x2="${nowX}" y1="${T - 18}" y2="${Math.min(H - 48, B + 44 + nr * 46)}" stroke="${BLUE}" stroke-width="1.4" stroke-dasharray="3 4"/><text x="${nowX}" y="${T - 26}" text-anchor="middle" font-size="12" font-weight="600" fill="${BLUE}">Today</text>` : '';
     const hit = yrs.map(y => `<rect data-tl-y="${y}" data-t="${y}" role="button" x="${X(y)}" y="${T - 22}" width="${px}" height="${B - T + 48}" fill="#fff" fill-opacity=".01" style="cursor:pointer"><title>Pick ${y}</title></rect>`).join('');
     const who = D.i >= 0 ? nm(D.o.n) : '', head = D.i < 0 ? 'Money and risk, year by year' : `${who}: its years on file`;
-    const svg = `<svg ${TL.org ? 'data-named="1" ' : ''}width="1010" height="${H}" style="display:block" role="img" aria-label="Timeline of money and risk by year, with the work underneath"><defs><clipPath id="tlc"><rect x="${X0}" y="0" width="${X1 - X0}" height="${H}"/></clipPath><pattern id="tlh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F7F8FA"/><rect width="1.6" height="7" fill="#CFCABD"/></pattern></defs>
+    const svg = `<svg ${TL.org ? 'data-named="1" ' : ''}width="1010" height="${H}" style="display:block" role="img" aria-label="Timeline of money and risk by year, with the work underneath"><defs><clipPath id="tlc"><rect x="${X0}" y="0" width="${X1 - X0}" height="${H}"/></clipPath><pattern id="tlh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F4F2ED"/><rect width="1.6" height="7" fill="#DAD5C8"/></pattern></defs>
       <text x="505" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#051C2C">${esc(head)}</text>${g}<text x="${X0 - 12}" y="${T + 8}" text-anchor="end" font-size="13" font-weight="600" fill="${NAVY}">Money that year</text>${TL.org ? '' : `<text x="${X0 - 12}" y="${T + 28}" text-anchor="end" font-size="12" fill="${RED}">Line: share that waits</text><text x="${X0 - 12}" y="${T + 44}" text-anchor="end" font-size="12" fill="${RED}">on an open bottleneck</text>`}<line x1="${X0}" x2="${X1}" y1="${B}" y2="${B}" stroke="${PALE}"/>${now}${c}${tags}${hit}${r}</svg>`;
     const zoom = `<div style="position:absolute;left:20px;right:20px;top:50px;display:flex;gap:6px;align-items:center;justify-content:center">${pill('data-tl-pan="-1"', '‹', 0, 'Earlier')}${[['To 2030', 2026, 2031], ['To 2035', 2026, 2036], ['Look back to 2019', 2019, 2036]].map(v => pill(`data-tl-view="${v[1]},${v[2]}"`, v[0], a === v[1] && z === v[2])).join('')}${pill('data-tl-zoom="1"', '+', 0, 'Zoom in')}${pill('data-tl-zoom="-1"', '−', 0, 'Zoom out')}${pill('data-tl-pan="1"', '›', 0, 'Later')}</div>`;
     const key = (sw, t) => `<span style="white-space:nowrap"><i style="display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px;box-sizing:border-box;${sw}"></i>${t}</span>`;

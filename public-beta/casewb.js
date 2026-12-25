@@ -37,10 +37,10 @@ function caseView() {
     wrap3(k + ' ' + c.text, 23).forEach((s, j) => { g += `<text x="22" y="${y0 + 61 + j * 13.2}" font-size="11.5" fill="#051C2C">${esc(s)}</text>`; });
     // candidates
     const ys = cand.map((_, j) => cand.length === 1 ? cy : cy - (cand.length - 1) * 12 + j * 24);
-    cand.forEach((cd, j) => { g += L(352, ys[j], 396, cy, { col: on ? '#051C2C' : '#B3B3B3', dash: cd[2] !== 'company' }); });
+    cand.forEach((cd, j) => { g += L(352, ys[j], 396, cy, { col: on ? '#051C2C' : '#BDB8AB', dash: cd[2] !== 'company' }); });
     if (k === 'Accept' || !cand.length) g += L(300, cy, 396, cy, { dash: 1 });
     cand.forEach((cd, j) => { g += N(196, ys[j], { c: cd[1], i: cd[2] === 'company' ? 'company' : 'test', s: 18, side: 'r', fs: 11, t: [short(cd[0], 21)] }); });
-    if (!cand.length) g += `<text x="188" y="${cy - 4}" font-size="11.5" fill="#3E4A52">${k === 'Accept' ? 'Source on record,' : 'None named'}</text><text x="188" y="${cy + 11}" font-size="11" fill="#5B646A">${k === 'Accept' ? 'not named here' : 'for this course'}</text>`;
+    if (!cand.length) g += `<text x="188" y="${cy - 4}" font-size="11.5" fill="#3E4A52">${k === 'Accept' ? 'Source on record,' : 'None named'}</text><text x="188" y="${cy + 11}" font-size="11" fill="#3E4A52">${k === 'Accept' ? 'not named here' : 'for this course'}</text>`;
     if (more > 0) g += `<text x="208" y="${cy + 40}" font-size="10.5" fill="#3E4A52">and ${more} more</text>`;
     g += N(412, cy, { c: c.end, i: k === 'Build' ? 'part' : k === 'Accept' ? 'lock' : 'company', s: 30, side: 'r', fs: 11.5, t: [ends[c.end][0], ends[c.end][1]] });
     // value bar coloured by where the line ends
@@ -59,10 +59,10 @@ function caseView() {
   // left pane: the case file
   const path = []; let p = l.p; while (p && E.byId[p]) { path.push(E.byId[p].n); p = E.byId[p].p; }
   const fact = (k, v) => `<div style="padding:8px 18px;border-bottom:1px solid #F4F2ED"><span class="lab">${k}</span><div style="font-size:13px;color:#051C2C;font-weight:600;margin-top:1px;line-height:1.35">${v}</div></div>`;
-  const srcs = l.cd.slice(0, 5).map(c => `<div style="display:flex;gap:8px;align-items:center;padding:3px 0;font-size:12.5px;color:#051C2C">${sq(c[1])}<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="font-weight:600">${esc(c[0])}</b> <span style="color:#5B646A;font-size:11.5px">${c[2] === 'company' ? 'named as a possible source' : 'a narrow point, not a firm'}</span></span></div>`).join('') + (l.cd.length > 5 ? `<div style="font-size:11.5px;color:#3E4A52">and ${l.cd.length - 5} more</div>` : '') || '<div style="font-size:12.5px;color:#3E4A52">No firm is named on this line.</div>';
+  const srcs = l.cd.slice(0, 5).map(c => `<div style="display:flex;gap:8px;align-items:center;padding:3px 0;font-size:12.5px;color:#051C2C">${sq(c[1])}<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="font-weight:600">${esc(c[0])}</b> <span style="color:#3E4A52;font-size:11.5px">${c[2] === 'company' ? 'named as a possible source' : 'a narrow point, not a firm'}</span></span></div>`).join('') + (l.cd.length > 5 ? `<div style="font-size:11.5px;color:#3E4A52">and ${l.cd.length - 5} more</div>` : '') || '<div style="font-size:12.5px;color:#3E4A52">No firm is named on this line.</div>';
   const file = fact('Line', esc(l.n)) + fact('Bill', `${esc(b.name)} <span style="font-weight:500;color:#3E4A52">· ${esc(short(path.slice(0, 2).reverse().join(' › ') || b.name, 40))}</span>`)
     + fact('Should-cost on file', E.fmt(l.m) + ' a set' + (l.c ? ' <span style="font-weight:500;color:#3E4A52">(' + E.fmt(l.c[0]) + ' to ' + E.fmt(l.c[1]) + ')</span>' : '') + ' · source ' + (l.k === 'un' ? 'not on record' : 'in ' + kn[l.k].replace(/^an? /, '')))
-    + fact('Rules that fired', r.rs.map(x => `<div style="font-weight:600">${esc(x.name)} <span style="color:#5B646A;font-weight:500;font-size:11.5px">· ${esc(x.fam)}</span></div>`).join(''))
+    + fact('Rules that fired', r.rs.map(x => `<div style="font-weight:600">${esc(x.name)} <span style="color:#3E4A52;font-weight:500;font-size:11.5px">· ${esc(x.fam)}</span></div>`).join(''))
     + fact('Why', esc(r.why)) + fact('Owning seat', esc(r.seat))
     + `<div style="padding:8px 18px"><span class="lab">Named possible sources</span><div style="margin-top:3px">${srcs}</div></div>`;
   // right pane: write-back chain
