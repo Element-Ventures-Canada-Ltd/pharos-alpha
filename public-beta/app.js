@@ -121,4 +121,4 @@ addEventListener('hashchange', render); addEventListener('resize', fit);
 document.getElementById('nav-b').addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
 document.getElementById('nav-l').addEventListener('click', () => document.getElementById('nav').classList.remove('open'));
 document.addEventListener('click', e => { if (!e.target.closest('[data-nav]') && !e.target.closest('#nav')) document.getElementById('nav').classList.remove('open'); });
-fit(); render();
+fit(); // the first draw is in post.js, once every file has loaded, so no half-built screen is ever shown
