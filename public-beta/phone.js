@@ -4,7 +4,7 @@
 (function () {
   const INK = '#051C2C', SLATE = '#3E4A52', LINE = '#DAD5C8', PALE = '#F4F2ED', on = window.PHONE = () => !!window.layGeo && !layGeo().A, root = document.documentElement, W = () => root.clientWidth;
   const css = document.createElement('style'); css.textContent = `
-html.phn{scroll-padding-top:64px}html.phn body{font-size:15px;padding-bottom:62px;-webkit-text-size-adjust:100%}
+html.phn{scroll-padding-top:64px}html.phn body{overflow:clip visible!important;font-size:15px;padding-bottom:62px;-webkit-text-size-adjust:100%}
 html.phn #app{width:auto!important;height:auto!important;margin:0!important}html.phn #app::before,html.phn #app::after{display:none}
 html.phn #scr{transform:none!important;width:auto!important;height:auto!important;min-height:calc(100vh - 62px);overflow:visible!important}
 html.phn #scr>.top,html.phn #scr>.foot .rfi,html.phn #pg,html.phn #nav-b{display:none!important}
