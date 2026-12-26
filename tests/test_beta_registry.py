@@ -29,6 +29,28 @@ class BetaRegistry(unittest.TestCase):
         n = len(self.reg["o"])
         self.assertTrue(all(0 <= a < n and 0 <= b < n for a, b, *_ in self.reg["l"]))
 
+    def test_no_made_up_data(self):
+        """Actual data only. Estimates and forecasts may stay, shown as modelled; nothing invented may stand in for data."""
+        made_up = re.compile(r"made.up|fictional|example (holding|trading|services)|synthetic (dataset|tier|assumption|model|work)|competency model", re.I)
+        self.assertEqual([o["id"] for o in self.reg["o"] if made_up.search(json.dumps(o, ensure_ascii=False))], [])
+        for f in BETA.glob("*.js"):
+            if f.name != "trade_data.js":  # trade data names real goods, such as "Made-up textile articles"
+                self.assertNotRegex(f.read_text(encoding="utf-8"), made_up, f.name)
+        reg = (REPO / "data" / "control-tower" / "registry.yaml").read_text(encoding="utf-8")
+        ids = {o["id"] for o in json.loads(reg[reg.index("\n{") + 1:])["objects"]}
+        self.assertEqual([i for i in ids if re.match(r"rp-[abc]$|wf-(lc|na)\d\d$", i)], [])
+
+    def test_turbopump_view_stays(self):
+        """The full 3D turbopump, its flows in and out and the Merlin comparison are on the site, and three screens lead to it."""
+        read = lambda f: (BETA / f).read_text(encoding="utf-8")
+        self.assertIn('src="pump.js', read("index.html"))
+        pump = read("pump.js")
+        for need in ("data-tp-big", "flows in", "flows out", "How it compares with Merlin"):
+            self.assertIn(need, pump)
+        self.assertIn("'pump'", read("index2.js"))
+        for f in ("prodpath.js", "ops.js"):
+            self.assertRegex(read(f), r'data-go=\\?"pump')
+
     def test_ids_are_unique(self):
         ids = [o["id"] for o in self.reg["o"]]
         self.assertEqual(len(ids), len(set(ids)))

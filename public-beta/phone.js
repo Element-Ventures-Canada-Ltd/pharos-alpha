@@ -134,7 +134,7 @@ html.phn #scr [data-rfi^="B:"]{display:flex;align-items:center;gap:12px;text-ali
   }
   // anything still wider than the phone gets its own sideways scroll, so the page itself never slides
   function tidy() { const w = W(); scr.querySelectorAll('*').forEach(e => { if (e.closest('svg') || !e.offsetWidth) return; const r = e.getBoundingClientRect(); if (r.right <= w + 1) return; if (r.width <= w && r.left > 0 || r.width > w) { e.style.setProperty('max-width', '100%', 'important'); e.style.setProperty('min-width', '0', 'important'); e.style.setProperty('margin-left', '0', 'important'); if (!e.children.length) e.style.setProperty('white-space', 'normal', 'important'); } }); }
-  const LAST = new Set(['mine', 'run', 'case', 'gov', 'record', 'macro', 'late', 'rule', 'rules', 'alpha', 'ops', 'fit', 'galaxy', 'own']);
+  const LAST = new Set(['mine', 'run', 'case', 'gov', 'record', 'macro', 'late', 'rule', 'rules', 'alpha', 'ops', 'fit', 'galaxy', 'own', 'pump']);
   const lay = window.phoneLay = () => {
     root.classList.toggle('phn', on()); if (!on()) return; const K = [...scr.children].filter(e => !e.matches('.top,.foot,style')), first = K.some(e => !e.dataset.phDone), at = first && K.map(e => { const q = e.getBoundingClientRect(); return [q.top, q.left, q.height]; });
     // reading order: the strip at the top, then what to do, then the picture it came from

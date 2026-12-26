@@ -13,7 +13,6 @@ const FX = (() => {
   // Named source groups: each REG source string lands in one group.
   const DEPT = { 'department-national-defence': 'National Defence releases', 'air-force': 'National Defence releases', 'privy-council': 'Major Projects Office', 'natural-resources-canada': 'Natural Resources Canada', 'innovation-science-economic-development': 'Innovation, Science and Economic Development', 'space-agency': 'Canadian Space Agency' };
   function group(s) {
-    if (/synthetic/i.test(s)) return 'Synthetic workforce dataset';
     if (/Atlas of Economic Complexity|Harvard Growth Lab/i.test(s)) return 'Harvard Atlas, trade by product';
     if (/search\.open\.canada\.ca\/contracts|proactive disclosure/i.test(s)) return 'Federal contracts over C$10,000';
     if (/search\.open\.canada\.ca/i.test(s)) return 'Open Government records';
@@ -42,7 +41,6 @@ const FX = (() => {
     const gl = Object.values(groups).sort((a, b) => b.c - a.c);
     const types = {}; O.forEach(o => types[o.t] = (types[o.t] || 0) + 1);
     const tl = Object.entries(types).sort((a, b) => b[1] - a[1]);
-    const synth = O.filter(o => (o.s || []).some(s => /synthetic/i.test(s))).length;
     const asOfMax = O.reduce((m, o) => o.a && o.a > m ? o.a : m, '');
     // bill lines per node; node ownership follows the instance mapping used across the app
     const OWN = { mlv: 'crc', escpp: 'dnd', tundra: 'nsv', wayfinder: 'nsv' };
@@ -54,7 +52,7 @@ const FX = (() => {
     const dnd = O.filter(o => o.m && o.m.dnd_cad);
     const dndCad = dnd.reduce((s, o) => s + o.m.dnd_cad, 0);
     const dndLatest = dnd.reduce((m, o) => (o.m.top || []).reduce((mm, t) => t[0] > mm ? t[0] : mm, m), '');
-    return (D = { O, gl, tl, synth, unsourced, asOfMax, lines, runs, fams, hits, dnd, dndCad, dndLatest, OWN });
+    return (D = { O, gl, tl, unsourced, asOfMax, lines, runs, fams, hits, dnd, dndCad, dndLatest, OWN });
   }
   // Field groups on bill lines and what each dial position sends to the hub.
   const GROUPS = [
@@ -122,13 +120,13 @@ function fedView() {
   const rowY = i => 24 + i * 47;
   top.concat(rest.length ? [{ n: 'and ' + rest.length + ' more sources', c: restC, a: restA, more: 1 }] : []).forEach((g, i) => {
     const y = rowY(i);
-    gl += L(266, y, 330, HUBY, { col: g.n === 'Synthetic workforce dataset' ? '#C9CED6' : '#BDB8AB', dash: g.n === 'Synthetic workforce dataset' || g.more });
+    gl += L(266, y, 330, HUBY, { col: '#BDB8AB', dash: g.more });
     gl += bezel(32, y, 15, g.more ? '#fff' : '#F4F2ED', g.more) + '</g>';
     gl += `<g transform="translate(23,${y - 9}) scale(.9)"><path d="${IC.db}" fill="none" stroke="${g.more ? '#7A7A7A' : '#051C2C'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
     gl += `<text x="56" y="${y - 2}" font-size="12.5" font-weight="600" fill="#051C2C">${esc(cut(g.n, 31))}</text>`;
-    gl += `<text x="56" y="${y + 13}" font-size="11" fill="#3E4A52">${n0(g.c)} records · latest ${fd(g.a)}${g.n === 'Synthetic workforce dataset' ? ' · synthetic' : ''}</text>`;
+    gl += `<text x="56" y="${y + 13}" font-size="11" fill="#3E4A52">${n0(g.c)} records · latest ${fd(g.a)}</text>`;
   });
-  const leftNote = `${n0(d.synth)} records rest on a synthetic workforce dataset and are marked as such. A record citing several sources counts once under each.`;
+  const leftNote = `A record citing several sources counts once under each.`;
 
   // ---- middle pane: federation map
   const dash = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill || '#fff'}" stroke="#47657A" stroke-dasharray="5 4" stroke-width="1.3"/>`;
