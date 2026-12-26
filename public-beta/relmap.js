@@ -18,8 +18,6 @@
 reg:prog-escp-p>reg:escp-award|led to the award of
 e:0004>reg:escp-award|won
 e:0001>reg:prog-escp-p|is a contractor on
-e:0788>e:0789|shares a director with (made-up example)
-e:0788>e:0790|shares a registered-office provider with (made-up example)
 reg:reg-c28>e:0023|would set the launch rules for
 reg:reg-epa>e:0023|would control exports by
 e:0787>e:0023|would register, before it handles controlled goods,
@@ -420,7 +418,7 @@ rt:port-antwerp-bruges-international>mpo:churchill-plus|is a new partner in`;
   const clean = s => { if (!s) return s; let t = String(s);
     t = t.replace(/Allied-controlled: US parent/g, 'US parent')
       .replace(/: unverified control, not rated/g, '').replace(/^Inferred: Same entity recorded in Backbone \([^)]*\) as (.*)$/, (m, c) => 'Matched to the same company on record as ' + c).replace(/^Inferred: /, '').replace(/\bInferred from\b/g, 'Worked out from').replace(/CDIR ownership inferred, not confirmed/, 'who runs the resilience programme is to be confirmed').replace(/brand-to-OEM link inferred/, 'maker worked out from the brand').replace(/supplier inferred/, 'supplier worked out from the product').replace(/Inferred from CRC job postings\. Not a CRC statement\./g, 'Read from CRC job postings. Not a CRC statement.')
-      .replace(/,? ?\(?(?:our reading, )?tier (?:AS|AN|P|S|I)\b(?: \((?:self-assessed)\))?(, to verify)?\)?/g, (m, v) => (/our reading/.test(m) ? ' (our reading)' : v ? ' (to be checked)' : '')).replace(/, ?synthetic tier S/g, ', modelled').replace(/ \(inferred\)/g, ' (expected)').replace(/Parent inferred/g, 'Parent worked out from its group').replace(/Ownership split inferred, not verified/g, 'Ownership split to be confirmed')
+      .replace(/,? ?\(?(?:our reading, )?tier (?:AS|AN|P|S|I)\b(?: \((?:self-assessed)\))?(, to verify)?\)?/g, (m, v) => (/our reading/.test(m) ? ' (our reading)' : v ? ' (to be checked)' : '')).replace(/ \(inferred\)/g, ' (expected)').replace(/Parent inferred/g, 'Parent worked out from its group').replace(/Ownership split inferred, not verified/g, 'Ownership split to be confirmed')
       .replace(/\ballied\b(?= country\. Controlled)/g, 'allied').replace(/\s+([.,;)])/g, '$1').replace(/\(\s+/g, '(').replace(/ {2,}/g, ' ').trim();
     return t; };
   O.forEach(o => { ['n', 'd', 'cb', 'cc', 'st'].forEach(f => { if (typeof o[f] === 'string') o[f] = clean(o[f]); }); if (o.x && typeof o.x === 'object') Object.keys(o.x).forEach(k => { if (typeof o.x[k] === 'string') o.x[k] = clean(o.x[k]); }); });

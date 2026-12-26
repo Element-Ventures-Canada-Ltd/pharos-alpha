@@ -9286,7 +9286,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 28.4,
      "p90": 62.1,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    }
   },
@@ -10008,7 +10008,7 @@
    "name": "Skills gaps (modelled)",
    "type": "subsystem",
    "control": "",
-   "description": "Planned: compare the workforce modelled from the MLV reference model with the 19 synthetic competency models to show which occupations need training capacity first. No gap figures are asserted yet.",
+   "description": "Planned: compare the workforce modelled from the MLV reference model with training on offer, to show which occupations need capacity first. Modelled; no gap figures are asserted yet.",
    "layer": "modelled",
    "evidence": "speculative",
    "source_note": "Modelled by Element Ventures from the open reference model (tier S); not a company plan",
@@ -10024,7 +10024,7 @@
    "name": "Workforce modelled from the MLV reference model: about 380 roles by 2032",
    "type": "subsystem",
    "control": "",
-   "description": "Modelled from the MLV reference model (tier S): about 380 roles by 2032, using the occupations in the competency models. It is an Element Ventures model, not any host company's plan and not any launch company's plan.",
+   "description": "Modelled from the MLV reference model (tier S): about 380 roles by 2032. It is an Element Ventures model, not any host company's plan and not any launch company's plan.",
    "layer": "modelled",
    "evidence": "speculative",
    "source_note": "Modelled by Element Ventures from the open reference model (tier S); not a company plan",
@@ -10056,7 +10056,7 @@
    "name": "Training and simulation model (modelled)",
    "type": "subsystem",
    "control": "",
-   "description": "Competencies are trained and assessed inside the facility using simulation, against the open workforce e-file schema. Modelled from the MLV reference model (tier S): the model compares cost, efficiency and engineering time to market with and without simulation-based training. Figures are not yet published.",
+   "description": "Planned: skills are trained and assessed inside the facility using simulation. Modelled from the MLV reference model (tier S). No trainee has been assessed and no figures are published.",
    "layer": "modelled",
    "evidence": "speculative",
    "source_note": "Modelled by Element Ventures from the MLV reference model (tier S); not a company plan",
@@ -10104,7 +10104,7 @@
    "name": "Workforce training and simulation facility",
    "type": "subsystem",
    "control": "",
-   "description": "Modelled (tier S). Simulation-based assessment of workplace competence against the open workforce e-file schema (apps/workforce-efile). Competency models and scoring rubric are synthetic.",
+   "description": "Planned: a place to train and assess launch crews with simulation. Modelled (tier S); it is not built.",
    "layer": "modelled",
    "evidence": "speculative",
    "source_note": "Modelled pilot, tier S (analyst judgment)",
@@ -15593,7 +15593,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 36.8,
      "p90": 63.3,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    },
    "jurisdiction": "Canada"
@@ -20444,7 +20444,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 37.9,
      "p90": 80.4,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    },
    "jurisdiction": "Canada"
@@ -20571,7 +20571,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 47.1,
      "p90": 84.8,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    },
    "jurisdiction": "Canada"
@@ -20625,7 +20625,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 23.7,
      "p90": 40.4,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    },
    "jurisdiction": "Canada"
@@ -20666,7 +20666,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 28.6,
      "p90": 49.1,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    },
    "jurisdiction": "Canada"
@@ -20851,7 +20851,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 82.2,
      "p90": 142.3,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    },
    "jurisdiction": "Canada"
@@ -23044,54 +23044,6 @@
    "jurisdiction": "Canada"
   },
   {
-   "id": "rp-a",
-   "name": "Example Holding A (synthetic)",
-   "type": "organisation",
-   "control": "",
-   "description": "Synthetic example of a related-party pattern. Indicators only.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Synthetic illustration (tier S). Not a real organisation.",
-   "sources": [],
-   "as_of": "7 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "rp-b",
-   "name": "Example Trading B (synthetic)",
-   "type": "organisation",
-   "control": "",
-   "description": "Synthetic example of an affiliate reached through a shared director.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Synthetic illustration (tier S). Not a real organisation.",
-   "sources": [],
-   "as_of": "7 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "rp-c",
-   "name": "Example Services C (synthetic)",
-   "type": "organisation",
-   "control": "",
-   "description": "Synthetic example of a registered-office provider shared by many entities.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Synthetic illustration (tier S). Not a real organisation.",
-   "sources": [],
-   "as_of": "7 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
    "id": "saft",
    "name": "Saft",
    "type": "organisation",
@@ -23147,7 +23099,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 46.5,
      "p90": 80.4,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    },
    "jurisdiction": "Canada"
@@ -23178,7 +23130,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 40.0,
      "p90": 69.1,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    },
    "jurisdiction": "Canada"
@@ -26077,7 +26029,7 @@
     "modelled_engineer_gap_2030": {
      "p50": 30.0,
      "p90": 55.2,
-     "basis": "modelled forecast, tier S synthetic assumptions"
+     "basis": "modelled forecast on our own assumptions, tier S"
     }
    },
    "jurisdiction": "Canada"
@@ -26131,310 +26083,6 @@
    "clusters": [
     "Worked example (CRC)",
     "EV internal galaxy (opened 18 Dec 2026)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc01",
-   "name": "Propulsion test technician",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Readiness evidence and escalation. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc02",
-   "name": "Range safety officer",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Simulated go/no-go judgment. Status: pilot draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc03",
-   "name": "Launch conductor / launch operations",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Status, holds and handoff. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc04",
-   "name": "Avionics integration technician",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Configuration traceability. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc05",
-   "name": "Test stand instrumentation technician",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Calibration-record validity. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc06",
-   "name": "Propellant handling / hazmat specialist",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Hazard documentation and authority; inert exercise only. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc07",
-   "name": "Ground support equipment technician",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Inspection status and defects. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc08",
-   "name": "Launch vehicle systems engineer",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Requirements and verification. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc09",
-   "name": "GNC engineer",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Verification assumptions and change governance. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc10",
-   "name": "Flight software engineer",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Release evidence and independent review. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-lc11",
-   "name": "Propulsion engineer",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Engineering change authority. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-na01",
-   "name": "Liquid rocket engine assembly technician",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Part identity and traveler integrity. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-na02",
-   "name": "Cleanroom / payload integration technician",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Observable controlled-environment mock-task behavior. Status: pilot draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-na03",
-   "name": "Aerospace welder — cryogenic / pressure vessel",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Qualification scope and job records. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-na04",
-   "name": "Composite structures technician",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Material genealogy and deviations. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-na05",
-   "name": "NDT inspector (aerospace)",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Method/level/sector and sign-off limits. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-na06",
-   "name": "Additive manufacturing technician",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Build configuration and material records. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-na07",
-   "name": "Quality assurance / AS9100 auditor",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Internal QA versus third-party audit authority. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
-   ],
-   "tags": []
-  },
-  {
-   "id": "wf-na08",
-   "name": "Cybersecurity specialist (space systems)",
-   "type": "role",
-   "control": "",
-   "description": "Competency model for this occupation. Focus: Defensive triage and authorized evidence handling. Status: outline draft. Synthetic and illustrative; no real learners.",
-   "layer": "modelled",
-   "evidence": "speculative",
-   "source_note": "Open workforce e-file schema, synthetic dataset (tier S)",
-   "sources": [],
-   "as_of": "6 Dec 2026",
-   "clusters": [
-    "AutoSpace Pilot (modelled)"
    ],
    "tags": []
   },
@@ -37177,168 +36825,6 @@
    "label": "space crossover: same product class in space hardware (inferred; to verify)"
   },
   {
-   "from": "tp-8481",
-   "to": "wf-lc01",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-imp",
-   "to": "wf-lc01",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-8542",
-   "to": "wf-lc04",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-9014",
-   "to": "wf-lc04",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-8542",
-   "to": "wf-lc05",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-8481",
-   "to": "wf-lc06",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-8481",
-   "to": "wf-lc07",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-imp",
-   "to": "wf-lc07",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-brg",
-   "to": "wf-lc07",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-9014",
-   "to": "wf-lc09",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-8542",
-   "to": "wf-lc09",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-8542",
-   "to": "wf-lc10",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-imp",
-   "to": "wf-lc11",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-8481",
-   "to": "wf-lc11",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-brg",
-   "to": "wf-lc11",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-seal",
-   "to": "wf-lc11",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-imp",
-   "to": "wf-na01",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-brg",
-   "to": "wf-na01",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-seal",
-   "to": "wf-na01",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-8481",
-   "to": "wf-na01",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-7601",
-   "to": "wf-na03",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-bar",
-   "to": "wf-na03",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-7601",
-   "to": "wf-na05",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-bar",
-   "to": "wf-na05",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-ti",
-   "to": "wf-na06",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "hs-ni",
-   "to": "wf-na06",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
-   "from": "tp-7601",
-   "to": "wf-na06",
-   "kind": "input_to",
-   "label": "occupation works with this product class (inferred from the occupation title; to verify)"
-  },
-  {
    "from": "fac",
    "to": "b-rg-0175",
    "kind": "owns",
@@ -37360,120 +36846,6 @@
    "from": "fac",
    "to": "fac-tr",
    "kind": "owns",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc01",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc02",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc03",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc04",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc05",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc06",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc07",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc08",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc09",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc10",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-lc11",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-na01",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-na02",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-na03",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-na04",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-na05",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-na06",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-na07",
-   "kind": "role",
-   "label": ""
-  },
-  {
-   "from": "fac-tr",
-   "to": "wf-na08",
-   "kind": "role",
    "label": ""
   },
   {
@@ -37685,18 +37057,6 @@
    "to": "tpm-460",
    "kind": "owns",
    "label": "reference model part"
-  },
-  {
-   "from": "rp-a",
-   "to": "rp-b",
-   "kind": "owns",
-   "label": "possible related party: shared director"
-  },
-  {
-   "from": "rp-a",
-   "to": "rp-c",
-   "kind": "owns",
-   "label": "possible related party: shared registered office"
   },
   {
    "from": "nasi",
@@ -40808,7 +40168,7 @@
  "workforce": {
   "as_of": "2026-12-17",
   "plain": "A model that forecasts how many launch-relevant people the 50 Rocks to Rockets organisations need each year to 2035, how many certified people domestic training and experienced hires supply, and how simulation-based training and a cyber range change the answer.",
-  "synthetic_note": "Every headcount here is a modelled forecast. It rests on synthetic assumptions (tier S), not on company data; no supplier record is used. The 2030 shortfall depends mostly on the assumed supply of experienced and immigrant hires, which is not yet evidenced.",
+  "synthetic_note": "Every headcount here is a modelled forecast. It rests on our own assumptions (tier S), not on company data; no supplier record is used. The 2030 shortfall depends mostly on the assumed supply of experienced and immigrant hires, which is not yet evidenced.",
   "years": [
    2026,
    2027,

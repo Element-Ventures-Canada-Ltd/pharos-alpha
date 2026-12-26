@@ -42,7 +42,7 @@ const LX = (() => {
     const edge = (a, b, v, u) => { if (v > 0 && by[a] && by[b]) E.push({ a, b, v, u }); };
     const O = REG.o, bills = Object.values(PD.bills), runs = ENG.runs, cases = ENG.cases;
     // ---- column 0: sources
-    const recG = {}, asG = {}, synG = {}, typeOfG = {}, oG = O.map(o => { const gs = [...new Set((o.s || []).map(grp))]; gs.forEach(g => { recG[g] = (recG[g] || 0) + 1; if (o.a && o.a > (asG[g] || '')) asG[g] = o.a; if ((o.s || []).some(s => /synthetic|tier S\b|modelled/i.test(s))) synG[g] = (synG[g] || 0) + 1; }); return gs; });
+    const recG = {}, asG = {}, synG = {}, typeOfG = {}, oG = O.map(o => { const gs = [...new Set((o.s || []).map(grp))]; gs.forEach(g => { recG[g] = (recG[g] || 0) + 1; if (o.a && o.a > (asG[g] || '')) asG[g] = o.a; if ((o.s || []).some(s => /tier S\b|modelled|our own assumptions/i.test(s))) synG[g] = (synG[g] || 0) + 1; }); return gs; });
     const noSrc = O.filter(o => !(o.s || []).length).length;
     SG.forEach(g => { if (!recG[g[0]]) return; const at = g[0] === 'atlas';
       add({ id: 's:' + g[0], c: 0, name: g[1], i: 'db', kind: 'source', recs: recG[g[0]], asof: asG[g[0]], syn: synG[g[0]] || 0,
@@ -239,7 +239,7 @@ function lineageView() {
   const say = (n, c) => {
     if (n.kind === 'fam') { const ie = n.id !== LIN.sel && m.inn[n.id].find(e => eOn(e) && tv(e)[0]), v = ie ? edgeIn(n) : n.flagged; return `${n.full}: ${LX.n0(v)} ${unit(ie ? tv(ie)[1] : 'lines flagged', v)}. Reads ${n.reads.join(', ')}.`; }
     if (n.kind === 'bill') return `${n.bill.name} bill: ${n.lines} costed lines from ${m.OWNER[n.bill.id]}, in the ${FED[m.BILLFED[n.bill.id]][0]}.`;
-    if (n.kind === 'source') return `${n.name}: ${LX.n0(n.recs)} records${n.asof ? ', latest ' + LX.day(n.asof) : ''}${n.syn ? ' (' + n.syn + ' cite a synthetic or modelled source)' : ''}.`;
+    if (n.kind === 'source') return `${n.name}: ${LX.n0(n.recs)} records${n.asof ? ', latest ' + LX.day(n.asof) : ''}${n.syn ? ' (' + n.syn + ' rest on our own model)' : ''}.`;
     if (n.kind === 'cap') return `Capital model as of ${LX.day(n.asof)}.`;
     if (n.kind === 'fcd') return `Demand radar: ${FCD.meta.source.replace(/\s*\(open\.canada\.ca\).*/, '')}, model of ${LX.day(n.asof)}.`;
     const ex = exact(n); if (ex && n.id !== LIN.sel) return `${n.name}: ${ex}.`;
