@@ -1,6 +1,6 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // Training and simulation: sub-workflow of the Human capital seat. Opens on the one thing to do first, then every job.
-// Built from the open workforce E-File dataset (train_data.js). Public Beta 1.0
+// Headcounts are modelled, from our own assumptions (train_data.js). Public Beta 1.0
 window.TRN = window.TRN || { v: 'act', fam: null, sel: null, hired: [] }; TRN.hired = TRN.hired || [];
 (function () {
   const RC = { present: ['#051C2C', 'training route in place'], thin: ['#3E4A52', 'thin route'], unverified: ['#BDB8AB', 'route not on record'], none: ['#051C2C', 'no route'] };
@@ -42,29 +42,26 @@ window.TRN = window.TRN || { v: 'act', fam: null, sel: null, hired: [] }; TRN.hi
     ${foot(1, 'Training and simulation', 'Annex A: workforce and training')}`;
   }
   function jobs() {
-    const M = TRD.m.slice().sort((a, b) => b[2] - a[2]), tot = M.reduce((a, m) => a + m[2], 0), sel = M.find(m => m[0] === TRN.sel) || M[0], W = 1010, H = (parseFloat(scr.style.height) || 900) - 136, mx = M[0][2], dy = Math.min(38, (H - 110) / M.length), h = TRN.hired.find(x => x[0] === sel[0]), ask = Math.min(sel[2], Math.max(1, Math.round(sel[2] / 4)));
-    let g = T(20, 36, 'People short, by job', { s: 16, w: 600 }); M.forEach((m, k) => { const y = 66 + k * dy, on = m === sel; g += `<g data-t-occ="${m[0]}" role="button" tabindex="0" style="cursor:pointer"><rect x="12" y="${y - dy / 2 + 1}" width="${W - 24}" height="${dy - 2}" rx="5" fill="#fff" fill-opacity=".01"/>${T(20, y + 5, m[1].split(' — ')[0].slice(0, 46), { s: 14, w: on ? 700 : 500 })}<rect x="380" y="${y - 7}" width="${(300 * m[2] / mx).toFixed(1)}" height="14" rx="3" fill="${on ? MARK : PALE}"/>${T(690, y + 5, m[2], { s: 14, w: 600 })}${T(740, y + 5, RC[m[3]][1] + (m[4] ? ', critical' : ''), { s: 13, c: SLATE })}</g>`; });
-    const list = (t, a) => row(t, a.map(x => `<div style="padding:2px 0">${x}</div>`).join(''));
+    const M = TRD.m.slice().sort((a, b) => b[2] - a[2]), tot = M.reduce((a, m) => a + m[2], 0), sel = M.find(m => m[0] === TRN.sel) || M[0], W = 1010, H = (parseFloat(scr.style.height) || 900) - 136, mx = M[0][2], dy = Math.min(38, (H - 110) / M.length);
+    let g = T(20, 36, 'People short, by job, modelled', { s: 16, w: 600 }); M.forEach((m, k) => { const y = 66 + k * dy, on = m === sel; g += `<g data-t-occ="${m[0]}" role="button" tabindex="0" style="cursor:pointer"><rect x="12" y="${y - dy / 2 + 1}" width="${W - 24}" height="${dy - 2}" rx="5" fill="#fff" fill-opacity=".01"/>${T(20, y + 5, m[1].split(' — ')[0].slice(0, 46), { s: 14, w: on ? 700 : 500 })}<rect x="380" y="${y - 7}" width="${(300 * m[2] / mx).toFixed(1)}" height="14" rx="3" fill="${on ? MARK : PALE}"/>${T(690, y + 5, m[2], { s: 14, w: 600 })}${T(740, y + 5, RC[m[3]][1] + (m[4] ? ', critical' : ''), { s: 13, c: SLATE })}</g>`; });
     return `${topbar('People seat', 'Human capital and IP')}${head(`${M.length} jobs, and ${M.filter(m => m[3] === 'present').length === 1 ? 'only one has' : M.filter(m => m[3] === 'present').length + ' have'} a training route in place.`)}
-    <div class="pane" style="left:0;top:110px;width:${W}px;bottom:26px;overflow:hidden"><svg width="${W}" height="${H}" style="display:block">${g}</svg><div style="position:absolute;left:20px;right:20px;bottom:10px;font-size:12.5px;color:${SLATE}">${esc(TRD.src)}. ${n0(tot)} people, estimated for two missions, a separate count from the 2030 shortage.</div></div>
+    <div class="pane" style="left:0;top:110px;width:${W}px;bottom:26px;overflow:hidden"><svg width="${W}" height="${H}" style="display:block">${g}</svg><div style="position:absolute;left:20px;right:20px;bottom:10px;font-size:12.5px;color:${SLATE}">${esc(TRD.src)}. ${n0(tot)} people in all, for two missions. This is a separate count from the 2030 shortage.</div></div>
     <div class="pane vr" data-keep style="left:${W}px;top:110px;width:430px;bottom:26px;overflow:auto"><div style="padding:18px 20px"><div class="h" style="font-size:21px;font-weight:700;line-height:1.25">${esc(sel[1])}</div><div style="font-size:14.5px;margin:4px 0 14px;color:${SLATE}">${sel[2]} people short, ${RC[sel[3]][1]}</div>
-      ${list('What an assessor scores', sel[7].map(esc))}${sel[8].length ? list('Practised in simulation', sel[8].map(x => `${esc(x[0])}, ${x[1]} minutes`)) : row('Practised in simulation', 'No scenario is written yet. That is the next one to build.')}
-      ${h ? `<div style="background:${PALE};border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.4">${h[1]} trainees recruited. ${sel[2] - h[1]} still short. <span data-go="home" role="button" style="cursor:pointer;font-weight:600">Back to Home ›</span></div>` : `<span class="btn" data-t-hire="${esc(sel[0])}" role="button" tabindex="0" style="width:100%;justify-content:center;box-sizing:border-box;margin-top:4px">${TRN.mission ? 'Step 2: recruit' : 'Recruit'} ${ask} trainees</span>`}
+      ${row('Where the number comes from', 'Modelled for two missions, from our own assumptions. It is not a count of open jobs. Ask the launch companies for theirs.')}
       <div data-hc-issues="1" role="button" style="cursor:pointer;margin-top:14px;font-size:13.5px;font-weight:600">Open the Human capital issues ›</div></div></div>
     ${foot(1, 'Training and simulation', 'Annex A: workforce and training')}`;
   }
-  function view() { if (TRN.mission) TRN.v = 'jobs'; window.LIVE = 1; const h = TRN.v === 'jobs' ? jobs() : act(); window.LIVE = 0; return h; }
+  function view() { window.LIVE = 1; const h = TRN.v === 'jobs' ? jobs() : act(); window.LIVE = 0; return h; }
   const oldRows = window.ledgerRows; window.ledgerRows = () => oldRows().concat(TRN.hired.filter(h => h[2]).map(h => ({ ref: h[2], kind: 'Training request', line: h[0].slice(4), bill: 'Workforce to 2030', call: `Build ${h[1]} training seats`, value: h[3], by: h[4] })));
   HOOKS.push((ev, q) => {
     if (cur()[0] !== 'training') return false;
     let n;
-    if ((n = q('[data-t-hire]'))) { const m = TRD.m.find(x => x[0] === n.dataset.tHire); if (m && !TRN.hired.find(x => x[0] === m[0])) TRN.hired.push([m[0], Math.min(m[2], Math.max(1, Math.round(m[2] / 4)))]); const was = TRN.mission; TRN.mission = 0; render(); toast(was ? 'Mission 1 complete: Operations placed the order and Human capital recruited the crew to make it. Seats move together; pick one for your next mission.' : 'Recruited into the training route. Written to this session only.'); return true; }
-    if ((n = q('[data-t-v]'))) { TRN.v = n.dataset.tV; TRN.mission = 0; render(); return true; }
+    if ((n = q('[data-t-v]'))) { TRN.v = n.dataset.tV; render(); return true; }
     if ((n = q('[data-t-fam]'))) { TRN.fam = n.dataset.tFam; render(); return true; }
     if ((n = q('[data-t-fund]'))) { const f = trainFam().L.find(l => l.id === n.dataset.tFund); if (f && !TRN.hired.find(h => h[0] === 'fam:' + f.id)) TRN.hired.push(['fam:' + f.id, f.n, 'TR-' + String(TRN.hired.length + 1).padStart(4, '0'), f.cost, me()]); render(); toast('The request is in the ledger. A different seat approves it.'); return true; }
     if ((n = q('[data-t-occ]'))) { TRN.sel = n.dataset.tOcc; render(); return true; }
     return false;
   });
   ROUTES.splice(ROUTES.findIndex(r => r[0] === 'record') + 1, 0, ['training', 'Training and simulation', view]);
-  ROUTES.push(['cyber', 'Space cyber security', () => { OBJ.id = 'crew:CYB'; return objView(); }]);
+  ROUTES.push(['cyber', 'Space cyber security', () => { OBJ.id = 'occ:22'; return objView(); }]);
 })();

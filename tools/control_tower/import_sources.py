@@ -207,7 +207,7 @@ def main():
              "as_of": str(p.get("since", "")), "clusters": ["Stakeholders"], "tags": []})
         links.append({"from": pid, "to": sid[p["stakeholder"]], "kind": "holds_office_in"})
 
-    # Rocks to Rockets 50: chain position and modelled workforce gap (tier S, synthetic assumptions).
+    # Rocks to Rockets 50: chain position and modelled workforce gap (tier S, our own assumptions).
     w = json.loads(Path(a.wts).read_text(encoding="utf-8"))
     gaps = {t["name"]: t for t in w.get("top_orgs", [])}
     for c in w["chain"]:
@@ -226,7 +226,7 @@ def main():
             o["r2r50"] = {"position": c["pos"], "position_label": c["label"], "groups": c["groups"]}
             if nm in gaps:
                 o["r2r50"]["modelled_engineer_gap_2030"] = {"p50": gaps[nm]["gap_p50"], "p90": gaps[nm]["gap_p90"],
-                                                            "basis": "modelled forecast, tier S synthetic assumptions"}
+                                                            "basis": "modelled forecast on our own assumptions, tier S"}
     for src in w.get("sources", []):
         if "/canada-space-supply-chain-assessment" in src.get("u", ""):   # private repository: cite by name only
             src["u"], src["t"] = "", "Element Ventures, Rocks to Rockets 50 carousel v3.2 (30 Oct 2026)"
@@ -337,6 +337,9 @@ def main():
             else:
                 o[k] = v
 
+    # Actual data only: example companies and synthetic competency models never enter the registry.
+    for oid in [i for i in objs if re.match(r"rp-[abc]$|wf-(lc|na)\d\d$", i)]:
+        del objs[oid]
     links = [l for l in links if l["from"] in objs and l["to"] in objs]
     out = {
         "contract": "pharos-open/1.0", "synthetic": False, "as_of": "2026-12-18",

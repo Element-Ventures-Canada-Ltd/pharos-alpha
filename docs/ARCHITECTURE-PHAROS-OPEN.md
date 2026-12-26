@@ -84,7 +84,7 @@ flowchart TB
 | Workspace | Built | Views, reasoning rules, user state | Plain JavaScript, no dependencies | `ui/control-tower/index.html` |
 | Seat host | Planned for the open tier | Serve the bundle and private seats from Canadian-controlled infrastructure | Static host | Same bundle; private layers added server-side |
 
-Today the registry holds **1,320 objects and 2,200 links across 25 object types and 23 link kinds** (1,097 public record, 168 EV analysis, 55 modelled).
+Today the registry holds **1,297 objects and 2,152 links across 25 object types and 23 link kinds** (1,096 public record, 168 EV analysis, 33 modelled).
 
 ## 4. Ontology
 
