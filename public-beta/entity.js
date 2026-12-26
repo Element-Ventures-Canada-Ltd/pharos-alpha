@@ -51,7 +51,7 @@
     return { o, out, V, S: Sg, D, L, open, src, A: ASP.filter(a => V[a[0]]).map(a => a[0] === 'aim' && o.sch ? AIM : a) };
   }
   let KEYS; const find = k => { if (!KEYS) { KEYS = {}; REG.o.forEach(z => { if (z.t === 'company' || z.t === 'government body') { const q = ORGX.key(z.n); KEYS[q] = KEYS[q] || z.id; } }); } return KEYS[k]; };
-  let HOLD = [null, null]; const get = i => HOLD[0] === i + '|' + CASEKEY() ? HOLD[1] : (HOLD = [i + '|' + CASEKEY(), read(i)])[1];
+  let HOLD = [null, null]; const get = E.get = i => HOLD[0] === i + '|' + CASEKEY() ? HOLD[1] : (HOLD = [i + '|' + CASEKEY(), read(i)])[1];
   function CASEKEY() { return ENG.cases.length + ':' + ENG.runs.filter(r => r.cleared).length; }
 
   const LINK = { link: ['#47657A', '#F4F2ED', '#3E4A52'] };

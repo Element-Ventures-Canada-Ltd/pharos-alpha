@@ -7,7 +7,7 @@ window.MATTER = (function () {
   const clean = s => String(s).replace(/ \(.*?\)/g, ''), cut = (s, n) => s.length > n ? s.slice(0, s.lastIndexOf(' ', n - 1) > n * .6 ? s.lastIndexOf(' ', n - 1) : n - 1) + '…' : s, sum = L => L.reduce((a, r) => a + r.annual, 0), low = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
   const mon = d => new Date(d + 'T12:00:00').toLocaleString('en-CA', { month: 'short', year: 'numeric' }), qt = q => ['', 'early', 'spring', 'autumn', 'late'][Math.round(q * 10) % 10] + ' ' + Math.floor(q);
   const lead = r => (window.LEAD && LEAD.by[r.l.id]) || {}, late = r => lead(r).order_by != null && lead(r).order_by < LEAD.today;
-  const st = r => ({ go: 'ready', stop: 'risk', wait: 'open' })[SGN.of(r)], by = r => lead(r).order_by == null ? 'no date on file' : late(r) ? 'order was due ' + LEAD.fmtT(lead(r).order_by) : 'order by ' + LEAD.fmtT(lead(r).order_by);
+  const st = r => ({ go: 'ready', stop: 'risk', wait: 'open', none: 'none' })[SGN.of(r)], by = r => lead(r).order_by == null ? 'no date on file' : late(r) ? 'order was due ' + LEAD.fmtT(lead(r).order_by) : 'order by ' + LEAD.fmtT(lead(r).order_by);
   const rank = L => L.slice().sort((a, b) => RK[st(a)] - RK[st(b)] || b.annual - a.annual);
   const uniq = L => { const s = new Set(); return L.filter(r => { const k = clean(r.l.n) + r.bill.id; return s.has(k) ? 0 : s.add(k); }); };
 
@@ -36,7 +36,7 @@ window.MATTER = (function () {
     B.forEach(b => { b.ys = b.L.map(() => { const v = y + rh / 2; y += rh; return v; }); y += gapB; b.y = (b.ys[0] + b.ys[b.ys.length - 1]) / 2; });
     const ry = (B[0].y + B[B.length - 1].y) / 2, ln = d => `<path d="${d}" fill="none" stroke="#BDB8AB" stroke-width="1.5"/>`;
     l += ln(`M${X0 + 34} ${ry}H${XT}M${XT} ${B[0].y}V${B[B.length - 1].y}`);
-    const mark = (x, yy, r, s, ic) => `<circle cx="${x}" cy="${yy}" r="${r}" fill="${ic || s === 'none' ? ST[s][0] : ST[s][1]}" stroke="${ST[s][1]}" stroke-width="${ST[s][2]}"${s === 'none' ? ' stroke-dasharray="3 3"' : ''}/>${ic ? `<g transform="translate(${x - r * .58},${yy - r * .58}) scale(${r * .058})"><path d="${IC[ic] || IC.part}" fill="none" stroke="#051C2C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>` : ''}`;
+    const mark = (x, yy, r, s, ic) => `${ic ? `<circle cx="${x}" cy="${yy}" r="${r}"` : `<rect x="${x - r}" y="${yy - r * .8}" width="${r * 2}" height="${r * 1.6}"`} fill="${ic || s === 'none' ? ST[s][0] : ST[s][1]}" stroke="${ST[s][1]}" stroke-width="${ST[s][2]}"${s === 'none' ? ' stroke-dasharray="3 3"' : ''}/>${ic ? `<g transform="translate(${x - r * .58},${yy - r * .58}) scale(${r * .058})"><path d="${IC[ic] || IC.part}" fill="none" stroke="#051C2C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>` : ''}`;
     B.forEach(b => {
       const s = b.s || b.L.map(q => q.s).sort((p, q) => RK[p] - RK[q])[0] || 'none', bw = Math.max(b.t.length * 8.3, (b.sub || '').length * 6.7);
       l += ln(`M${XT} ${b.y}H${XB - 18}`) + ln(`M${Math.min(XB + 30 + bw, 496)} ${b.y}H506M506 ${b.ys[0]}V${b.ys[b.ys.length - 1]}` + b.ys.map(v => `M506 ${v}H${XL - 9}`).join(''));
@@ -48,7 +48,7 @@ window.MATTER = (function () {
     if (bars) g += `<path d="M${bx(2026.97)} 20V${H - 26}" stroke="#BDB8AB" stroke-width="1" stroke-dasharray="3 4"/>` + [[2019, '2019', 'start'], [2026.97, 'today', 'middle'], [2035, '2035', 'end']].map(a => `<text x="${bx(a[0])}" y="${H - 10}" text-anchor="${a[2]}" font-size="12.5" fill="#3E4A52">${a[1]}</text>`).join('');
     return `<svg data-mt-tree width="1040" height="${H}" style="display:block">${l}${g}</svg>`;
   }
-  const key = () => `<span style="display:inline-flex;gap:16px;align-items:center;font-size:12.5px;color:#3E4A52;flex:none">${[['risk', 'Stop'], ['open', 'Pay attention'], ['ready', 'Go'], ['none', 'Not on record']].map(k => `<span style="display:inline-flex;gap:6px;align-items:center"><svg width="14" height="14"><circle cx="7" cy="7" r="5.4" fill="${k[0] === 'none' ? '#fff' : ST[k[0]][1]}" stroke="${ST[k[0]][1]}" stroke-width="1.4"${k[0] === 'none' ? ' stroke-dasharray="2.5 2.5"' : ''}/></svg>${k[1]}</span>`).join('')}</span>`;
+  const key = () => `<span style="display:inline-flex;gap:16px;align-items:center;font-size:12.5px;color:#3E4A52;flex:none">${[['risk', 'Stop'], ['open', 'Pay attention'], ['ready', 'Go'], ['none', 'Not known']].map(k => `<span style="display:inline-flex;gap:6px;align-items:center"><svg width="14" height="14"><rect x="1" y="2" width="12" height="10" fill="${k[0] === 'none' ? '#fff' : ST[k[0]][1]}" stroke="${ST[k[0]][1]}" stroke-width="1.4"${k[0] === 'none' ? ' stroke-dasharray="2.5 2.5"' : ''}/></svg>${k[1]}</span>`).join('')}</span>`;
   const src = u => /^go:/.test(u) ? `data-go="${u.slice(3)}"` : u ? `data-mt-src="${esc(u)}" role="link"` : '', obj = id => id ? `data-obj="${esc(id)}"` : '', lineL = r => ({ t: clean(r.l.n), d: `${BN[r.bill.id]} · ${m(r.annual)} a year · ${r.cleared ? 'no decision waiting' : by(r)}`, s: st(r), at: `data-case="${esc(r.l.id)}"` });
 
   const short = o => (o.al || [])[0] && o.t === 'government body' ? o.al[0] : clean(o.n);
@@ -143,7 +143,7 @@ window.MATTER = (function () {
   // when room is short, the longest branch gives up its last leaf first
   const fit = (B, n) => { let t; while ((t = B.reduce((a, b) => a + b.L.length, 0)) > n) { const b = B.slice().sort((p, q) => q.L.length - p.L.length)[0]; b.L = b.L.slice(0, -1); } return B; };
   function pane(i) {
-    const D = get(i), o = D.o, u = D.P.src, G = gauge(i), RD = MTS.view === '2035';
+    const D = get(i), o = D.o, u = D.P.src, G = window.DASH ? '' : gauge(i), RD = MTS.view === '2035';
     return `<div class="ph" style="height:64px;padding:0 18px;gap:8px"><div style="flex:1;min-width:0"><b class="h" data-named="1" style="font-size:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">What matters to ${esc(cut(short(o), 44))}</b><div data-keep style="font-size:13.5px;color:#3E4A52;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${D.P.goal ? `Its goal: ${esc(low(D.P.goal))} <a href="${esc(u)}" target="_blank" rel="noopener" style="color:#051C2C;font-weight:600">Source ›</a>` : D.body ? 'What it depends on, and what to decide.' : 'What it holds up, who controls it, and what to decide.'}</div></div>${pill('data-mt-view="now"', 'Now', !RD)}${pill('data-mt-view="2035"', 'From 2035 back', RD)}<span style="width:6px"></span>${pill('data-org-hop="2"', 'Related')}${pill('data-org-hop="1"', 'Facts')}</div>
       ${G}${RD ? road(i, hgt() - 110 - 26 - 64 - 38 - (G ? 157 : 0)) : tree({ t: short(o), i: D.body ? 'agency' : 'company' }, fit(D.B, G ? 12 : 15), hgt() - 110 - 26 - 64 - 38 - (G ? 157 : 0))}<div style="height:36px;display:flex;align-items:center;padding:0 18px;border-top:1px solid #ECE9E1">${key()}</div>`;
   }

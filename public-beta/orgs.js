@@ -126,7 +126,7 @@ window.ORG = window.ORG || { hop: 0, draft: null };
     if ((n = q('[data-org-why]'))) { const k = +n.dataset.orgWhy; ORG.why = ORG.why === k ? null : k; render(); return true; }
     if ((n = q('[data-org-hop]'))) { ORG.hop = +n.dataset.orgHop; render(); return true; }
     if ((n = q('[data-org-draft]'))) { ORG.draft = { n: n.dataset.orgN || (ORG.draft && ORG.draft.n) || 'Your organization', w: n.dataset.orgDraft }; ORG.why = null; if (cur()[0] === 'fit') render(); else go('fit'); return true; }
-    if ((n = q('[data-org-in]'))) { const i = +n.dataset.orgI, o = REG.o[i]; if (n.dataset.orgIn === 'gal') { CON.sel = o.id; go('constellation'); } else { WTB.mode = 'lines'; WTB.sel = bnFor(i, n.dataset.orgW || null); const b = issuesAll().find(z => z.id === WTB.sel); go('watchtower'); setTimeout(() => toast((o ? nm(o) : ORG.draft ? ORG.draft.n : 'It') + ' sits under: ' + (b ? b.title : '') + '.'), 80); } return true; }
+    if ((n = q('[data-org-in]'))) { const i = +n.dataset.orgI, o = REG.o[i]; if (n.dataset.orgIn === 'gal') { OBJ.id = o.id; ORG.hop = 2; go('object'); } else { WTB.mode = 'lines'; WTB.sel = bnFor(i, n.dataset.orgW || null); const b = issuesAll().find(z => z.id === WTB.sel); go('watchtower'); setTimeout(() => toast((o ? nm(o) : ORG.draft ? ORG.draft.n : 'It') + ' sits under: ' + (b ? b.title : '') + '.'), 80); } return true; }
     if (q('[data-obj],[data-g-org],[data-o]')) { ORG.why = null; ORG.hop = 0; }
     return false;
   });
