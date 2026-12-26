@@ -92,7 +92,6 @@ html.phn #scr [data-rfi^="B:"]{display:flex;align-items:center;gap:12px;text-ali
   }
   let SEE = '', tapped = 0;
   function picture(svg) {
-    if (cur()[0] === 'home' && svg.querySelectorAll('text').length > 20) { svg.querySelectorAll('text').forEach(t => { t.style.display = 'none'; }); svg.style.maxWidth = '100%'; return; } // Home shows the ring as a picture; its numbers are one tap away
     const w = svg.getBoundingClientRect().width || +svg.getAttribute('width') || 0; const vb = svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width, k0 = vb ? w / vb : 1, T0 = [...svg.querySelectorAll('text')]; if (w <= W() - 8 && !(k0 < .9 && T0.length > 3 && Math.min(...T0.map(t => parseFloat(getComputedStyle(t).fontSize))) * k0 < 10.5)) { T0.forEach(t => { if (parseFloat(getComputedStyle(t).fontSize) * k0 < 11) t.style.fontSize = 11.2 / k0 + 'px'; }); return; } const h = +svg.getAttribute('height') || svg.getBoundingClientRect().height, vw = Math.max(vb || 0, +svg.getAttribute('width') || w);
     const fs = [...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize)), small = fs.length && Math.min(...fs) * (W() - 24) / vw < 10.5, ul = small && svg.dataset.ph !== 'fit' ? list(svg) : null;
     if (!svg.getAttribute('viewBox')) svg.setAttribute('viewBox', `0 0 ${vw} ${h}`); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); svg.style.cssText += ';width:100%;height:auto;position:static;display:block';

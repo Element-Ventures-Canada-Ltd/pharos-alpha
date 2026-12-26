@@ -77,7 +77,7 @@
   }
   // the same picture as Home, with its dots and countries opening here
   function midView() {
-    const H = H0(), sel = G.p ? { g: G.p } : G.c && MPW.data().by[G.c] ? { c: G.c } : null, svg = MPW.picture(sel).replace(/ data-mp-g="/g, ' data-gx-p="').replace(/ data-mp-c="/g, ' data-gx-c="').replace(' data-mp-open', ' data-gx-m="world"');
+    const H = H0(), sel = G.p ? { g: G.p } : G.c && MPW.data().by[G.c] ? { c: G.c } : null, links = h => h.replace(/ data-mp-g="/g, ' data-gx-p="').replace(/ data-mp-c="/g, ' data-gx-c="').replace(' data-mp-open', ' data-gx-m="world"'), svg = (window.PHONE && PHONE() ? links(MPW.small(sel)) : '') + links(MPW.picture(sel));
     return frame(`<div data-gx-mid style="position:absolute;left:0;top:104px;width:${W}px;height:${H - 52}px;box-sizing:border-box;padding:0 12px;display:flex;flex-direction:column"><div style="flex:1;min-height:0">${svg}</div><div data-keep style="flex:none;height:48px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:13px;white-space:nowrap;color:#051C2C">${MPW.legend()}</div></div>${tabs('mid')}<div style="position:absolute;left:24px;top:108px">${window.youBar ? youBar() : ''}</div>`, panelMid(), 'Galaxy, who the middle powers rely on');
   }
   function world() {
