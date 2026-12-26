@@ -19,6 +19,8 @@ Answer each question before opening, and again before merging, a pull request. A
 
 Public availability elsewhere does not settle question 1 or 2.
 
+**Owner exception (20 Dec 2026).** The owner ruled that the TP-MLV-REF turbopump reference parts list, 3D viewer and drawing set (`beta/galaxy/data/reference/tp-mlv-ref/`) are public drafts built from public data and are not export-controlled. They are the only drawings in this repository. Contributors may not add further drawings, dimensions or tolerances under this exception.
+
 ## 2. Reviewer duties
 
 - Run the screen on every pull request that adds or changes records, text describing components, or files under `data/`.
