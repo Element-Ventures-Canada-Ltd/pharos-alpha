@@ -3,7 +3,7 @@
 // Shapes are illustrative and drawn here from simple solids; none is copied from a maker. The turbopump keeps its own reference model (tp3d.js).
 // Second view, one click away: where the product sits in the space value chain.
 (function () {
-  const NAVY = '#051C2C', SLATE = '#3E4A52', OX = '#A61C28', COL = { ca: '#1F7A5C', al: '#8DB8A8', us: '#C9A45C', of: '#A61C28', un: '#BDB8AB' };
+  const NAVY = '#051C2C', SLATE = '#3E4A52', OX = '#A61C28', COL = { ca: '#1F3442', al: '#5F7D90', us: '#857F71', of: '#4F483D', un: '#BDB8AB' };
   const C3 = window.C3 = { t: .6, view: 'object' };
   // ---- one icon per kind of thing, shared by every screen (add new ones here, never on a screen)
   Object.assign(IC, {

@@ -14,7 +14,7 @@
   // the same rule as SGN.group, read on the layer in view; decisions not assessed on it are left out
   const grp = L => { if (CON.lens === 'all') return SGN.group(L); const A = L.filter(c => ofDec(c) !== 'none'), v = B => sum(B) + B.length * .001; return !A.length ? 'none' : v(A.filter(c => ofDec(c) === 'stop')) >= v(A) / 2 ? 'stop' : A.every(c => ofDec(c) === 'go') ? 'go' : 'wait'; };
   function data() {
-    const L = ENG.cases.filter(open), seen = new Set(), G0 = issuesAll().filter(i => i.cases.some(open)).sort((a, b) => b.annual - a.annual).map(i => { const all = i.cases.filter(open); return { id: i.id, n: i.title, seat: i.seat, all, v: sum(all) }; });
+    const L = ENG.cases.filter(open), seen = new Set(), G0 = issuesAll().filter(i => i.cases.some(open)).map(i => { const all = i.cases.filter(open); return { id: i.id, n: i.title, seat: i.seat, all, v: sum(all) }; });
     // a decision that waits on two bottlenecks is drawn once, beside the smaller one
     const G = G0; G.slice().reverse().forEach(g => { g.own = g.all.filter(c => !seen.has(c.l.id) && seen.add(c.l.id)); });
     const rest = L.filter(c => !seen.has(c.l.id)); if (rest.length) G.push({ id: 'rest', n: 'No shared bottleneck', seat: '', all: rest, own: rest, v: sum(rest) });
@@ -24,13 +24,13 @@
     return { L, G, org, v: sum(L), n: REG.o.length, tied };
   }
   const could = (D, g) => D.org.filter(o => o.at[g.id]);
-  const KEYS = [['stop', 'Stop'], ['wait', 'Pay attention'], ['go', 'Go'], ['none', 'Not known']], split = L => KEYS.map(k => { const A = L.filter(c => ofDec(c) === k[0]); return [sum(A), k[0], A.length ? `${k[1]}: ${pl(A.length, 'decision')}, ${money(sum(A))}` : '']; });
+  const KEYS = [['stop', 'Stop'], ['wait', 'Pay attention'], ['ring', 'Signed, not delivering'], ['go', 'Go'], ['none', 'Not known']], split = L => KEYS.map(k => { const A = L.filter(c => ofDec(c) === k[0]); return [sum(A), k[0], A.length ? `${k[1]}: ${pl(A.length, 'decision')}, ${money(sum(A))}` : '']; });
   // every bottleneck as a bar of the money that waits behind it, split by what each decision needs. Pick one and its own decisions take the list
   function bars(D) {
     const b = D.G.find(x => x.id === CON.bn), t = D.G[0], lens = `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px;color:${SLATE};margin-bottom:12px"><span style="margin-right:3px">Colour by</span>${LENS.map(l => `<span data-rv-lens="${l[0]}" role="button" tabindex="0" aria-pressed="${CON.lens === l[0]}" class="pill" style="cursor:pointer;font-size:13px;font-weight:600;color:${NAVY};background:${CON.lens === l[0] ? '#E2DED3' : '#fff'}">${l[1]}</span>`).join('')}</div>`, all = `<div style="border-top:1px solid #ECE9E1;padding:12px 10px;font-size:14px"><span data-rv-all role="button" tabindex="0" style="cursor:pointer;font-weight:600;color:${BLUE}">See who controls every organization</span></div>`;
     if (!t) return BAR.pane({ w: W, top: lens, title: 'No decision is waiting', sub: '', rows: [], after: all });
-    if (b) { const L = b.all.slice().sort((x, y) => y.annual - x.annual), S = BAR.cut(L, 14), O = could(D, b).sort((x, y) => y.at[b.id] - x.at[b.id]);
-      return BAR.pane({ w: W, top: lens, title: `${esc(b.n)}: ${pl(L.length, 'decision')} wait${L.length === 1 ? 's' : ''}, worth ${money(b.v)} a year`, sub: 'Largest first. Click one to open the decision.', keys: KEYS, name: 330,
+    if (b) { const L = SGN.rank(b.all), S = BAR.cut(L, 14), O = could(D, b).sort((x, y) => y.at[b.id] - x.at[b.id]);
+      return BAR.pane({ w: W, top: lens, title: `${esc(b.n)}: ${pl(L.length, 'decision')} wait${L.length === 1 ? 's' : ''}, worth ${money(b.v)} a year`, sub: 'Stop first, then the most money. Click one to open the decision.', keys: KEYS, name: 330,
         rows: S.map(c => ({ at: `data-case="${esc(c.l.id)}"`, n: clean(c.l.n), s: c.bill.name, parts: [[c.annual, ofDec(c)]], v: money(c.annual) + ' a year' })), more: L.length > S.length ? `See all ${L.length}` : BAR.open && L.length > 14 ? 'Show fewer' : '',
         after: O.length ? `<div style="padding:20px 10px 8px"><b class="h" style="font-size:16px">Who could settle them</b><div style="font-size:13.5px;color:${SLATE}">Named as a possible source on the parts list. The bar is the money each could help settle.</div></div>` + BAR.list({ name: 330, rows: O.slice(0, 8).map(o => ({ at: `data-obj="${esc(REG.o[o.i].id)}"`, n: LND.clean(REG.o[o.i].n), parts: [[o.at[b.id], ofOrg(o.i)]], v: money(o.at[b.id]) + ' a year' })) }) : '' }); }
     return BAR.pane({ w: W, top: lens, title: `Start with ${esc(low(t.id === 'rest' ? 'the largest decision' : t.n))}: ${pl(t.all.length, 'decision')}, ${money(t.v)} a year`, sub: `${pl(D.L.length, 'decision')} worth ${money(D.v)} a year wait on what this registry holds. Click a bottleneck to see its decisions and who could settle them.`, keys: KEYS, name: 330, val: 190,

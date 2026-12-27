@@ -7,7 +7,7 @@
   const gaps = () => issuesAll().slice().sort((a, b) => (b.annual || 0) - (a.annual || 0));
   function ctx() {
     const g = gaps().find(x => x.id === HOME.sel) || gaps()[0];
-    const r = ENG.cases.find(x => x.l.id === CASE.id) || g.cases.slice().sort((a, b) => b.annual - a.annual)[0] || ENG.cases[0];
+    const r = ENG.cases.find(x => x.l.id === CASE.id) || g.cases.slice().sort(SGN.by)[0] || ENG.cases[0];
     return { g, r };
   }
   function line(id, c) {

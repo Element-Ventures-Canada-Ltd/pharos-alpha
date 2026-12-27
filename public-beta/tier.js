@@ -5,7 +5,7 @@
   const SHORT = ['Mission', 'Integration', 'Engines and subsystems', 'Parts', 'Processed materials', 'Raw materials'];
   window.TIERS = () => T.map((n, k) => { const A = data().A.filter(a => a.t === k); return { n, s: SHORT[k], ca: A.filter(a => !a.key).length, ab: A.filter(a => a.key).length }; });
   const WHAT = ['who flies the launch and uses it', 'who puts the vehicle together and tests it', 'who makes engines, avionics and payloads', 'who makes the parts inside them', 'who makes what the parts are made from', 'who digs and refines the minerals'];
-  const COL = { ca: '#1F7A5C', al: '#8DB8A8', us: '#C9A45C', of: '#A61C28', un: '#E2DED3' }, KN = { ca: 'Canada', al: 'Ally or middle power', us: 'United States', of: 'Other foreign', un: 'Not on record' }, W = 1000;
+  const COL = { ca: '#1F3442', al: '#5F7D90', us: '#857F71', of: '#4F483D', un: '#E2DED3' }, KN = { ca: 'Canada', al: 'Ally or middle power', us: 'United States', of: 'Other foreign', un: 'Not on record' }, W = 1000;
   Object.assign(CON, { mode: 'canada', lv: 1 });
   let D = null, cap = s => s[0].toUpperCase() + s.slice(1);
   const kc = o => COL[o.k] ? o.k : 'un';

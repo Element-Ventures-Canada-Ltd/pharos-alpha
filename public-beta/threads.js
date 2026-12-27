@@ -60,7 +60,7 @@ window.THR = (function () {
     const other = S && !mine.length && pool.length ? 'None of these is yours yet. Shown for reference.' : '', act = S && mine.length ? S : null, dec = use.filter(done), rows = dec.map(c => CWB.rows.find(x => x.id === c.l.id)).filter(Boolean), same = rows.filter(x => { const c = ENG.cases.find(y => y.l.id === x.id); return c && x.call.startsWith(c.call[0]); }).length;
     // governance also carries the gates and the shift in awards, which no single part stands for
     const gates = S === GV && !L.pick ? issuesAll().filter(i => i.seat === GV) : [];
-    return { t: L.t, seat: S, other, gates, here: L.order ? L.order(open) : open.slice().sort(money), date: L.date, value: open.reduce((a, c) => a + c.annual, 0), decided: dec.length, rows: rows.length, same,
+    return { t: L.t, seat: S, other, gates, here: L.order ? L.order(open) : SGN.rank(open), date: L.date, value: open.reduce((a, c) => a + c.annual, 0), decided: dec.length, rows: rows.length, same,
       next: c => (window.MON ? MON.of(c, act).t : act && STEP[act] ? STEP[act](c) : call(c)), due };
   }
   return { read, lens, MINE, STEP, seatNow };

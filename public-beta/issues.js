@@ -26,7 +26,8 @@ function issuesAll() {
   if (window.CAP) { by('bn:capital-to-first-launch').note = `Budget C$${CAP.budget.toLocaleString('en-CA')}M, all of it still to raise. A first test flight in 2030 lands in ${Math.round(CAP.attempt['2030'] * 100)}% of simulated programmes.`;
     out.push({ id: 'gov:fid', title: 'Gates to the final investment decision', desc: `${CAP.fid.length} criteria must be met before the decision: ${CAP.fid.slice(0, 3).join('; ')}, and ${CAP.fid.length - 3} more.`, seat: 'Governance and project management', cases: [], annual: 0, bills: { mlv: 1 }, go: 'capital', note: `No status is on file for any of the ${CAP.fid.length} criteria, so all read as open.` }); }
   if (window.FC_SHIFT) out.push({ id: 'gov:shift', title: 'Awards that must move to Canadian-controlled firms', desc: FC_SHIFT.sentence, seat: 'Governance and project management', cases: [], annual: 0, bills: {}, go: 'forecast', note: '' });
-  out.sort((a, b) => b.annual - a.annual);
+  // red first, then amber, then green, and within a colour the most money; the ones no part waits on come last
+  out.sort((a, b) => !!b.cases.length - !!a.cases.length || (a.cases.length ? SGN.RK[SGN.group(a.cases)] - SGN.RK[SGN.group(b.cases)] : 0) || b.annual - a.annual);
   return issuesAll.c = out;
 }
 function issuesFor(seat) { return issuesAll().filter(i => i.seat === seat); }
@@ -58,7 +59,7 @@ function issuesView() {
     g += `<g data-iss="${it.id}" style="cursor:pointer" opacity="${dim ? .35 : 1}"><rect x="452" y="${y - 22}" width="254" height="44" fill="${on ? '#F4F2ED' : '#fff'}"/><rect x="452" y="${y - h / 2}" width="5" height="${h}" fill="${on ? '#051C2C' : '#051C2C'}"/><rect x="701" y="${y - h / 2}" width="5" height="${h}" fill="#47657A"/><text x="468" y="${y - 2}" font-size="13" font-weight="600" fill="${on ? '#051C2C' : '#051C2C'}">${esc(short(it.title, 32))}</text><text x="468" y="${y + 14}" font-size="11.5" fill="#3E4A52">${it.cases.length ? it.cases.length + (it.cases.length > 1 ? ' cases' : ' case') + ' · C$' + it.annual.toFixed(1) + 'M a year' : 'no case yet, see the note'}</text></g>`; });
   bills.forEach((b, bi) => { const h = Math.max(6, bt(b)); g += `<rect x="838" y="${by(bi) - h / 2}" width="6" height="${h}" fill="#47657A"/><text x="854" y="${by(bi) - 1}" font-size="13" font-weight="600" fill="#051C2C">${BN[b]}</text><text x="854" y="${by(bi) + 15}" font-size="11.5" fill="#3E4A52">${ENG.fmt(PD.bills[b].top)}</text>`; });
   g += dots + credit(1020, 756 + ex);
-  const tot = ENG.cases.reduce((a, r) => a + r.annual, 0), big = all[0], rows = sel.cases.slice().sort((a, b) => b.annual - a.annual).slice(0, 6).map(x => `<div data-case="${x.l.id}" style="padding:7px 18px;cursor:pointer;line-height:1.25;border-bottom:1px solid #F4F2ED"><b style="font-weight:600;color:#051C2C;font-size:12.5px">${short(x.l.n, 44)}</b><br><span style="font-size:11.5px;color:#3E4A52">${x.call[0]} · ${x.bill.name} · C$${x.annual.toFixed(1)}M a year</span></div>`).join('');
+  const tot = ENG.cases.reduce((a, r) => a + r.annual, 0), big = all[0], rows = SGN.rank(sel.cases).slice(0, 6).map(x => `<div data-case="${x.l.id}" style="padding:7px 18px;cursor:pointer;line-height:1.25;border-bottom:1px solid #F4F2ED"><b style="font-weight:600;color:#051C2C;font-size:12.5px">${short(x.l.n, 44)}</b><br><span style="font-size:11.5px;color:#3E4A52">${x.call[0]} · ${x.bill.name} · C$${x.annual.toFixed(1)}M a year</span></div>`).join('');
   const board = SEAT_ROUTE[sel.seat], isObj = REG.o.some(o => o.id === sel.id);
   window.LIVE = 1;
   const h = `${topbar('Home', seat || undefined)}

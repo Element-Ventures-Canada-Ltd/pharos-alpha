@@ -30,9 +30,9 @@
   MTS.view = MTS.view || 'dash';
   const pane0 = MATTER.pane, side0 = MATTER.side;
   const tab = (on) => `<span class="pill" data-mt-view="dash" role="button" tabindex="0" style="cursor:pointer;flex:none;${on ? 'background:#E2DED3;' : ''}color:${NAVY};font-weight:600">Dashboard</span>`;
-  const COL = { ca: '#1F7A5C', al: '#8DB8A8', us: '#C9A45C', of: OX, un: '#fff' }, WHO = { ca: 'Canada', al: 'Allies', us: 'United States', of: 'Other foreign', un: 'Not on record' };
+  const COL = { ca: '#1F3442', al: '#5F7D90', us: '#857F71', of: '#4F483D', un: '#fff' }, WHO = { ca: 'Canada', al: 'Allies', us: 'United States', of: 'Other foreign', un: 'Not on record' };
   function dash(i) {
-    const o = REG.o[i], S = scoreOf(i) || { s: 0, L: [], v: 0 }, m = o.m || {}, H = (parseFloat(scr.style.height) || 900) - 136, L = [...new Set(S.L)].sort((a, b) => b.annual - a.annual), open = L.filter(r => !r.cleared), body = o.t === 'government body', sum = A => A.reduce((a, r) => a + r.annual, 0);
+    const o = REG.o[i], S = scoreOf(i) || { s: 0, L: [], v: 0 }, m = o.m || {}, H = (parseFloat(scr.style.height) || 900) - 136, L = SGN.rank([...new Set(S.L)]), open = L.filter(r => !r.cleared), body = o.t === 'government body', sum = A => A.reduce((a, r) => a + r.annual, 0);
     const fed = (m.dnd_cad || 0) + (m.fed_other_cad || 0), ctl = { ca: 'Canada', al: 'an ally or middle power', us: 'the United States', of: 'another country' }[o.k] || 'not on record', deg = ORGX.ix().adj[i].length, RL = REG.l.filter(l => l[0] === i || l[1] === i);
     const tile = (a, b, c) => `<div style="flex:1;min-width:0;padding:11px 16px;border-left:1px solid #ECE9E1"><div style="font-size:12.5px;color:${SLATE}">${a}</div><div style="font-size:19px;font-weight:600;color:${NAVY};line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b}</div><div style="font-size:12.5px;color:${SLATE};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c}</div></div>`;
     const cadv = v => v >= 1e9 ? 'C$' + (v / 1e9).toFixed(1) + 'B' : v >= 1e6 ? 'C$' + (v / 1e6).toFixed(1) + 'M' : 'C$' + Math.round(v / 1e3).toLocaleString('en-CA') + 'K';

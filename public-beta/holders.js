@@ -4,7 +4,7 @@
 // A holder's row: name, what it is, share (null when the source gives none), how it reads, country of control on record (ca, al, us or null), source.
 (function () {
   if (!window.OWN) return;
-  const INK = '#051C2C', SLATE = '#3E4A52', DASH = '#7A7A7A', COL = { ca: '#1F7A5C', al: '#1F7A5C', us: '#B07F2C' };
+  const INK = '#051C2C', SLATE = '#3E4A52', DASH = '#7A7A7A', COL = { ca: '#1F3442', al: '#1F3442', us: '#857F71' };
   const SRC = {
     mdaS: ['Simply Wall St', 'https://simplywall.st/stocks/ca/capital-goods/tsx-mda/mda-space-shares/ownership', '24 December 2026'],
     csg: ['BNN Bloomberg', 'https://www.bnnbloomberg.ca/business/company-news/2026/12/23/mda-space-adopts-poison-pill-after-czech-defence-group-becomes-top-shareholder/', '23 December 2026'],

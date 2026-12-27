@@ -13,6 +13,6 @@ window.DECS = (function () {
     ['qual', 'Qualify the printed engine parts', 'Science and engineering', 'Testing is over a fifth of the cost']
   ].map(d => ({ id: d[0], t: d[1], seat: d[2], why: d[3], C: [] })), rest = { id: 'other', t: 'Decide the rest', seat: 'Governance and project management', why: 'No single rule leads', C: [] };
   ENG.cases.forEach(c => (D.find(d => c.rs.some(r => r.id === d.id)) || rest).C.push(c));
-  const L = D.concat(rest).filter(d => d.C.length); L.forEach(d => { d.C.sort((a, b) => b.annual - a.annual); d.v = d.C.reduce((a, c) => a + c.annual, 0); });
+  const L = D.concat(rest).filter(d => d.C.length); L.forEach(d => { d.C.sort(SGN.by); d.v = d.C.reduce((a, c) => a + c.annual, 0); });
   return { L, by: id => L.find(d => d.id === id), of: c => L.find(d => d.C.includes(c)) };
 })();

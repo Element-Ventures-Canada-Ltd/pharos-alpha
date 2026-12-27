@@ -34,14 +34,14 @@ html.phn #scr [data-rfi^="B:"]{display:flex;align-items:center;gap:12px;text-ali
 `; document.head.appendChild(css);
 
   // ---- the tree every "one question, its branches" screen uses, as a list under headings
-  const ST = { ready: '#1F7A5C', ally: '#8DB8A8', way: '#B07F2C', open: '#B07F2C', risk: '#A61C28', none: '' }, dot = s => `<i style="${ST[s] ? 'background:' + ST[s] : 'border:1.5px dashed #9A9A9A'}"></i>`;
+  const ST = { ready: '#1F7A5C', ally: '#8DB8A8', way: '#B07F2C', open: '#B07F2C', risk: '#A61C28', num: '#47657A', none: '' }, dot = s => `<i style="${s === 'ring' ? 'box-sizing:border-box;background:#fff;border:2.5px solid #1F7A5C' : ST[s] ? 'background:' + ST[s] : 'border:1.5px dashed #9A9A9A'}"></i>`;
   const tree = (r, B) => `<ul class="pl" data-mt-tree>${B.map(b => { const s = b.s || (b.L.find(q => q.s === 'risk') || b.L[0] || {}).s; return `<li class="h" ${b.at ? b.at + ' role="button" tabindex="0"' : ''}>${dot(s)}<span><b>${esc(b.t)}</b>${b.sub ? `<small>${esc(b.sub)}</small>` : ''}</span></li>` + b.L.map(q => { const y = v => (Math.max(2019, Math.min(2035, v)) - 2019) / 16 * 100; return `<li data-mt-leaf ${q.at ? q.at + ' role="button" tabindex="0"' : ''} class="${q.on ? 'on' : ''}">${dot(q.s)}<span><b>${esc(q.t)}</b>${q.d ? `<small>${esc(q.d)}</small>` : ''}${q.bar ? `<span class="pbar" title="${Math.floor(q.bar[0])} to ${Math.floor(q.bar[1])}"><u style="left:${y(q.bar[0])}%;width:${Math.max(3, y(q.bar[1]) - y(q.bar[0]))}%;background:${ST[q.s] || '#9A9A9A'}"></u></span>` : ''}</span></li>`; }).join(''); }).join('')}</ul>`;
 
   // ---- a wide picture, read back as text: words that open the same thing make one line, in the order the eye takes them
   function words(svg) {
     const box = svg.getBoundingClientRect(), k = box.width / (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width || +svg.getAttribute('width') || box.width) || 1, L = [], by = new Map();
     svg.querySelectorAll('text').forEach(t => {
-      const s = t.textContent.replace(/\s+/g, ' ').trim(); if (!s) return; const r = t.getBoundingClientRect(); if (!r.width) return; const c = getComputedStyle(t); if (c.visibility === 'hidden' || +c.opacity < .15) return;
+      const s0 = t.textContent.replace(/\s+/g, ' ').trim(), s = { '?': 'Assumption, no evidence yet', '!': 'Evidence points against it', '✓': 'Evidence supports it' }[s0] || s0; if (!s) return; const r = t.getBoundingClientRect(); if (!r.width) return; const c = getComputedStyle(t); if (c.visibility === 'hidden' || +c.opacity < .15) return;
       let g = t.parentElement, hit = null, op = 1; while (g && g !== svg) { if (!hit && [...g.attributes].some(a => /^data-/.test(a.name) && !/^data-(named|keep|mt-bar|k|i|x|y|ph)$/.test(a.name))) hit = g; op *= +getComputedStyle(g).opacity; g = g.parentElement; } if (op < .3) return;
       const o = { s, x: (r.left - box.left) / k, y: (r.top - box.top) / k, x2: (r.right - box.left) / k, y2: (r.bottom - box.top) / k, f: parseFloat(c.fontSize), w: +c.fontWeight, c: c.fill, a: c.textAnchor };
       const key = hit || t.closest('g[data-ph-row]'); if (key && by.has(key)) { by.get(key).t.push(o); return; } const b = { t: [o], hit }; L.push(b); if (key) by.set(key, b);
