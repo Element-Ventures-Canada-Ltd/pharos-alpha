@@ -12,9 +12,12 @@
   const n = G.reduce((a, g) => a + g[1].length, 0);
   const at = p => { const [r, s] = p.split('|'), c = cur()[0]; if (p === 'chain') return c === 'object' && window.MTS && MTS.view === 'chain' && !!OBJ.id; if (r !== c) return false; if (r === 'cfo') return (INV.v === 'site') === !!s; if (!s) return r !== 'object' || !LND.c && !OBJ.id; const [k, v] = s.split('='); return r === 'watchtower' ? WTB.mode === 'risk' && (RKV.by === 'bn') === (k === 'RKV.by') : !OBJ.id && LND.c === v; };
   window.IDX = { G, n, html: () => `<div style="display:flex;align-items:baseline;gap:12px;padding:4px 8px 12px"><b class="h" style="font-size:19px">Index</b><span style="font-size:13.5px;color:#3E4A52">Every view, by the question it answers</span></div><div class="idx">${G.map(g => `<div><p>${g[0]}</p>${g[1].map(x => `<a href="#" data-idx="${x[1]}" class="${at(x[1]) ? 'on' : ''}">${x[0]}<small>${x[2]}</small></a>`).join('')}</div>`).join('')}</div>` };
-  HOOKS.unshift((ev, q) => { const a = q('[data-idx]'); if (!a) return false; ev.preventDefault(); document.getElementById('nav').classList.remove('open'); const p = a.dataset.idx, [r, s] = p.split('|');
+  const pick = (ev, q) => { const a = q('[data-idx]'); if (!a) return false; ev.preventDefault(); document.getElementById('nav').classList.remove('open'); const p = a.dataset.idx, [r, s] = p.split('|');
     if (p === 'chain') { CHN.open('reg:sh-2', 'auto'); return true; }
     if (r === 'cfo') { INV.v = s ? 'site' : 'market'; go(r); return true; }
     if (r === 'object') { OBJ.id = null; LND.c = LND.g = null; if (s) LND.c = s.split('=')[1]; } else if (s) { WTB.mode = 'risk'; RKV.pg = 0; RKV.by = /^RKV/.test(s) ? 'bn' : 'case'; }
-    go(r); return true; });
+    go(r); return true; };
+  HOOKS.unshift(pick);
+  // the Index list sits outside the screen, so it needs its own listener
+  document.getElementById('nav-l').addEventListener('click', ev => pick(ev, s => ev.target.closest(s)));
 })();
