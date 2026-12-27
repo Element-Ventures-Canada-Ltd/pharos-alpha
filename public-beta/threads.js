@@ -24,7 +24,7 @@ window.THR = (function () {
   // the section and what is open in it: heading, which cases, in what order
   function lens() {
     const r = cur()[0], byI = i => ({ t: i.title, f: c => i.cases.includes(c), pick: 1 }), rec = id => { const o = REG.o.find(x => x.id === id); if (!o) return null; const i = iss(o.id); if (i) return byI(i); const k = low(o.n); return { t: 'Lines that name it', f: c => c.l.cd.some(d => low(d[0]) === k) || low(c.l.n) === k, pick: 1 }; };
-    if (r === 'home' || r === 'record' || r === 'path' || r === 'macro') return { t: 'Where to start', order: spread };
+    if (r === 'home' || r === 'record' || r === 'path' || r === 'macro' || r === 'horizon') return { t: 'Where to start', order: spread };
     if (r === 'watchtower') { const i = iss(WTB.sel); return WTB.mode === 'lines' && i ? byI(i) : WTB.mode === 'time' ? { t: 'Must be ordered first', order: L => L.slice().sort(soon), date: 1 } : WTB.mode === 'gap' ? { t: 'Waiting on money', f: c => has(c, 'fin', 'infra', 'econ') } : { t: 'Holding up the most spending' }; }
     if (r === 'issues') { const i = iss(ISS.sel); return i ? byI(i) : { t: 'One from each bottleneck', order: spread }; }
     if (r === 'constellation' && CON.mode === 'value' && !CON.sel) return REGV.scope();

@@ -9,16 +9,15 @@
   const words = h => h.replace(/\b(\w+) Investigator (\d+)/g, '$1 check $2').replace(/Agent runs/g, 'Checks run').replace(/each (?:one )?opens an agent run/g, 'each one is looked at').replace(/cleared by (?:the )?agents?/g, 'cleared by the rules').replace(/cleared by an agent/g, 'cleared by the rules').replace(/Agent checks/g, 'Checks on the rule').replace(/\bThe agent cleared\b/g, 'The rules cleared').replace(/graded before any person reads it/g, 'read before a person sees it').replace(/ runs<\/span>/, ' lines</span>').replace(/JSON file from the (?:firm|organization)/g, 'our reference design').replace(/Instances  ›  All instances/g, 'Watchtower').replace(/All instances/g, 'All Canadian programmes').replace(/Instances and what gates them/g, 'Programs and what holds them up').replace(/Pharos view/g, 'Suggested');
 
   // ---- Watchtower: whole system, the request, spending held up, timeline, rules ----
-  const TB = [['macro', 'All Canadian programmes'], ['risk', 'Risk ranking'], ['rfi', 'The request'], ['lines', 'Spending held up'], ['time', 'Timeline'], ['rules', 'Rules']];
-  window.wtTabs = () => { const at = cur()[0], on = at === 'macro' ? 'macro' : at === 'rules' || at === 'rule' || at === 'backtest' ? 'rules' : WTB.mode; return `<div data-wt-tabs style="display:flex;gap:6px;flex:none">${TB.map(([k, t]) => `<span data-br-wt="${k}" role="button" tabindex="0" class="pill" style="cursor:pointer;padding:7px 13px;border-radius:18px;font-size:13px;font-weight:600;border:1px solid ${on === k ? BL : '#DAD5C8'};background:${on === k ? '#E2DED3' : '#fff'};color:${NAVY}">${t}</span>`).join('')}</div>`; };
+  const TB = [['horizon', 'Horizon'], ['macro', 'All Canadian programmes'], ['risk', 'Risk ranking'], ['rfi', 'The request'], ['lines', 'Spending held up'], ['time', 'Timeline'], ['rules', 'Rules']];
+  window.wtTabs = () => { const at = cur()[0], on = at === 'horizon' ? 'horizon' : at === 'macro' ? 'macro' : at === 'rules' || at === 'rule' || at === 'backtest' ? 'rules' : WTB.mode; return `<div data-wt-tabs style="display:flex;gap:6px;flex:none">${TB.map(([k, t]) => `<span data-br-wt="${k}" role="button" tabindex="0" class="pill" style="cursor:pointer;padding:7px 13px;border-radius:18px;font-size:13px;font-weight:600;border:1px solid ${on === k ? BL : '#DAD5C8'};background:${on === k ? '#E2DED3' : '#fff'};color:${NAVY}">${t}</span>`).join('')}</div>`; };
   const strip = (tabs, t, d, right) => `<div style="position:absolute;left:0;right:0;top:52px;height:60px;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid #DAD5C8">${tabs}<b class="h" style="font-size:17px;white-space:nowrap">${t}</b><span style="font-size:13.5px;color:${SLATE};min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1">${d || ''}</span>${right || ''}</div>`;
   const headless = (h, bar) => h.replace(/<div style="position:absolute;left:0;(?:top:52px;right:0|right:0;top:52px);[\s\S]*?(?=<div (?:class="pane"|style="position:absolute;left:0;top:112px))/, bar);
   R('macro')[2] = () => { const h = live(S3[0])(); return words(headless(h, strip(wtTabs(), `${ENG.person} decisions wait on a person, on 4 parts lists`, '', '<span class="btn gh" data-go="constellation" role="button" tabindex="0">Open in Galaxy</span>'))); };
   R('rules')[2] = () => words(headless(watchView(), strip(wtTabs(), (n => n ? `${n} of ${ENG.rules.length} rules should change` : 'No rule waits for a change')(ENG.rules.filter(r => { const s = wtStats()[r.id]; return s && s.prop[0] !== 'Keep' && !WT.decided[r.id]; }).length), '')));
   R('rule')[2] = () => words(ruleView());
 
-  // ---- Galaxy: data lineage as a tab ----
-  const c0 = R('constellation')[2]; R('constellation')[2] = () => c0().replace(/(<div data-gx-tabs[\s\S]*?)(<\/div>)/, `$1<span data-go="lineage" role="button" tabindex="0" style="cursor:pointer;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:16px;white-space:nowrap;color:${NAVY};border:1px solid #DAD5C8;background:#fff">Data lineage</span>$2`);
+  // ---- data lineage: a tab of Data architecture, no longer of Galaxy ----
   R('lineage')[2] = () => words(lineageView());
 
   // ---- Cases: every check first, or the decisions they add up to ----
@@ -69,7 +68,7 @@
   MATTER.pane = i => MTS.view === 'dash' ? dash(i) : pane0(i).replace(/<span class="pill" data-mt-view="now"/, tab(0) + '$&');
   // the first pill of the older header sits right after its title
   HOOKS.unshift((ev, q) => { let n;
-    if ((n = q('[data-br-wt]'))) { const k = n.dataset.brWt; if (k === 'macro' || k === 'rules') { go(k); return true; } WTB.mode = k; if (cur()[0] === 'watchtower') render(); else go('watchtower'); return true; }
+    if ((n = q('[data-br-wt]'))) { const k = n.dataset.brWt; if (k === 'horizon' || k === 'macro' || k === 'rules') { go(k); return true; } WTB.mode = k; if (cur()[0] === 'watchtower') render(); else go('watchtower'); return true; }
     if ((n = q('[data-br-how]'))) { TODO.how = +n.dataset.brHow; TODO.d = null; render(); return true; }
     return false; });
   R('macro')[1] = 'Macro dashboard'; R('instance')[1] = 'One program';
