@@ -256,8 +256,8 @@ function galaxyView() {
   if (r) acts.push(`<span class="btn gh" data-case="${esc(si.line.id)}" style="justify-content:center;border-color:#051C2C;color:#051C2C">Open the case</span>`);
   if (si.o) acts.push(`<span class="btn gh" data-gal-obj="${si.ri}" style="justify-content:center">Open the object</span>`);
   window.LIVE = 1;
-  const h = `${topbar('Galaxy')}
-  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #DAD5C8"><span class="lab" style="flex:none">Galaxy</span><b class="h" style="font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(GX.head(sel))}</b><span style="flex:1"></span>${fedchip('Pharos public node')}</div>
+  const h = `${topbar('Entity 360')}
+  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #DAD5C8"><span data-go="object" role="button" tabindex="0" style="color:#051C2C;font-weight:600;font-size:12.5px;flex:none;cursor:pointer">Entity 360</span><span style="color:#9A9A9A">›</span><b class="h" style="font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(GX.head(sel))}</b><span style="flex:1"></span>${fedchip('Pharos public node')}</div>
   <div class="pane" style="left:0;top:110px;width:260px;bottom:26px;border-top:0;overflow:hidden"><div class="ph"><span class="h">Start from</span></div>
    <div style="padding:6px 0 2px"><div class="lab" style="padding:2px 14px 2px">Bills</div>${bills}<div class="lab" style="padding:8px 14px 2px">Most connected in the registry</div>${regs}${here}</div>
    <div class="ph" style="border-top:1px solid #DAD5C8;margin-top:6px"><span class="h">Legend</span></div>${legend}
@@ -270,7 +270,7 @@ function galaxyView() {
    ${facts}
    <div style="padding:10px 18px 4px"><span class="lab">Trail from the start</span><div style="font-size:12.5px;margin-top:4px;line-height:1.3">${GX.trail(G, GAL.sel)}</div></div>
    <div style="position:absolute;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:8px">${acts.join('')}</div></div>
-  ${foot(4, 'Galaxy, supply chain', 'RFI 2.2(b) multi-tier mapping, Annex A Q3 tier depth, Q4 mapping by item')}`;
+  ${foot(4, 'Entity 360, supply chain trace', 'RFI 2.2(b) multi-tier mapping, Annex A Q3 tier depth, Q4 mapping by item')}`;
   window.LIVE = 0;
   return h;
 }

@@ -21,7 +21,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     ['trade', 'Trade and cooperation', 'Trade and cooperation board', ['bills', 'reg', 'trade'], ['Trade and cooperation']],
     ['forecast', 'Funding forecast', 'Funding forecast', ['fcd'], ['Governance and project management']],
     ['issues', 'Open issues by lens', 'Open issues by lens', ['bills', 'reg', 'cap', 'rules'], null],
-    ['galaxy', 'Galaxy', 'Galaxy, supply chain', ['bills', 'reg'], ['Macro view, all lenses']],
+    ['galaxy', 'Entity 360', 'Entity 360, supply chain trace', ['bills', 'reg'], ['Macro view, all lenses']],
     ['watchtower', 'Watchtower', 'Watchtower', ['rules'], ['Macro view, all lenses']]];
   const MACRO = 'Macro view, all lenses';
   const mode = (a, d) => { const m = {}; a.forEach(x => x && (m[x] = (m[x] || 0) + 1)); const k = Object.keys(m).sort((p, q) => m[q] - m[p])[0]; return k || d; };
