@@ -130,12 +130,13 @@
 // The view: route 'late'
 window.LATE = window.LATE || { bill: null, id: null };
 function lateView() {
-  const X = window.LEAD, E = ENG, fm = X.fmtT, T = X.today, kc = X.counts;
+  const X = window.LEAD, E = ENG, fm = X.fmtT, T = X.today;
   const short = (s, n) => s.length > n ? CUT(s, n) : s;
   const two = (s, n) => { if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i > 0 ? i : n), short(s.slice(i > 0 ? i + 1 : n), n)]; };
-  const all = Object.values(X.by), late = all.filter(x => x.status === 'late'), lateVal = late.reduce((s, x) => s + x.annual, 0);
+  const shared = OWNW.shown(LATE.bill || 'mlv'), all = Object.values(X.by).filter(x => shared ? OWNW.shown(E.byId[x.id].bill) : E.byId[x.id].bill === LATE.bill), late = all.filter(x => x.status === 'late'), lateVal = late.reduce((s, x) => s + x.annual, 0);
+  const kn = f => all.filter(f).length, kc = { lines: all.length, onRecord: kn(x => x.basis === 'on record'), calibrated: kn(x => x.basis === 'calibrated rule'), planning: kn(x => x.basis === 'planning rule'), now: kn(x => x.status === 'order now') };
   const bills = Object.values(PD.bills);
-  if (!LATE.bill) { const tops = bills.map(b => [b.id, all.filter(x => E.byId[x.id].bill === b.id && x.status === 'late').length]); LATE.bill = tops.sort((a, b) => b[1] - a[1])[0][0]; }
+  if (!LATE.bill) { const tops = bills.filter(b => OWNW.shown(b.id)).map(b => [b.id, all.filter(x => E.byId[x.id].bill === b.id && x.status === 'late').length, all.filter(x => E.byId[x.id].bill === b.id && x.status === 'order now').length]); LATE.bill = tops.sort((a, b) => b[1] - a[1] || b[2] - a[2])[0][0]; }
   const B = PD.bills[LATE.bill], ms = X.milestones[B.id];
   const mine = all.filter(x => E.byId[x.id].bill === B.id).sort((a, b) => a.slack - b.slack || b.annual - a.annual);
   const urgent = mine.filter(x => x.status !== 'on time'), shownBase = urgent.length ? urgent : mine, shown = shownBase.slice(0, 14), more = shownBase.length - shown.length;
@@ -145,7 +146,7 @@ function lateView() {
   const fmtM = v => 'C$' + (v >= 10 ? v.toFixed(1) : v.toFixed(2)) + 'M';
 
   // answer first
-  const ans = `${late.length} of ${kc.lines} bill lines are already late for their programme's milestone, worth ${fmtM(lateVal)} a year at the demand on file; ${kc.now} more must be ordered within six months.`;
+  const ans = !late.length ? `No order is late yet. ${kc.now} of ${kc.lines} bill lines must be ordered within six months.` : `${late.length} of ${kc.lines} bill lines are already late for their programme's milestone, worth ${fmtM(lateVal)} a year at the demand on file; ${kc.now} more must be ordered within six months.`;
 
   // left: schedule for the selected bill
   const W = 760, x0 = 262, x1 = W - 104;
@@ -165,7 +166,7 @@ function lateView() {
   g += `<line x1="${sx(ms.t)}" y1="${y0 - 12}" x2="${sx(ms.t)}" y2="${yEnd + 4}" stroke="#051C2C" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${sx(ms.t) + 4}" y="${yEnd + 32}" font-size="11" fill="#051C2C" text-anchor="end" font-weight="600">${esc(ms.what)}, ${ms.when}</text>`;
   const legend = `<g transform="translate(16,${yEnd + 52})"><rect width="22" height="10" rx="2" fill="#A61C28"/><text x="28" y="9" font-size="11" fill="#3E4A52">late: the order-by date has passed</text><rect x="228" width="22" height="10" rx="2" fill="#B07F2C"/><text x="256" y="9" font-size="11" fill="#3E4A52">order within six months</text><circle cx="430" cy="5" r="3.5" fill="#E2DED3"/><text x="440" y="9" font-size="11" fill="#3E4A52">need date; the bar starts at the order-by date</text></g>`;
   const svgH = yEnd + 70;
-  const pills = bills.map(b => { const n = nb(b.id).filter(x => x.status === 'late').length; return `<span class="chip ${b.id === B.id ? 'c-per' : 'c-ok'}" data-late-bill="${b.id}" style="cursor:pointer">${esc(b.name.replace('NordSpace ', ''))} · ${n} late</span>`; }).join('');
+  const pills = bills.filter(b => OWNW.shown(b.id, B.id)).map(b => { const n = nb(b.id).filter(x => x.status === 'late').length; return `<span class="chip ${b.id === B.id ? 'c-per' : 'c-ok'}" data-late-bill="${b.id}" style="cursor:pointer">${esc(b.name.replace('NordSpace ', ''))} · ${n} late</span>`; }).join('');
   const cB = s => nb(B.id).filter(x => x.status === s).length;
   const leftNote = urgent.length ? `${cB('late')} late, ${cB('order now')} to order within six months, ${cB('on time')} on time of ${mine.length} lines.${more > 0 ? ' Showing the ' + shown.length + ' with least slack, and ' + more + ' more.' : ''}` : `No line on this bill is late or due within six months; the ${shown.length} with least slack are shown.`;
 

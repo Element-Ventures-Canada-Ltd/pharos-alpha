@@ -210,7 +210,7 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
       fg += ro ? `<g data-obj="${esc(ro.id)}" style="cursor:pointer"><title>Open ${esc(ro.n)} in Entity 360</title>${t}</g>` : t;
     });
     if (!firms.length) fg = `<text x="20" y="40" font-size="12.5" fill="#3E4A52">No firm is named on this bill's lines.</text>`;
-    const pills = Object.keys(INST).map(k2 => `<span class="pill" data-inst="${k2}" style="cursor:pointer;${k2 === id ? 'background:#E2DED3;color:#051C2C;border-color:#051C2C' : ''}">${INST[k2][0]} · ${esc(PD.bills[k2].name)}</span>`).join('');
+    const pills = Object.keys(INST).filter(k2 => OWNW.shown(k2, id)).map(k2 => `<span class="pill" data-inst="${k2}" style="cursor:pointer;${k2 === id ? 'background:#E2DED3;color:#051C2C;border-color:#051C2C' : ''}">${INST[k2][0]} · ${esc(PD.bills[k2].name)}</span>`).join('');
     window.LIVE = 1;
     const h = `${topbar('Home')}
   <div style="position:absolute;left:0;right:0;top:52px;height:44px;display:flex;align-items:center;gap:8px;padding:0 20px"><span class="lab" style="margin-right:4px">Customer · programme</span>${pills}<span style="flex:1"></span>${fedchip(INST[id][1])}</div>
