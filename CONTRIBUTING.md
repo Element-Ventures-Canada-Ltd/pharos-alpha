@@ -2,7 +2,7 @@ Handling: Unclassified — public
 
 # Contributing
 
-OpenPosture is part of the OpenChokepoint programme and uses the same contributor terms.
+This repository, the open tier of PHAROS Alpha by Element Ventures, is part of the OpenChokepoint programme and uses the same contributor terms.
 
 1. **Sign once.** On your first pull request the CLA bot asks you to post a one-line signing statement; that covers all your later contributions ([CLA.md](CLA.md)). If you contribute for an organization, it signs [CCLA.md](CCLA.md) first and its contributors are allowlisted.
 2. **Pick an issue.** Start with `good first issue`, or a `bounty` issue under [BOUNTIES.md](BOUNTIES.md) (a deferred ledger: see [LEDGER.md](LEDGER.md)). Comment to claim it before you start.

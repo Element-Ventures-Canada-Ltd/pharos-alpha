@@ -2,47 +2,53 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Canada Space Supply Chain Map</title>
 <!-- Handling: Unclassified — public (public build). SPDX-License-Identifier: Apache-2.0 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-700-normal.woff2) format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:"Literata";src:url(fonts/literata-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Literata";src:url(fonts/literata-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Literata";src:url(fonts/literata-latin-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
 /* Layout: dashboard. Ink command bar, KPI rail, then a 12-column canvas: network + geography, coverage + path, parts explorer. */
 :root{
-  --bar:#17232B; --bar-fg:#E6EEF0; --bar-muted:#93A4AE;
-  --bg:#EEF2F3; --panel:#FFFFFF; --ink:#17232B; --ink2:#33434D; --muted:#5A6B78; --line:#D5DEE1; --hover:#E3F1F3;
-  --accent:#137A88;
-  --own-ca:#1F8A5B; --own-sub:#B7860B; --own-fo:#5B6FB5;
-  --st-ok:#1F8A5B; --st-warn:#C2621A; --st-crit:#D6295E;
-  --seq0:#E3F1F3; --seq1:#9CCFD6; --seq2:#4FA7B3; --seq3:#137A88;
-  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --bar:#051C2C; --bar-fg:#FFFFFF; --bar-muted:#B3BDC6;
+  --bg:#F0F0F0; --panel:#FFFFFF; --ink:#051C2C; --ink2:#222222; --muted:#4D4D4D; --line:#D9D9D9; --hover:#EDF1FF;
+  --accent:#2251FF;
+  --own-ca:#051C2C; --own-sub:#0079B3; --own-fo:#6B6B6B;
+  --st-ok:#051C2C; --st-warn:#6B6B6B; --st-crit:#2251FF; --on-fill:#FFFFFF;
+  --seq0:#F0F0F0; --seq1:#D3DCFF; --seq2:#8FB0FF; --seq3:#2251FF; --seq-fg:#FFFFFF;
+  --f-display:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --f-serif:"Literata",Georgia,"Times New Roman",serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bar:#0B1216; --bg:#11191E; --panel:#17232B; --ink:#E6EEF0; --ink2:#C3D0D6; --muted:#93A4AE; --line:#2C3B44; --hover:#1E3A40;
-  --accent:#4FB3C0; --own-ca:#2FA673; --own-sub:#C08A12; --own-fo:#6F86DB;
-  --st-ok:#2FA673; --st-warn:#E0823A; --st-crit:#F06A92;
-  --seq0:#1E2C33; --seq1:#1F5A63; --seq2:#2F8C99; --seq3:#5CC3CF; color-scheme:dark}}
+  --bar:#03121D; --bg:#051C2C; --panel:#0B2A40; --ink:#FFFFFF; --ink2:#E6EBEF; --muted:#B3BDC6; --line:#24485F; --hover:#123952;
+  --accent:#00A9F4; --own-ca:#FFFFFF; --own-sub:#8FB0FF; --own-fo:#B3BDC6;
+  --st-ok:#FFFFFF; --st-warn:#B3BDC6; --st-crit:#00A9F4; --on-fill:#051C2C;
+  --seq0:#123952; --seq1:#24485F; --seq2:#1B41CC; --seq3:#2251FF; --seq-fg:#FFFFFF; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bar:#0B1216; --bg:#11191E; --panel:#17232B; --ink:#E6EEF0; --ink2:#C3D0D6; --muted:#93A4AE; --line:#2C3B44; --hover:#1E3A40;
-  --accent:#4FB3C0; --own-ca:#2FA673; --own-sub:#C08A12; --own-fo:#6F86DB;
-  --st-ok:#2FA673; --st-warn:#E0823A; --st-crit:#F06A92;
-  --seq0:#1E2C33; --seq1:#1F5A63; --seq2:#2F8C99; --seq3:#5CC3CF; color-scheme:dark}
+  --bar:#03121D; --bg:#051C2C; --panel:#0B2A40; --ink:#FFFFFF; --ink2:#E6EBEF; --muted:#B3BDC6; --line:#24485F; --hover:#123952;
+  --accent:#00A9F4; --own-ca:#FFFFFF; --own-sub:#8FB0FF; --own-fo:#B3BDC6;
+  --st-ok:#FFFFFF; --st-warn:#B3BDC6; --st-crit:#00A9F4; --on-fill:#051C2C;
+  --seq0:#123952; --seq1:#24485F; --seq2:#1B41CC; --seq3:#2251FF; --seq-fg:#FFFFFF; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--f-body);margin:0}
+body{background:var(--bg);color:var(--ink2);font:14px/1.5 var(--f-body);margin:0}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .top{background:var(--bar);color:var(--bar-fg);padding-inline:20px;padding-block:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.brand{font:800 13px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--bar-fg)}
-.brand span{color:var(--bar-muted);font-weight:500;letter-spacing:.08em}
+.brand{font:700 14px/1.2 var(--f-display);color:var(--bar-fg)}
+.brand span{color:var(--bar-muted);font-weight:400}
 .top h1{font:700 18px/1.2 var(--f-display);margin:0;flex:1 1 260px}
-.badge{font:500 12px var(--f-mono);border:1px solid var(--bar-muted);color:var(--bar-fg);padding:3px 9px;white-space:nowrap}
-.badge.work{border-color:#F0B429;color:#F0B429}
+.badge{font:600 12px var(--f-body);border:1px solid var(--bar-muted);color:var(--bar-fg);padding:3px 9px;white-space:nowrap}
+.badge.work{border-color:#8FB0FF;color:#8FB0FF}
 .wrap{max-width:1360px;margin:0 auto;padding-inline:20px;padding-block:18px 40px;display:grid;gap:16px}
 .wrap>*{min-width:0}
 .ctx{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:13px;color:var(--muted)}
 .ctx b{color:var(--ink);font-weight:600}
 .filterbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.fchip{font:500 12.5px var(--f-body);background:var(--accent);color:var(--panel);border:0;padding:4px 10px;cursor:pointer}
+.fchip{font:600 12.5px var(--f-body);background:var(--accent);color:var(--on-fill);border:0;padding:4px 10px;cursor:pointer}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .kpi{background:var(--panel);border:1px solid var(--line);padding:12px 14px;display:grid;gap:2px;align-content:start;position:relative}
 .kpi b{font:700 28px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
@@ -59,6 +65,14 @@ a{color:var(--accent)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
 .sw{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
 .scroll{overflow-x:auto}
+.netlist{display:none;list-style:none;margin:0;padding:0}
+.netlist li{border-bottom:1px solid var(--line);padding:8px 0;display:grid;gap:4px}
+.netlist button{font:600 14px var(--f-body);color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.netlist button[aria-pressed="true"]{color:var(--accent)}
+.netlist .nl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.bars{min-width:520px}
+.netlist-hint{display:none}
+@media (max-width:760px){.netwrap{display:none}.netlist{display:block}.netlist-hint{display:inline}}
 svg text{font-family:var(--f-body)}
 .net .lnk{fill:none;stroke-opacity:.38;transition:stroke-opacity .15s}
 .net .lnk.dim{stroke-opacity:.06}.net .lnk.hi{stroke-opacity:.85}
@@ -71,18 +85,18 @@ svg text{font-family:var(--f-body)}
 .bars .row{cursor:pointer}
 .bars text{font-size:12px;fill:var(--ink2)}
 .bars .cnt{font:500 11.5px var(--f-mono);fill:var(--muted)}
-.lock{border:1px dashed var(--muted);padding:12px 14px;font-size:13.5px}
-.lock .k{font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lock{border:1px dashed var(--muted);padding:12px 14px;font:13.5px/1.55 var(--f-serif)}
+.lock .k{font:600 11.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .gaplist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 .gaplist li{display:flex;gap:10px;align-items:baseline;font-size:13.5px;border-bottom:1px solid var(--line);padding-bottom:5px}
 .gaplist li .id{font:12px var(--f-mono);color:var(--muted)}
 .st{display:inline-flex;gap:5px;align-items:center;font:600 11.5px var(--f-body);white-space:nowrap}
-.st i{font-style:normal;display:inline-grid;place-items:center;width:14px;height:14px;font-size:10px;color:var(--panel)}
+.st i{display:inline-block;width:10px;height:10px}
 .st.crit{color:var(--st-crit)}.st.crit i{background:var(--st-crit)}
-.st.warn{color:var(--st-warn)}.st.warn i{background:var(--st-warn)}
+.st.warn{color:var(--st-warn)}.st.warn i{border:1.5px solid var(--st-warn)}
 .st.ok{color:var(--st-ok)}.st.ok i{background:var(--st-ok)}
-.own{font:500 11px var(--f-mono);padding:1px 6px;border:1px solid currentColor;white-space:nowrap}
-.own.ca{color:var(--own-ca)}.own.sub{color:var(--own-sub)}.own.fo{color:var(--own-fo)}
+.own{font:600 11px var(--f-body);padding:1px 6px;border:1px solid currentColor;white-space:nowrap}
+.own.ca{color:var(--own-ca)}.own.sub{color:var(--own-sub)}.own.fo{color:var(--own-fo);border-style:dashed}
 .toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
 .chip{font:500 12.5px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 10px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
@@ -104,12 +118,19 @@ tr.detail td{background:var(--bg);font-size:13px}
 .whatif select,.whatif input{font:13px var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:4px 6px;min-width:0}
 .big{font:700 34px/1 var(--f-display);font-variant-numeric:tabular-nums}
 .tip{position:fixed;pointer-events:none;background:var(--bar);color:var(--bar-fg);font-size:12.5px;line-height:1.4;padding:7px 9px;max-width:280px;z-index:10;opacity:0;transition:opacity .1s}
-footer{font:12px/1.5 var(--f-mono);color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}
+footer{font:12px/1.5 var(--f-body);color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.ecl{white-space:nowrap}
+@media (max-width:760px){table.cards thead{display:none}
+  table.cards tr.part{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+  table.cards tr.part td{border:0;padding:0;background:none}
+  table.cards tr.part td:nth-child(n+3){grid-column:1/-1}
+  table.cards td[data-l]::before{content:attr(data-l) ": ";font:500 12px var(--f-body);color:var(--muted)}
+  table.cards tr.detail{display:block}table.cards tr.detail td{display:block}table.cards tr.detail td:first-child{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <div class="top">
-  <div class="brand">OpenPosture <span id="tier">· open shell</span></div>
+  <div class="brand">PHAROS Alpha <span id="tier">by Element Ventures</span></div>
   <h1>Canada Space Supply Chain Map</h1>
   <span class="badge">Module: Turbopump</span>
   <span class="badge" id="viewBadge">Public facts</span>
@@ -123,8 +144,9 @@ footer{font:12px/1.5 var(--f-mono);color:var(--muted);border-top:1px solid var(-
 
   <div class="grid">
     <section class="panel span8" aria-labelledby="netH">
-      <div class="ph"><h2 id="netH">Supply network: assemblies to candidate suppliers</h2><span class="hint">Line width = parts linked. Select a node to filter.</span></div>
-      <div class="scroll"><svg class="net" id="net" role="img" aria-label="Network of assemblies and candidate suppliers"></svg></div>
+      <div class="ph"><h2 id="netH">Supply network: assemblies to candidate suppliers</h2><span class="hint netwrap">Line width = parts linked. Select a node to filter.</span><span class="hint netlist-hint">Select an assembly to filter.</span></div>
+      <div class="scroll netwrap"><svg class="net" id="net" role="img" aria-label="Network of assemblies and candidate suppliers"></svg></div>
+      <ul class="netlist" id="netList" aria-label="Assemblies and their candidate suppliers"></ul>
       <div class="legend"><span><i class="sw" style="background:var(--own-ca)"></i>Canadian-owned</span><span><i class="sw" style="background:var(--own-sub)"></i>Canadian plant, foreign parent</span><span><i class="sw" style="background:var(--own-fo)"></i>Foreign</span><span><i class="sw" style="background:var(--st-crit)"></i>No candidate found</span></div>
     </section>
     <section class="panel span4" aria-labelledby="geoH">
@@ -136,7 +158,7 @@ footer{font:12px/1.5 var(--f-mono);color:var(--muted);border-top:1px solid var(-
 
     <section class="panel span6" aria-labelledby="covH">
       <div class="ph"><h2 id="covH">Coverage by assembly</h2><span class="hint">Parts in each assembly, by status</span></div>
-      <svg class="bars" id="bars" role="img" aria-label="Coverage by assembly"></svg>
+      <div class="scroll"><svg class="bars" id="bars" role="img" aria-label="Coverage by assembly"></svg></div>
       <div class="legend"><span><i class="sw" style="background:var(--st-ok)"></i>Canadian-owned candidate</span><span><i class="sw" style="background:var(--st-warn)"></i>Candidates, none Canadian-owned</span><span><i class="sw" style="background:var(--st-crit)"></i>No candidate found</span></div>
     </section>
     <section class="panel span6" id="right6" aria-labelledby="r6H"></section>
@@ -151,7 +173,7 @@ footer{font:12px/1.5 var(--f-mono);color:var(--muted);border-top:1px solid var(-
         <button class="chip" data-f="ecl" aria-pressed="false">Export-listed</button>
         <input type="search" id="q" placeholder="Search parts or companies" aria-label="Search parts or companies">
       </div>
-      <div class="scroll"><table id="tbl"><thead><tr id="thead"></tr></thead><tbody></tbody></table></div>
+      <div class="scroll"><table id="tbl" class="cards"><thead><tr id="thead"></tr></thead><tbody></tbody></table></div>
     </section>
   </div>
 
@@ -174,7 +196,7 @@ const ownKey = o => o === 'Canadian' ? 'ca' : (o.startsWith('Canadian subsidiary
 const ownLbl = {ca:'Canadian-owned', sub:'CA plant, foreign parent', fo:'Foreign'};
 const ownVar = {ca:'--own-ca', sub:'--own-sub', fo:'--own-fo'};
 const stKey = p => p.gap === 'no_candidate' ? 'crit' : p.gap ? 'warn' : 'ok';
-const stHtml = p => ({crit:'<span class="st crit"><i>✕</i>No candidate</span>', warn:'<span class="st warn"><i>!</i>None Canadian-owned</span>', ok:'<span class="st ok"><i>✓</i>Canadian-owned</span>'})[stKey(p)];
+const stHtml = p => ({crit:'<span class="st crit"><i aria-hidden="true"></i>No candidate</span>', warn:'<span class="st warn"><i aria-hidden="true"></i>None Canadian-owned</span>', ok:'<span class="st ok"><i aria-hidden="true"></i>Canadian-owned</span>'})[stKey(p)];
 const subtree = id => [id, ...(kids[id] || []).flatMap(subtree)];
 const assemblies = T.parts.filter(p => p.level === 1);
 const asmOf = {}; assemblies.forEach(a => subtree(a.id).forEach(i => asmOf[i] = a.id)); asmOf['TP-000'] = 'TP-000';
@@ -195,14 +217,14 @@ function selParts(){
 function setSel(sel){ state.sel = (state.sel && sel && state.sel.kind === sel.kind && state.sel.id === sel.id) ? null : sel; renderAll(); }
 function renderFilterbar(){
   const fb = $('#filterbar'); fb.hidden = !state.sel;
-  if (state.sel) fb.innerHTML = `<span class="muted" style="font-size:12.5px">Filtered by</span><button class="fchip" id="clr" aria-label="Clear filter">${esc(state.sel.label)} ✕</button>`;
+  if (state.sel) fb.innerHTML = `<span class="muted" style="font-size:12.5px">Filtered by</span><button class="fchip" id="clr" aria-label="Clear filter">${esc(state.sel.label)} <span aria-hidden="true">· Clear</span></button>`;
   const b = $('#clr'); if (b) b.onclick = () => setSel(null);
 }
 
 // ---------- header ----------
 $('#ctx').innerHTML = `<span>Reference: <b>${esc(T.reference.description)}</b></span><span>Data as of <b>${esc(T.as_of)}</b></span><span>${S.entities} public-record entities · every record cited</span>`;
 $('#foot-asof').textContent = 'Data as of ' + T.as_of;
-if (O) { $('#tier').textContent = '· working view'; $('#viewBadge').textContent = 'Working view · not for public release'; $('#viewBadge').classList.add('work'); $('#foot-h').textContent = O.handling; }
+if (O) { $('#tier').textContent = 'by Element Ventures · working view'; $('#viewBadge').textContent = 'Working view · not for public release'; $('#viewBadge').classList.add('work'); $('#foot-h').textContent = O.handling; }
 
 // ---------- KPIs ----------
 const noCA = S.parts_no_canadian_owned_candidate - S.parts_no_candidate, covered = S.parts - S.parts_no_canadian_owned_candidate;
@@ -246,6 +268,11 @@ function renderNet(){
   h += `<g class="node ${!s || s.kind === 'none' || s.kind === 'asm' ? '' : 'dim'} ${s && s.kind === 'none' ? 'sel' : ''}" data-kind="none" data-id="NONE" tabindex="0" role="button" aria-label="No candidate found">
     <rect x="${rx}" y="${ry.NONE - 7}" width="6" height="14" fill="${css('--st-crit')}"/><text x="${rx + 12}" y="${ry.NONE + 4}" style="fill:var(--st-crit);font-weight:600">No candidate found (${S.parts_no_candidate} parts)</text></g>`;
   svg.innerHTML = h;
+  $('#netList').innerHTML = assemblies.map(a => { const es = usedEnts.filter(e => linkW[a.id + '|' + e.id]); const none = linkW[a.id + '|NONE'] || 0;
+    return `<li><button type="button" data-id="${a.id}" aria-pressed="${!!(s && s.kind === 'asm' && s.id === a.id)}">${esc(a.name)}</button><div class="nl">` +
+      es.map(e => `<span><i class="sw" style="background:var(${ownVar[ownKey(e.ownership_class)]})"></i>${esc(e.name)}</span>`).join('') +
+      (none ? `<span class="st crit"><i aria-hidden="true"></i>${none} part${none > 1 ? 's' : ''} with no candidate</span>` : '') + '</div></li>'; }).join('');
+  $('#netList').querySelectorAll('button').forEach(b => b.onclick = () => setSel({kind: 'asm', id: b.dataset.id, label: parts[b.dataset.id].name}));
   svg.querySelectorAll('.node').forEach(n => { const go = () => { const k = n.dataset.kind, id = n.dataset.id;
       setSel({kind: k, id, label: k === 'asm' ? parts[id].name : k === 'ent' ? ents[id].name : 'No candidate found'}); };
     n.onclick = go; n.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } };
@@ -264,7 +291,7 @@ const locCount = {}; T.entities.forEach(e => { const k = locKey(e); locCount[k] 
 function renderCarto(){
   const svg = $('#carto'), sz = 44, g = 4, ox = 12, oy = 26; const max = Math.max(...Object.values(locCount));
   const fill = n => !n ? css('--seq0') : n >= 6 ? css('--seq3') : n >= 3 ? css('--seq2') : css('--seq1');
-  const txt = n => n >= 3 ? css('--panel') : css('--ink');
+  const txt = n => n >= 6 ? css('--seq-fg') : css('--ink');
   const s = state.sel;
   let h = `<text x="${ox}" y="16" style="fill:var(--muted);font-weight:600;letter-spacing:.08em">CANADA</text>`;
   const tile = (k, x, y) => { const n = locCount[k] || 0; const sel = s && s.kind === 'loc' && s.id === k;
@@ -314,7 +341,7 @@ function renderRight(){
   {
     const gaps = T.parts.filter(p => p.gap === 'no_candidate');
     el.innerHTML = `<div class="ph"><h2 id="r6H">Gaps to close first</h2><span class="hint">Parts with no public candidate</span></div>
-      <ul class="gaplist">${gaps.map(p => `<li><span class="id">${p.id}</span><span style="flex:1">${esc(p.name)}</span><span class="st crit"><i>✕</i>No candidate</span></li>`).join('')}</ul>
+      <ul class="gaplist">${gaps.map(p => `<li><span class="id">${p.id}</span><span style="flex:1">${esc(p.name)}</span><span class="st crit"><i aria-hidden="true"></i>No candidate</span></li>`).join('')}</ul>
       <div class="lock" style="margin-top:14px"><div class="k">Assessment · private engine</div>Chokepoint scores, lead times, critical path and stress scenarios come from a private engine through the public engine interface. They are not part of the public tier.</div>`;
     return;
   }
@@ -342,11 +369,11 @@ function renderTable(){
     const pv = O && O.parts[p.id];
     rows.push(`<tr class="part" tabindex="0" data-id="${p.id}" aria-expanded="${open.has(p.id)}"><td class="id">${p.id}</td>
       <td><span style="display:inline-block;width:${p.level * 12}px"></span>${esc(p.name)} ${p.export_list.length ? '<span class="ecl">ECL 6-3</span>' : ''}</td>
-      <td>${p.candidate_count}</td><td>${own || '<span class="muted">—</span>'}</td><td>${stHtml(p)}</td>
+      <td data-l="Candidates">${p.candidate_count}</td><td data-l="Ownership">${own || '<span class="muted">—</span>'}</td><td data-l="Status">${stHtml(p)}</td>
       ${O ? workCells(pv) : ''}</tr>`);
     if (open.has(p.id)) {
       const c = p.candidates.map(c => { const e = ents[c.id]; return `<li><b>${esc(e.name)}</b> <span class="own ${ownKey(e.ownership_class)}">${ownLbl[ownKey(e.ownership_class)]}</span> <span class="muted">${esc(e.capability)}</span> ${e.sources.map((s, i) => `<a class="src" href="${esc(s)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(' ')}</li>`; }).join('');
-      rows.push(`<tr class="detail"><td></td><td colspan="${cols - 1}">${c ? '<ul class="cands">' + c + '</ul>' : '<span class="st crit"><i>✕</i>No public record of a company with this capability.</span>'}${p.note ? '<div class="muted" style="margin-top:6px">' + esc(p.note) + '</div>' : ''}${(p.sources || []).length ? '<div style="margin-top:6px">Part sources: ' + p.sources.map((s, i) => `<a class="src" href="${esc(s)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(' ') + '</div>' : ''}</td></tr>`);
+      rows.push(`<tr class="detail"><td></td><td colspan="${cols - 1}">${c ? '<ul class="cands">' + c + '</ul>' : '<span class="st crit"><i aria-hidden="true"></i>No public record of a company with this capability.</span>'}${p.note ? '<div class="muted" style="margin-top:6px">' + esc(p.note) + '</div>' : ''}${(p.sources || []).length ? '<div style="margin-top:6px">Part sources: ' + p.sources.map((s, i) => `<a class="src" href="${esc(s)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(' ') + '</div>' : ''}</td></tr>`);
     }
   }
   $('#tbl tbody').innerHTML = rows.join('') || `<tr><td colspan="${cols}" class="muted">No parts match.</td></tr>`;
