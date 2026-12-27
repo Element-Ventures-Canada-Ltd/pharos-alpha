@@ -2,7 +2,7 @@
 // Finance: one screen in place of three (the investment case, the capital plan, the infrastructure case), with one set of assumptions above all of it.
 // Three questions: what the market can pay for (market.js), who pays for the launch, and what an investor earns. State lives in INV, so a change made on one tab is the same on the other.
 (function () {
-  const INK = '#051C2C', SLATE = '#3E4A52', STOP = '#A61C28', WAIT = '#B07F2C', GO = '#1F7A5C', PALE = '#F4F2ED', S = window.INV;
+  const INK = '#051C2C', SLATE = '#3E4A52', STOP = '#3E4A52', WAIT = '#BDB8AB', GO = '#47657A', PALE = '#F4F2ED', S = window.INV;
   Object.assign(S, { v: 'market', over: 0 });
   const mm = v => v >= 995 ? 'C$' + (v / 1000).toFixed(1) + 'B' : 'C$' + Math.round(v) + 'M', r10 = v => v >= 995 ? mm(v) : 'C$' + Math.round(v / 10) * 10 + 'M', pc = v => Math.round(v * 100) + '%', sg = v => v ? (v > 0 ? '+' : '−') + Math.abs(Math.round(v * 100)) + '%' : 'as planned';
   // ---- the one set of assumptions. Those a tab does not use are dimmed there, never hidden

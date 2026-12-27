@@ -32,7 +32,7 @@ const LX = (() => {
     ['pp', 'People and crews', 'person', ['person', 'occupation/crew']],
     ['cr', 'Chain roles and services', 'out', ['chain role', 'service', 'segment', 'facility']],
     ['np', 'Narrow points, signals', 'test', ['bottleneck', 'indicator', 'risk card', 'data source']]];
-  const SCR = [['cases', 'Cases'], ['ops', 'Operations board'], ['cfo', 'Finance'], ['trade', 'Trade board'], ['forecast', 'Funding forecast'], ['issues', 'Open issues by seat'], ['macro', 'Macro dashboard'], ['galaxy', 'Galaxy, supply chain'], ['object', 'Entity 360'], ['watchtower', 'Watchtower']];
+  const SCR = [['cases', 'Cases'], ['ops', 'Operations board'], ['cfo', 'Finance'], ['trade', 'Trade board'], ['forecast', 'Funding forecast'], ['issues', 'Open issues by lens'], ['macro', 'Macro dashboard'], ['galaxy', 'Galaxy, supply chain'], ['object', 'Entity 360'], ['watchtower', 'Watchtower']];
   const COLS = ['Sources', 'Datasets and entities', 'Rules and models', 'Outputs', 'Screens that show them'];
 
   function build() {
@@ -85,7 +85,7 @@ const LX = (() => {
       add({ id: 'o:' + s, c: 3, name: s, i: 'person', kind: 'seat', seat: s, list: seats[s], bills: sb, fed: Object.keys(sb).map(b => [BILLFED[b], sb[b]]), sub: `${seats[s].length} open cases, C$${seats[s].reduce((a, r) => a + r.annual, 0).toFixed(1)}M a year` }); });
     const ISS = typeof issuesAll === 'function' ? issuesAll() : null;
     if (ISS) { const ib = {}; ISS.forEach(i => Object.keys(i.bills).forEach(b => ib[b] = (ib[b] || 0) + 1));
-      add({ id: 'o:issues', c: 3, name: 'Open issues', i: 'test', kind: 'issues', list: ISS, fed: [['pub', 1]], sub: `${ISS.length} issues across ${new Set(ISS.map(i => i.seat)).size} seats` }); }
+      add({ id: 'o:issues', c: 3, name: 'Open issues', i: 'test', kind: 'issues', list: ISS, fed: [['pub', 1]], sub: `${ISS.length} issues across ${new Set(ISS.map(i => i.seat)).size} lenses` }); }
     // ---- column 4: screens
     SCR.forEach(s => add({ id: 'v:' + s[0], c: 4, name: s[1], i: 'eye', kind: 'screen', route: s[0], sub: '' }));
     // ---- edges, every value counted from the data
@@ -134,9 +134,9 @@ const LX = (() => {
     const m = M, total = ENG.cases.length, srcs = [...T.up].filter(k => m.by[k].c === 0), lat = latest(srcs.concat([n.id]));
     const big = (arr, f) => arr.slice().sort((a, b) => f(b) - f(a))[0];
     if (n.kind === 'seat') { const bb = big(Object.keys(n.bills), b => n.bills[b]), fe = big(m.inn[n.id], e => e.v);
-      return `${n.list.length} of ${total} open cases go to the ${n.seat} seat; ${n.bills[bb]} start in the ${PD.bills[bb].name} bill (${FED[m.BILLFED[bb]][0]}) and ${fe.v} were raised by ${m.by[fe.a].name.toLowerCase()} rules.`; }
+      return `${n.list.length} of ${total} open cases go to the ${n.seat} lens; ${n.bills[bb]} start in the ${PD.bills[bb].name} bill (${FED[m.BILLFED[bb]][0]}) and ${fe.v} were raised by ${m.by[fe.a].name.toLowerCase()} rules.`; }
     if (n.kind === 'fam') { const fe = big(m.out[n.id].filter(e => m.by[e.b].kind === 'seat'), e => e.v);
-      return `${n.full} rules flagged ${n.flagged} of ${ENG.screened} bill lines; ${n.cases} became open cases${fe ? ', most for the ' + m.by[fe.b].seat + ' seat (' + fe.v + ')' : ''}.`; }
+      return `${n.full} rules flagged ${n.flagged} of ${ENG.screened} bill lines; ${n.cases} became open cases${fe ? ', most for the ' + m.by[fe.b].seat + ' lens (' + fe.v + ')' : ''}.`; }
     if (n.kind === 'bill') { const rs = ENG.runs.filter(r => r.bill === n.bill);
       return `The ${n.bill.name} bill from ${m.OWNER[n.bill.id]} lives in the ${FED[m.BILLFED[n.bill.id]][0]}: ${n.lines} costed lines, ${rs.length} flagged by a rule and ${rs.filter(r => !r.cleared).length} open cases.`; }
     if (n.kind === 'source') return `${n0(n.recs)} registry records cite ${n.name.toLowerCase().replace('harvard', 'Harvard').replace('government of canada', 'Government of Canada').replace('pharos', 'Pharos')}${n.asof ? ', latest ' + day(n.asof) : ''}; they feed the Galaxy and Entity 360, not the rules engine, which reads bill lines only.`;

@@ -20,7 +20,16 @@ class PhoneLayout(unittest.TestCase):
 
     def test_no_picture_loses_its_words_on_a_phone(self):
         self.assertNotRegex(SRC, r"querySelectorAll\('text'\)\.forEach\(t => \{ t\.style\.display = 'none'")
-        self.assertIn("PHONE() ? small(d)", (UI / "powers.js").read_text(encoding="utf-8"))
+
+    def test_there_is_no_dots_view(self):
+        page = (UI / "index.html").read_text(encoding="utf-8")
+        self.assertIn('src="bars.js"', page)
+        self.assertNotIn("world.js", page)
+        self.assertFalse((UI / "world.js").exists())
+        for f in ("gx.js", "regv.js", "const.js", "tier.js"):
+            self.assertIn("BAR.", (UI / f).read_text(encoding="utf-8"), f)
+        for f in ("gx.js", "regv.js", "const.js", "tier.js", "powers.js", "land.js"):
+            self.assertNotIn("data-mp-map", (UI / f).read_text(encoding="utf-8"), f)
 
     def test_shortened_names_can_be_read_in_full(self):
         cut = re.compile(r"\.slice\(0, n - 1\)\.trim\(\) \+ '…'")

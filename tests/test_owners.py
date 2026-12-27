@@ -29,7 +29,7 @@ class Owners(unittest.TestCase):
         self.assertAlmostEqual(sum(shares), 100, places=6)
 
     def test_our_own_figures_are_marked(self):
-        self.assertIn("worked out by us", SRC)
+        self.assertIn("Worked out by us", SRC)
         for i in ("'e:0024', 'I'", "'e:0001', 'I'"):
             self.assertIn(i, REG)
 

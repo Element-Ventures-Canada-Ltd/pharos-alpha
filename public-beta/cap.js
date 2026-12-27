@@ -10,7 +10,7 @@ window.CP = window.CP || { tab: 'gap', sel: null, share: 0.4, flights: 8, hurdle
     n = q('[data-cp-lever]'); if (n) { const k = n.dataset.cpLever, v = lv()[k], i = v.indexOf(CP[k]); CP[k] = v[(i + 1) % v.length]; render(); return true; }
     n = q('[data-cp-sel]'); if (n) { CP.sel = CP.sel === n.dataset.cpSel ? null : n.dataset.cpSel; render(); return true; }
     n = q('[data-cp-obj]'); if (n) { window.OBJ = window.OBJ || {}; OBJ.id = n.dataset.cpObj; go('object'); return true; }
-    n = q('[data-cp-propose]'); if (n) { toast('Proposed to the ledger. Preview only: a different seat would approve it.'); return true; }
+    n = q('[data-cp-propose]'); if (n) { toast('Proposed to the ledger. Preview only: someone in a different lens would approve it.'); return true; }
     return false;
   });
 })();
@@ -295,12 +295,12 @@ function capView() {
     shares.forEach((s, j) => { const on = s === S.share; g += `<path d="${fls.map((f, i) => (i ? 'L' : 'M') + fx(f) + ' ' + py(ap(s, f, S.hurdle))).join('')}" fill="none" stroke="${on ? '#051C2C' : '#BDB8AB'}" stroke-width="${on ? 2.4 : 1.2}"/>` + T(938, ends[j], `${pc0(s)} public`, { fs: 10.5, c: on ? '#051C2C' : '#3E4A52', w: on ? 700 : 500 }); });
     const sx = fx(S.flights), sy = py(price);
     g += `<circle cx="${sx}" cy="${sy}" r="5" fill="#E2DED3" stroke="#fff" stroke-width="2"/>` + `<text x="${sx + (S.flights === fls[fls.length - 1] ? -10 : 10)}" y="${sy - 10}" font-size="13" font-weight="700" fill="#051C2C" class="m" text-anchor="${S.flights === fls[fls.length - 1] ? 'end' : 'start'}" paint-order="stroke" stroke="#fff" stroke-width="5">${fm(price)}</text>`;
-    if (A.counted && S.share === .4 && S.flights === 8 && S.hurdle === .15) { const fy = py(R.price); g += `<circle cx="${sx}" cy="${fy}" r="5" fill="#A61C28" stroke="#fff" stroke-width="2"/>` + `<text x="${sx - 10}" y="${fy - 26}" font-size="13" font-weight="700" fill="#A61C28" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="5">${fm(R.price)} counting failures</text>`; }
+    if (A.counted && S.share === .4 && S.flights === 8 && S.hurdle === .15) { const fy = py(R.price); g += `<circle cx="${sx}" cy="${fy}" r="5" fill="#051C2C" stroke="#fff" stroke-width="2"/>` + `<text x="${sx - 10}" y="${fy - 26}" font-size="13" font-weight="700" fill="#051C2C" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="5">${fm(R.price)} counting failures</text>`; }
     const e95 = A.at95[`${key(S.share)}|${S.flights}`];
     reading = `With the Government of Canada at ${pc0(S.share)} and ${S.flights} anchor flights a year, private equity reaches the ${pc(S.hurdle)} hurdle at an anchor price of <b>${fm(price)}</b> a flight${A.counted ? ' if every flight succeeds' : ", as the model's grid gives it"}. At the C$95M parity price the same mix earns ${e95 && e95.eq != null ? pc(e95.eq) : 'a return that is not on file'}. ${A.counted ? `Counting failures, the recommended price is <b>${fm(R.price)}</b>: private equity earns ${pc(R.eq_irr)} and NPV at FID is ${fm(R.npv)}.` : `In the recommended case NPV at FID is still ${fm(R.npv)}: the case clears on the equity return, not on project NPV.`}${A.returnNote || ''}`;
     decision = `Price the anchor as a toll: ${fm(R.price)} a flight for eight flights a year, with the Government of Canada at 40% first-loss.`;
     recs = [[`Contract eight anchor flights a year at ${fm(R.price)} (house view: 40% public, 15% hurdle).`, 'DND, Canadian Space Agency, allied buyer'],
-      [`Do not sell at parity (6 flights at C$95M): project IRR ${pc(P.pirr)}, equity ${pc(P.eq)}, NPV at FID ${fm(P.npv)}.`, 'Capital and commercial seat'],
+      [`Do not sell at parity (6 flights at C$95M): project IRR ${pc(P.pirr)}, equity ${pc(P.eq)}, NPV at FID ${fm(P.npv)}.`, 'Capital and commercial lens'],
       [`Write the waterfall: ${A.tiers.join('; ')}.`, 'Government of Canada; fund investors'],
       [`Report a quarterly NPV bridge against the two largest drivers: ${nm(tor[0].name)} (downside ${fm(-tor[0].down)}) and ${nm(tor[1].name)} (downside ${fm(-tor[1].down)}).`, 'Fund management, to the investors']];
     if (sel && sel[0] === 'tor') { const t = tor[+sel[1]]; selText = `<b>${esc(t.name)}</b><br>Upside ${t.up ? '+' + fm(t.up) : 'none'}; downside ${fm(t.down)} against the parity case of ${fm(P.npv)}.`; }
@@ -350,7 +350,7 @@ function capView() {
     g += T(20, 664, 'Outside-margin and flight-rate conditions, and the call, are stated in the model page; the JSON outputs carry the costs and returns.', { fs: 11, c: '#3E4A52' });
     reading = `Cost per flight falls ${fm(br[0][1] - Vn.end)}, but ${fm(-rateReuse)} of it is rate and reuse, which any factory gets; lights-out cells and the digital thread add ${fm(-auto)}. Built for one launcher, the extra ${fm(vv.capex - sd.capex)} of capital is not repaid: NPV at FID moves from ${fm(sd.npv)} to ${fm(vv.npv)} and the price for a 15% return rises from ${fm(sd.price15)} to ${fm(vv.price15)}.`;
     decision = `Approve it only as a contract engine and hot-section plant, with the medium launcher as its anchor customer; it is not a launch-only case.`;
-    recs = [[`Do not approve a launch-only lights-out factory: ${fm(vv.npv - sd.npv)} NPV at FID and ${fm(vv.capex - sd.capex)} more capital.`, 'Capital and commercial seat'],
+    recs = [[`Do not approve a launch-only lights-out factory: ${fm(vv.npv - sd.npv)} NPV at FID and ${fm(vv.capex - sd.capex)} more capital.`, 'Capital and commercial lens'],
       [`Line up about ${fm(P2.sales)} a year of outside sales (about ${fm(P2.margin)} margin) before the factory decision.`, 'Light launchers, allied programmes, satellite makers'],
       [`Test the volume route: ${P2.flights} flights a year, at ${fm(cost(Vn.cv.find(c => c[0] === P2.flights) || Vn.cv[Vn.cv.length - 1]))} a flight.`, 'Anchor and commercial launch buyers']];
     if (sel && sel[0] === 'vb') { const b = bars[+sel[1]]; selText = `<b>${esc(b.n)}</b><br>${b.t ? fm(b.b) + ' a flight' : (b.v > 0 ? '+' : '') + fm(b.v) + ' a flight, to ' + fm(b.b)}.`; }
@@ -376,7 +376,7 @@ function capView() {
    ${selText ? `<div style="margin:8px 18px 0;padding:8px 10px;background:#F4F2ED;border-radius:6px;font-size:12px;line-height:1.4;color:#051C2C;max-height:${sel && sel[0] === 'crit' ? 450 : 220}px;overflow:auto">${selText}</div>` : ''}
    <div style="padding:10px 18px 0"><span class="lab">The decision</span><div style="font-size:13.5px;font-weight:600;color:#051C2C;line-height:1.35;margin-top:3px">${decision}</div></div>
    ${sel && sel[0] === 'crit' ? '' : `<div style="padding:10px 18px 0"><span class="lab">Recommendations the model supports</span><div style="margin-top:4px">${recH}</div></div>`}
-   <div style="position:absolute;left:18px;right:18px;bottom:14px"><div style="font-size:11.5px;color:#3E4A52;margin-bottom:7px">Writes the decisions above to the ledger for this programme. A different seat approves them.</div><span class="btn" data-cp-propose style="display:flex;justify-content:center;padding:9px 0">Propose to the ledger</span></div></div>
+   <div style="position:absolute;left:18px;right:18px;bottom:14px"><div style="font-size:11.5px;color:#3E4A52;margin-bottom:7px">Writes the decisions above to the ledger for this programme. Someone in a different lens approves them.</div><span class="btn" data-cp-propose style="display:flex;justify-content:center;padding:9px 0">Propose to the ledger</span></div></div>
   ${foot(19, 'Capital to first orbit', 'RFI 2.2(d) scenarios, Annex A Q12 predictive, Q13 mitigation advice, Annex B financial')}`;
   window.LIVE = 0; return h;
 }

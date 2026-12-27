@@ -20,10 +20,10 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     ['capital', 'Capital to first orbit', 'Capital to first orbit', ['cap', 'reg', 'fcd'], ['Capital and commercial']],
     ['trade', 'Trade and cooperation', 'Trade and cooperation board', ['bills', 'reg', 'trade'], ['Trade and cooperation']],
     ['forecast', 'Funding forecast', 'Funding forecast', ['fcd'], ['Governance and project management']],
-    ['issues', 'Open issues by seat', 'Open issues by seat', ['bills', 'reg', 'cap', 'rules'], null],
-    ['galaxy', 'Galaxy', 'Galaxy, supply chain', ['bills', 'reg'], ['Macro view, all seats']],
-    ['watchtower', 'Watchtower', 'Watchtower', ['rules'], ['Macro view, all seats']]];
-  const MACRO = 'Macro view, all seats';
+    ['issues', 'Open issues by lens', 'Open issues by lens', ['bills', 'reg', 'cap', 'rules'], null],
+    ['galaxy', 'Galaxy', 'Galaxy, supply chain', ['bills', 'reg'], ['Macro view, all lenses']],
+    ['watchtower', 'Watchtower', 'Watchtower', ['rules'], ['Macro view, all lenses']]];
+  const MACRO = 'Macro view, all lenses';
   const mode = (a, d) => { const m = {}; a.forEach(x => x && (m[x] = (m[x] || 0) + 1)); const k = Object.keys(m).sort((p, q) => m[q] - m[p])[0]; return k || d; };
 
   function model() {
@@ -69,15 +69,15 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     const E = ENG;
     if (p.kind === 'rp') {
       const b = capRules(p.items.map(i => ({ t: i.r.name, to: ['pathRule', i.r.id], sub: i.flagged + ' of ' + E.screened + ' lines flagged', i: 'rule', seats: i.seat ? [i.seat] : [] })));
-      return { head: 'Rules and data it brings', it: b.concat([{ t: 'Screens ' + E.screened + ' bill lines', to: ['pathWatch', p.items[0].r.id], sub: p.flagged + ' lines flagged by this family', i: 'db', seats: p.seats }]), out: p.seats, outHead: 'Seats that own it', noSeat: p.items.filter(i => !i.seat).length };
+      return { head: 'Rules and data it brings', it: b.concat([{ t: 'Screens ' + E.screened + ' bill lines', to: ['pathWatch', p.items[0].r.id], sub: p.flagged + ' lines flagged by this family', i: 'db', seats: p.seats }]), out: p.seats, outHead: 'Lenses that own it', noSeat: p.items.filter(i => !i.seat).length };
     }
     if (p.kind === 'pp') {
       const b = capRules(p.items.map(i => ({ t: i.r.name, to: ['pathRule', i.r.id], sub: i.flagged + ' lines flagged on ' + p.bill.name, i: 'rule', seats: i.seat ? [i.seat] : [] })));
-      return { head: 'Rules and data it brings', it: b.concat([{ t: p.bill.name + ' bill, ' + num(p.bill.lines.length) + ' lines', to: ['opsBillGo', p.bill.id], sub: p.flagged + ' lines flagged by these rules', i: 'part', seats: p.seats }]), out: p.seats, outHead: 'Seats that would use it', noSeat: 0 };
+      return { head: 'Rules and data it brings', it: b.concat([{ t: p.bill.name + ' bill, ' + num(p.bill.lines.length) + ' lines', to: ['opsBillGo', p.bill.id], sub: p.flagged + ' lines flagged by these rules', i: 'part', seats: p.seats }]), out: p.seats, outHead: 'Lenses that would use it', noSeat: 0 };
     }
     if (p.kind === 'sb') {
       const rn = p.reads.map(k => Object.assign({ seats: [], to: k === 'rules' ? ['go', 'rules'] : ['prd', readNode(M, k).dp[0]] }, readNode(M, k)));
-      return { head: 'Data it reads', it: [{ t: 'Screen: ' + p.title, to: ['go', p.route], sub: 'opens at its own route', i: 'eye', seats: p.seats }].concat(rn), out: p.seats, outHead: 'Seats that use it' };
+      return { head: 'Data it reads', it: [{ t: 'Screen: ' + p.title, to: ['go', p.route], sub: 'opens at its own route', i: 'eye', seats: p.seats }].concat(rn), out: p.seats, outHead: 'Lenses that use it' };
     }
     // data pack
     const rd = M.boards.filter(b => b.reads.includes(p.key));
@@ -88,7 +88,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     else if (p.key === 'cap') it = [{ t: CAP.stages.length + ' stages', sub: 'to ' + cut(CAP.object.replace(/^Programme: /, ''), 30), i: 'system' }, { t: CAP.fidLines.length + ' fidelity lines', sub: 'as at ' + CAP.asat, i: 'money' }];
     else it = [{ t: FCD.calls.length + ' forecast calls', sub: 'graded each quarter', i: 'bolt' }, { t: FCD.years.length + ' years in view', sub: String(FCD.years[0]) + ' to ' + FCD.years[FCD.years.length - 1], i: 'db' }];
     const dest = p.key === 'bills' ? ['opsBillGo', p.bill.id] : ['go', { reg: 'constellation', trade: 'trade', cap: 'capital', fcd: 'forecast' }[p.key]];
-    return { head: 'What it holds', it: it.map(x => Object.assign({ seats: [], to: dest }, x)), out: rd.map(b => b.name), outTo: rd.map(b => ['prd', b.id]), outHead: 'Seat boards that read it', boards: true, noSeat: 0 };
+    return { head: 'What it holds', it: it.map(x => Object.assign({ seats: [], to: dest }, x)), out: rd.map(b => b.name), outTo: rd.map(b => ['prd', b.id]), outHead: 'Lens boards that read it', boards: true, noSeat: 0 };
   }
   function related(M, p) {
     if (p.kind === 'sb') return p.reads.flatMap(k => M.data.filter(d => d.key === k).map(d => d.id));
@@ -96,16 +96,16 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     if (p.kind === 'pp') return M.fams.filter(f => p.fams.includes(f.name)).map(f => f.id).concat('dp:' + p.bill.id);
     return [];
   }
-  const KIND = { rp: 'Rule pack', sb: 'Seat board', dp: 'Data pack', pp: 'Partner product' };
+  const KIND = { rp: 'Rule pack', sb: 'Lens board', dp: 'Data pack', pp: 'Partner product' };
 
   function view() {
-    const M = model(), E = ENG, seat = window.SEAT || 'Macro view, all seats';
+    const M = model(), E = ENG, seat = window.SEAT || 'Macro view, all lenses';
     const p = find(M, PRD.sel); if (PRD.sel !== p.id) PRD.sel = p.id;
     const rel = related(M, p), B = brings(M, p), pubN = PRD.pub.length;
     const instN = M.fams.length + M.boards.length + M.data.length + PRD.pub.filter(isInst).length;
     const total = M.fams.length + M.boards.length + M.data.length + pubN;
     // finding
-    const find1 = `${instN} products are installed in this instance: ${M.fams.length} rule packs that screen ${E.screened} bill lines, ${M.boards.length} seat boards and ${M.data.length} data packs. All are published by Pharos${pubN ? '; ' + pubN + ' outside ' + (pubN === 1 ? 'product was' : 'products were') + ' published this session and ' + (pubN === 1 ? 'is' : 'are') + ' not reviewed by Pharos' : '; no outside firm has published yet'}.`;
+    const find1 = `${instN} products are installed in this instance: ${M.fams.length} rule packs that screen ${E.screened} bill lines, ${M.boards.length} lens boards and ${M.data.length} data packs. All are published by Pharos${pubN ? '; ' + pubN + ' outside ' + (pubN === 1 ? 'product was' : 'products were') + ' published this session and ' + (pubN === 1 ? 'is' : 'are') + ' not reviewed by Pharos' : '; no outside firm has published yet'}.`;
     // ---------- left: catalogue map
     const rowY = i => 54 + i * 30;
     let g = '';
@@ -121,9 +121,9 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     if (pubN > 5) g += `<text x="22" y="${py + 32 + 5 * 30 + 4}" font-size="11.5" fill="${SLATE}">and ${pubN - 5} more</text>`;
     // boards sit under the seat that uses them, in the order of the seat switch; the acting seat comes first and boards for everyone come last
     const ORDER = ['Operations and supply chain', 'Capital and commercial', 'Governance and project management', 'Science and engineering', 'Legal and regulatory', 'Trade and cooperation', 'Human capital and IP'], mineS = ORDER.includes(seat) ? seat : null;
-    g += head(226, 26, 'Seat boards', M.boards.length); let by = 50;
-    (mineS ? [mineS] : []).concat(ORDER.filter(s => s !== mineS), 'Every seat').forEach(s => { const L = M.boards.filter(b => (b.route !== 'issues' && ORDER.includes(b.seats[0]) ? b.seats[0] : 'Every seat') === s); if (!L.length) return;
-      g += `<text data-prd-seat x="226" y="${by}" font-size="12" font-weight="600" fill="${s === mineS ? BLUE : SLATE}">${s.replace(' and project management', '')}${s === mineS ? ', your seat' : ''}</text>`; by += 19;
+    g += head(226, 26, 'Lens boards', M.boards.length); let by = 50;
+    (mineS ? [mineS] : []).concat(ORDER.filter(s => s !== mineS), 'Every lens').forEach(s => { const L = M.boards.filter(b => (b.route !== 'issues' && ORDER.includes(b.seats[0]) ? b.seats[0] : 'Every lens') === s); if (!L.length) return;
+      g += `<text data-prd-seat x="226" y="${by}" font-size="12" font-weight="600" fill="${s === mineS ? BLUE : SLATE}">${s.replace(' and project management', '')}${s === mineS ? ', your lens' : ''}</text>`; by += 19;
       L.forEach(b => { g += nodeRow(b, 234, by, 196, b.route === 'galaxy' ? 'mission' : b.route === 'watchtower' ? 'eye' : b.route === 'capital' || b.route === 'cfo' ? 'money' : 'system', { n: 27 }); by += 27; }); by += 9; });
     const dy = by + 14;
     g += head(226, dy, 'Data packs', M.data.length);
@@ -139,7 +139,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     B.it.forEach((x, i) => { const y = y0 + i * pitch; h += L(66, midY, 190, y, { col: BLUE, w: 1.6 }); (x.seats || []).forEach(s => { if (pos[s] !== undefined) h += L(410, y, 474, pos[s], { dash: 0, w: 1 }); }); });
     B.it.forEach((x, i) => { const y = y0 + i * pitch; h += hot(x.to, N(205, y, { col: NAVY, i: x.i, s: 26, t: wrap(x.t, 31), side: 'r', fs: 11.5, sub: cut(x.sub, 34) })); });
     outs.forEach((s, i) => { const y = oy0 + i * op; h += hot(B.outTo ? B.outTo[i] : ['seatTile', s], N(490, y, { col: BLUE, i: B.boards ? 'system' : 'person', s: 30, t: wrap(s, 18, 3), side: 'r', fs: 11.5 })); });
-    if (!outs.length) h += `<text x="490" y="${midY}" font-size="11.5" fill="${SLATE}">No seat is named for it.</text>`;
+    if (!outs.length) h += `<text x="490" y="${midY}" font-size="11.5" fill="${SLATE}">No lens is named for it.</text>`;
     h += `<g data-popen="${p.id}" style="cursor:pointer">` + N(50, midY, { col: p.kind === 'pp' ? '#3E4A52' : NAVY, c: p.kind === 'pp' && !isInst(p) ? 'un' : undefined, i: p.kind === 'rp' || p.kind === 'pp' ? 'rule' : p.kind === 'sb' ? 'system' : 'db', s: 40, halo: 1, t: [], side: 'b' }) + '</g>';
     const svgH = Math.max(y0 + (rows - 1) * pitch + 50, 400);
     const inst = isInst(p), partner = p.kind === 'pp';
@@ -147,7 +147,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
       : p.kind === 'sb' ? `Opens the ${p.title} screen. It reads ${p.reads.map(k => readNode(M, k).t.toLowerCase()).join(', ')}.`
       : p.kind === 'dp' ? `Data on file in this instance: ${B.it.map(x => x.t).slice(0, 3).join(', ')}.`
       : `A screen of ${p.fams.map(fshort).join(', ')} on the ${p.bill.name} bill. It flags ${p.flagged} lines. Published by an outside firm, entered by ${p.by}; not reviewed by Pharos.`;
-    const unc = B.noSeat ? `${B.noSeat} of its rules ${B.noSeat === 1 ? 'has' : 'have'} no owning seat on file; the cases they raise go to the seat on the case.` : (p.kind === 'dp' || p.kind === 'sb' ? 'Version history and install counts are not in the data yet.' : '');
+    const unc = B.noSeat ? `${B.noSeat} of its rules ${B.noSeat === 1 ? 'has' : 'have'} no owning lens on file; the cases they raise go to the lens on the case.` : (p.kind === 'dp' || p.kind === 'sb' ? 'Version history and install counts are not in the data yet.' : '');
     const btn = partner ? `<span class="btn ${inst ? 'gh' : ''}" data-pinst="${p.id}">${inst ? 'Remove' : 'Install'}</span>` : `<span class="chip" style="background:#F4F2ED;color:${SLATE}">✓ Installed</span>`;
     const mid = `<div class="pane vr" style="left:430px;top:110px;width:640px;bottom:26px;border-top:0"><div class="ph"><span class="h">${KIND[p.kind]}</span><span style="font-size:12px;color:${SLATE}">what it installs and who uses it</span></div>
       <div style="padding:14px 22px 0"><div style="display:flex;align-items:center;gap:12px"><b class="h" style="font-size:21px;line-height:1.2;flex:1">${esc(p.kind === 'rp' ? fshort(p.name) + ' rules' : p.kind === 'pp' ? p.name : p.title || p.name)}</b>${btn}<span class="btn" data-popen="${p.id}">Open</span></div>
@@ -189,7 +189,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
       if (!pf.length || !pb) { toast('Pick at least one rule family and a bill first.'); return true; }
       const E = ENG, rules = pf.flatMap(f => f.rules), items = pf.flatMap(f => f.items), runs = E.runs.filter(r => r.bill.id === pb.id && r.rs.some(x => rules.some(y => y.id === x.id)));
       items.forEach(i => { i.flagged = E.runs.filter(r => r.bill.id === pb.id && r.rs.some(x => x.id === i.r.id)).length; });
-      const q2 = { short: (pf.length <= 2 ? pf.map(f => fshort(f.name)).join(' + ') : pf.length + ' families') + ' · ' + pb.name, id: 'pp:' + (++PRD.n), kind: 'pp', name: genName(pf, pb), fams: pf.map(f => f.name), bill: pb, items: items.map(i => Object.assign({}, i)), flagged: new Set(runs.map(r => r.l.id)).size, seats: [...new Set([window.SEAT || 'Macro view, all seats'].concat(items.map(i => i.seat).filter(Boolean)))], by: window.SEAT || 'Macro view, all seats' };
+      const q2 = { short: (pf.length <= 2 ? pf.map(f => fshort(f.name)).join(' + ') : pf.length + ' families') + ' · ' + pb.name, id: 'pp:' + (++PRD.n), kind: 'pp', name: genName(pf, pb), fams: pf.map(f => f.name), bill: pb, items: items.map(i => Object.assign({}, i)), flagged: new Set(runs.map(r => r.l.id)).size, seats: [...new Set([window.SEAT || 'Macro view, all lenses'].concat(items.map(i => i.seat).filter(Boolean)))], by: window.SEAT || 'Macro view, all lenses' };
       PRD.pub.push(q2); PRD.inst[q2.id] = false; PRD.sel = q2.id; PRD.fams = {}; PRD.bill = null; toast('Published. Marked not reviewed by Pharos.'); render(); return true;
     }
     if ((n = q('[data-popen]'))) {

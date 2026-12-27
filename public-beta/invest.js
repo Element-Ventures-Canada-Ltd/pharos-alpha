@@ -2,7 +2,7 @@
 // Capital and commercial seat: a working model an investor changes. The finance engine is a port of finance.py (capital gap model, medium Earth
 // orbit basis, build_cap_meo.py), checked against it in tests/fin.js. Replaces the drawn CFO board on route cfo. Public Beta 1.0
 (function () {
-  const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#A61C28', SLATE = '#3E4A52', END = 2055, FX = 1.4213, LEARN = Math.log2(0.85), P0 = 2030;
+  const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#051C2C', SLATE = '#3E4A52', END = 2055, FX = 1.4213, LEARN = Math.log2(0.85), P0 = 2030;
   // ---- engine
   const irr = c => { const f = x => c.reduce((a, v, i) => a + v / Math.pow(1 + x, i), 0); let lo = -.9, hi = 1.5; if (f(lo) * f(hi) > 0) return null; for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2; if (f(lo) * f(m) <= 0) hi = m; else lo = m; } return (lo + hi) / 2; };
   function model(o) {
@@ -81,12 +81,12 @@
   };
   // a single bottleneck has no return of its own on file: say so, and show what the money would free and who could take it
   function onePart(w, H) {
-    const L = w.cases.slice().sort((a, b) => b.annual - a.annual).slice(0, 9), mx = Math.max(...L.map(r => r.annual), .1), st = Math.min(64, (H - 170) / L.length);
+    const L = SGN.rank(w.cases).slice(0, 9), mx = Math.max(...L.map(r => r.annual), .1), st = Math.min(64, (H - 170) / L.length);
     const g = L.map((r, i) => { const y = 92 + i * st; return `<g data-case="${esc(r.l.id)}" role="button" tabindex="0" style="cursor:pointer"><title>Open this decision</title><rect x="40" y="${y}" width="930" height="${st - 8}" fill="#fff" fill-opacity=".01"/><text x="40" y="${y + 15}" font-size="14.5" font-weight="600" fill="${NAVY}">${esc(r.l.n.length > 60 ? r.l.n.slice(0, 59) + '…' : r.l.n)}</text><text x="970" y="${y + 15}" text-anchor="end" font-size="13" fill="${SLATE}">C$${r.annual.toFixed(1)}M a year · ${esc(String(r.call || '').replace(/,(?=\S)/, ', '))}</text><rect x="40" y="${y + 23}" width="${(930 * r.annual / mx).toFixed(1)}" height="11" rx="3" fill="${i ? '#E2DED3' : '#A61C28'}"/></g>`; }).join('');
     return `<svg width="1010" height="${H}" style="display:block"><text x="40" y="36" font-size="16" font-weight="600" fill="#051C2C">What your money would free here, a year</text><text x="40" y="64" font-size="13" fill="${SLATE}">Start with the first one. Click a line to open its decision.</text><text data-inv-bn="${esc(w.id)}" x="970" y="36" text-anchor="end" font-size="14" fill="#051C2C" text-decoration="underline" style="cursor:pointer">Open it in the Watchtower</text>${g}</svg><div style="position:absolute;left:20px;right:20px;bottom:34px;font-size:14px;color:${NAVY}">No separate return is on file for one bottleneck. The figures on the right are for the whole launch, which is how this money would be repaid.</div>`;
   }
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-inv-what]')) { S.what = e.target.value; render(); } });
-  const csv = () => { const c = caseOf(), r = out(c), n = v => v.toFixed(2), L = [['PHAROS, Capital and commercial seat, modelled figures, not investment advice'], ['Orbit', 'medium Earth orbit'], ['Your money, C$M', c.amt], ['Hurdle', c.hurdle], ['Public share', c.share], ['Flights bought a year', c.flights], ['Price a flight, C$M', c.price], ['IRR', r.eq == null ? '' : r.eq.toFixed(4)], ['NPV at hurdle, C$M', n(r.myNpv)], ['Multiple', n(r.moic)], ['Whole in', r.back || ''], [], ['Year', 'Flights', 'Revenue', 'EBITDA', 'Capital spent', 'You put in', 'You take out', 'Your running total']].concat(r.rows.map((x, i) => [x.y, x.f, n(x.rev), n(x.eb), n(x.cap), n(r.mine[i].in), n(r.mine[i].out), n(r.curve[i].c)])); return L.map(a => a.map(v => /[",]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v).join(',')).join('\n'); };
+  const csv = () => { const c = caseOf(), r = out(c), n = v => v.toFixed(2), L = [['PHAROS, Capital and commercial lens, modelled figures, not investment advice'], ['Orbit', 'medium Earth orbit'], ['Your money, C$M', c.amt], ['Hurdle', c.hurdle], ['Public share', c.share], ['Flights bought a year', c.flights], ['Price a flight, C$M', c.price], ['IRR', r.eq == null ? '' : r.eq.toFixed(4)], ['NPV at hurdle, C$M', n(r.myNpv)], ['Multiple', n(r.moic)], ['Whole in', r.back || ''], [], ['Year', 'Flights', 'Revenue', 'EBITDA', 'Capital spent', 'You put in', 'You take out', 'Your running total']].concat(r.rows.map((x, i) => [x.y, x.f, n(x.rev), n(x.eb), n(x.cap), n(r.mine[i].in), n(r.mine[i].out), n(r.curve[i].c)])); return L.map(a => a.map(v => /[",]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v).join(',')).join('\n'); };
   INV.csv = csv;
   HOOKS.unshift((ev, q) => {
     if (cur()[0] !== 'cfo') return false; let n;

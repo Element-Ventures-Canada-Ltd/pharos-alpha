@@ -23,7 +23,7 @@ html.phn #scr a{overflow-wrap:anywhere}
 #pm .r{display:flex;align-items:center;gap:14px;min-height:52px;padding:4px 18px;border:0;border-bottom:1px solid #ECE9E1;background:none;width:100%;box-sizing:border-box;font:600 16px 'Schibsted Grotesk',sans-serif;color:${INK};text-align:left;cursor:pointer}
 #pm .r small{display:block;font-weight:500;font-size:14px;color:${SLATE}}#pm h2{font-size:15px;margin:22px 18px 4px;color:${SLATE};font-weight:600}
 .pl{list-style:none;margin:0;padding:0 16px}.pl>li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #ECE9E1;font-size:15px;line-height:1.35;color:${INK}}.pl>li[role=button]{cursor:pointer;min-height:44px;box-sizing:border-box}
-.pl>li>i{flex:none;width:13px;height:13px;border-radius:50%;box-sizing:border-box;margin-top:4px}.pl>li>span{flex:1;min-width:0;overflow-wrap:anywhere}.pl>li b{font-weight:600}.pl>li small{display:block;font-size:14px;color:${SLATE}}.pl>li.on{background:${PALE};box-shadow:0 0 0 8px ${PALE}}.pl>li[role=button]::after{content:'›';flex:none;color:${SLATE};font-size:18px;line-height:1.2}
+.pl>li>i{flex:none;width:14px;height:12px;border-radius:2px;box-sizing:border-box;margin-top:4px}.pl>li>span{flex:1;min-width:0;overflow-wrap:anywhere}.pl>li b{font-weight:600}.pl>li small{display:block;font-size:14px;color:${SLATE}}.pl>li.on{background:${PALE};box-shadow:0 0 0 8px ${PALE}}.pl>li[role=button]::after{content:'›';flex:none;color:${SLATE};font-size:18px;line-height:1.2}
 .pl>li.h{border-bottom:0;padding:20px 0 4px;font-size:17px}.pl>li.h small{font-size:14px;font-weight:500}.pl>li small.v{display:flex;gap:12px;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ECE9E1;color:${INK}!important}.pl>li small.v b{flex:none}.pl>li.k{font-size:14px;color:${SLATE}}
 html.phn #scr{display:flex;flex-direction:column}html.phn #scr>*{flex:none}
 html.phn [data-h-top]{max-height:none!important;flex:none!important}html.phn .hcd{height:auto!important;flex:none!important}html.phn #scr input:not([type=range]):not([type=checkbox]):not([type=radio]):not([data-mkt-b]){min-width:180px}html.phn [data-rr-line]{flex-wrap:wrap!important}html.phn [data-ops-node]{min-height:36px!important;align-items:center!important}html.phn [data-ops-node]>*{align-self:center!important}html.phn [data-ops-node]>span:last-child{flex:0 0 auto!important}html.phn .hmv>span>span>span:nth-child(2){display:none!important}html.phn .hmv>span>span>span:first-child{width:auto!important}html.phn [data-does]>svg{display:none}
@@ -34,14 +34,14 @@ html.phn #scr [data-rfi^="B:"]{display:flex;align-items:center;gap:12px;text-ali
 `; document.head.appendChild(css);
 
   // ---- the tree every "one question, its branches" screen uses, as a list under headings
-  const ST = { ready: '#1F7A5C', ally: '#8DB8A8', way: '#B07F2C', open: '#B07F2C', risk: '#A61C28', none: '' }, dot = s => `<i style="${ST[s] ? 'background:' + ST[s] : 'border:1.5px dashed #9A9A9A'}"></i>`;
+  const ST = { ready: '#1F7A5C', ally: '#8DB8A8', way: '#B07F2C', open: '#B07F2C', risk: '#A61C28', num: '#47657A', none: '' }, dot = s => `<i style="${s === 'ring' ? 'box-sizing:border-box;background:#fff;border:2.5px solid #1F7A5C' : ST[s] ? 'background:' + ST[s] : 'border:1.5px dashed #9A9A9A'}"></i>`;
   const tree = (r, B) => `<ul class="pl" data-mt-tree>${B.map(b => { const s = b.s || (b.L.find(q => q.s === 'risk') || b.L[0] || {}).s; return `<li class="h" ${b.at ? b.at + ' role="button" tabindex="0"' : ''}>${dot(s)}<span><b>${esc(b.t)}</b>${b.sub ? `<small>${esc(b.sub)}</small>` : ''}</span></li>` + b.L.map(q => { const y = v => (Math.max(2019, Math.min(2035, v)) - 2019) / 16 * 100; return `<li data-mt-leaf ${q.at ? q.at + ' role="button" tabindex="0"' : ''} class="${q.on ? 'on' : ''}">${dot(q.s)}<span><b>${esc(q.t)}</b>${q.d ? `<small>${esc(q.d)}</small>` : ''}${q.bar ? `<span class="pbar" title="${Math.floor(q.bar[0])} to ${Math.floor(q.bar[1])}"><u style="left:${y(q.bar[0])}%;width:${Math.max(3, y(q.bar[1]) - y(q.bar[0]))}%;background:${ST[q.s] || '#9A9A9A'}"></u></span>` : ''}</span></li>`; }).join(''); }).join('')}</ul>`;
 
   // ---- a wide picture, read back as text: words that open the same thing make one line, in the order the eye takes them
   function words(svg) {
     const box = svg.getBoundingClientRect(), k = box.width / (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width || +svg.getAttribute('width') || box.width) || 1, L = [], by = new Map();
     svg.querySelectorAll('text').forEach(t => {
-      const s = t.textContent.replace(/\s+/g, ' ').trim(); if (!s) return; const r = t.getBoundingClientRect(); if (!r.width) return; const c = getComputedStyle(t); if (c.visibility === 'hidden' || +c.opacity < .15) return;
+      const s0 = t.textContent.replace(/\s+/g, ' ').trim(), s = { '?': 'Assumption, no evidence yet', '!': 'Evidence points against it', '✓': 'Evidence supports it' }[s0] || s0; if (!s) return; const r = t.getBoundingClientRect(); if (!r.width) return; const c = getComputedStyle(t); if (c.visibility === 'hidden' || +c.opacity < .15) return;
       let g = t.parentElement, hit = null, op = 1; while (g && g !== svg) { if (!hit && [...g.attributes].some(a => /^data-/.test(a.name) && !/^data-(named|keep|mt-bar|k|i|x|y|ph)$/.test(a.name))) hit = g; op *= +getComputedStyle(g).opacity; g = g.parentElement; } if (op < .3) return;
       const o = { s, x: (r.left - box.left) / k, y: (r.top - box.top) / k, x2: (r.right - box.left) / k, y2: (r.bottom - box.top) / k, f: parseFloat(c.fontSize), w: +c.fontWeight, c: c.fill, a: c.textAnchor };
       const key = hit || t.closest('g[data-ph-row]'); if (key && by.has(key)) { by.get(key).t.push(o); return; } const b = { t: [o], hit }; L.push(b); if (key) by.set(key, b);
@@ -107,7 +107,7 @@ html.phn #scr [data-rfi^="B:"]{display:flex;align-items:center;gap:12px;text-ali
   // ---- one column. Only positions, sizes and wrapping change
   const px = v => parseFloat(v) || 0;
   function col(e, avail, depth) {
-    if (e.nodeType !== 1 || e.closest('.pl') || e.dataset.phDone) return; e.dataset.phDone = 1; const T = e.tagName.toLowerCase(); if (T === 'svg') return picture(e); if (e.namespaceURI !== 'http://www.w3.org/1999/xhtml' || T === 'canvas' || T === 'input' || T === 'select' || T === 'style' || T === 'script') return; if (e.id === 'tp3' || e.id === 'c3' || e.matches('[data-ph-fixed]')) { e.style.position = 'relative'; e.style.inset = 'auto'; e.style.width = '100%'; e.style.height = '300px'; return; }
+    if (e.nodeType !== 1 || e.closest('.pl') || e.dataset.phDone) return; e.dataset.phDone = 1; const T = e.tagName.toLowerCase(); if (e.matches('[data-ph-row]')) return; if (T === 'svg') return picture(e); if (e.namespaceURI !== 'http://www.w3.org/1999/xhtml' || T === 'canvas' || T === 'input' || T === 'select' || T === 'style' || T === 'script') return; if (e.id === 'tp3' || e.id === 'c3' || e.matches('[data-ph-fixed]')) { e.style.position = 'relative'; e.style.inset = 'auto'; e.style.width = '100%'; e.style.height = '300px'; return; }
     const c = getComputedStyle(e), s = e.style, wide = e.scrollWidth > avail + 1 || e.offsetWidth > avail + 1, set = (k, v) => s.setProperty(k, v, 'important');
     if (c.position === 'absolute' && depth > 0 && !e.textContent.trim() && e.offsetWidth < 30 && !e.children.length && getComputedStyle(e.parentElement).position === 'relative') return;
     if (c.position === 'absolute' || c.position === 'fixed') { set('position', 'static'); set('width', 'auto'); set('height', 'auto'); set('transform', 'none'); } else if (c.position === 'relative') { s.left = s.top = ''; }
@@ -134,7 +134,7 @@ html.phn #scr [data-rfi^="B:"]{display:flex;align-items:center;gap:12px;text-ali
   }
   // anything still wider than the phone gets its own sideways scroll, so the page itself never slides
   function tidy() { const w = W(); scr.querySelectorAll('*').forEach(e => { if (e.closest('svg') || !e.offsetWidth) return; const r = e.getBoundingClientRect(); if (r.right <= w + 1) return; if (r.width <= w && r.left > 0 || r.width > w) { e.style.setProperty('max-width', '100%', 'important'); e.style.setProperty('min-width', '0', 'important'); e.style.setProperty('margin-left', '0', 'important'); if (!e.children.length) e.style.setProperty('white-space', 'normal', 'important'); } }); }
-  const LAST = new Set(['mine', 'run', 'case', 'gov', 'record', 'macro', 'late', 'rule', 'rules', 'alpha', 'ops', 'fit', 'galaxy', 'own', 'pump']);
+  const LAST = new Set(['mine', 'run', 'case', 'gov', 'record', 'macro', 'late', 'rule', 'rules', 'alpha', 'ops', 'fit', 'galaxy', 'pump', 'object']);
   const lay = window.phoneLay = () => {
     root.classList.toggle('phn', on()); if (!on()) return; const K = [...scr.children].filter(e => !e.matches('.top,.foot,style')), first = K.some(e => !e.dataset.phDone), at = first && K.map(e => { const q = e.getBoundingClientRect(); return [q.top, q.left, q.height]; });
     // reading order: the strip at the top, then what to do, then the picture it came from
@@ -155,7 +155,7 @@ html.phn #scr [data-rfi^="B:"]{display:flex;align-items:center;gap:12px;text-ali
   }
   function menu() {
     const row = (p, t, i, s) => `<button class="r" data-p="${p}">${i ? ico(i, INK, 20) : ''}<span>${t}${s ? `<small>${s}</small>` : ''}</span></button>`;
-    pm.innerHTML = row('seat', 'Change seat', 'person', 'Now: ' + esc(window.SEAT || 'All seats')) + row('agent', 'Run your agent', 'bolt') + row('go:home', 'Home', 'home') + IDX.G.map(g => `<h2>${g[0]}</h2>` + g[1].map(x => row('idx:' + x[1], x[0], '', x[2])).join('')).join('');
+    pm.innerHTML = row('seat', 'Change lens', 'person', 'Now: ' + esc(window.SEAT || 'All lenses')) + row('agent', 'Run your agent', 'bolt') + row('go:home', 'Home', 'home') + IDX.G.map(g => `<h2>${g[0]}</h2>` + g[1].map(x => row('idx:' + x[1], x[0], '', x[2])).join('')).join('');
   }
   const shut = () => { pm.className = ''; };
   document.addEventListener('click', e => {
@@ -168,7 +168,7 @@ html.phn #scr [data-rfi^="B:"]{display:flex;align-items:center;gap:12px;text-ali
   let at = '', busy = 0; scr.addEventListener('click', e => { tapped = !!e.target.closest('.pl li,svg'); }, true); const d0 = window.shellDraw; window.shellDraw = () => { d0(); const r = cur()[0]; lay(); chrome(); const p = scr.querySelector('[data-ph-side]'); if (on() && r !== at) scrollTo(0, 0); else if (on() && tapped && p) { const y = p.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .6) scrollTo(0, scrollY + y - 64); } tapped = 0; at = r; };
   addEventListener('resize', () => { const p = on(); if (p !== root.classList.contains('phn')) { fit(); render(); } });
   // parts of a screen that redraw themselves are laid out again
-  new MutationObserver(m => { if (busy || !on()) return; const add = m.flatMap(x => [...x.addedNodes]).filter(n => n.nodeType === 1 && n.isConnected && !n.dataset.phDone && !n.closest('.pl,.pbox,[data-ph-fixed],#tp3,#c3') && !n.parentElement.closest('svg')); if (!add.length) return; busy = 1;
+  new MutationObserver(m => { if (busy || !on()) return; const add = m.flatMap(x => [...x.addedNodes]).filter(n => n.nodeType === 1 && n.isConnected && !n.dataset.phDone && !n.closest('.pl,.pbox,[data-ph-fixed],[data-ph-row],#tp3,#c3') && !n.parentElement.closest('svg')); if (!add.length) return; busy = 1;
     add.forEach(n => { if (n.isConnected && n.parentElement !== scr) col(n, W() - (n.parentElement.closest('.pane') && n.parentElement.className !== 'pane' ? 24 : 0), 1); }); lay(); requestAnimationFrame(() => { busy = 0; }); }).observe(scr, { childList: true, subtree: true });
   Object.assign(PHONE, { tree, fit: () => { scr.style.height = '900px'; scr.style.width = '1440px'; scr.style.transform = 'none'; } });
 })();

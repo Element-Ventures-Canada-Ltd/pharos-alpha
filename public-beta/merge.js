@@ -56,3 +56,7 @@
   REG.l = REG.l.map(l => [f(l[0]), f(l[1])].concat(l.slice(2))).filter(l => { const k = l.slice(0, 3).join('|'); if (l[0] === l[1] || seen.has(k)) return false; seen.add(k); return true; });
   REG.o = REG.o.filter((_, i) => keep[i]);
 })();
+// two bills are one company's own workflows: shared screens list the others, and list these only while one of them is open (ownwork.js draws them on the company's page)
+window.OWNW = { ids: { tundra: 1, wayfinder: 1 }, shown: (id, at) => !OWNW.ids[id] || id === at,
+  // on a shared list, the shared programmes come first and one company's own work follows, in the same order as before
+  last: (L, f) => L.filter(x => OWNW.shown(f(x))).concat(L.filter(x => !OWNW.shown(f(x)))) };

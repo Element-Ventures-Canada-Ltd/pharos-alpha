@@ -235,7 +235,7 @@ function stkPanel(s, M) {
   if (s.kind === 'p') {
     const o = s.org ? M.orgs[s.org] : null;
     head = [s.title, s.who];
-    const roleTxt = s.src === 'csv' ? stkPlain(s.role) : 'Named in the registry with this title; the stakeholder list holds no buying role for this seat.';
+    const roleTxt = s.src === 'csv' ? stkPlain(s.role) : 'Named in the registry with this title; the stakeholder list holds no buying role for this lens.';
     body += sec('What it is', `${esc(s.title)}${s.who ? ', ' + esc(s.who) : ''}, at ${esc(s.orgName || 'an organisation on record')}.`);
     body += sec('Its role in the decision', `<div style="font-size:13.5px;color:#051C2C">${esc(roleTxt.charAt(0).toUpperCase() + roleTxt.slice(1))}.</div>${s.infl ? `<div style="color:#3E4A52;margin-top:4px">Influence on the buy: ${STK_INFL[s.infl] || esc(s.infl)}.</div>` : ''}`);
     if (o) { const pr = o.prog; body += sec('Buying organisation, awards and programmes', `${link(o.id, o.n, o.val ? '· ' + stkMoney(o.val) + ' of awards on record' : '')}${pr.length ? pr.slice(0, 5).map(p => link(p.id, p.n, '')).join('') + (pr.length > 5 ? `<div style="color:#3E4A52">and ${pr.length - 5} more</div>` : '') : '<span style="color:#3E4A52">No programme linked on record.</span>'}`); }
@@ -247,7 +247,7 @@ function stkPanel(s, M) {
     const d = s.reg && M.byId[s.reg] ? M.byId[s.reg].d : '';
     const roles = {}; s.ppl.forEach(p => String(p.role).split(/;\s*/).forEach(r => { r = r.replace(/\s*\(.*\)/, '').trim().toLowerCase(); if (r) roles[r] = (roles[r] || 0) + 1; }));
     body += sec('What it is', esc(d ? stkShort(d, 220) : 'A federal buying or oversight body named in the stakeholder list.'));
-    body += sec('Its role in the decision', Object.keys(roles).length ? Object.entries(roles).map(r => `${esc(STK_WORDS[r[0]] || r[0])} (${r[1]} seat${r[1] > 1 ? 's' : ''})`).join('<br>') : '<span style="color:#3E4A52">No seat with a stated buying role on record.</span>');
+    body += sec('Its role in the decision', Object.keys(roles).length ? Object.entries(roles).map(r => `${esc(STK_WORDS[r[0]] || r[0])} (${r[1]} lens${r[1] > 1 ? 'es' : ''})`).join('<br>') : '<span style="color:#3E4A52">No lens with a stated buying role on record.</span>');
     const fl = s.key === 'dnd' ? M.firmList.slice(0, 5).map(f => [f, f.dnd]) : s.key === 'csa' ? M.firmList.filter(f => f.csa).sort((a, b) => b.csa - a.csa).slice(0, 5).map(f => [f, f.csa]) : [];
     if (fl.length) { const mx = fl[0][1]; body += sec('Awards on record (top firms)', fl.map(r => `<div data-stk="${esc(r[0].id)}" style="cursor:pointer;margin-bottom:6px"><div style="display:flex;justify-content:space-between"><span style="color:#051C2C;font-weight:600">${esc(r[0].n)}</span><span class="mono" style="font-size:12px">${stkMoney(r[1])}</span></div><div style="height:6px;background:#ECE9E1;border-radius:3px;margin-top:2px"><div style="height:6px;border-radius:3px;width:${Math.max(2, r[1] / mx * 100).toFixed(1)}%;background:${C[r[0].k] || '#BDB8AB'}"></div></div></div>`).join('') + (s.key === 'csa' ? '<div style="font-size:11.5px;color:#3E4A52">Only the largest rows on record are counted for the Space Agency.</div>' : '')); }
     else body += sec('Awards on record', '<span style="color:#3E4A52">No award rows name this organisation as buyer.</span>');

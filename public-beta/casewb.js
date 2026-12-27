@@ -63,12 +63,12 @@ function caseView() {
   const file = fact('Line', esc(l.n)) + fact('Bill', `${esc(b.name)} <span style="font-weight:500;color:#3E4A52">· ${esc(short(path.slice(0, 2).reverse().join(' › ') || b.name, 40))}</span>`)
     + fact('Should-cost on file', E.fmt(l.m) + ' a set' + (l.c ? ' <span style="font-weight:500;color:#3E4A52">(' + E.fmt(l.c[0]) + ' to ' + E.fmt(l.c[1]) + ')</span>' : '') + ' · source ' + (l.k === 'un' ? 'not on record' : 'in ' + kn[l.k].replace(/^an? /, '')))
     + fact('Rules that fired', r.rs.map(x => `<div style="font-weight:600">${esc(x.name)} <span style="color:#3E4A52;font-weight:500;font-size:11.5px">· ${esc(x.fam)}</span></div>`).join(''))
-    + fact('Why', esc(r.why)) + fact('Owning seat', esc(r.seat))
+    + fact('Why', esc(r.why)) + fact('Owning lens', esc(r.seat))
     + `<div style="padding:8px 18px"><span class="lab">Named possible sources</span><div style="margin-top:3px">${srcs}</div></div>`;
   // right pane: write-back chain
   const ap = row && st.appr[row.ref], proposer = row ? row.by : me(), approver = ap || '';
   const alt = proposer !== r.seat ? r.seat : 'Governance and project management';
-  const steps = [['person', 'Proposed by', proposer, row ? 'recorded' : 'not yet', !!row], ['person', 'Approval', ap ? approver : 'a different seat', ap ? 'given' : 'waiting', !!ap], ['db', 'Ledger', row ? row.ref : 'not yet written', row ? 'written' : 'waiting', !!row], ['out', 'Write-back', "the firm's own purchasing system", ap ? 'Not connected yet' : 'waiting', false]];
+  const steps = [['person', 'Proposed by', proposer, row ? 'recorded' : 'not yet', !!row], ['person', 'Approval', ap ? approver : 'a different lens', ap ? 'given' : 'waiting', !!ap], ['db', 'Ledger', row ? row.ref : 'not yet written', row ? 'written' : 'waiting', !!row], ['out', 'Write-back', "the firm's own purchasing system", ap ? 'Not connected yet' : 'waiting', false]];
   let ch = '';
   steps.forEach((s, i) => { const x = 62 + i * 118; if (i) ch += L(x - 118 + 22, 40, x - 22, 40, s[4] ? { col: '#051C2C', w: 2 } : { dash: 1 }); });
   steps.forEach((s, i) => { const x = 62 + i * 118; ch += N(x, 40, s[4] ? { col: '#051C2C', i: s[0], s: 36, t: [s[1]].concat(two(s[2], 17)), fs: 11 } : { c: 'un', i: s[0], s: 36, t: [s[1]].concat(two(s[2], 17)), fs: 11 }); ch += `<text x="${x}" y="${126}" text-anchor="middle" font-size="11" font-weight="600" fill="${s[3] === 'Not connected yet' ? '#051C2C' : s[4] ? '#051C2C' : '#9A9A9A'}">${s[3]}</text>`; });
@@ -80,7 +80,7 @@ function caseView() {
     const same = me() === row.by;
     act = `<div style="font-size:12.5px;color:#051C2C;line-height:1.4;margin-bottom:8px">On the ledger as <b class="mono">${row.ref}</b>: ${esc(row.call)}, proposed by ${esc(row.by)}.</div>`
       + (ap ? `<div style="font-size:12.5px;color:#051C2C;margin-bottom:6px">Approval given by <b>${esc(ap)}</b>.</div>`
-        : `<div style="display:flex;gap:8px"><span class="btn" data-cwb-appr="${row.ref}" style="flex:1;justify-content:center;padding:9px 0;${same ? 'background:#F4F2ED;color:#9A9A9A' : ''}">Approve</span>${same ? `<span class="btn gh" data-cwb-seat="${esc(alt)}" style="padding:9px 10px;font-size:12px">Sign off as ${esc(short(alt, 26))}</span>` : ''}</div><div style="font-size:12px;color:#3E4A52;margin-top:6px;line-height:1.35">${same ? `${MON.of(r, row.by).ok}, and it has to be someone other than you. In this preview, sign off from the other seat.` : 'You are acting as ' + esc(me()) + ', a different seat from the proposer, so you can approve.'}</div>`);
+        : `<div style="display:flex;gap:8px"><span class="btn" data-cwb-appr="${row.ref}" style="flex:1;justify-content:center;padding:9px 0;${same ? 'background:#F4F2ED;color:#9A9A9A' : ''}">Approve</span>${same ? `<span class="btn gh" data-cwb-seat="${esc(alt)}" style="padding:9px 10px;font-size:12px">Sign off as ${esc(short(alt, 26))}</span>` : ''}</div><div style="font-size:12px;color:#3E4A52;margin-top:6px;line-height:1.35">${same ? `${MON.of(r, row.by).ok}, and it has to be someone other than you. In this preview, sign off from the other lens.` : 'You are acting as ' + esc(me()) + ', a different lens from the proposer, so you can approve.'}</div>`);
   }
   let pay = '';
   if (ap) {
@@ -112,9 +112,9 @@ HOOKS.push((ev, q) => {
     const ref = 'DC-' + String(st.rows.length + 1).padStart(4, '0');
     const callTxt = pick === r.call[0] ? pick + ' ' + r.call[1] : caseCallText(r, pick);
     st.rows.push({ ref, id, line: r.l.n, bill: r.bill.name, call: callTxt, by: me(), course: pick, reason: pick === r.call[0] ? '' : st.reason[id] });
-    toast('Written to the ledger as ' + ref + '. A different seat approves it.'); render(); return true;
+    toast('Written to the ledger as ' + ref + '. Someone in a different lens approves it.'); render(); return true;
   }
-  if ((n = q('[data-cwb-appr]'))) { if (!row || st.appr[row.ref]) return true; if (me() === row.by) { toast('A different seat must approve. Change seat with the Seat control in the top bar.'); return true; } st.appr[row.ref] = me(); if (typeof APPR === 'object') APPR[row.ref] = me(); toast('Approval recorded. The write-back payload is ready; the live connection is not built yet.'); render(); return true; }
+  if ((n = q('[data-cwb-appr]'))) { if (!row || st.appr[row.ref]) return true; if (me() === row.by) { toast('Someone in a different lens must approve. Change lens with the Lens control in the top bar.'); return true; } st.appr[row.ref] = me(); if (typeof APPR === 'object') APPR[row.ref] = me(); toast('Approval recorded. The write-back payload is ready; the live connection is not built yet.'); render(); return true; }
   if ((n = q('[data-cwb-seat]'))) { window.SEAT = n.dataset.cwbSeat; toast('Now acting as ' + window.SEAT + '.'); render(); return true; }
   if ((n = q('[data-go]'))) { go(n.dataset.go); return true; }
   return true; // swallow other clicks inside this screen so free text never navigates

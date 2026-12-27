@@ -54,7 +54,7 @@ window.RR = window.RR || { id: null, done: {} };
     else if (mutual.length) target = mutual[0].r;
     const fallback = ov.find(o => o.n > 0); const shareAll = hits.length / E.screened;
     const checks = [
-      ['Has an owning seat', !!R.seat, R.seat ? 'Owned by ' + R.seat + '.' : 'The rule names no owning seat. Lines it leads fall to ' + (Array.from(new Set(hits.filter(x => x.rs[0] === R).map(x => x.seat))).slice(0, 2).join(' or ') || 'no seat today') + '.'],
+      ['Has an owning lens', !!R.seat, R.seat ? 'Owned by ' + R.seat + '.' : 'The rule names no owning lens. Lines it leads fall to ' + (Array.from(new Set(hits.filter(x => x.rs[0] === R).map(x => x.seat))).slice(0, 2).join(' or ') || 'no lens today') + '.'],
       ['Has a DND specification family', !!R.fam, R.fam ? 'Family: ' + R.fam + '.' : 'No family is set.'],
       ['Hits at least one line', hits.length >= 1, pl(hits.length, 'line') + ' hit of ' + E.screened + ' screened.'],
       ['Hits under half of all lines', shareAll < BREADTH_MAX, 'It hits ' + pc(shareAll) + ' of screened lines; the limit is under ' + pc(BREADTH_MAX) + ', so it is not a blanket rule.'],
@@ -96,7 +96,7 @@ window.RR = window.RR || { id: null, done: {} };
     const fact = (a, b) => `<div style="padding:5px 16px"><span class="lab">${a}</span><div style="font-size:12.5px;color:#051C2C;margin-top:1px;line-height:1.35">${b}</div></div>`;
     const left = `<div class="ph"><span class="h">The rule</span></div>
       <div style="padding:8px 16px 4px;font-size:13px;color:#051C2C;line-height:1.4;font-weight:600">${esc(SAY[R.id] || R.name)}</div>
-      ${fact('Annex B family', esc(R.fam))}${fact('Owning seat', R.seat ? esc(R.seat) : 'None set on the rule')}${fact('Line fields it reads', esc(reads || 'not listed'))}
+      ${fact('Annex B family', esc(R.fam))}${fact('Owning lens', R.seat ? esc(R.seat) : 'None set on the rule')}${fact('Line fields it reads', esc(reads || 'not listed'))}
       <div class="ph" style="border-top:1px solid #DAD5C8;margin-top:6px"><span class="h">Move to another rule</span><span style="font-size:11px;color:#3E4A52">hits</span></div>${pick}`;
     // middle: bars
     const W2 = 340, bars = (rows, title, colour) => { const mx = Math.max(...rows.map(r => r.v), 0.0001); let g = `<text x="0" y="12" font-size="11" fill="#3E4A52" font-weight="600">${title}</text>`;
@@ -107,8 +107,8 @@ window.RR = window.RR || { id: null, done: {} };
     const crows = Object.keys(KN).filter(k => S.ctl[k]).sort((a, b) => S.ctl[b].v - S.ctl[a].v).map(k => ({ name: KN[k], v: S.ctl[k].v, n: S.ctl[k].n, col: k === 'un' ? '#fff' : C[k], dash: k === 'un' }));
     const nb = Math.max(brows.length, crows.length, 1);
     const barsSvg = n ? `<svg width="740" height="${30 + nb * 27}" style="display:block;margin:6px 20px 0;overflow:visible"><g>${bars(brows, 'By programme · annual value · lines', '')}</g><g transform="translate(385,0)">${bars(crows, 'By who controls the line', '')}</g></svg>` : `<div style="padding:12px 20px;font-size:12.5px;color:#3E4A52">This rule hits no line today, so there is nothing to draw.</div>`;
-    const topL = S.hits.slice().sort((a, b) => b.annual - a.annual).slice(0, 5), tm = Math.max(...topL.map(x => x.annual), 0.0001);
-    const lines = topL.map(x => `<div data-rr-line="${x.l.id}" style="display:flex;align-items:center;gap:10px;padding:4px 20px;cursor:pointer;border-bottom:1px solid #F4F2ED"><span style="width:10px;height:10px;border-radius:2px;flex:none;${x.l.k === 'un' ? 'border:1px dashed #9A9A9A' : 'background:' + C[x.l.k]}"></span><span style="width:215px;flex:none;font-size:12.5px;font-weight:600;color:#051C2C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.l.n)}</span><span style="width:125px;flex:none;font-size:11.5px;color:#3E4A52;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.bill.name)}</span><svg width="170" height="12" style="flex:none"><rect x="0" y="1" width="${Math.max(2, x.annual / tm * 70).toFixed(1)}" height="10" rx="2" fill="${SGN[SGN.of(x)][0]}"/><text x="${(Math.max(2, x.annual / tm * 70) + 5).toFixed(1)}" y="10" font-size="11" fill="#3E4A52">${cm(x.annual)} a year</text></svg></div>`).join('');
+    const topL = S.hits.slice().sort(SGN.by).slice(0, 5), tm = Math.max(...topL.map(x => x.annual), 0.0001);
+    const lines = topL.map(x => `<div data-rr-line="${x.l.id}" style="display:flex;align-items:center;gap:10px;padding:4px 20px;cursor:pointer;border-bottom:1px solid #F4F2ED"><span style="width:10px;height:10px;border-radius:2px;flex:none;${x.l.k === 'un' ? 'border:1px dashed #9A9A9A' : 'background:' + C[x.l.k]}"></span><span style="width:215px;flex:none;font-size:12.5px;font-weight:600;color:#051C2C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.l.n)}</span><span style="width:125px;flex:none;font-size:11.5px;color:#3E4A52;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.bill.name)}</span><svg width="170" height="12" style="flex:none"><rect x="0" y="1" width="${Math.max(2, x.annual / tm * 70).toFixed(1)}" height="10" rx="2" ${SGN.svg(SGN.of(x))}/><text x="${(Math.max(2, x.annual / tm * 70) + 5).toFixed(1)}" y="10" font-size="11" fill="#3E4A52">${cm(x.annual)} a year</text></svg></div>`).join('');
     // overlap graph
     const o8 = S.ov.filter(o => o.n > 0).slice(0, 8), more = S.ov.filter(o => o.n > 0).length - o8.length, none = S.ov.filter(o => !o.n).length;
     let gr = '';
@@ -116,7 +116,7 @@ window.RR = window.RR || { id: null, done: {} };
       gr += `<g data-rr-pick="${o.r.id}" role="button" tabindex="0" style="cursor:pointer"><rect x="10" y="${y - 5}" width="720" height="30" fill="#fff"/><text x="20" y="${y + 14}" font-size="12.5" font-weight="600" fill="#051C2C">${esc(short(o.r.name, 44))}</text><rect x="310" y="${y + 1}" width="300" height="17" fill="#F4F2ED"/><rect x="310" y="${y + 1}" width="${w.toFixed(1)}" height="17" fill="${k ? '#47657A' : '#051C2C'}"/><text x="622" y="${y + 14}" font-size="12.5" font-weight="600" fill="#051C2C">${o.n} of ${n} · ${pc(o.share)}</text></g>`; });
     const ovNote = !n ? 'No hits, so no overlap.' : o8.length ? `Bar length is the share of this rule’s hits that the other rule also catches.${more > 0 ? ' And ' + more + ' more with smaller overlap.' : ''}${none ? ' ' + pl(none, 'rule') + ' share no line.' : ''}` : 'No other rule catches any of its lines.';
     const mid = `<div class="ph"><span class="h">What it catches</span><span style="font-size:12px;color:#3E4A52">${pl(n, 'line')} · ${cm(S.all)} a year in all</span></div>${barsSvg}
-      <div class="ph" style="margin-top:8px;border-top:1px solid #ECE9E1"><span class="h">Largest lines it hits</span><span style="font-size:12px;color:#3E4A52">click a line to open it</span></div>${lines || '<div style="padding:8px 20px;font-size:12.5px;color:#3E4A52">No lines.</div>'}
+      <div class="ph" style="margin-top:8px;border-top:1px solid #ECE9E1"><span class="h">Most urgent lines it hits</span><span style="font-size:12px;color:#3E4A52">click a line to open it</span></div>${lines || '<div style="padding:8px 20px;font-size:12.5px;color:#3E4A52">No lines.</div>'}
       <div class="ph" style="margin-top:8px;border-top:1px solid #ECE9E1"><span class="h">${n && o8.length ? (z => `“${esc(short(z.r.name, 50))}” also catches ${z.n} of its ${pl(n, 'line')}`)(o8.slice().sort((a, b) => b.n - a.n)[0]) : 'Overlap with the other rules'}</span></div><div style="padding:4px 20px 0;font-size:11.5px;color:#3E4A52">${esc(ovNote)}</div>
       <svg width="740" height="${n && o8.length ? 14 + o8.length * 32 : 6}" style="display:block;overflow:visible;margin-left:0">${n && o8.length ? gr : ''}</svg>`;
     // right
@@ -127,7 +127,7 @@ window.RR = window.RR || { id: null, done: {} };
       <div style="padding:10px 18px 2px;font-size:26px;font-weight:700;color:#051C2C;line-height:1">${S.pass} of 10 <span style="font-size:13px;font-weight:500;color:#3E4A52">checks pass</span></div>${rows}
       <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 18px 12px;border-top:1px solid #DAD5C8;background:#fff"><div style="font-size:12px;color:#051C2C;line-height:1.35;margin-bottom:7px"><b>Recommended: ${S.act}${S.act === 'Merge' && S.recTarget ? ' into ' + esc(S.recTarget.name) : ''}.</b> ${esc(S.why)}</div>
       <div style="display:flex;gap:6px">${btn('Keep', 'Keep', S.act === 'Keep')}${btn('Tighten', 'Tighten', S.act === 'Tighten')}${btn('Merge', mt ? 'Merge into ' + esc(short(mtn, 22)) : 'Merge (no overlap)', S.act === 'Merge')}</div>
-      <div style="font-size:11.5px;color:#3E4A52;margin-top:6px">${mt ? 'Merge target: ' + esc(short(mtn, 40)) + ' (' + (S.ov.find(o => o.r === mt) || { n: 0 }).n + ' shared lines, ' + pc((S.ov.find(o => o.r === mt) || { share: 0 }).share) + ' of this rule\'s hits).' : ''}</div><div style="font-size:12px;color:#051C2C;font-weight:600;min-height:16px;margin-top:3px">${d ? 'Recorded: ' + d.act + (d.act === 'Merge' && d.target ? ' into ' + esc(d.target) : '') + '. A different seat approves it.' : 'Thresholds: noise at most ' + pc(NOISE_MAX) + ', hits under ' + pc(BREADTH_MAX) + ' of lines.'}</div>
+      <div style="font-size:11.5px;color:#3E4A52;margin-top:6px">${mt ? 'Merge target: ' + esc(short(mtn, 40)) + ' (' + (S.ov.find(o => o.r === mt) || { n: 0 }).n + ' shared lines, ' + pc((S.ov.find(o => o.r === mt) || { share: 0 }).share) + ' of this rule\'s hits).' : ''}</div><div style="font-size:12px;color:#051C2C;font-weight:600;min-height:16px;margin-top:3px">${d ? 'Recorded: ' + d.act + (d.act === 'Merge' && d.target ? ' into ' + esc(d.target) : '') + '. Someone in a different lens approves it.' : 'Thresholds: noise at most ' + pc(NOISE_MAX) + ', hits under ' + pc(BREADTH_MAX) + ' of lines.'}</div>
       <div style="margin-top:4px"><span class="btn gh" data-go="rules" style="padding:6px 12px;font-size:12.5px">Back to the rules</span></div></div>`;
     window.LIVE = 1;
     const h = `${topbar('Watchtower')}
@@ -145,6 +145,6 @@ window.RR = window.RR || { id: null, done: {} };
     if ((n = q('[data-rr-line]'))) { openLine(n.dataset.rrLine); return true; }
     if ((n = q('[data-rr-act]'))) { const R = ENG.rules.find(r => r.id === RR.id), S = stats(R), a = n.dataset.rrAct;
       if (a === 'Merge' && !S.target) { toast('No other rule shares a line with this one, so there is nothing to merge into.'); return true; }
-      RR.done[R.id] = { act: a, target: a === 'Merge' ? S.target.name : null }; toast('Recorded in this preview. A different seat would approve the rule change.'); render(); return true; }
+      RR.done[R.id] = { act: a, target: a === 'Merge' ? S.target.name : null }; toast('Recorded in this preview. Someone in a different lens would approve the rule change.'); render(); return true; }
     return false; });
 })();
