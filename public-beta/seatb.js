@@ -72,7 +72,7 @@ window.SB = { science: null, trade: null, forecast: null, cyber: null, full: nul
   Object.keys(B).forEach(k => { const R = ROUTES.find(r => r[0] === k), old = R[2]; R[2] = () => SB.full === k ? old() + back(k) : view(k); });
   HOOKS.unshift((ev, q) => { let n; const k = cur()[0]; if (!B[k]) return false;
     if ((n = q('[data-sb-i]'))) { SB[k] = n.dataset.sbI; render(); return true; }
-    if (q('[data-sb-full]') && k === 'trade') { CON.mode = 'world'; Object.assign(WSC, { grp: null, c: null, p: null }); go('constellation'); return true; } if (q('[data-sb-full]')) { SB.full = k; if (k === 'science' && SB.science) SCI.t = SB.science; if (k === 'forecast') { const i = +(SB.forecast || items(k)[0].id).slice(1); FC.stream = FCD.calls[i].d; FC.sel = i; } render(); return true; }
+    if (q('[data-sb-full]')) { SB.full = k; if (k === 'science' && SB.science) SCI.t = SB.science; if (k === 'trade' && window.TR && SB.trade) TR.sel = SB.trade; if (k === 'forecast') { const i = +(SB.forecast || items(k)[0].id).slice(1); FC.stream = FCD.calls[i].d; FC.sel = i; } render(); return true; }
     if (q('[data-sb-close]')) { SB.full = null; render(); return true; }
     if ((n = q('[data-sb-issues]'))) { const s = B[k].seat; if (s) ISS.seat = s; ISS.sel = null; go('issues'); return true; } return false; });
 })();

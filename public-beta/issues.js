@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Open issues by seat, rolled up for the Macro view. Computed from the registry's named narrow points and the engine's cases.
+// Open issues by lens, rolled up for the Macro view. Computed from the registry's named narrow points and the engine's cases.
 window.ISS = { seat: null, sel: null };
 const SEATS7 = ['Governance and project management', 'Science and engineering', 'Operations and supply chain', 'Legal and regulatory', 'Trade and cooperation', 'Human capital and IP', 'Capital and commercial'];
 const SEAT_ROUTE = { 'Operations and supply chain': 'ops', 'Capital and commercial': 'cfo', 'Trade and cooperation': 'trade', 'Governance and project management': 'forecast' };
