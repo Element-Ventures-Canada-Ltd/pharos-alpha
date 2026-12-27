@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// One list of labelled bars, used wherever a screen ranks things. There is no dots view anywhere.
+// One list of labelled bars, used wherever a screen ranks things. Maps and pictures keep their own views.
 // Each row is one thing to open: its name, a bar of its number, and the number itself. The title is the finding.
 (function () {
   const NAVY = '#051C2C', SLATE = '#3E4A52';
@@ -17,11 +17,4 @@
   const more = o => o.more ? `<div style="border-top:1px solid #ECE9E1;padding:10px"><span data-bar-all role="button" tabindex="0" style="cursor:pointer;font-size:14px;font-weight:600;color:#2251FF">${o.more}</span></div>` : '';
   const pane = o => `<div data-keep data-bars style="position:absolute;left:0;top:${o.y || 104}px;width:${o.w || 1000}px;bottom:26px;box-sizing:border-box;overflow:auto;background:#fff;padding:14px 24px 20px;color:${NAVY}">${o.top || ''}<div class="h" style="font-size:22px;font-weight:700;line-height:1.25;text-wrap:balance">${o.title}</div><div style="font-size:14px;line-height:1.45;color:${SLATE};margin:4px 0 10px;">${o.sub}</div>${o.keys ? `<div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:${NAVY};margin-bottom:10px">${o.keys.map(k => key(k[0], k[1])).join('')}</div>` : ''}${list(o)}${more(o)}${o.after || ''}</div>`;
   window.BAR = { pane, list, key, C, open: false, cut: (L, n, on) => { if (window.BAR.open || L.length <= n) return L; const A = L.slice(0, n), x = on && L.slice(n).find(on); return x ? A.concat([x]) : A; } };
-  // no screen shows a dot: a small round status mark becomes a small block, wherever it is drawn
-  const NS = 'http://www.w3.org/2000/svg', skip = '.logo,[data-logo],#tp3,#c3,[data-h-gauge],.sidenav';
-  const square = n => { if (n.nodeType !== 1) return; const A = n.matches('circle') ? [n] : [...n.querySelectorAll('circle')];
-    A.forEach(c => { const r = +c.getAttribute('r'), f = c.getAttribute('fill'), s = c.getAttribute('stroke'); if (!(r >= 2.4 && r <= 9.5) || !f || /none|url|transparent/.test(f) || /^(#fff|white)$/i.test(f) && !s || c.getAttribute('fill-opacity') === '0' || c.closest(skip)) return; const x = +c.getAttribute('cx') || 0, y = +c.getAttribute('cy') || 0, k = r * .86, t = c.nextElementSibling; if (t && t.tagName === 'text' && Math.abs(+t.getAttribute('x') - x) < 1 && t.textContent.trim().length < 3) return;
-      const e = document.createElementNS(NS, 'rect'); [...c.attributes].forEach(a => { if (!/^(cx|cy|r)$/.test(a.name)) e.setAttribute(a.name, a.value); }); e.setAttribute('x', (x - k).toFixed(1)); e.setAttribute('y', (y - k).toFixed(1)); e.setAttribute('width', (k * 2).toFixed(1)); e.setAttribute('height', (k * 2).toFixed(1)); while (c.firstChild) e.appendChild(c.firstChild); c.replaceWith(e); });
-    [n, ...n.querySelectorAll('[style*="50%"]')].forEach(e => { if (e.style && e.style.borderRadius === '50%' && !e.childNodes.length && parseFloat(e.style.width) <= 14 && !e.closest(skip)) e.style.borderRadius = '1px'; }); };
-  new MutationObserver(M => M.forEach(m => m.addedNodes.forEach(square))).observe(document.body, { childList: true, subtree: true });
 })();

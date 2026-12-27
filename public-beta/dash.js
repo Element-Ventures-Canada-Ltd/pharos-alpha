@@ -1,5 +1,5 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
-// Every entity opens on its Dashboard: what to decide, why, and what comes next. One row of tabs on every view. No web of dots anywhere.
+// Every entity opens on its Dashboard: what to decide, why, and what comes next. One row of tabs on every view. The Entity tab keeps the picture of the entity and its links.
 // The colour is the decision: the worst of control, supply and timing. Money sets the length of a bar and nothing else. A section with nothing in it is left off.
 (function () {
   const INK = '#051C2C', SLATE = '#3E4A52', BLUE = '#2251FF', LINE = '#ECE9E1', V = window.DASH = {}, clean = s => LND.clean(s).split(' / ')[0], big = v => 'C$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : v >= 10 ? Math.round(v) + 'M' : v >= .95 ? v.toFixed(1) + 'M' : Math.round(v * 1000) + 'K'), pl = (n, w) => `${n.toLocaleString('en-CA')} ${w}${n === 1 ? '' : 's'}`, cap = s => s ? s[0].toUpperCase() + s.slice(1) : s, sum = L => L.reduce((a, r) => a + r.annual, 0);
@@ -10,9 +10,9 @@
   V.name = clean;
   // ---- which view is open. Old names for the first view all mean the Dashboard
   const via = v => i => { const k = MTS.view; MTS.view = v; const r = CHN.on(i); MTS.view = k; return r; }, HAS = { own: i => !!(window.OWNW && OWNW.has && OWNW.has(i)), chain: via('chain'), cost: via('cost'), csd: via('csd'), 2035: i => org(REG.o[i]) && MATTER.has(i) };
-  V.mode = i => ORG.hop === 2 ? 'rel' : ORG.hop === 1 ? 'facts' : MTS.view === 'now' ? 'now' : HAS[MTS.view] && HAS[MTS.view](i) ? MTS.view : 'dash';
-  V.mine = i => /^(dash|now|rel|facts|own)$/.test(V.mode(i));
-  const tabs = i => { const at = V.mode(i), T = [['dash', 'Dashboard'], ['own', 'Its workflows'], ['now', 'What matters'], ['2035', 'From 2035 back'], ['chain', 'Dependency chains'], ['cost', 'Costs'], ['csd', 'Commander'], ['rel', 'Related'], ['facts', 'Facts']].filter(t => !HAS[t[0]] || HAS[t[0]](i)).filter(t => t[0] !== 'rel' || (org(REG.o[i]) ? relOf(i).length : (ENT.get(i).out.with || []).concat(ENT.get(i).out.foci || []).some(x => x.link))).filter(t => t[0] !== 'now' || Object.keys(ENT.get(i).V).length);
+  V.mode = i => ORG.hop === 2 ? 'rel' : ORG.hop === 1 ? 'facts' : MTS.view === 'entity' ? 'entity' : MTS.view === 'now' ? 'now' : HAS[MTS.view] && HAS[MTS.view](i) ? MTS.view : 'dash';
+  V.mine = i => /^(dash|entity|now|rel|facts|own)$/.test(V.mode(i));
+  const tabs = i => { const at = V.mode(i), T = [['dash', 'Dashboard'], ['entity', 'Entity'], ['own', 'Its workflows'], ['now', 'What matters'], ['2035', 'From 2035 back'], ['chain', 'Dependency chains'], ['cost', 'Costs'], ['csd', 'Commander'], ['rel', 'Related'], ['facts', 'Facts']].filter(t => !HAS[t[0]] || HAS[t[0]](i)).filter(t => t[0] !== 'rel' || (org(REG.o[i]) ? relOf(i).length : (ENT.get(i).out.with || []).concat(ENT.get(i).out.foci || []).some(x => x.link))).filter(t => t[0] !== 'now' || Object.keys(ENT.get(i).V).length);
     return `<div data-dash-tabs style="display:flex;flex-wrap:wrap;gap:7px">${T.map(t => `<span class="pill" ${t[0] === 'rel' ? 'data-org-hop="2"' : t[0] === 'facts' ? 'data-org-hop="1"' : `data-mt-view="${t[0]}"`} data-dash-tab role="button" tabindex="0" aria-pressed="${at === t[0]}" style="cursor:pointer;font-size:13.5px;font-weight:600;padding:6px 13px;color:${INK};background:${at === t[0] ? '#E2DED3' : '#fff'}">${t[1]}</span>`).join('')}</div>`; };
   const head = i => `<div class="ph" data-dash-head style="height:52px;padding:0 20px">${tabs(i)}</div>`;
   // the views that keep their own picture get the same row of tabs in place of the one they drew
@@ -71,7 +71,7 @@
     const item = e => text(clean(REG.o[e.j].n), esc(why(e)), `data-obj="${esc(REG.o[e.j].id)}"`), N = st.length || T.length;
     return h1(N ? `${esc(X.n)} has ${pl(N, 'link')} a source states` : `No source links ${esc(X.n)} to anyone yet`, 'Pick a name to open its dashboard.') + (st.length ? `<div class="dt">${st.slice(0, 24).map(item).join('')}</div>` : '') + (T.length ? `<div class="dt">${T.slice(0, 40).map(x => text(x.n, esc(tie(x, X.n)), x.at)).join('')}</div>` : '') + (sm.length ? h2('They do the same work', 'Our inference from what each one makes. No deal between them is known.') + `<div class="dt">${sm.slice(0, 16).map(item).join('')}</div>` : '');
   }
-  V.pane = (i, fx) => { const m = V.mode(i); return `${head(i)}<div data-dash="${m}" data-named style="position:absolute;left:0;right:0;top:52px;bottom:0;overflow:auto;box-sizing:border-box;padding:18px 22px 30px;color:${INK}">${PHONE() && !ENT.a && (V.side(i), MON1) ? `<div data-dash-mon>${MON1}</div>` : ''}${m === 'own' ? OWNW.pane(i) : m === 'now' ? matters(i) : m === 'rel' ? related(i) : m === 'facts' ? h1(`${esc(clean(REG.o[i].n))}: the facts and where they come from`) + `<div data-dash-facts style="max-width:760px;margin:0 -16px">${fx}</div>` : dash(i)}</div>`; };
+  V.pane = (i, fx) => { const m = V.mode(i); if (m === 'entity') return ENT.pane(i, head(i)); return `${head(i)}<div data-dash="${m}" data-named style="position:absolute;left:0;right:0;top:52px;bottom:0;overflow:auto;box-sizing:border-box;padding:18px 22px 30px;color:${INK}">${PHONE() && !ENT.a && (V.side(i), MON1) ? `<div data-dash-mon>${MON1}</div>` : ''}${m === 'own' ? OWNW.pane(i) : m === 'now' ? matters(i) : m === 'rel' ? related(i) : m === 'facts' ? h1(`${esc(clean(REG.o[i].n))}: the facts and where they come from`) + `<div data-dash-facts style="max-width:760px;margin:0 -16px">${fx}</div>` : dash(i)}</div>`; };
   // ---- the right-hand panel: what to do on Monday comes first, on every view
   let MON1 = '';
   V.side = i => {

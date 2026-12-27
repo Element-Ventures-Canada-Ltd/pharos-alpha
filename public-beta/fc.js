@@ -183,11 +183,31 @@ function fcView() {
   g += `<text x="${fxs[3] + 26}" y="${Math.min(...pl) - 10}" font-size="10" fill="#3E4A52">in FY${fyl(fs)}</text>`;
 
   // ---------- drawing 2: named calls on a quarter timeline ----------
+  const QX0 = 104, QS = 72, qx = q => QX0 + ((Math.floor(q) - 2027) * 4 + Math.round((q % 1) * 10) - 1) * QS, T0 = 58, T1 = 268, ty = p => T1 - (T1 - T0) * (p - 0.25) / 0.75;
+  const rad = v => 4 + 2.6 * Math.log10(v);
   const top = calls.slice().sort((a, b) => b.p - a.p)[0];
   const title2 = calls.length ? `${calls.length} named call${calls.length > 1 ? 's' : ''} for ${S.s}; the most likely is ${cut(top.t, 40)} at ${pct(top.p)}` : `No named call is on file for ${S.s} yet`;
-  let h2 = `<text x="20" y="22" font-size="14" font-weight="700" fill="#051C2C">${esc(cut(title2, 112))}</text><text x="20" y="40" font-size="11.5" fill="#3E4A52">The bar is the chance that the call opens on time. Most likely first. A forecast, not a commitment.</text>`;
-  calls.slice().sort((a, b) => b.p - a.p).slice(0, 8).forEach((c, i) => { const y = 52 + i * 31, on = c.i === F.sel; h2 += `<g data-fc-sel="${c.i}" role="button" tabindex="0" aria-label="${esc(c.t)}, ${pct(c.p)}" style="cursor:pointer"><rect x="14" y="${y}" width="732" height="30" fill="${on ? '#F4F2ED' : '#fff'}"/><line x1="14" x2="746" y1="${y + 30.5}" y2="${y + 30.5}" stroke="#ECE9E1"/><text x="20" y="${y + 19}" font-size="12.5" font-weight="${on ? 700 : 600}" fill="#051C2C">${esc(cut(c.t, 46))}</text><rect x="330" y="${y + 9}" width="${(200 * c.p).toFixed(1)}" height="12" fill="#47657A"/><text x="${(338 + 200 * c.p).toFixed(1)}" y="${y + 19}" font-size="12.5" font-weight="600" fill="#051C2C">${pct(c.p)}</text><text x="740" y="${y + 19}" text-anchor="end" font-size="12.5" fill="#3E4A52">about ${money(c.v)}, opens ${ql(c.q)}</text></g>`; });
-  if (!calls.length) h2 += `<text x="20" y="80" font-size="13" fill="#3E4A52">No named call for this stream yet. The forecast above still applies.</text>`;
+  let h2 = `<text x="20" y="22" font-size="14" font-weight="700" fill="#051C2C">${esc(cut(title2, 112))}</text><text x="20" y="40" font-size="11.5" fill="#3E4A52">Each call placed by the quarter it is expected to open and by our probability. Size shows the estimated value. Hollow: forecast.</text>`;
+  [0.25, 0.5, 0.75, 1].forEach(p => { h2 += `<line x1="${QX0 - 14}" y1="${ty(p)}" x2="${QX0 + 7 * QS + 40}" y2="${ty(p)}" stroke="#ECE9E1"/><text x="${QX0 - 18}" y="${ty(p) + 3.5}" text-anchor="end" font-size="9.5" fill="#3E4A52" class="mono">${pct(p)}</text>`; });
+  for (let k = 0; k < 8; k++) { const q = 2027 + Math.floor(k / 4) + ((k % 4) + 1) / 10; h2 += `<line x1="${QX0 + k * QS}" y1="${T1}" x2="${QX0 + k * QS}" y2="${T1 + 4}" stroke="#9A9A9A"/><text x="${QX0 + k * QS}" y="${T1 + 17}" text-anchor="middle" font-size="10" fill="#3E4A52" class="mono">${ql(q)}</text>`; }
+  const boxes = [], marks = calls.map(c => ({ x: qx(c.q), y: ty(c.p), r: rad(c.v) }));
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const free = bx => bx.x >= 56 && bx.x + bx.w <= 756 && bx.y >= 46 && bx.y + bx.h <= T1 + 2 && !boxes.some(b => hit(b, bx)) && !marks.some(m => hit({ x: m.x - m.r, y: m.y - m.r, w: m.r * 2, h: m.r * 2 }, bx));
+  calls.slice().sort((a, b) => b.p - a.p).forEach(c => {
+    const m = { x: qx(c.q), y: ty(c.p), r: rad(c.v) }; let t = cut(c.t, 34), sub = `${pct(c.p)} · about ${money(c.v)}`;
+    let w = Math.max(tw(t, 11.5), tw(sub, 10.5)) + 4, H = 27, pick = null;
+    const tries = len => { t = cut(c.t, len); w = Math.max(tw(t, 11.5), tw(sub, 10.5)) + 4;
+      const cands = [];
+      [0, -16, 16, -30, 30, -44, 44, -58, 58].forEach(dy => { cands.push([m.x + m.r + 5 + (Math.abs(dy) > 16 ? 14 : 0), m.y - H / 2 + dy, dy]); cands.push([m.x - m.r - 5 - w - (Math.abs(dy) > 16 ? 14 : 0), m.y - H / 2 + dy, dy]); });
+      for (const k of cands) { const bx = { x: k[0], y: k[1], w, h: H }; if (free(bx)) return [bx, k[2]]; } return null; };
+    pick = tries(42) || tries(30) || tries(20);
+    const on = c.i === F.sel, col = '#051C2C';
+    h2 += `<g data-fc-sel="${c.i}" style="cursor:pointer"><circle cx="${m.x}" cy="${m.y}" r="${m.r + 6}" fill="transparent"/><circle cx="${m.x}" cy="${m.y}" r="${m.r}" fill="${on ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`;
+    if (pick) { const [bx, dy] = pick; if (Math.abs(dy) > 16) { const lx = bx.x > m.x ? bx.x - 2 : bx.x + bx.w + 2; h2 += `<path d="M${m.x + (lx > m.x ? m.r : -m.r)} ${m.y}L${lx} ${bx.y + H / 2}" stroke="#9A9A9A" stroke-width="1" fill="none"/>`; } h2 += `<text x="${bx.x + 2}" y="${bx.y + 11}" font-size="11.5" font-weight="${on ? 700 : 600}" fill="#051C2C" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(t)}</text><text x="${bx.x + 2}" y="${bx.y + 24}" font-size="10.5" fill="#3E4A52" paint-order="stroke" stroke="#fff" stroke-width="3">${sub}</text>`; boxes.push(bx); }
+    h2 += `</g>`; boxes.push({ x: m.x - m.r, y: m.y - m.r, w: 2 * m.r, h: 2 * m.r });
+  });
+  if (!calls.length) h2 += `<text x="${QX0 + 3.5 * QS}" y="${ty(0.62)}" text-anchor="middle" font-size="13" fill="#3E4A52">No named call is on file for this stream. The base-rate forecast above still applies.</text>`;
+  h2 += `<text x="20" y="${T1 + 40}" font-size="10.5" fill="#3E4A52">Quarters as in the named-call ledger; axis starts at 25%. The base-rate model does not see one-off programmes, so a named call overrides it.</text>`;
 
   // ---------- right panel ----------
   const fitBody = (lead) => `<div style="font-size:12.5px;line-height:1.4;color:#051C2C;font-weight:600">${lead}${esc(FIT.say)}</div>${fcStrip(FIT)}<div style="font-size:12px;color:#051C2C;margin-top:6px;line-height:1.36"><b>What would change it:</b> ${esc(FIT.change)}</div><div style="font-size:10.5px;color:#3E4A52;margin-top:5px;line-height:1.32">${esc(FIT.how)} Shares of value since FY2019-20; re-wins: C$1M+ contracts ending FY2019-20 to FY2022-23, re-awarded to the same firm and buyer within two years.</div>`;

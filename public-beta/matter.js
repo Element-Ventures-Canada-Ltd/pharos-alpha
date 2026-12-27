@@ -191,5 +191,5 @@ window.MATTER = (function () {
     return tree({ t: 'What the launch buys', i: 'system' }, C2.map(c => ({ t: cut(c.n, 26), i: 'out', s: S(c), sub: `${m(c.v)} a year, ${Math.round(100 * c.v / tot)}%`, at: c.id ? `data-tr-sel="${c.id}"` : '', L: Object.values(c.L).sort((a, b) => (a.id[0] === '_') - (b.id[0] === '_') || b.v - a.v).slice(0, nn).map(p => ({ t: p.n, d: `${m(p.v)} a year`, s: S(c), at: p.id[0] === '_' ? '' : `data-tr-sel="${p.id}"` })) })), H); };
   return { paths, pane, side, tree, key, get, sys, has: i => { const o = REG.o[i]; return !!o && (o.t === 'company' || o.t === 'government body'); } };
 })();
-// The all-seats dashboard and Path to orbit show the same root and branches as Open issues by seat: one picture, not two.
+// The all-seats dashboard and Path to orbit show the same root and branches as Open issues by lens: one picture, not two.
 { const p = ROUTES.find(r => r[0] === 'path'), i = ROUTES.find(r => r[0] === 'issues'); const mc = ROUTES.find(r => r[0] === 'macro'); if (p && i) p[2] = i[2]; if (mc && i) mc[2] = i[2]; }
