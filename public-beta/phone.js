@@ -155,7 +155,7 @@ html.phn #scr [data-rfi^="B:"]{display:flex;align-items:center;gap:12px;text-ali
   }
   function menu() {
     const row = (p, t, i, s) => `<button class="r" data-p="${p}">${i ? ico(i, INK, 20) : ''}<span>${t}${s ? `<small>${s}</small>` : ''}</span></button>`;
-    pm.innerHTML = row('seat', 'Change seat', 'person', 'Now: ' + esc(window.SEAT || 'All seats')) + row('agent', 'Run your agent', 'bolt') + row('go:home', 'Home', 'home') + IDX.G.map(g => `<h2>${g[0]}</h2>` + g[1].map(x => row('idx:' + x[1], x[0], '', x[2])).join('')).join('');
+    pm.innerHTML = row('seat', 'Change lens', 'person', 'Now: ' + esc(window.SEAT || 'All lenses')) + row('agent', 'Run your agent', 'bolt') + row('go:home', 'Home', 'home') + IDX.G.map(g => `<h2>${g[0]}</h2>` + g[1].map(x => row('idx:' + x[1], x[0], '', x[2])).join('')).join('');
   }
   const shut = () => { pm.className = ''; };
   document.addEventListener('click', e => {

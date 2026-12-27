@@ -15,7 +15,7 @@
     return {
       home: `${g.title}: ${m(g.annual || 0)} a year at risk. Pick a supply line to investigate.`,
       run: `${n}: ${m(r.annual)} a year. The agent leans ${r.call[0]}. Next, make the call.`,
-      case: `Make the ${r.call[0]} call on ${n}. A second seat approves it and it is written back.`,
+      case: `Make the ${r.call[0]} call on ${n}. Someone in a second lens approves it and it is written back.`,
       rules: `Turn this call into a rule, so agents settle the next line like it on their own.`,
       rule: `Check the rule against history before it goes live. Then you are back at the gap.`
     }[id];

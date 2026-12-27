@@ -49,7 +49,7 @@ function issuesView() {
   const ex = extraH(), SP = 1 + ex / 640, sy = i => 100 + i * 96 * SP, iy = i => 80 + i * (600 * SP / Math.max(1, all.length - 1)), by = i => 170 + i * 150 * SP;
   const short = (s, n) => s.length > n ? CUT(s, n) : s, two = (s, n) => { if (s.length <= n) return [s]; const i = s.lastIndexOf(' ', n); return [s.slice(0, i), short(s.slice(i + 1), n)]; };
   const hd = (x, t) => `<text x="${x}" y="38" font-size="12.5" font-weight="600" fill="#3E4A52" text-anchor="middle">${t}</text>`, mx = Math.max(1, ...all.map(i => i.annual)), bh = it => 4 + 32 * Math.sqrt((it.annual || 0) / mx), so = {}, bo = {};
-  let g = `<text x="470" y="16" font-size="14" font-weight="600" fill="#051C2C" text-anchor="middle">Every seat holds something the launch is waiting on</text>` + hd(200, 'Seat that owns it') + hd(580, 'Open issue') + hd(880, 'Programme it holds up'), dots = '';
+  let g = `<text x="470" y="16" font-size="14" font-weight="600" fill="#051C2C" text-anchor="middle">Every lens holds something the launch is waiting on</text>` + hd(200, 'Lens that owns it') + hd(580, 'Open issue') + hd(880, 'Programme it holds up'), dots = '';
   const sh = s => issuesFor(s).reduce((a, i) => a + bh(i), 0), bw = (it, b) => 2 + (bh(it) - 2) * Math.min(1, it.bills[b] / (it.annual || 1)), bt = b => all.reduce((a, it) => a + (it.bills[b] ? bw(it, b) : 0), 0);
   all.forEach((it, i) => { const si = SEATS7.indexOf(it.seat), on = it === sel, dim = seat && it.seat !== seat && !on, h = bh(it), y1 = sy(si) - sh(it.seat) / 2 + (so[si] = (so[si] || 0) + h) - h / 2;
     g += `<g opacity="${dim ? .3 : 1}">${band(241, y1, 452, iy(i), h, h, on ? '#051C2C' : '#D5DDE6', on ? .5 : .55)}</g>`; if (on) dots += pulse(curve(241, y1, 452, iy(i)), '#051C2C', 3, 0, 3);
@@ -63,10 +63,10 @@ function issuesView() {
   const board = SEAT_ROUTE[sel.seat], isObj = REG.o.some(o => o.id === sel.id);
   window.LIVE = 1;
   const h = `${topbar('Home', seat || undefined)}
-  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #DAD5C8"><b class="h" style="font-size:17px">${seat ? `${seat}: ${issuesFor(seat).length ? 'the prime gap is ' + (primeGap(seat).id === 'gov:law' ? 'the ' + primeGap(seat).title : primeGap(seat).title.toLowerCase()) : 'no open issue found by today’s rules'}.` : (z => `${ENG.cases.length} decisions hold up the launch. ${z[0]} acts first, with ${z[1]}.`)(Object.entries(ENG.cases.reduce((a, r) => { a[r.seat] = (a[r.seat] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1])[0])}</b><span style="flex:1"></span>${seat ? '<span class="btn gh" data-iss-seat="">All seats</span>' : ''}${fedchip('Pharos public node')}</div>
+  <div style="position:absolute;left:0;right:0;top:52px;height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid #DAD5C8"><b class="h" style="font-size:17px">${seat ? `${seat}: ${issuesFor(seat).length ? 'the prime gap is ' + (primeGap(seat).id === 'gov:law' ? 'the ' + primeGap(seat).title : primeGap(seat).title.toLowerCase()) : 'no open issue found by today’s rules'}.` : (z => `${ENG.cases.length} decisions hold up the launch. ${z[0]} acts first, with ${z[1]}.`)(Object.entries(ENG.cases.reduce((a, r) => { a[r.seat] = (a[r.seat] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1])[0])}</b><span style="flex:1"></span>${seat ? '<span class="btn gh" data-iss-seat="">All lenses</span>' : ''}${fedchip('Pharos public node')}</div>
   <div class="pane" style="left:0;top:110px;width:1040px;bottom:26px;border-top:0">${issuesTree(seat, sel, 726 + ex)}<div style="position:absolute;left:20px;bottom:8px;font-size:12px;color:#3E4A52">Most urgent first. One decision can sit under two issues; all of them together hold C$${tot.toFixed(0)}M a year.</div></div>
   <div class="pane vr" style="left:1040px;top:110px;width:400px;bottom:26px;border-top:0;overflow:hidden">${issueSide(sel)}</div>
-  ${foot(21, 'Open issues by seat', 'RFI 2.2(c) sensing, 2.2(e) mitigation options, Annex A Q1 overview, Q5 Annex B risks, Q10 dashboards by role')}`;
+  ${foot(21, 'Open issues by lens', 'RFI 2.2(c) sensing, 2.2(e) mitigation options, Annex A Q1 overview, Q5 Annex B risks, Q10 dashboards by role')}`;
   window.LIVE = 0; return h;
 }
 HOOKS.push((ev, q) => { let n;

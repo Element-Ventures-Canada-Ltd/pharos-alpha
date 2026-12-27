@@ -99,7 +99,7 @@ window.TP3 = { cut: false, play: false, t: 0.9, on: null };
   const famOf = l => (FAM.find(f => f[1].test(l.n)) || ['Services and test'])[0];
   window.opsPlan = function () {
     const C = ENG.cases.filter(c => c.bill.id === OPS.bill && c.seat === 'Operations and supply chain' && LEAD.by[c.l.id]).sort((a, b) => LEAD.by[a.l.id].order_by - LEAD.by[b.l.id].order_by), S = (parseFloat(scr.style.height) || 900) - 176, W = 1000, X0 = 236;
-    if (!C.length) return `<div class="pane" style="left:0;top:150px;right:0;bottom:26px;border-top:0;padding:40px;font-size:15px">Nothing on this bill is waiting for the Operations seat.</div>`;
+    if (!C.length) return `<div class="pane" style="left:0;top:150px;right:0;bottom:26px;border-top:0;padding:40px;font-size:15px">Nothing on this bill is waiting for the Operations lens.</div>`;
     if (!C.some(c => c.l.id === OPS.line)) OPS.line = C[0].l.id; const toD = v => new Date(Date.UTC(Math.floor(v / 12), Math.floor(v % 12), 1)), v0 = Math.min(LEAD.today || 1e9, ...C.map(c => LEAD.by[c.l.id].order_by)), v1 = Math.max(...C.map(c => LEAD.by[c.l.id].order_by)), x = v => X0 + 20 + (W - X0 - 60) * (v - v0) / Math.max(1, v1 - v0);
     const G = {}; C.forEach(c => (G[famOf(c.l)] = G[famOf(c.l)] || []).push(c)); const F = Object.keys(G).sort((a, b) => LEAD.by[G[a][0].l.id].order_by - LEAD.by[G[b][0].l.id].order_by), top = 66, rh = Math.min(150, (S - top - 20) / F.length); let g = '';
     const y0 = toD(v0).getUTCFullYear(), y1 = toD(v1).getUTCFullYear(); for (let y = y0; y <= y1 + 1; y++) { const v = y * 12; if (v < v0 || v > v1) continue; g += `<path d="M${x(v)} 44V${S - 14}" stroke="#E2DED3"/><text x="${x(v)}" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="#3E4A52">${y}</text>`; }

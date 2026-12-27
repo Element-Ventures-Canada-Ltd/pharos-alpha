@@ -71,7 +71,7 @@ function watchView() {
 }
 HOOKS.push((ev, q) => { let n;
   if ((n = q('[data-wt-rule]'))) { WT.sel = n.dataset.wtRule; render(); return true; }
-  if ((n = q('[data-wt-decide]'))) { if (WT.sel) { WT.decided[WT.sel] = n.dataset.wtDecide; toast('Recorded in this preview. A different seat would approve the rule change.'); render(); } return true; }
+  if ((n = q('[data-wt-decide]'))) { if (WT.sel) { WT.decided[WT.sel] = n.dataset.wtDecide; toast('Recorded in this preview. Someone in a different lens would approve the rule change.'); render(); } return true; }
   return false; });
 
 // ---- Against the RFI. Source: RED_TEAM_3.md, 20 Dec 2026, PHAROS Public Beta 1.0 read against RFI W6381-26-0024 (builder's own strict reading).
@@ -82,7 +82,7 @@ const RFI_A = [
  ['QA11','Sense','Automated alerts','Raise alerts automatically','Partial','Rules flag on load, nothing pushes.','watchtower'],
  ['QA12','Sense','Real time, predictive','Work in real time and look ahead','Partial','Predictive: forecast and odds are computed. Real time: no live feed.','forecast'],
  ['QA07','Sense','Sources, provenance','Show where each fact came from','Built','Data lineage traces every figure from source to screen; 293 of 4,432 records cite no source and the screen says so.','lineage'],
- ['QA09','Sense','New feeds, products','Take in new data feeds and products','Partial','29 projects listed from the build and a seat can publish one; it lasts for the session, and no new feed can be connected.','products'],
+ ['QA09','Sense','New feeds, products','Take in new data feeds and products','Partial','29 projects listed from the build and a lens can publish one; it lasts for the session, and no new feed can be connected.','products'],
  ['2.1b','Make sense','Make sense','Turn signals into understanding','Built','Every case opens its own trace, the Galaxy and Entity 360 read the registry.','run'],
  ['2.2b','Make sense','Multi-tier mapping','Map the supply chain through its tiers','Built','4,432 entities and four bills walk hop by hop in the Galaxy and Entity 360.','galaxy'],
  ['QA02','Make sense','Illumination defined','Define what illuminating the chain means','Gap','No definition is carried in the product.','home'],
@@ -91,13 +91,13 @@ const RFI_A = [
  ['QA05','Make sense','Annex B risks','Cover the Annex B risk families','Partial','Rules or models now cover 10 of 13 families.','macro'],
  ['QA08','Make sense','Confidence testing','Test how far the findings can be trusted','Partial','Rules are tested against narrow points named separately; 1 of 11 passes. No third-party test.','backtest'],
  ['2.3','Make sense','Annex B informs','Let Annex B shape the analysis','Partial','Some families feed rules, most do not.','watchtower'],
- ['2.1c','Decide','Decide','Support decisions','Built','Every case compares Build, Partner, Buy and Accept; a person picks with a reason and a different seat approves.','case'],
+ ['2.1c','Decide','Decide','Support decisions','Built','Every case compares Build, Partner, Buy and Accept; a person picks with a reason and someone in a different lens approves.','case'],
  ['2.2d','Decide','Scenarios','Test scenarios','Built','Funding forecast by stream with a fan to 2030, and capital levers that recompute the anchor price.','forecast'],
  ['2.2e','Decide','Mitigation options','Offer mitigation options','Partial','A Build, Partner or Buy call on every case, and line-level supply by rule.','run'],
- ['QA10','Decide','Dashboards','Give each seat a dashboard','Partial','Four seat boards and a stakeholder map run on data; three seats open their issues graph.','issues'],
- ['QA13','Decide','Mitigation register','Advise on mitigation and keep a register','Partial','Calls and purchase requests go to a ledger with a second seat approving; it lives in the browser.','ops'],
+ ['QA10','Decide','Dashboards','Give each lens a dashboard','Partial','Four lens boards and a stakeholder map run on data; three lenses open their issues graph.','issues'],
+ ['QA13','Decide','Mitigation register','Advise on mitigation and keep a register','Partial','Calls and purchase requests go to a ledger approved from a second lens; it lives in the browser.','ops'],
  ['QA16','Decide','Trainable rules','Rules that can be trained, AI or ML','Partial','Rule review runs ten checks on each rule, one of them a backtest; 1 of 11 rules passes it today.','rule'],
- ['2.1d','Act','Act','Help carry out the response','Partial','A recorded decision goes to the ledger with a second seat approving; the ledger lives in the browser.','case'],
+ ['2.1d','Act','Act','Help carry out the response','Partial','A recorded decision goes to the ledger approved from a second lens; the ledger lives in the browser.','case'],
  ['2.2g','Act','Data back to DND','Give DND the data','Partial','The ledger downloads as a CSV file; no feed into a DND system.','ops'],
  ['QA20','Act','Import to DND systems','Import into DND systems','Partial','An approved decision produces the write-back record; the live connection to an outside system is not built yet.','case'],
  ['2.2a','Platform and terms','One interface','One interface for all of it','Partial','One shell, no sign-in, not deployed.','home'],

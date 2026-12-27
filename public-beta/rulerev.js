@@ -54,7 +54,7 @@ window.RR = window.RR || { id: null, done: {} };
     else if (mutual.length) target = mutual[0].r;
     const fallback = ov.find(o => o.n > 0); const shareAll = hits.length / E.screened;
     const checks = [
-      ['Has an owning seat', !!R.seat, R.seat ? 'Owned by ' + R.seat + '.' : 'The rule names no owning seat. Lines it leads fall to ' + (Array.from(new Set(hits.filter(x => x.rs[0] === R).map(x => x.seat))).slice(0, 2).join(' or ') || 'no seat today') + '.'],
+      ['Has an owning lens', !!R.seat, R.seat ? 'Owned by ' + R.seat + '.' : 'The rule names no owning lens. Lines it leads fall to ' + (Array.from(new Set(hits.filter(x => x.rs[0] === R).map(x => x.seat))).slice(0, 2).join(' or ') || 'no lens today') + '.'],
       ['Has a DND specification family', !!R.fam, R.fam ? 'Family: ' + R.fam + '.' : 'No family is set.'],
       ['Hits at least one line', hits.length >= 1, pl(hits.length, 'line') + ' hit of ' + E.screened + ' screened.'],
       ['Hits under half of all lines', shareAll < BREADTH_MAX, 'It hits ' + pc(shareAll) + ' of screened lines; the limit is under ' + pc(BREADTH_MAX) + ', so it is not a blanket rule.'],
@@ -96,7 +96,7 @@ window.RR = window.RR || { id: null, done: {} };
     const fact = (a, b) => `<div style="padding:5px 16px"><span class="lab">${a}</span><div style="font-size:12.5px;color:#051C2C;margin-top:1px;line-height:1.35">${b}</div></div>`;
     const left = `<div class="ph"><span class="h">The rule</span></div>
       <div style="padding:8px 16px 4px;font-size:13px;color:#051C2C;line-height:1.4;font-weight:600">${esc(SAY[R.id] || R.name)}</div>
-      ${fact('Annex B family', esc(R.fam))}${fact('Owning seat', R.seat ? esc(R.seat) : 'None set on the rule')}${fact('Line fields it reads', esc(reads || 'not listed'))}
+      ${fact('Annex B family', esc(R.fam))}${fact('Owning lens', R.seat ? esc(R.seat) : 'None set on the rule')}${fact('Line fields it reads', esc(reads || 'not listed'))}
       <div class="ph" style="border-top:1px solid #DAD5C8;margin-top:6px"><span class="h">Move to another rule</span><span style="font-size:11px;color:#3E4A52">hits</span></div>${pick}`;
     // middle: bars
     const W2 = 340, bars = (rows, title, colour) => { const mx = Math.max(...rows.map(r => r.v), 0.0001); let g = `<text x="0" y="12" font-size="11" fill="#3E4A52" font-weight="600">${title}</text>`;
@@ -127,7 +127,7 @@ window.RR = window.RR || { id: null, done: {} };
       <div style="padding:10px 18px 2px;font-size:26px;font-weight:700;color:#051C2C;line-height:1">${S.pass} of 10 <span style="font-size:13px;font-weight:500;color:#3E4A52">checks pass</span></div>${rows}
       <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 18px 12px;border-top:1px solid #DAD5C8;background:#fff"><div style="font-size:12px;color:#051C2C;line-height:1.35;margin-bottom:7px"><b>Recommended: ${S.act}${S.act === 'Merge' && S.recTarget ? ' into ' + esc(S.recTarget.name) : ''}.</b> ${esc(S.why)}</div>
       <div style="display:flex;gap:6px">${btn('Keep', 'Keep', S.act === 'Keep')}${btn('Tighten', 'Tighten', S.act === 'Tighten')}${btn('Merge', mt ? 'Merge into ' + esc(short(mtn, 22)) : 'Merge (no overlap)', S.act === 'Merge')}</div>
-      <div style="font-size:11.5px;color:#3E4A52;margin-top:6px">${mt ? 'Merge target: ' + esc(short(mtn, 40)) + ' (' + (S.ov.find(o => o.r === mt) || { n: 0 }).n + ' shared lines, ' + pc((S.ov.find(o => o.r === mt) || { share: 0 }).share) + ' of this rule\'s hits).' : ''}</div><div style="font-size:12px;color:#051C2C;font-weight:600;min-height:16px;margin-top:3px">${d ? 'Recorded: ' + d.act + (d.act === 'Merge' && d.target ? ' into ' + esc(d.target) : '') + '. A different seat approves it.' : 'Thresholds: noise at most ' + pc(NOISE_MAX) + ', hits under ' + pc(BREADTH_MAX) + ' of lines.'}</div>
+      <div style="font-size:11.5px;color:#3E4A52;margin-top:6px">${mt ? 'Merge target: ' + esc(short(mtn, 40)) + ' (' + (S.ov.find(o => o.r === mt) || { n: 0 }).n + ' shared lines, ' + pc((S.ov.find(o => o.r === mt) || { share: 0 }).share) + ' of this rule\'s hits).' : ''}</div><div style="font-size:12px;color:#051C2C;font-weight:600;min-height:16px;margin-top:3px">${d ? 'Recorded: ' + d.act + (d.act === 'Merge' && d.target ? ' into ' + esc(d.target) : '') + '. Someone in a different lens approves it.' : 'Thresholds: noise at most ' + pc(NOISE_MAX) + ', hits under ' + pc(BREADTH_MAX) + ' of lines.'}</div>
       <div style="margin-top:4px"><span class="btn gh" data-go="rules" style="padding:6px 12px;font-size:12.5px">Back to the rules</span></div></div>`;
     window.LIVE = 1;
     const h = `${topbar('Watchtower')}
@@ -145,6 +145,6 @@ window.RR = window.RR || { id: null, done: {} };
     if ((n = q('[data-rr-line]'))) { openLine(n.dataset.rrLine); return true; }
     if ((n = q('[data-rr-act]'))) { const R = ENG.rules.find(r => r.id === RR.id), S = stats(R), a = n.dataset.rrAct;
       if (a === 'Merge' && !S.target) { toast('No other rule shares a line with this one, so there is nothing to merge into.'); return true; }
-      RR.done[R.id] = { act: a, target: a === 'Merge' ? S.target.name : null }; toast('Recorded in this preview. A different seat would approve the rule change.'); render(); return true; }
+      RR.done[R.id] = { act: a, target: a === 'Merge' ? S.target.name : null }; toast('Recorded in this preview. Someone in a different lens would approve the rule change.'); render(); return true; }
     return false; });
 })();

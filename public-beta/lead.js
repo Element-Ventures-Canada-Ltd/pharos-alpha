@@ -190,7 +190,7 @@ function lateView() {
 
   // right: facts, call, coverage
   const facts = [['Status', `${leadChip(S.id)}`], ['Need date', `${fm(S.need)} <span style="font-weight:500;color:#3E4A52">· ${esc(S.needRule)}</span>`], ['Milestone', `${esc(S.milestone.what)}, ${S.milestone.when} <span style="font-weight:500;color:#3E4A52">· ${esc(S.milestone.from)}</span>`],
-    ['Owning seat and call', run && !run.cleared ? `${esc(run.seat)}<br><span style="color:#051C2C">${esc(run.call[0])}</span> <span style="font-weight:500">${esc(short(run.call[1], 60))}</span>` : run ? 'Cleared by the agent: ' + esc(run.why.toLowerCase()) : 'No case: no rule fired on this line']];
+    ['Owning lens and call', run && !run.cleared ? `${esc(run.seat)}<br><span style="color:#051C2C">${esc(run.call[0])}</span> <span style="font-weight:500">${esc(short(run.call[1], 60))}</span>` : run ? 'Cleared by the agent: ' + esc(run.why.toLowerCase()) : 'No case: no rule fired on this line']];
   const fh = facts.map(f => `<div style="padding:8px 16px;border-bottom:1px solid #F4F2ED;line-height:1.35"><span class="lab">${f[0]}</span><div style="font-size:12.5px;color:#051C2C;font-weight:600;margin-top:2px">${f[1]}</div></div>`).join('');
   const cov = [['On record in the registry', kc.onRecord, '#051C2C'], ['Calibrated from parts on record', kc.calibrated, '#051C2C'], ['Planning rule', kc.planning, '#47657A']];
   let cv = ''; let cx = 0; cov.forEach(c => { const w = c[1] / kc.lines * 288; cv += `<rect x="${cx}" y="0" width="${w}" height="14" fill="${c[2]}"/>`; cx += w; });

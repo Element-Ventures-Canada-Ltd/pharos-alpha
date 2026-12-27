@@ -245,7 +245,7 @@ function alphaView() {
     RULES.push('Canadian-controlled content as Impact defines it: share of each bill\u2019s leaf-line cost with a Canadian-controlled source today; after the calls adds lines with a Build or Partner call. Weighted by each bill\u2019s demand on file.', 'Cost-down: the bills\u2019 top price less target price, at demand; the cases offer the gap to the low end of each should-cost range.', 'The grants layer is 0% and non-dilutive; the public share above the 15% tier is C$0 in both cases, so no public IRR is given.');
     movesTitle = 'Bill by bill';
     moves = `<div class="lab">Canadian-controlled share by cost, today to after the calls</div>` + G.bs.map(x => `<div style="padding:6px 0;border-bottom:1px solid #F4F2ED"><div style="display:flex;justify-content:space-between;font-size:12px"><b style="color:#051C2C">${esc(x.b.name)}</b><span style="color:#3E4A52">${M(x.d)} a year</span></div><svg width="370" height="16" style="display:block;margin-top:3px"><rect x="0" y="2" width="260" height="11" fill="#E2DED3"/><rect x="0" y="2" width="${x.a * 260}" height="11" fill="#E2DED3" stroke="#051C2C" stroke-dasharray="3 2"/><rect x="0" y="2" width="${x.t * 260}" height="11" fill="#47657A"/><text x="368" y="12" font-size="10.5" class="m" fill="#051C2C" text-anchor="end">${Math.round(x.t * 100)}% to ${Math.round(x.a * 100)}%</text></svg></div>`).join('');
-    action = `Back the Build and Partner calls: they move ${c(G.after - G.today)} of every dollar on the bills to Canadian-controlled firms. Open Impact for the calls by seat.`;
+    action = `Back the Build and Partner calls: they move ${c(G.after - G.today)} of every dollar on the bills to Canadian-controlled firms. Open Impact for the calls by lens.`;
     primary = 'impact';
     rip = { from: 'DND as buyer', lines: cases.filter(r => r.call[0] !== 'Buy').map(r => r.l), exclude: null, gov: true };
   }
@@ -272,7 +272,7 @@ function alphaView() {
     const cl = (t, n) => short(String(t).replace(/\s*\(.*\)/, ''), n), nc = f => rc.filter(r => r.l.cd.some(c => c[0] === f)).length;
     const BR = [['What it feeds', 'system', asm.map(q => [cl(q.n, 34), `${PD.bills[q.bill].name}, ${M(asv[q.id])} a year`, 1])],
       ['Who else could gain', 'company', fl.length ? fl.map(f => [cl(f, 34), `named on ${M(fv[f])} a year, ${nc(f)} open case${nc(f) === 1 ? '' : 's'}`, 0]) : [['No other organization named', '', 2]]],
-      ['Which seats act', 'person', seats.length ? seats.map(st => [st, `${rc.filter(r => r.seat === st).length} open cases, ${M(sv[st])} a year`, 0]) : [['No open case', '', 2]]]].concat(nat.length ? [['What Canada gets', 'agency', nat.map(n => [n.t.join(' '), n.sub, 1])]] : []);
+      ['Which lenses act', 'person', seats.length ? seats.map(st => [st, `${rc.filter(r => r.seat === st).length} open cases, ${M(sv[st])} a year`, 0]) : [['No open case', '', 2]]]].concat(nat.length ? [['What Canada gets', 'agency', nat.map(n => [n.t.join(' '), n.sub, 1])]] : []);
     const tot = BR.reduce((q, z) => q + z[2].length, 0), rh = Math.min(42, (572 - 16 * (BR.length - 1)) / tot); let y = Math.max(8, (588 - rh * tot - 16 * (BR.length - 1)) / 2), g = '', ln = '';
     BR.forEach(z => { z.y = z[2].map(() => { const q = y + rh / 2; y += rh; return q; }); y += 16; z.m = (z.y[0] + z.y[z.y.length - 1]) / 2; });
     const r0 = (BR[0].m + BR[BR.length - 1].m) / 2, L0 = d => `<path data-alp-ln d="${d}" fill="none" stroke="#BDB8AB" stroke-width="1.4"/>`; ln += L0(`M72 ${r0}H104M104 ${BR[0].m}V${BR[BR.length - 1].m}`);

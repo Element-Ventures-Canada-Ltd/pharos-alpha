@@ -354,7 +354,7 @@ const TRX = (() => {
      <div style="position:absolute;left:20px;right:20px;bottom:8px;font-size:11px;color:#3E4A52;line-height:1.5">${note}</div></div>
     <div class="pane vr" style="left:1040px;top:154px;width:400px;bottom:26px;border-top:0"><div class="ph"><span class="h">Selected</span><span style="font-size:11.5px;color:#3E4A52">click any named mark</span></div>${panel()}
      <div style="position:absolute;left:0;right:0;bottom:62px"><div class="ph" style="border-top:1px solid #DAD5C8;display:flex;align-items:center;height:32px;padding:0 18px;gap:8px"><span class="h" style="font-size:13px">Recommendations</span><span style="font-size:11.5px;color:#3E4A52">computed from the measures</span></div>${rh}</div>
-     <div style="position:absolute;left:18px;right:18px;bottom:12px;display:flex;gap:10px;align-items:center"><span class="btn" data-tr-propose="1" style="padding:9px 16px">Propose to the ledger</span><span style="font-size:11px;color:#3E4A52;line-height:1.3">A different seat approves it.</span></div></div>
+     <div style="position:absolute;left:18px;right:18px;bottom:12px;display:flex;gap:10px;align-items:center"><span class="btn" data-tr-propose="1" style="padding:9px 16px">Propose to the ledger</span><span style="font-size:11px;color:#3E4A52;line-height:1.3">Someone in a different lens approves it.</span></div></div>
     ${foot(18, 'Trade and cooperation board', 'RFI 2.2(b) multi-tier mapping, Annex A Q5 Annex B risks, Q10 dashboards by role')}`;
     window.LIVE = 0; return out;
   }
@@ -383,6 +383,6 @@ HOOKS.push((ev, q) => {
   n = q('[data-tr-obj]'); if (n) { window.OBJ = window.OBJ || {}; OBJ.id = n.dataset.trObj; go('object'); return true; }
   n = q('[data-tr-sel]'); if (n) { TR.sel = n.dataset.trSel; render(); return true; }
   n = q('[data-tr-line]'); if (n) { openLine(n.dataset.trLine); return true; }
-  n = q('[data-tr-propose]'); if (n) { toast('Proposed to the ledger. Preview only: a different seat would approve it.'); return true; }
+  n = q('[data-tr-propose]'); if (n) { toast('Proposed to the ledger. Preview only: someone in a different lens would approve it.'); return true; }
   return false;
 });
