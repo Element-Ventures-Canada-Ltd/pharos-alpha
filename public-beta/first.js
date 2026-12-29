@@ -2,7 +2,7 @@
 // The one thing to get done by Monday, for one seat or across all seats.
 // Rule: of everything the 2030 launch waits on, take the piece that has to be started soonest; where two share a month, the one that carries more money a year.
 window.FIRST = (function () {
-  const HC = 'Human capital and IP', CA = 'Capital and commercial', GV = 'Governance and project management', OP = 'Operations and supply chain';
+  const HC = 'Humans and Productivity', CA = 'Capital and commercial', GV = 'Governance and project management', OP = 'Operations and supply chain';
   const ORDER = [OP, 'Science and engineering', HC, CA, 'Legal and regulatory', 'Trade and cooperation', GV], now = () => LEAD.today, mth = t => LEAD.fmtT(t);
   const low = s => s[0].toLowerCase() + s.slice(1);
   const RULE = 'Of everything the 2030 launch waits on, Pharos takes the piece that has to be started soonest. If two fall in the same month, the one that carries more money a year goes first.';

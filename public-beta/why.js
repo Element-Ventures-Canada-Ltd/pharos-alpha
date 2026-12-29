@@ -11,7 +11,7 @@
     'Capital and commercial': (L, C, v) => C.length ? `${m(C.reduce((a, r) => a + r.annual, 0))} a year of that spending waits on a decision, so your money is exposed to it.` : 'None of that spending waits on a decision.',
     'Legal and regulatory': (L, C, v, o) => `${o.k === 'ca' ? 'Control is Canadian' : o.k === 'un' || !o.k ? 'Who controls it is not settled' : 'Control sits outside Canada'}, ${o.k === 'ca' ? 'which counts toward the 70% target; check permits on any foreign input' : 'so check permits and ownership before you rely on it'}.`,
     'Trade and cooperation': (L, C, v, o) => o.k === 'ca' ? 'This spending already stays in Canada.' : o.k === 'al' ? 'It is an allied source you could team with.' : 'This spending leaves Canada and its allies.',
-    'Human capital and IP': L => `The people who make ${L.length === 1 ? 'that part' : 'those parts'} are the people you need to train.`,
+    'Humans and Productivity': L => `The people who make ${L.length === 1 ? 'that part' : 'those parts'} are the people you need to train.`,
     'Science and engineering': (L, C) => C.length ? `${pl(C.length, 'part')} it is named on ${C.length === 1 ? 'has' : 'have'} an open question you can help settle.` : 'No open question sits on its parts.',
     'Governance and project management': (L, C) => C.length ? `${pl(C.length, 'decision')} on its parts can hold up the launch date.` : 'Nothing on its parts holds up the launch date.' };
   window.whyLine = function (i) {

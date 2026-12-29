@@ -2,7 +2,7 @@
 // Threads: the open cases that matter for the section you are in, what is open in the middle, and the seat you are acting for.
 // Measure, evaluate, learn: what is at stake now, what was decided and how it compared, and what that teaches. No supplier result is on file yet, and the panel says so.
 window.THR = (function () {
-  const OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Human capital and IP', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management';
+  const OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Humans and Productivity', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management';
   const has = (c, ...r) => c.rs.some(x => r.includes(x.id)), un = c => c.l.k === 'un', away = c => c.l.k === 'us' || c.l.k === 'of', clean = t => String(t).replace(/ \(.*\)/, ''), low = s => clean(s).toLowerCase();
   const lead = c => (window.LEAD && LEAD.by[c.l.id]) || null, due = c => { const l = lead(c); return !l || l.order_by == null ? '' : (l.order_by < LEAD.today ? 'was due ' : 'order by ') + LEAD.fmtT(l.order_by); };
   // what each seat answers for on a case, whoever holds the case itself

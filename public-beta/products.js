@@ -9,7 +9,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
   const wrap = (s, n, k = 2) => { const w = s.split(' '), out = []; let cur = ''; w.forEach(x => { if ((cur + ' ' + x).trim().length > n && cur) { out.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) out.push(cur); if (out.length > k) { const r = out.slice(0, k); r[k - 1] = cut(out.slice(k - 1).join(' '), n); return r; } return out; };
   const num = x => Number(x).toLocaleString('en-CA');
   const BOARDS = window.PBOARDS = [
-    ['training', 'Workforce accreditation', 'Workforce accreditation and simulation (E-File): 22 launch occupations, competencies, scenarios', ['reg'], ['Human capital and IP']],
+    ['training', 'Workforce accreditation', 'Workforce accreditation and simulation (E-File): 22 launch occupations, competencies, scenarios', ['reg'], ['Humans and Productivity']],
     ['cyber', 'Space cyber security', 'Space cyber security: mission assurance, ground segment, recovery from compromise; a cyber range cuts workforce-days lost to cyber events 36% (118,744 to 75,510 over 10 years, Rocks to Rockets 50 model)', ['reg'], ['Legal and regulatory', 'Operations and supply chain']],
     ['atlas', 'Sovereign Capability Atlas', 'Sovereign Capability Atlas: awards read by residency and by control', ['reg'], ['Governance and project management', 'Legal and regulatory']],
     ['legal', 'Laws and permits', 'Laws linked to the matters, organizations and parts they touch', ['reg', 'rules'], ['Legal and regulatory']],
@@ -120,7 +120,7 @@ window.PRD = window.PRD || { sel: 'sb:training', fams: {}, bill: null, pub: [], 
     PRD.pub.slice(0, 5).forEach((q, i) => g += hit(q.id, 18, py + 32 + i * 30, 196, N(32, py + 32 + i * 30, { c: isInst(q) ? undefined : 'un', col: isInst(q) ? SLATE : undefined, i: 'rule', s: 20, t: [cut(q.short, 28)], side: 'r', fs: 11.5 })));
     if (pubN > 5) g += `<text x="22" y="${py + 32 + 5 * 30 + 4}" font-size="11.5" fill="${SLATE}">and ${pubN - 5} more</text>`;
     // boards sit under the seat that uses them, in the order of the seat switch; the acting seat comes first and boards for everyone come last
-    const ORDER = ['Operations and supply chain', 'Capital and commercial', 'Governance and project management', 'Science and engineering', 'Legal and regulatory', 'Trade and cooperation', 'Human capital and IP'], mineS = ORDER.includes(seat) ? seat : null;
+    const ORDER = ['Operations and supply chain', 'Capital and commercial', 'Governance and project management', 'Science and engineering', 'Legal and regulatory', 'Trade and cooperation', 'Humans and Productivity'], mineS = ORDER.includes(seat) ? seat : null;
     g += head(226, 26, 'Lens boards', M.boards.length); let by = 50;
     (mineS ? [mineS] : []).concat(ORDER.filter(s => s !== mineS), 'Every lens').forEach(s => { const L = M.boards.filter(b => (b.route !== 'issues' && ORDER.includes(b.seats[0]) ? b.seats[0] : 'Every lens') === s); if (!L.length) return;
       g += `<text data-prd-seat x="226" y="${by}" font-size="12" font-weight="600" fill="${s === mineS ? BLUE : SLATE}">${s.replace(' and project management', '')}${s === mineS ? ', your lens' : ''}</text>`; by += 19;

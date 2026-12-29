@@ -2,7 +2,7 @@
 // Products: one path. The catalogue, then one product. A product is a workflow that clears a named bottleneck: what is stuck, the steps, who runs each,
 // what is different at the end, and what each seat does with it on Monday. Checks and data feed the workflows and are shown as that. Replaces prodjobs.js and the seat-board catalogue.
 (function () {
-  const P = window.PRD, OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Human capital and IP', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management', ALL = [OP, LG, SC, HC, CA, TR8, GV];
+  const P = window.PRD, OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Humans and Productivity', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management', ALL = [OP, LG, SC, HC, CA, TR8, GV];
   const NAVY = '#051C2C', SLATE = '#3E4A52', OX = '#A61C28', SHORT = { [OP]: 'Operations', [LG]: 'Legal', [SC]: 'Science', [HC]: 'People', [CA]: 'Capital', [TR8]: 'Trade', [GV]: 'Governance' };
   const has = (...r) => c => c.rs.some(x => r.includes(x.id)), away = c => c.l.k === 'us' || c.l.k === 'of', m = v => 'C$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : v >= 10 ? Math.round(v) + 'M' : v.toFixed(1) + 'M'), clean = s => String(s).replace(/ \(.*?\)/g, '').replace(/, per (flight|satellite|set|mission).*$/, ''), cut = (s, n) => s.length > n ? CUT(s, n) : s;
   // id, name, icon, the seat that leads, the bottleneck it clears, which open cases it works on, steps [what, who], what is different at the end, screen, what it reads

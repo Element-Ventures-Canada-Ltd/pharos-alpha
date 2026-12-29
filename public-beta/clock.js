@@ -13,7 +13,7 @@
   const ym = y => { const yr = Math.floor(y), mo = Math.min(11, Math.round((y - yr) * 12)); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo] + ' ' + yr; };
   // slip: each open mission pushes its milestone by up to 6 months, in proportion to the money still at risk on it
   // the same clock for the picture on Home: [short name, planned, waits on, seat]. The investment decision date comes from the capital model's stages
-  const SQ = { S: 'Science and engineering', O: 'Operations and supply chain', H: 'Human capital and IP', L: 'Legal and regulatory', C: 'Capital and commercial', G: 'Governance and project management' };
+  const SQ = { S: 'Science and engineering', O: 'Operations and supply chain', H: 'Humans and Productivity', L: 'Legal and regulatory', C: 'Capital and commercial', G: 'Governance and project management' };
   const HM = [['Gas-generator test', MS[0][1], [], SQ.S], ['Investment decision', 2027.95, ['gov:fid', 'bn:capital-to-first-launch'], SQ.C], ['First turbopump', MS[1][1], MS[1][2], SQ.S], ['Engine with turbopump', MS[2][1], MS[2][2], SQ.O], ['Suborbital flight', MS[3][1], MS[3][2], SQ.G], ['Large test stand', MS[4][1], MS[4][2], SQ.S], ['Crews trained', MS[5][1], ['bn:skilled-workforce'], SQ.H], ['Launch licence', MS[5][1], ['bn:export-control-flow-down', 'bn:ownership-blind-spot'], SQ.L], ['Orbit', MS[6][1], MS[6][2], null]];
   window.CLOCK = { ym, rows: function (done) {
     const I = {}; issuesAll().forEach(i => { const tot = i.cases.reduce((a, r) => a + r.annual, 0) || 1, got = i.cases.filter(r => done.has(r.l.id)).reduce((a, r) => a + r.annual, 0); I[i.id] = { id: i.id, t: i.title, i, left: Math.max(0, 1 - got / tot) }; });

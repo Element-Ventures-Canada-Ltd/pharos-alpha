@@ -3,7 +3,7 @@
 // Time to act runs across, the seven lenses run down, each block is sized by money and coloured by the decision. Macro first: programme, then bottleneck, then part, then supplier.
 (function () {
   const INK = '#051C2C', SLATE = '#3E4A52', LINE = '#DAD5C8', PALE = '#F4F2ED', V = window.HZ = { p: null, b: null, c: null, at: null };
-  const LENS = ['Governance and project management', 'Science and engineering', 'Operations and supply chain', 'Legal and regulatory', 'Trade and cooperation', 'Human capital and IP', 'Capital and commercial'];
+  const LENS = ['Governance and project management', 'Science and engineering', 'Operations and supply chain', 'Legal and regulatory', 'Trade and cooperation', 'Humans and Productivity', 'Capital and commercial'];
   const WHEN = [['late', 'Late', s => s < 0], ['now', 'Within 6 months', s => s >= 0 && s <= 6], ['year', '6 to 12 months', s => s > 6 && s <= 12], ['two', '1 to 2 years', s => s > 12 && s <= 24], ['far', 'Later', s => s > 24], ['none', 'No date', () => false]];
   const big = v => v >= 1000 ? `C$${(v / 1000).toFixed(1)}B` : v >= 10 ? `C$${Math.round(v)}M` : `C$${v.toFixed(1)}M`, sum = L => L.reduce((a, c) => a + (c.annual || 0), 0);
   const col = k => k === 'none' ? '#8A8A8A' : SGN[k][0], tint = k => ({ stop: '#F3DFE1', wait: '#F3E9D5', go: '#DCEDE5', ring: '#fff', none: '#fff' })[k];
