@@ -1,7 +1,7 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // One economic taxonomy under every seat and view: what a piece of work is, in economic terms. A seat is shown the kinds its role deals with; anyone can ask for all.
 window.TAX = (function () {
-  const OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Human capital and IP', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management';
+  const OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Humans and Productivity', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management';
   const KIND = { goods: 'Goods and services', people: 'People and skills', research: 'Research and testing', software: 'Software and data', finance: 'Investment', trade: 'Trade', rules: 'Law and ownership', state: 'Public decisions' };
   const SEAT = { [OP]: ['goods', 'rules'], [LG]: ['rules', 'software'], [SC]: ['research', 'software', 'people'], [HC]: ['people', 'research'], [CA]: ['finance', 'state'], [TR8]: ['trade', 'goods'], [GV]: ['state', 'finance', 'rules'] };
   const FLOW = { training: 'people', ops: 'goods', late: 'goods', trade: 'trade', legal: 'rules', atlas: 'rules', science: 'research', cyber: 'software', cfo: 'finance', capital: 'finance', stake: 'state', forecast: 'state', issues: 'state' };

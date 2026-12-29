@@ -2,7 +2,7 @@
 // The centre follows the seat and the left panel together. Opening a section from the left panel, or changing seat, opens that section on the answer the seat needs.
 // Previous and Next, and anything the person has picked since, are left alone.
 (function () {
-  const OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Human capital and IP', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management';
+  const OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Humans and Productivity', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management';
   const seat = () => { const s = window.SEAT; return s && !/^Macro view/.test(s) ? s : null; };
   const worst = f => { let b = null, v = 0; issuesAll().forEach(i => { if (!/^bn:/.test(i.id)) return; const t = i.cases.filter(f).reduce((a, c) => a + c.annual, 0); if (t > v) { v = t; b = i.id; } }); return b; }, has = (id, d) => issuesAll().some(i => i.id === id && i.cases.length) ? id : d;
   const NECK = { [SC]: () => has('bn:engine-test', worst(THR.MINE[SC])), [OP]: () => worst(c => c.seat === OP), [LG]: () => has('bn:export-control-flow-down', worst(THR.MINE[LG])), [HC]: () => has('bn:skilled-workforce', worst(THR.MINE[HC])), [TR8]: () => worst(c => c.l.k === 'us' || c.l.k === 'of') };

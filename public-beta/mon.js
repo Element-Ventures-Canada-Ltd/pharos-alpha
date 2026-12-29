@@ -2,7 +2,7 @@
 // The Monday step: for any case and any seat, who to contact, what to ask, what to check first, by when, and what slips if nobody does it.
 // Dates come from the order-by date (lead.js). The two gaps before it, to collect quotes and to qualify a supplier, are planning assumptions and say so.
 window.MON = (function () {
-  const OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Human capital and IP', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management';
+  const OP = 'Operations and supply chain', LG = 'Legal and regulatory', SC = 'Science and engineering', HC = 'Humans and Productivity', CA = 'Capital and commercial', TR8 = 'Trade and cooperation', GV = 'Governance and project management';
   const QUOTE = 2, QUAL = 6, clean = s => String(s).replace(/ \(.*?\)/g, ''), low = s => { const t = clean(s); return /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; }, m = v => 'C$' + (v >= 10 ? Math.round(v) : v.toFixed(1)) + 'M', pl = n => `${n} month${n === 1 ? '' : 's'}`;
   const link = id => { const o = id && REG.o.find(x => x.id === id), u = o && (o.s || []).find(x => /^https:\/\//.test(x)); return u || ''; };
   const TCS = { n: 'Canadian Trade Commissioner Service', url: 'https://www.tradecommissioner.gc.ca/en/market-industry-info/free-trade-agreements.html', note: 'finds suppliers in the countries Canada has agreements with' };

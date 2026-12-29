@@ -70,7 +70,7 @@ const ALPM = (function () {
     const S = window.ALP || {}, h = S.h || HOUSE.h, s = S.s || HOUSE.s, cs = ENG.cases, sum = a => a.reduce((x, r) => x + r.annual, 0);
     if (seat === 'Operations and supply chain') { const mine = cs.filter(r => r.seat === seat && r.l.c), v = mine.reduce((a, r) => a + (r.l.m - r.l.c[0]) / r.bill.top * PD.demand[r.bill.id], 0);
       return { label: 'Cost-down on its open cases', value: M(v) + ' a year', basis: `${mine.length} open cases, each to the low end of its should-cost range, at the demand on file` }; }
-    if (seat === 'Human capital and IP') { const w = cs.filter(r => has(r, 'hum'));
+    if (seat === 'Humans and Productivity') { const w = cs.filter(r => has(r, 'hum'));
       return { label: 'People short, and lines waiting on crews', value: REG.wf.gap.toLocaleString('en-CA') + ' people', basis: `short of ${REG.wf.need.toLocaleString('en-CA')} needed by 2035; ${M(sum(w))} a year on ${w.length} open lines that wait on crews` }; }
     if (seat === 'Trade and cooperation') { const w = cs.filter(r => ['al', 'us', 'of'].includes(r.l.k) && (r.call[0] === 'Build' || r.call[0] === 'Partner'));
       return { label: 'Bought outside Canada that the calls would move', value: M(sum(w)) + ' a year', basis: `${w.length} open lines sourced abroad with a Build or Partner call` }; }
@@ -111,7 +111,7 @@ function alphaView() {
   const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" fill="${o.c || '#051C2C'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 500}" ${o.cl ? `class="${o.cl}"` : ''} paint-order="stroke" stroke="#fff" stroke-width="${o.sw == null ? 5 : o.sw}">${esc(t)}</text>`;
   const lab = (x, y, t, o = {}) => T(x, y, t, Object.assign({ fs: 10.5, c: '#3E4A52', cl: 'l', sw: 0 }, o));
   // default participant from the acting seat
-  const SEATMAP = { 'Capital and commercial': 'prime', 'Operations and supply chain': 'supplier', 'Trade and cooperation': 'supplier', 'Science and engineering': 'supplier', 'Governance and project management': 'gov', 'Legal and regulatory': 'gov', 'Human capital and IP': 'gov' };
+  const SEATMAP = { 'Capital and commercial': 'prime', 'Operations and supply chain': 'supplier', 'Trade and cooperation': 'supplier', 'Science and engineering': 'supplier', 'Governance and project management': 'gov', 'Legal and regulatory': 'gov', 'Humans and Productivity': 'gov' };
   if (S.seat !== (window.SEAT || null) || !S.p) { S.seat = window.SEAT || null; S.p = SEATMAP[S.seat] || 'prime'; }
   const P0 = [['prime', 'The prime'], ['investor', 'An investor, by layer'], ['supplier', 'A supplier on the bill'], ['gov', 'The Government (DND as buyer)']];
   const pill = (attr, v, label, on) => `<span class="pill" ${attr}="${v}" style="cursor:pointer;padding:4px 10px;${on ? 'background:#E2DED3;border-color:#051C2C;color:#051C2C;font-weight:600' : ''}">${esc(label)}</span>`;

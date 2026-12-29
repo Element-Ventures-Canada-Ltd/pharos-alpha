@@ -3,7 +3,7 @@
 // Line width is C$ a year at risk; a gap opens into the supply lines waiting on a person; every node clicks through.
 window.HOME = { sel: null };
 (function () {
-  const SEATS = [['agency', 'Governance and project management'], ['test', 'Science and engineering'], ['part', 'Operations and supply chain'], ['rule', 'Legal and regulatory'], ['out', 'Trade and cooperation'], ['person', 'Human capital and IP'], ['money', 'Capital and commercial']];
+  const SEATS = [['agency', 'Governance and project management'], ['test', 'Science and engineering'], ['part', 'Operations and supply chain'], ['rule', 'Legal and regulatory'], ['out', 'Trade and cooperation'], ['person', 'Humans and Productivity'], ['money', 'Capital and commercial']];
   const W = 900, H = 720, XS = 262, XG = 440, XC = 656, XO = 848, LW = 262, RW = 278;
   const m = v => v == null ? '' : v >= 1 ? 'C$' + Math.round(v) + 'M' : 'C$' + (v * 1000).toFixed(0) + 'K';
   const cut = (s, n) => s.length > n ? CUT(s, n) : s;

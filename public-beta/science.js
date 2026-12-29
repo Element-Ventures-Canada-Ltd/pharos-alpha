@@ -39,7 +39,7 @@ window.SCI = { t: 'pump', s: 5 };
     window.LIVE = 0; return html;
   };
   HOOKS.unshift((ev, q) => { let n;
-    if (q('[data-hc-issues]')) { ISS.seat = 'Human capital and IP'; ISS.sel = null; go('issues'); return true; }
+    if (q('[data-hc-issues]')) { ISS.seat = 'Humans and Productivity'; ISS.sel = null; go('issues'); return true; }
     if (cur()[0] !== 'science') return false;
     if ((n = q('[data-sci-is]'))) { ISS.seat = 'Science and engineering'; ISS.sel = n.dataset.sciIs || null; go('issues'); return true; }
     if ((n = q('[data-sci-tl]'))) { Object.assign(TL, { org: null, row: n.dataset.sciTl, a: 2026, z: 2031 }); WTB.mode = 'time'; go('watchtower'); return true; }

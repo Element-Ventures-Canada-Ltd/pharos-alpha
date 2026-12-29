@@ -5,7 +5,7 @@
   const RULES = [
     { id: 'fin', seat: 'Capital and commercial', name: 'Rests on capital or insurance not yet placed', fam: 'Financial', test: l => has(l, 'Capital to first orbit') || (l.b && l.b.profile === 'insurance') },
     { id: 'infra', seat: 'Science and engineering', name: 'Depends on a shared test stand or facility', fam: 'Infrastructure', test: l => has(l, 'Large engine test') || l.cd.some(c => c[2] === 'facility') },
-    { id: 'hum', seat: 'Human capital and IP', name: 'Mostly labour: the work needs crews with a pathway', fam: 'Human capital', test: l => has(l, 'Test, build and flight workforce') || (l.b && l.b.labour >= 0.5 && top(l) >= 0.02 && /integrat|assembl|operation|campaign|crew|engineering|management|software|range|ground/i.test(l.n) && !/^launch/i.test(l.n)) },
+    { id: 'hum', seat: 'Humans and Productivity', name: 'Mostly labour: the work needs crews with a pathway', fam: 'Human capital', test: l => has(l, 'Test, build and flight workforce') || (l.b && l.b.labour >= 0.5 && top(l) >= 0.02 && /integrat|assembl|operation|campaign|crew|engineering|management|software|range|ground/i.test(l.n) && !/^launch/i.test(l.n)) },
     { id: 'tech', seat: 'Legal and regulatory', name: 'Software or electronics controlled outside Canada and its allies', fam: 'Technology and cyber', test: l => l.b && (l.b.profile === 'software' || l.b.profile === 'electronic') && (l.k === 'us' || l.k === 'of') },
     { id: 'foreign', name: 'Source controlled outside Canada and its allies', fam: 'Foreign ownership, control and influence', seat: 'Operations and supply chain', test: l => l.k === 'us' || l.k === 'of' },
     { id: 'nosrc', name: 'No source on record', fam: 'Manufacturing and supply', test: l => l.k === 'un' },

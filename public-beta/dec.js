@@ -4,7 +4,7 @@ window.DECS = (function () {
   const D = [
     ['fin', 'Place the money', 'Capital and commercial', 'Rests on capital or insurance nobody has placed yet'],
     ['infra', 'Secure engine test capacity', 'Science and engineering', 'Needs a shared test stand or facility'],
-    ['hum', 'Train the crews', 'Human capital and IP', 'Mostly labour, so it needs trained people'],
+    ['hum', 'Train the crews', 'Humans and Productivity', 'Mostly labour, so it needs trained people'],
     ['tech', 'Settle who controls the software and electronics', 'Legal and regulatory', 'Controlled outside Canada and its allies'],
     ['permit', 'Clear the US permit, or design it out', 'Operations and supply chain', 'A US-origin item that needs an export permit'],
     ['foreign', 'Move the source to Canada or an ally', 'Operations and supply chain', 'The source is controlled outside Canada and its allies'],

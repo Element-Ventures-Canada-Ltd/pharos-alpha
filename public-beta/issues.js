@@ -1,7 +1,7 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // Open issues by lens, rolled up for the Macro view. Computed from the registry's named narrow points and the engine's cases.
 window.ISS = { seat: null, sel: null };
-const SEATS7 = ['Governance and project management', 'Science and engineering', 'Operations and supply chain', 'Legal and regulatory', 'Trade and cooperation', 'Human capital and IP', 'Capital and commercial'];
+const SEATS7 = ['Governance and project management', 'Science and engineering', 'Operations and supply chain', 'Legal and regulatory', 'Trade and cooperation', 'Humans and Productivity', 'Capital and commercial'];
 const SEAT_ROUTE = { 'Operations and supply chain': 'ops', 'Capital and commercial': 'cfo', 'Trade and cooperation': 'trade', 'Governance and project management': 'forecast' };
 function issuesAll() {
   if (issuesAll.c) return issuesAll.c;
@@ -13,7 +13,7 @@ function issuesAll() {
     ['bn:powders-and-forgings', 'Trade and cooperation', r => /powder|forging|superalloy|titanium|alloy|fibre|resin/i.test(nm(r)), 'trade'],
     ['bn:turbopump-design-and-test', 'Science and engineering', r => /turbopump/i.test(nm(r)) && /test|qualif|design/i.test(nm(r)), 'cases'],
     ['bn:engine-test', 'Science and engineering', r => has(r, 'infra'), 'cases'],
-    ['bn:skilled-workforce', 'Human capital and IP', r => has(r, 'hum'), 'cases'],
+    ['bn:skilled-workforce', 'Humans and Productivity', r => has(r, 'hum'), 'cases'],
     ['bn:capital-to-first-launch', 'Capital and commercial', r => has(r, 'fin'), 'capital'],
     ['bn:export-control-flow-down', 'Legal and regulatory', r => has(r, 'permit'), 'cases'],
     ['bn:ownership-blind-spot', 'Legal and regulatory', r => r.l.k === 'un' && r.l.cd.length === 0, 'cases']];
