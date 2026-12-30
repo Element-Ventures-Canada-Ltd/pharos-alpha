@@ -7,6 +7,8 @@
   { const o = REG.o.find(x => /STDP C\$350K/.test(x.d || '')); if (o) o.d = o.d.replace('STDP C$350K', 'C$325,623 to 31 Dec 2027'); }
   { const o = REG.o.find(x => x.id === 'reg:fac'); if (o && /space R&$/.test(o.d || '')) o.d = o.d.replace(/a space R&$/, 'a space R&D and manufacturing hall, and a workforce training and simulation facility.'); } // the record on file is cut short; its parts are named in their own records
   { const a = REG.o.findIndex(x => x.id === 'e:0726'); REG.l = REG.l.filter(l => !(l[0] === a && /^Development cost recovery/.test(REG.o[l[1]].n))); }
+  // Launch Canada bears first on workforce training, second on the turbopump (TLS, 30 Dec 2026). Its training programme is a public record (600+ students at the 2026 challenge; C$1.2M IDEaS "Launch the North", SpaceQ, Aug 2026), so that link is a supply of people, graded Reported, not Speculative; the turbopump links keep their own grades.
+  { const a = REG.o.findIndex(x => x.id === 'e:0726'); REG.l.forEach(l => { if (l[0] === a && l[3] === 'S' && /^Workforce training and simulation/.test(REG.o[l[1]].n)) { l[2] = 'supplies'; l[3] = 'R'; } }); }
   const M = [
     { id: 'reg:sh-3', n: 'Defence Research and Development Canada (DRDC) / IDEaS', in: ['e:0747'], al: ['DRDC', 'IDEaS', 'Defence R&D Canada', 'Innovation for Defence Excellence and Security'] },
     { id: 'reg:sh-1', n: 'Department of National Defence (DND)', in: ['e:0921', 'e:0748'], al: ['DND', 'National Defence', 'Minister of National Defence', 'ADM(Mat)'] },
