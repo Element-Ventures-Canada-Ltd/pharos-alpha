@@ -153,3 +153,6 @@ const credit = (x, y) => `<text x="${x}" y="${y}" text-anchor="end" font-size="1
     text: o => { const L = list(o); return L.n ? `Public record, ${L.n} source${L.n === 1 ? '' : 's'}${o.a ? ', ' + day(o.a) : ''}` : 'No public source on file'; },
     html: (o, max = 3) => { const L = list(o); if (!L.n) return 'No public source on file'; const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } }; const A = L.u.map(u => `<a href="${esc(u)}" title="${esc(u)}" target="_blank" rel="noopener noreferrer" style="color:#2251FF;font-weight:600">${esc(host(u))} ›</a>`).concat(L.t.map(t => esc(t.length > 90 ? t.slice(0, 88).trim() + '…' : t))); return `Public record${o.a ? ', ' + day(o.a) : ''}<div style="font-size:12px;line-height:1.5;overflow-wrap:anywhere">${A.slice(0, max).join('<br>')}${A.length > max ? `<br>and ${A.length - max} more` : ''}</div>`; } };
 })();
+// One way to print launch odds (1 Jan 2027): a small sample cannot carry 0% or 100%.
+function pctOdds(v) { return v == null || isNaN(v) ? 'not modelled' : v < .01 ? 'under 1%' : v > .95 ? 'over 95%' : Math.round(v * 100) + '%'; }
+window.ODDS_IF = 'Odds hold if the first decision and the anchor contract are signed by the end of 2027 and the build is fully funded. Modelled from launch records, not tested against outcomes.';
