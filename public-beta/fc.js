@@ -1,6 +1,6 @@
 /* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
 // Funding forecast (route 'forecast'). Reads window.FCD from fc_data.js:
-// opportunity_model_20261219.json and radar_page/calls.js (Element Ventures model, 19 Dec 2026). Public Beta 1.0
+// opportunity_model_20261219.json and radar_page/calls.js (Element Ventures (Canada) Ltd. model, 19 Dec 2026). Public Beta 1.0
 window.FC = window.FC || { stream: 'Space', sel: null, year: 2027, watch: {} };
 FC.watch = FC.watch || {};
 (function () {
@@ -13,8 +13,8 @@ FC.watch = FC.watch || {};
   };
 })();
 
-// Does the spend make sense? Element Ventures' objective-fit reading per technology stream.
-// ca (70%) is the Defence Industrial Strategy target named in the brief; the other lines are Element Ventures thresholds.
+// Does the spend make sense? Element Ventures (Canada) Ltd.'s objective-fit reading per technology stream.
+// ca (70%) is the Defence Industrial Strategy target named in the brief; the other lines are Element Ventures (Canada) Ltd. thresholds.
 window.FC_FIT = {
   ca: 0.70,        // Canadian-controlled share of award value the strategy targets
   sole: 0.50,      // sole-source share of value at or above this is an incumbent signal

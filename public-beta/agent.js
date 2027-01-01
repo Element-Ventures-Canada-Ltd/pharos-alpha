@@ -2,7 +2,7 @@
 // One part, end to end: one cost line stays in its owner's node, is matched to objects, trips a rule, goes to a working AI agent as one case with four tools,
 // comes back as a proposal, needs a different seat's approval, and is written to the ledger.
 // The agent is the visitor's own: a model call on their Claude account where this page can reach it, or the case copied to any AI they use and its reply pasted back.
-// Either way every gate below is enforced here in code, not in the prompt, and Element Ventures pays for and receives nothing.
+// Either way every gate below is enforced here in code, not in the prompt, and Element Ventures (Canada) Ltd. pays for and receives nothing.
 window.AGT = { id: 'mlv-1.1.1.1.13', st: 4, share: { cost: 1, make: 1, src: 1 }, run: null, probe: null, text: false, hand: null };
 (function () {
   const NAVY = '#051C2C', BLUE = '#051C2C', RED = '#051C2C', SLATE = '#3E4A52', GREY = '#7A7A7A', W = 1040, n0 = x => Math.round(x).toLocaleString('en-CA'), KN = { ca: 'Canada', al: 'an allied country', us: 'the United States', of: 'another foreign country', un: 'not on record' };
