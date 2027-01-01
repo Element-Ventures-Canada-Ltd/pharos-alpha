@@ -30,7 +30,7 @@ function watchView() {
   const E = ENG, st = wtStats(), rules = E.rules, ids = rules.map(r => r.id), cnt = Math.max(...ids.map(i => st[i].n), 1);
   const nM = ids.filter(i => st[i].prop[0] === 'Merge').length, nT = ids.filter(i => st[i].prop[0] === 'Tighten').length;
   if (!WT.sel || !st[WT.sel]) WT.sel = (ids.find(i => st[i].prop[0] !== 'Keep' && st[i].n) || ids.find(i => st[i].n) || ids[0]);
-  const S = st[WT.sel], R = S.r, pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's'), fm = v => 'C$' + v.toFixed(v < 10 ? 1 : 0) + 'M';
+  const S = st[WT.sel], R = S.r, pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's'), fm = v => 'C$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : v.toFixed(v < 10 ? 1 : 0) + 'M');
   const head = `${rules.length} rules ran on ${E.screened} lines. ${nM ? pl(nM, 'rule') + ' could merge' : 'None could merge'} and ${nT ? pl(nT, 'rule') + (nT === 1 ? ' should' : ' should') + ' be tightened' : 'none need tightening'}.`;
   const col = { Merge: ['#F4F2ED', '#051C2C'], Tighten: ['#F4F2ED', '#3E4A52'], Keep: ['#F4F2ED', '#3E4A52'] };
   const fams = []; rules.forEach(r => { if (!fams.includes(r.fam)) fams.push(r.fam); });

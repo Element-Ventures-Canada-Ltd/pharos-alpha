@@ -40,10 +40,16 @@ window.OBJ = window.OBJ || { id: null, inst: 'mlv' };
     const a = key(name); if (a.length < 4) return null;
     return R.find(o => o.t === 'company' && o.n.toLowerCase().startsWith(name.toLowerCase())) || null;
   }
-  function ctlChip(o) {
+  function ctlChip(o) { return ctl1(o); }
+  function ctl1(o) {
     const k = kk(o), a = o.a ? ', as of ' + day(o.a) : '';
-    if (k === 'un') return `<span class="chip" style="background:#fff;border:1px dashed #9A9A9A;color:#3E4A52;white-space:nowrap" title="${esc(o.cb || '')}">Who controls it: not on record${a}</span>`;
-    return `<span class="chip" style="background:${C[k]};color:${k === 'al' ? '#051C2C' : '#fff'};white-space:nowrap" title="${esc(o.cb || '')}">Controlled in ${KN[k].replace(/^an? /, '')}${a}</span>`;
+    const plain = t => `<span class="chip" data-where style="background:#fff;border:1px solid #9A9A9A;color:#3E4A52;white-space:nowrap" title="${esc(o.cb || '')}">${t}</span>`;
+    // a bottleneck has no owner: it shows its live decision. A part or a site shows where it is, which is not control
+    if (o.t === 'bottleneck') { const q = window.issuesAll && issuesAll().find(z => z.id === o.id); return SGN.chip(q && q.cases.length ? SGN.group(q.cases) : 'none'); }
+    const L = /^line:/.test(o.id) && ENG.byId[o.id.slice(5)], at = L ? L.loc || L.k : o.site; if (at && k === 'un') return plain(at === 'un' ? 'No source on record' : `${L ? 'Made in' : 'Site in'} ${KN[at].replace(/^an? /, '')}. Who controls it: not on record`);
+    if (o.open) return `<span class="chip" data-open style="background:#fff;border:2px solid #051C2C;color:#051C2C;font-weight:600;white-space:nowrap" title="${esc(o.cb)}">Who controls it: not yet settled</span>`;
+    if (k === 'un') return `<span class="chip" style="background:#fff;border:1px dashed #9A9A9A;color:#3E4A52;white-space:nowrap" title="${esc(o.cb || '')}">Who controls it: ${o.wh ? 'widely held' : o.nc ? 'no controller found' : o.mb ? 'its members, nobody owns it' : 'not on record'}${a}</span>`;
+    return `<span class="chip" style="background:${C[k]};color:${k === 'al' ? '#051C2C' : '#fff'};white-space:nowrap" title="${esc(o.cb || '')}">${L ? 'Source controlled' : 'Controlled'} in ${KN[k].replace(/^an? /, '')}${o.one ? ', one source' : ''}${a}</span>`;
   }
   const arrow = (x, y, col) => `<path d="M${x - 7} ${y - 4}L${x} ${y}L${x - 7} ${y + 4}z" fill="${col || '#8A8A8A'}"/>`;
   const legend = (x, y) => `<g transform="translate(${x},${y})">${[['ca', 'Canada', 0], ['al', 'Ally or middle power', 76], ['us', 'United States', 218], ['of', 'Other foreign', 320], ['un', 'Not on record', 420]].map(k => `<g transform="translate(${k[2]},0)">${k[0] === 'un' ? '<rect width="11" height="11" rx="3" fill="#fff" stroke="#9A9A9A" stroke-dasharray="2 2"/>' : `<rect width="11" height="11" rx="3" fill="${C[k[0]]}"/>`}<text x="16" y="10" font-size="11" fill="#3E4A52">${k[1]}</text></g>`).join('')}</g>`;

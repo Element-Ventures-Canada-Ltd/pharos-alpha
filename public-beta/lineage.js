@@ -76,7 +76,7 @@ const LX = (() => {
       add({ id: 'r:' + f, c: 2, name: f === 'Foreign ownership, control and influence' ? 'Foreign ownership and control' : f, full: f, i: 'rule', kind: 'fam', rules: rl, reads: (FR[f] || []).map(k => READS[k]), flagged: famRuns[f].length, cases: famCases[f].length,
         fed: Object.keys(fb).map(b => [BILLFED[b], fb[b]]), sub: `${pl(rl.length, 'rule')}, ${famRuns[f].length} lines flagged` }); });
     if (window.TRADE) add({ id: 'r:trade', c: 2, name: 'Trade supply rule', i: 'rule', kind: 'trule', sub: `${TRADE.lines.length} lines, ${hs} products` });
-    if (window.CAP) add({ id: 'r:cap', c: 2, name: 'Capital model run', i: 'money', kind: 'cmodel', sub: `2030 attempt in ${pctOdds(CAP.attempt['2030'])} of runs` });
+    if (window.CAP) add({ id: 'r:cap', c: 2, name: 'Capital model run', i: 'money', kind: 'cmodel', sub: `orbit by 2032: ${pctOdds(CAP.meoOdds['2032'])} of runs` });
     const FF = window.FC_FIT, short = FF && window.FCD ? FCD.d.filter(x => x.ca != null && x.ca < FF.ca).length : 0;
     if (window.FCD) add({ id: 'r:fc', c: 2, name: 'Forecast verdict rule', i: 'rule', kind: 'frule', fed: [['dnd', 1]], short, sub: FF ? `${short} of ${FCD.d.length} under ${Math.round(FF.ca * 100)}% Canadian` : 'thresholds not loaded' });
     // ---- column 3: outputs
