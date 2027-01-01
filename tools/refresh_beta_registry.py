@@ -80,8 +80,8 @@ def merge(reg, exp):
         c, k, what = HOST.get(host, (e.get("jurisdiction"), "un", "public record"))
         c = e.get("jurisdiction") or c
         o = {"id": f"e:{nid:04d}", "t": "company", "n": e["name"], "k": k,
-             "d": f"Public-record entry in the Element Ventures registry. Source type: {what}. It says nothing about any supply relationship, ownership or control.",
-             "cb": f"Recorded in the Element Ventures registry, change {ch}", "a": e["as_of"], "s": [e["source"]], "ns": 1}
+             "d": f"Public-record entry in the Element Ventures (Canada) Ltd. registry. Source type: {what}. It says nothing about any supply relationship, ownership or control.",
+             "cb": f"Recorded in the Element Ventures (Canada) Ltd. registry, change {ch}", "a": e["as_of"], "s": [e["source"]], "ns": 1}
         if c:
             o["c"] = c
         if e.get("grade") == "confirmed":
