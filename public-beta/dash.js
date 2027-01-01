@@ -29,6 +29,7 @@
 
   function finding(i, X) {
     const { o, R, L, n } = X, v = sum(L), q = pl(L.length, 'decision'), H = own(i);
+    if (window.COH && COH.title(o.id)) return esc(COH.title(o.id));
     if (L.length) return o.t === 'company' ? `${esc(n)} could supply parts worth ${big(v)} a year. They wait on ${q}` : o.t === 'government body' ? `${esc(n)} backs possible suppliers in ${pl(L.length, 'open decision')}, worth ${big(v)} a year` : `${big(v)} a year waits on ${q} about ${esc(/^[A-Z][a-z]+\b/.test(n) && !/^(programme|system)$/.test(o.t) ? n[0].toLowerCase() + n.slice(1) : n)}`;
     if (/^(question|decision)$/.test(o.t)) return esc(n);
     if (R.v) return `${big(R.v)} a year waits on ${esc(n)}`; if (H) return H.title; if (R.p != null) return `Canada and its allies sell ${R.p}% of the world’s ${esc(n[0].toLowerCase() + n.slice(1))}`;
@@ -43,7 +44,7 @@
   // registry descriptions are cut at a fixed length in the source file: end on the last whole sentence, or the last whole word
   const trim = d => { let t = String(d || '').replace(/ ?\((?:P|AN|AS|S)\)/g, '').trim(); if (!t || (/[.!?)]$/.test(t) && t.length < 260)) return t; const e = t.slice(0, 260).search(/[.!?;](?=[^.!?;]*$)/); return e > 40 ? t.slice(0, e) + '.' : t.slice(0, 260).replace(/[\s,;:]+\S*$/, '') + '…'; };
   function dash(i) {
-    const X = facts(i), { D, o, R, L, W, n } = X, mx = Math.max(.01, ...W.map(w => w.v)), H = own(i); let h = h1(finding(i, X), esc(trim(o.d))) + strip(X);
+    const X = facts(i), { D, o, R, L, W, n } = X, mx = Math.max(.01, ...W.map(w => w.v)), H = own(i); let h = h1(finding(i, X), esc(trim(o.d))) + (window.COH ? COH.block(i) : '') + strip(X);
     const left = W.length ? h2('What waits, red first', 'Pick one to decide it. The colour is the decision, the length is the money.') + W.slice(0, 7).map(w => bar(w.n, `<b style="display:inline;font-size:13px;color:${SGN[w.k][2]}">${word(w.k)}.</b> ${esc(LND.why(w.D, w.L.length === 1) || '')}${w.by != null && !/order by|due/i.test(LND.why(w.D, w.L.length === 1)) ? `. ${w.by < LEAD.today ? 'Was due' : 'Order by'} ${LEAD.fmtT(w.by)}` : ''}`, w.v, mx, big(w.v), w.k, `data-case="${esc(w.L[0].l.id)}"`)).join('') + (W.length > 7 ? `<div data-asp="value" role="button" tabindex="0" style="cursor:pointer;padding:10px 0;border-top:1px solid ${LINE};font-size:14px;font-weight:600;color:${BLUE}">See all ${W.length}</div>` : '') : '';
     // who else could do it: how many of these same parts each one could supply
     const A = L.length ? (D.out.alt || []).filter(a => a.link && /could supply/.test(a.s)).map(a => Object.assign({ c: +(/(\d+)/.exec(a.s) || [0, 1])[1] }, a)).sort((a, b) => b.c - a.c || 'ca al us of'.indexOf(a.k) - 'ca al us of'.indexOf(b.k)) : [], am = Math.max(1, ...A.map(a => a.c));

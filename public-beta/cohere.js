@@ -1,0 +1,46 @@
+/* Handling: Unclassified — public · Element Ventures (Canada) Ltd. · PHAROS Public Beta 1.0 */
+// Cohere and the organizations around it, checked 1 January 2027. Solid line: a public source states it. Dashed: our hypothesis, no source, not stated by either party.
+// Hypotheses stay out of REG.l, so no count, colour or decision reads them. Cohere carries no control label: its owners are not traced.
+(function () {
+  const PM = 'https://www.pm.gc.ca/en/news/news-releases/2026/10/29/canada-announces-landmark-investment-cohere-scale-secure-sovereign-ai', NW = 'https://thenextweb.com/news/cohere-series-e-c7bn-canada-nvidia', DR = 'https://dealroom.co/news/184583-cohere-closes-aleph-alpha-merger-forms-35-7b-sovereign-ai-group/', BO = 'https://www.canada.ca/en/department-national-defence/programs/borealis.html', DH = 'https://www.canada.ca/en/department-national-defence/news/2025/11/defence-minister-mcguinty-announces-the-first-project-under-borealis.html', CL = 'https://ised-isde.canada.ca/site/global-innovation-clusters/en/about-canadas-innovation-clusters-initiative';
+  const C = 'e:0792', S = 'org:co-schwarz', L = 'org:co-aleph', D = 'org:co-digital', B = 'prog:borealis', A = 'org:co-scaleai', day = '2027-01-01';
+  [[S, 'Schwarz Group', ['Schwarz Digits', 'STACKIT'], 'German group whose companies lead Cohere’s latest funding round (The Next Web, 29 October 2026).', [NW, PM]],
+    [L, 'Aleph Alpha', [], 'German AI company that has merged with Cohere.', [PM, DR]],
+    [D, 'DIGITAL', ['Digital Technology cluster', 'Digital Supercluster'], 'The Digital Technology cluster, one of five federal Global Innovation Clusters.', [CL]],
+    [A, 'Scale AI', ['AI-Powered Supply Chains Cluster'], 'Canada’s AI-Powered Supply Chains Cluster, one of five federal Global Innovation Clusters. Separate from DIGITAL.', [CL]]
+  ].forEach(([id, n, al, d, s]) => { if (!REG.o.some(o => o.id === id)) REG.o.push({ id, t: 'company', n, al, k: 'un', d, g: 'R', cb: 'Control not checked yet', a: day, s }); });
+  const at = id => REG.o.findIndex(o => o.id === id), c0 = REG.o[at(C)];
+  if (c0) Object.assign(c0, { d: 'AI company. Its Canadian headquarters is in Toronto. Who owns and controls it is not traced yet.', cb: 'Not traced yet', a: day, s: [PM, NW, DR] });
+  [[S, C, 'leads the latest funding round of'], [L, C, 'merged into']].forEach(([a, b, k]) => { const x = at(a), y = at(b); if (x >= 0 && y >= 0) RELN.add([x, y, 'related', 'R', k]); });
+  const NO = 'Our hypothesis. No source links these, and neither party has stated it. ';
+  const H = [ // from, to, short name, what we infer, how to test it
+    [C, D, 'Shared project', NO + 'A project using Cohere’s models could be co-funded through DIGITAL, if a small or medium-sized organization takes part and partners match the money.', 'Look for a DIGITAL project that names Cohere.'],
+    [D, B, 'Fund, then test', NO + 'A dual-use project could be matched through DIGITAL and tested in a BOREALIS secure hub.', 'Look for one project that has used both.']];
+  const F = {
+    [C]: [['The federal government announced on 29 October 2026 an equity investment of up to $1.6 billion, made in stages. Cohere must keep its Canadian incorporation and Canadian headquarters.', PM], ['The amount is not settled. The federal release states no currency. The Next Web, citing Bloomberg, reports up to $1.14 billion. The two are not reconciled.', NW], ['Schwarz Group companies lead its Series E funding round. The round’s target is up to C$7 billion, and a first close is complete.', NW], ['The federal release calls the merger with Aleph Alpha recent. Dealroom reports that it closed on 23 December 2026, with terms not disclosed and headquarters in Toronto and Berlin. We have not checked that against a filing.', DR]],
+    [S]: [['Its companies lead Cohere’s Series E funding round. The size of its holding was not found.', NW], ['It aims to run Cohere’s models on STACKIT, its own cloud.', NW]],
+    [L]: [['The federal release of 29 October 2026 refers to Cohere’s recent merger with Aleph Alpha.', PM], ['Dealroom reports that the merger closed on 23 December 2026, with terms not disclosed. We have not checked that against a filing.', DR]],
+    [D]: [['Up to $298 million in federal funding. Every project needs at least one small or medium-sized organization, and partners must match the money dollar for dollar.', CL]],
+    [B]: [['Its Joint Program Office sits at Defence Research and Development Canada. Staff come from National Defence, the Communications Security Establishment, the National Research Council and Innovation, Science and Economic Development Canada.', BO], ['The federal government will invest $29.4 million in a secure hub for maritime defence at COVE in the Halifax region.', DH]],
+    [A]: [['Up to $278 million in federal funding. A separate cluster from DIGITAL. We draw no link to Cohere.', CL]] };
+  const T = { [C]: 'Who owns and controls Cohere is not traced yet', [S]: 'Schwarz Group leads Cohere’s funding round. Its holding is not known', [L]: 'Aleph Alpha has merged with Cohere', [D]: 'DIGITAL could co-fund a Cohere project, on our reading. No source links them' };
+  const INK = '#051C2C', SL = '#3E4A52', LN = '#ECE9E1', GR = '#7A868C', e = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  function pic(me) {
+    const ph = window.PHONE && PHONE(), W = ph ? 360 : 820, HH = ph ? 520 : 350, bw = ph ? 126 : 168, bh = 46;
+    const P = ph ? { g: [180, 32], [S]: [70, 150], [L]: [290, 150], [C]: [180, 275], [D]: [70, 470], [B]: [290, 470] } : { g: [410, 34], [S]: [96, 110], [L]: [96, 290], [C]: [410, 190], [D]: [720, 90], [B]: [720, 290] };
+    const N = { g: 'Government of Canada', [S]: 'Schwarz Group', [L]: 'Aleph Alpha', [C]: 'Cohere', [D]: 'DIGITAL', [B]: 'BOREALIS' };
+    const line = (a, b, t, no, dy, f) => { const p = P[a], q = P[b], y1 = p[1] + dy, y2 = q[1] + dy, k = f || .5, x = p[0] + (q[0] - p[0]) * k, y = y1 + (y2 - y1) * k, w = t.length * 6.7 + 12; return [`<line x1="${p[0]}" y1="${y1}" x2="${q[0]}" y2="${y2}" stroke="${no ? GR : '#47657A'}" stroke-width="${no ? 2 : 3}"${no ? ' stroke-dasharray="7 6" data-hyp' : ''}/>`, `<rect x="${x - w / 2}" y="${y - 10}" width="${w}" height="20" fill="#fff"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12.5" fill="${no ? SL : INK}"${no ? ' font-style="italic"' : ''}>${e(t)}</text>`]; };
+    const M = [line('g', C, 'to invest up to $1.6B', 0, 0, ph ? .24 : .5), line(S, C, 'leads the round', 0, 0, ph ? .42 : .47), line(L, C, 'merged in', 0, 0, ph ? .42 : .5), line(C, D, H[0][2], 1, 0, ph ? .5 : .5), line(D, B, H[1][2], 1, 0)];
+    const box = k => { const [x, y] = P[k], on = k === me, w = k === 'g' ? 168 : bw; return `<g ${k === 'g' ? '' : `data-obj="${k}" role="button" tabindex="0" aria-label="Open ${N[k]}" style="cursor:pointer"`}><rect x="${x - w / 2}" y="${y - bh / 2}" width="${w}" height="${bh}" rx="6" fill="${on ? '#ECE9E1' : '#fff'}" stroke="${on ? INK : '#47657A'}" stroke-width="${on ? 2.5 : 1.5}"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${INK}">${N[k]}</text></g>`; };
+    return `<svg data-cohpic viewBox="0 0 ${W} ${HH}" style="display:block;width:100%;max-width:${W}px;height:auto" role="img" aria-label="Links around Cohere. Solid lines have a source. Dashed lines are our hypotheses.">${M.map(m => m[0]).join('')}${M.map(m => m[1]).join('')}${Object.keys(P).map(box).join('')}</svg>`;
+  }
+  const mine = id => H.filter(h => h[0] === id || h[1] === id), nm = id => (REG.o[at(id)] || {}).n;
+  function block(id) {
+    if (!F[id]) return '';
+    const h = mine(id), key = (d, t) => `<span style="display:inline-flex;align-items:center;gap:7px"><i style="width:30px;border-top:${d ? '2px dashed ' + GR : '3px solid #47657A'}"></i>${t}</span>`;
+    return `<div data-coh data-keep style="margin:0 0 20px;color:${INK}">` + (id === A ? '' : pic(id) + `<div style="display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:${SL};margin:8px 0 14px">${key(0, 'A source states it')}${key(1, 'Our hypothesis, no source links them')}</div>`)
+      + (h.length ? `<b data-cohh style="font-size:15px">What we infer, and how to test it</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:8px 0 16px">${h.map(x => `<div style="border:1.5px dashed ${GR};border-radius:6px;padding:11px 13px;font-size:14px;line-height:1.45"><b>${e(nm(x[0]))} and ${e(nm(x[1]))}</b><div style="margin:3px 0 7px">${e(x[3])}</div><div style="font-size:13px;color:${SL}"><b>Test:</b> ${e(x[4])}</div></div>`).join('')}</div>` : '')
+      + `<b style="font-size:15px">What the public record says</b>` + F[id].map(([v, u]) => `<div style="border-top:1px solid ${LN};padding:9px 0;font-size:14px;line-height:1.5">${e(v)} <a href="${e(u)}" target="_blank" rel="noopener noreferrer" style="color:#2251FF">Source ›</a></div>`).join('') + `<div style="font-size:12.5px;line-height:1.45;color:${SL};margin-top:10px">Checked 1 January 2027 from public sources. Not a finding on who controls any organization, and not advice. © 2026 Element Ventures (Canada) Ltd. All rights reserved.</div></div>`;
+  }
+  window.COH = { title: id => T[id] || '', block: i => block(REG.o[i].id) };
+})();
