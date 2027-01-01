@@ -1,0 +1,36 @@
+// EV estimates as at 19 Dec 2026. p = our probability the event happens in the window shown. Anchors: DIS (17 Feb 2026), DND DP 2026-27, DRR 2025-26, Budget 2025, NATO 17 Nov 2026, Bill C-8 (Royal Assent Jun 2026), federal cyber action plan (Dec 2026).
+const CALLS=[
+ // buyer, domain, start quarter (yyyy.q), p, est C$M, title, so-what
+ ["3 CSD and DIA","Space",2027.2,0.75,600,"NORTHWATCH space-sensor RFI","Replaces Polar OTH with ground plus space sensors; the first space-segment call for NORAD modernization. Incumbent edge: MDA."],
+ ["3 CSD and DIA","Space",2028.1,0.55,1500,"DEWSS (surveillance from space) definition RFP","Long-delayed; NORTHWATCH gives it a home. A RADARSAT-class buy that MDA and allied primes will team for."],
+ ["DRDC, IDEaS, BOREALIS","Space",2027.1,0.9,25,"IDEaS Space Rocketry Challenge","C$25M in 2026-27 rising to C$50M a year. Feeds the same supplier base as Launch the North."],
+ ["3 CSD and DIA","Space",2027.3,0.85,105,"Launch the North round 2 downselect","C$40M a year through 2027-28; NordSpace, Canada Rocket Company and Reaction Dynamics hold round 1 (C$8.3M each)."],
+ ["3 CSD and DIA","Space",2027.2,0.85,800,"ESCP-P phase 1 subcontract packages","Telesat prime (C$2.3B, Aug 2026). Ground segment, terminals and cyber packages flow to Canadian suppliers 2027-29."],
+ ["3 CSD and DIA","Space",2027.4,0.35,60,"NATO STARLIFT national node or launch brokerage","Canada intends full membership. A Canadian node is plausible; a separate marketplace OS tender is not established (Bluestaq holds the NATO data marketplace)."],
+ ["DIA and ADM(Mat)","AI, data and software",2027.4,0.55,40,"Follow-on RFP to the DND supply chain control tower RFI (W6381-26-0024)","The RFI PHAROS is scored against. Odds rise to 70% by end-2028. Palantir's TBIPS supply arrangement runs to 2028."],
+ ["DIA and ADM(Mat)","AI, data and software",2027.3,0.6,30,"DIA industrial-base visibility and Canadian-content tracking service","The 70% Canadian-share target needs a measurement system; nobody owns that record today."],
+ ["DRDC, IDEaS, BOREALIS","Science and technology (DRDC, IDEaS)",2027.2,0.85,120,"BOREALIS first calls for proposals","New defence research bureau from the DIS; part of C$656.9M for dual-use technology."],
+ ["DRDC, IDEaS, BOREALIS","Science and technology (DRDC, IDEaS)",2027.1,0.9,30,"IDEaS competitive projects: hybrid LEO, spectrum, next-generation radar","Named in DND's 2026-27 plan; follows the C$6.75M multi-modal AI challenge."],
+ ["DRDC, IDEaS, BOREALIS","Science and technology (DRDC, IDEaS)",2027.2,0.75,20,"DIANA Canadian funding programme intake","North American regional office in Halifax; a new programme funds Canadian firms in the DIANA network."],
+ ["CAF and NRC","Uncrewed systems and counter-drone",2027.2,0.8,105,"NRC Drone Innovation Hub calls","C$105M over three years from the DIS."],
+ ["CAF and NRC","Uncrewed systems and counter-drone",2027.4,0.7,250,"CAF counter-drone system RFP","Drone Surge contest plus Ukraine lessons; the steepest-growing domain from the lowest base."],
+ ["NORAD modernization","Arctic and NORAD modernization",2027.3,0.8,900,"Northern Operational Support Hubs construction packages","NORAD modernization moves from studies to concrete; Indigenous and northern firms have a structural edge."],
+ ["NORAD modernization","Sensors, radar and C4ISR",2027.2,0.75,400,"Arctic OTH radar site and ground station contracts","A-OTHR continues alongside NORTHWATCH."],
+ ["DIA and ADM(Mat)","Munitions and energetics",2027.2,0.7,300,"Domestic nitrocellulose production contract","Named in the DIS. The energetics bottleneck behind every 155 mm shell."],
+ ["ISED and DIA","Quantum and advanced materials",2027.3,0.6,200,"Defence critical-minerals offtake or stockpile mechanism","DIS names critical minerals supply chains; gallium, germanium and rare earths gate sensors and munitions."],
+ ["DRDC, IDEaS, BOREALIS","Quantum and advanced materials",2027.2,0.7,15,"Quantum sensing and GPS-alternative (PNT) calls","Quantum is a named sovereign capability; GPS alternatives already an IDEaS theme."],
+ ["CAF training system","Simulation and training",2027.4,0.65,80,"Defence Skills Agenda training and simulation funding","Fleet-serviceability targets cannot be met without more trained technicians; simulation cuts months to competence."],
+ ["Public Safety and CI operators","Cyber and information security",2027.3,0.7,150,"Bill C-8 regulations: designated-operator cyber programmes","Telecom, energy, finance and transport operators must stand up cyber programmes and report incidents."],
+ ["DIA and ADM(Mat)","Air platforms and sustainment",2027.4,0.65,500,"P-8A in-service support Canadian-content packages","Aurora retires 2030; 85% aerospace serviceability target."],
+ ["DIA and ADM(Mat)","Naval platforms and sustainment",2028.2,0.6,2000,"Submarine replacement industrial participation packages","The largest single industrial-benefit pool of the decade."],
+];
+const EVENTS=[
+ [2027.2,0.8,"DIA becomes a Crown corporation (Bill C-40 Royal Assent)","Procurement authority and speed move to one agency; buy-Canadian rules get teeth."],
+ [2027.1,0.85,"Canadian Defence Industry Resilience Program first intake","Money for capacity, not R&D: tooling, qualification, second sources."],
+ [2027.2,0.7,"Budget 2027 puts defence above 2.2% of GDP","On the path to 3.5% core plus 1.5% security by 2035."],
+ [2027.4,0.7,"Critical Cyber Systems Protection regulations in force","Bill C-8 obligations bite for designated operators."],
+ [2027.3,0.85,"Canada a full STARLIFT member with a funded contribution","Opens the NSPA channel to Canadian launch firms."],
+ [2028.4,0.45,"First orbital launch attempt from Canadian soil","75% by end-2030. Spaceport Nova Scotia pad IOC end-2026."],
+ [2028.2,0.6,"Security-clearance reform operating","Faster clearances widen the supplier base for classified work."],
+ [2029.2,0.65,"RCAF renamed or restructured as an Air and Space Force","Space gets its own budget line and buyer."],
+];

@@ -1,0 +1,1016 @@
+/* PHAROS Beta 0.5.13 · redesign layer v1 (19 Dec 2026).
+   One stylesheet loaded after the four original ones. No markup or script changes.
+   Aims: one prose typeface, a readable size floor (11px), AA text contrast,
+   calmer surfaces, roomier rails and rows, clear hover and focus states. */
+
+/* ---------- tokens ---------- */
+:root{
+  --ink:#1A1F26;--slate:#4A5361;--faint:#687182;--grey:#AEB4BD;
+  --line:#E3E6EB;--surf:#F3F4F7;--bg:#F7F8FA;--hover:#ECEFF4;
+  /* prose moves to the UI face; the serif stays for display headings only */
+  --display:Newsreader,Georgia,serif;--serif:var(--ui);
+  --r:8px;--r-lg:12px;
+  --shadow:0 1px 2px rgba(5,28,44,.06),0 6px 16px -8px rgba(5,28,44,.14);
+}
+.pd{--ink:#1A1F26;--slate:#4A5361;--line:#E3E6EB;--surf:#F3F4F7}
+
+body{font-size:14px;line-height:1.5;color:var(--ink);text-rendering:optimizeLegibility}
+::selection{background:var(--pale2)}
+*{scrollbar-width:thin;scrollbar-color:#C9CED6 transparent}
+.mono,.val b,.figline b{font-variant-numeric:tabular-nums}
+p{text-wrap:pretty}
+
+/* drawing annotations keep the serif: their widths are measured in the SVG */
+.ann,.annb{font-family:Newsreader,Georgia,serif}
+
+/* ---------- labels: 11px floor ---------- */
+.lab,.side h2,.rg h3,.ds h4,.tri h5,.qres h5,.ent .who,.tk,.vk,.pd-k,.vz-l,.mb-h,.ld-g,.mb-rh{font-size:11px}
+.lab,.ds h4,.crumb{color:var(--faint)}
+.tg,.marks span,.new,.crit,.plh,.pal button span,.rg a .pl,.qres .ty,.mb-side button small{font-size:10.5px}
+.tg,.marks span{border-radius:4px;padding:3px 6px}
+.tp,.bst small,.trace span small,.rstrip button span,.tri .meta,.nbrs .rel,.ent .h,.foot{font-size:11.5px}
+
+/* ---------- controls ---------- */
+.btn,.pd-btn{height:34px;padding:0 14px;border-radius:var(--r);font-size:13px}
+.btn.sm,.pd-btn.sm{height:30px;padding:0 11px;font-size:12.5px}
+.btn:hover:not(:disabled),.pd-btn:hover{background:var(--bg)}
+.btn.pri,.pd-btn.pri{box-shadow:0 1px 2px rgba(34,81,255,.35)}
+.btn.pri:hover:not(:disabled),.pd-btn.pri:hover{background:#1840E0}
+.btn.ghost:hover:not(:disabled){background:var(--hover);border-color:transparent}
+.btn:active:not(:disabled),.pd-btn:active{transform:translateY(1px)}
+.chip{height:30px;padding:0 12px;border-radius:15px;font-size:12.5px}
+.chip:hover{background:var(--bg)}
+.chip.on{background:var(--pale);border-color:var(--blue);color:var(--navy)}
+.lnk{font-size:13px;text-underline-offset:2px}
+.lnk.sm{font-size:12.5px}
+a{text-underline-offset:2px}
+.btn,.pd-btn,.chip,.rg a,.tabs button,.pal button,.iss,.search,.role,.rstrip button,.tri button,.nbrs button,.qres button,.bcat,.opts label{
+  transition:background-color .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease}
+.sheet textarea,.sheet input[type=text],.sheet select,.dataio textarea,.pd select{border-radius:var(--r);border-color:#CDD2DA}
+.sheet textarea,.sheet input[type=text],.sheet select{padding:10px 12px;font-size:14px}
+.sheet textarea:focus,.sheet input[type=text]:focus,.sheet select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+
+/* ---------- top bar ---------- */
+.bar .seg{height:34px;border:0;border-radius:var(--r);background:var(--surf);padding:3px;gap:2px}
+.bar .seg button{border:0;border-radius:6px;padding:0 10px;font:600 12px var(--ui);letter-spacing:0;text-transform:none}
+.bar .seg button{background:transparent}
+.bar .seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(5,28,44,.16)}
+.inst{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font:500 12px var(--ui);color:var(--slate);max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.search{border-radius:9px;background:var(--surf);border-color:transparent;color:var(--faint)}
+.search:hover{background:#fff}
+.search span{font-size:13.5px;text-align:left}
+kbd{background:#fff;font-size:11px}
+.verpill{border:0;background:none;color:var(--faint);padding:0 2px}
+.role{border-radius:999px;border-color:var(--line)}
+.role span{font-size:13px}
+.av{width:26px;height:26px}
+.lang{border-radius:var(--r)}
+
+/* ---------- tabs and legend ---------- */
+.tabs button{font-size:13.5px;padding:0 13px;border-bottom-width:2px}
+.tabs button:hover{background:var(--bg)}
+.tabs button.on{color:var(--navy)}
+.key{font-size:12px;gap:14px;color:var(--slate)}
+
+/* ---------- left rail ---------- */
+.side{background:var(--bg)}
+.side h2{color:var(--faint)}
+.pal{gap:2px;margin-bottom:14px}
+.pal button{height:50px;border-color:transparent;background:transparent;border-radius:var(--r)}
+.pal button:hover,.pal button.on{background:#fff;border-color:var(--line);box-shadow:0 1px 2px rgba(5,28,44,.06)}
+.pal button.on{border-color:var(--blue)}
+.rail{padding-top:10px}
+.rg{margin-bottom:12px}
+.rg h3{margin:10px 6px 2px}
+.rg h3 em{font-size:10.5px;color:var(--faint)}
+.rg p{font:400 11.5px/1.4 var(--ui);color:var(--faint);margin:0 6px 5px 27px}
+.rg a{height:30px;font-size:13.5px;border-radius:7px;color:var(--slate)}
+.rg a:hover{background:var(--hover);color:var(--ink)}
+.rg a.on{background:var(--pale);color:var(--navy);box-shadow:none}
+.rg a .n{font:600 11px var(--ui);color:var(--red);background:#FBE4E7;border-radius:999px;padding:1px 7px}
+
+/* ---------- canvas ---------- */
+main{background-image:none}
+.gwrap{background-image:radial-gradient(#E4E7EC .9px,transparent 1px);background-size:20px 20px;border-radius:var(--r-lg)}
+.chead{background:none}
+h1{font-family:var(--display);letter-spacing:-.012em;text-wrap:balance}
+.dek{font-size:15.5px;line-height:1.55;max-width:44em}
+.dek b{font-weight:600;color:var(--ink)}
+.note{font-size:14px;line-height:1.55}
+.figline{font-size:15px;line-height:1.55}
+.val{font-size:14.5px;line-height:1.55}
+.ent .txt{font-size:14.5px;line-height:1.5}
+h3.sub{font-size:18px;margin-top:28px}
+.frnote{border-radius:0 var(--r) var(--r) 0;padding:8px 12px;font-size:13px}
+details.rules{border-color:var(--line);border-radius:var(--r-lg);padding:10px 14px}
+pre.json{border-radius:var(--r);font-size:12px}
+.verify{border-radius:var(--r)}
+
+/* segmented filters inside a view */
+main .seg{display:inline-flex;height:32px;margin-top:14px;border-radius:var(--r);max-width:100%}
+main .seg button{font-size:11.5px;padding:0 11px}
+main .seg button:hover{background:var(--bg)}
+
+/* rule strip and review queue */
+.rstrip{gap:8px}
+.rstrip button{border-color:var(--line);border-radius:var(--r);padding:8px 12px;font-size:13px}
+.rstrip button:hover{background:var(--bg)}
+.bdec li p{font-size:14.5px;line-height:1.55}
+.bwhy{font-size:13.5px;color:var(--slate)}
+.dlg,.dlg select{font-size:13px}
+.dlg select{height:30px;border:1px solid #CDD2DA;border-radius:6px;background:#fff;padding:0 6px}
+
+/* buy list, people lines: roomier rows with a hover */
+.blr,.pl{padding:11px 8px;border-bottom-color:var(--line);font-size:13px}
+.blr:hover,.pl:hover{background-color:var(--bg)}
+.blgh{border-bottom-width:1px;padding:18px 8px 6px}
+.plist{border-top-width:1px}
+.bchip,.bst,.btoday,.bneck,.bnone,.trace span{font-size:13px}
+.brg,.fcl li,.slist li,.iss,.imore summary{border-top-color:var(--line)}
+.tri button{border-radius:0 var(--r) var(--r) 0;padding:10px 10px 10px 12px;font-size:13px}
+
+/* ---------- right rail: record and open issues ---------- */
+.ds{border-bottom-color:var(--line)}
+.ds h4{margin-bottom:8px}
+.p{font-weight:400;font-size:13.5px;line-height:1.55}
+.p.s{font-size:12.5px}
+.ev{font-weight:400;font-size:13px;line-height:1.5}
+.nbrs button{font-size:13px;padding:6px 6px;border-radius:6px}
+.dh h2{font-family:var(--display)}
+.pin{background:var(--bg);border-bottom-color:var(--line)}
+.entsel{width:100%;font:600 15px var(--ui);color:var(--navy);padding:8px 10px;border-color:#CDD2DA;border-radius:var(--r)}
+.iss{padding:14px 12px;gap:12px}
+.iss:hover{background:var(--bg)}
+.iss.on{background:var(--pale)}
+.iss .in{flex:none;width:22px;height:22px;min-width:22px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:11.5px}
+.iss.on .in{background:#fff}
+.iss .iv{font-size:13.5px;line-height:1.5;color:var(--slate)}
+.iss .io{font-size:12px;color:var(--faint)}
+.imore summary{font-size:13px;padding:12px}
+
+/* ---------- sheets, search, toast ---------- */
+.scrim,.qk{background:rgba(5,28,44,.36);backdrop-filter:blur(2px)}
+.sheet h3{font-family:var(--display)}
+.sheet .say{font-size:15.5px;line-height:1.6}
+.checks li,.steps li{font-size:13.5px;line-height:1.5}
+.opts label{border-radius:10px;padding:11px 13px;font-size:13.5px}
+.opts label:hover{background:var(--bg)}
+.opts small{font-size:12.5px}
+.qbox{border-radius:14px}
+.qres button{padding:10px 12px;font-size:13.5px;border-radius:var(--r)}
+.qhint{font-size:11.5px}
+.toast,.pd-toast{border-radius:10px;padding:11px 18px}
+
+/* ---------- seat dashboards and exhibits ---------- */
+.pd-p{border-radius:var(--r-lg);padding:18px 20px 14px}
+.pd-act{font:400 15px/1.55 var(--ui)}
+.pd-sub{font:400 13.5px/1.5 var(--ui)}
+.pd-col p{font:400 14.5px/1.55 var(--ui)}
+.st-evidence>p{font:400 16px/1.6 var(--ui)}
+.mb-a{font:400 15px/1.55 var(--ui)}
+.ev-x-sub{font:400 14.5px/1.5 var(--ui)}
+.ev-x-lead{font-size:16px;line-height:1.55}
+.pd-src{font-size:12px}
+.pd-idiom{border-radius:var(--r);padding:8px 11px}
+.gf-stat,.st-grafana .pd-p{border-radius:var(--r)}
+.st-grafana,.vz-side,.ssf,.ld-side,.ss-big{border-radius:var(--r-lg)}
+.st-grafana{padding:12px}
+.gf-grid{gap:10px}
+.tradefr{border-radius:var(--r-lg)}
+.ev-tip{border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* ---------- desktop layout (the phone layout at 820px and under is left alone) ---------- */
+@media (min-width:821px){
+  .bar{height:60px;gap:12px;padding:0 20px 0 16px}
+  .bar .search{flex:1 1 200px;min-width:150px;max-width:440px;height:36px}
+  .role{height:36px;padding:0 10px 0 5px}
+  /* the legend drops to its own line instead of being clipped */
+  .tabs{height:auto;min-height:46px;flex-wrap:wrap;padding:0 20px 0 12px;gap:0 2px}
+  .tabs button{height:46px}
+  .key{min-height:30px;flex-wrap:wrap;gap:4px 14px;padding:4px 0 4px 12px}
+  /* only the instance pill and the search give way when the bar is full */
+  .bar>*{flex:none}
+  .bar .inst{flex:0 1 auto;min-width:0}
+  .bar .seg{overflow:visible}
+  .search span{text-overflow:ellipsis}
+  .wrap{grid-template-columns:248px minmax(0,1fr) clamp(320px,25vw,384px)}
+  .wrap.nodrawer{grid-template-columns:248px minmax(0,1fr)}
+  .side{padding:16px 12px 14px}
+  .chead{padding:28px 36px 0}
+  .cbody{padding:12px 36px 56px}
+  h1{font-size:30px;margin:8px 0 8px;max-width:26em}
+  .drawer{box-shadow:none}
+  .dh{padding:20px 22px 14px}
+  .dh h2{font-size:24px}
+  .db{padding:4px 22px 16px}
+  .ds{padding:14px 0}
+  .df{padding:14px 22px 16px}
+  .df .btn.pri{height:38px}
+  .pin{padding:14px 22px}
+  /* action forms become a centred dialog */
+  .scrim{align-items:center}
+  .sheet{border-radius:14px;padding:26px 30px 22px;box-shadow:0 24px 64px -16px rgba(5,28,44,.45)}
+}
+/* under 1560px the version moves from the bar to the breadcrumb, so the bar never overflows */
+@media (min-width:821px) and (max-width:1560px){
+  .bar .verpill{display:none}
+  .vermob{display:inline;margin-left:10px;font:400 11px var(--mono);letter-spacing:0;text-transform:none;color:var(--faint)}
+}
+/* small laptops: give the middle column the room */
+@media (min-width:821px) and (max-width:1240px){
+  .wrap{grid-template-columns:228px minmax(0,1fr) 296px}
+  .wrap.nodrawer{grid-template-columns:228px minmax(0,1fr)}
+  .rg a{font-size:13px}
+  .side{padding:14px 8px}
+  .chead{padding:22px 24px 0}
+  .cbody{padding:10px 24px 48px}
+  h1{font-size:26px}
+  .dh,.df,.pin{padding-left:16px;padding-right:16px}
+  .db{padding-left:16px;padding-right:16px}
+  .bar{gap:8px;padding:0 12px}
+  .bar .inst{display:none}
+  .bar .seg button{padding:0 7px}
+}
+@media (max-width:820px){
+  .bnav button{font-size:10.5px}
+  .dek{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .scrim,.qk{backdrop-filter:none}
+}
+
+/* ==========================================================================
+   v2 · hierarchy and grouping.
+   Levels: page title > section heading > item title > body > meta.
+   Related things share a region (card, panel or band); unrelated things get space.
+   ========================================================================== */
+
+/* ---------- page header: title block, then its controls, then a rule ---------- */
+.chead{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.crumb{margin-bottom:2px}
+.dek{color:var(--slate)}
+.chead .tools,.chead>.seg{margin-top:18px}
+/* a view's settings sit together in one band */
+.chead .edit{display:inline-flex;margin-top:18px;padding:10px 14px;gap:10px 16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);max-width:100%}
+.chead .edit label{color:var(--ink)}
+.chead .edit input[type=range]{width:120px}
+
+/* ---------- section headings inside a view ---------- */
+.cbody>div.lab,.split>div>div.lab{display:flex;align-items:center;gap:8px;margin:36px 0 10px!important;padding-top:20px;border-top:1px solid var(--line);font:600 12px/1.3 var(--ui);letter-spacing:.07em;color:var(--navy)!important}
+.cbody>div.lab:first-child{margin-top:0!important;padding-top:0;border-top:0}
+.cbody>div.lab+p.note,.cbody>div.lab+p.p{margin-top:0!important;margin-bottom:14px!important;max-width:60em}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* ---------- decisions and forecasts: one card each (what, why, then the actions) ---------- */
+ol.bdec{list-style:none;padding-left:0;margin-top:12px;counter-reset:dec;display:grid;gap:10px;max-width:980px}
+ol.bdec>li{counter-increment:dec;position:relative;margin:0;padding:14px 18px 14px 54px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff}
+ol.bdec>li::before{content:counter(dec);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--pale);color:var(--blue);font:600 12px/24px var(--mono);text-align:center}
+ol.bdec>li>p{margin:0 0 4px}
+ol.bdec>li>.row{margin-top:12px;padding-top:12px;border-top:1px solid var(--surf)}
+ol.bdec>li.done{background:var(--bg)}
+ol.bdec.brl>li,ol.bdec.fcl>li{padding-left:18px}
+ol.bdec.brl>li::before,ol.bdec.fcl>li::before{content:none}
+.bgh b{font:600 14.5px/1.35 var(--ui);color:var(--navy)}
+.fcst{margin:6px 0 0;font-size:12.5px;color:var(--faint)}
+
+/* ---------- buy list and people lines: one panel per group ---------- */
+.blg{margin:0 0 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;overflow:hidden}
+.blgh{padding:11px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.blgh b{font:600 14.5px var(--ui);color:var(--navy)}
+.blg .blr{padding:12px 16px}
+.blg .blr:last-child{border-bottom:0}
+.plist{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
+.plist .pl{padding:12px 16px}
+.plist .pl:last-child{border-bottom:0}
+
+/* ---------- list and detail views: the list is a panel, the detail is the page ---------- */
+.split{gap:28px}
+.tri{padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg)}
+.tri h5{margin:14px 0 4px 12px;color:var(--faint)}
+.tri h5:first-child{margin-top:6px}
+.tri button{border-radius:var(--r);border-left-width:0;padding:9px 12px}
+.tri button:hover{background:var(--hover)}
+.tri button.on{background:#fff;box-shadow:inset 3px 0 0 var(--blue),0 1px 2px rgba(5,28,44,.08)}
+#alAct{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+
+/* ---------- left rail: a finder card, then one block per stage of the loop ---------- */
+.pal{padding:6px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:16px}
+.pal button:hover,.pal button.on{background:var(--surf);border-color:transparent;box-shadow:none}
+.pal button.on{background:var(--pale)}
+.rail{border-top:0;padding-top:0}
+.rg{margin:0;padding:12px 0 10px;border-top:1px solid var(--line)}
+.rg:first-child{border-top:0;padding-top:0}
+.rg h3{margin:0 6px 2px;font-size:11.5px}
+.rg h3 em{background:var(--surf);border-radius:4px;padding:1px 5px}
+.rg p{margin-bottom:7px}
+.rg:has(a.on) h3{color:var(--blue)}
+
+/* ---------- right rail: header band, sections, action band ---------- */
+.dh{background:var(--bg)}
+.dh .ctl{font-weight:500;font-size:12.5px;color:var(--slate);line-height:1.4}
+.ds h4{color:var(--faint)}
+.df{background:var(--bg)}
+.iss .ib b,.iss .ib strong{font:600 14px/1.35 var(--ui);color:var(--navy)}
+.imore{border-top:1px solid var(--line)}
+.imore summary{border-top:0}
+
+/* ---------- seat dashboards: the answer is the lead block ---------- */
+.pd-ans{padding:20px 22px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg)}
+.pd-ans h2{margin-bottom:12px}
+.pd-three{margin-top:8px}
+
+/* ---------- top bar: identity · scope and search · actions ---------- */
+@media (min-width:821px){
+  .bar{gap:8px}
+  .bar .seg{margin-left:14px}
+  .bar .search{margin-right:auto}
+  .bar .role{margin-left:14px}
+  .bar .role::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  /* the colour key is one labelled group, apart from the tabs */
+  .key{align-self:center;min-height:0;margin:6px 0 6px auto;padding:5px 14px;background:var(--bg);border:1px solid var(--line);border-radius:999px}
+  .key::before{content:"Key";font:600 10.5px var(--lab);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  h1{font-size:32px}
+}
+@media (min-width:821px) and (max-width:1240px){
+  h1{font-size:27px}
+  .bar .seg{margin-left:6px}
+}
+@media (max-width:820px){
+  ol.bdec>li{padding:12px 14px 12px 46px}
+  ol.bdec>li::before{left:12px;top:12px}
+  ol.bdec.brl>li,ol.bdec.fcl>li{padding-left:14px}
+  .chead{padding-bottom:14px}
+}
+
+/* ==========================================================================
+   v3 · order of operations and accordions (classes set by redesign.js).
+   The loop is the spine: numbered steps in the rail, the step named in the page
+   header, numbered sections in the view. Reference material folds away.
+   Every rule here needs a class the script adds, so nothing hides without it.
+   ========================================================================== */
+.rd-hide{display:none!important}
+.rd-t{cursor:pointer;user-select:none}
+/* one chevron for every fold */
+.rd-t::after{content:"";flex:none;width:6px;height:6px;margin-left:auto;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s ease;opacity:.6}
+.rd-t[aria-expanded=true]::after{transform:rotate(45deg) translate(-2px,-2px)}
+
+/* ---------- rail: numbered steps ---------- */
+/* desktop only: the phone layout hides the rail and uses the bottom bar */
+@media (min-width:821px){.side.rd-acc{display:flex;flex-direction:column}}
+.side.rd-acc>*{flex:none;order:4}
+/* the build note stays last */
+.side.rd-acc .rail{order:1;counter-reset:step}
+.side.rd-acc .rg{position:relative;counter-increment:step;border-top:0;padding:0 0 4px}
+.side.rd-acc .rg h3{display:flex;align-items:center;gap:9px;margin:0;padding:7px 8px 7px 5px;border-radius:var(--r);font:600 13.5px var(--ui);letter-spacing:0;text-transform:none;color:var(--slate)}
+.side.rd-acc .rg h3:hover{background:var(--hover)}
+.side.rd-acc .rg h3 .ico{display:none}
+.side.rd-acc .rg h3::before{content:counter(step);flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--grey);background:var(--bg);color:var(--slate);font:600 11px/19px var(--mono);text-align:center;position:relative;z-index:1}
+.side.rd-acc .rg.rd-done h3::before{border-color:var(--navy);color:var(--navy)}
+.side.rd-acc .rg.rd-cur h3{color:var(--navy)}
+.side.rd-acc .rg.rd-cur h3::before{background:var(--blue);border-color:var(--blue);color:#fff}
+.side.rd-acc .rg h3 em{margin-left:auto;background:none;padding:0;font-size:10.5px}
+.side.rd-acc .rg h3:has(em)::after{margin-left:8px}
+.side.rd-acc .rg h3 .rd-n{font:600 11px var(--ui);color:var(--red);background:#FBE4E7;border-radius:999px;padding:1px 7px}
+/* the line that joins one step to the next */
+.side.rd-acc .rg:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:30px;bottom:-6px;width:1.5px;background:var(--line)}
+.side.rd-acc .rg.rd-done:not(:last-child)::after{background:var(--navy);opacity:.35}
+.side.rd-acc .rg:not(.rd-open)>:not(h3){display:none}
+.side.rd-acc .rg p{margin:0 6px 6px 36px}
+.side.rd-acc .rg a{margin-left:28px;padding-left:8px}
+/* the object finder, folded, after the steps */
+.side.rd-acc>h2{order:2;margin:14px 0 0;padding:14px 8px 8px 6px;border-top:1px solid var(--line)}
+.side.rd-acc>.pal{order:3;margin:0}
+.side.rd-acc:not(.rd-pal-open)>.pal{display:none}
+
+/* ---------- page header: which step this is ---------- */
+.rd-step{margin-right:4px;padding:2px 8px;border-radius:999px;background:var(--navy);color:#fff;font:600 10.5px/1.5 var(--ui);letter-spacing:.04em;text-transform:none;white-space:nowrap}
+
+/* ---------- view: numbered sections ---------- */
+.cbody,.split>div{counter-reset:sec}
+.rd-sec{counter-increment:sec}
+.rd-sec>svg{display:none}
+.rd-sec::before{content:counter(sec);flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:600 11px/22px var(--mono);letter-spacing:0;text-align:center}
+.rd-sec[aria-expanded=false]{color:var(--slate)!important;margin-bottom:0!important}
+.rd-sec[aria-expanded=false]::before{background:var(--surf);color:var(--slate)}
+.rd-sec:hover,.rd-foot-t:hover{color:var(--blue)!important}
+.rd-foot-t{display:flex;align-items:center;gap:8px;width:100%;margin:36px 0 0;padding:20px 0 0;border:0;border-top:1px solid var(--line);background:none;font:600 12px/1.3 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--faint);text-align:left}
+.rd-foot-t+.foot{margin-top:10px;padding-top:0;border-top:0}
+
+/* ---------- record: sections fold ---------- */
+.ds.rd-acc>h4{margin:0;padding:2px 0;color:var(--faint)}
+.ds.rd-acc>h4:hover{color:var(--blue)}
+.ds.rd-acc.rd-open>h4{margin-bottom:8px;color:var(--navy)}
+.ds.rd-acc>h4 .r{margin-left:auto}
+.ds.rd-acc>h4:has(.r)::after{margin-left:10px}
+.ds.rd-acc:not(.rd-open){padding:10px 0}
+.ds.rd-acc:not(.rd-open)>:not(h4){display:none}
+.side.rd-acc .rg h3{white-space:nowrap}
+@media (min-width:821px) and (max-width:1240px){.side.rd-acc .rg h3 em{display:none}}
+
+/* ==========================================================================
+   v4 · pass against the ui-ux-pro-max rule set (app shell, density 8, Swiss/minimal).
+   Rules applied: font-scale, weight-hierarchy, line-length, spacing-scale,
+   touch-target-size, nav-hierarchy, number-tabular, long-token-wrapping, hover timing.
+   ========================================================================== */
+
+/* ---------- font-scale: 12 · 14 · 16 · 18 · 24 · 32, nothing under 12px ---------- */
+/* 12: labels, tags, meta */
+.lab,.side h2,.rg h3 em,.ds h4,.tri h5,.qres h5,.ent .who,.tk,.vk,.pd-k,.vz-l,.mb-h,.ld-g,.mb-rh,
+.tg,.marks span,.new,.crit,.plh,.pal button span,.rg a .pl,.qres .ty,.mb-side button small,.abt,
+.tp,.bst small,.trace span small,.rstrip button span,.tri .meta,.nbrs .rel,.ent .h,.foot,.qhint,
+.rd-step,.rd-n,.rg a .n,kbd,.verpill,.vermob,.key,.iss .io,.p.s,.fcst,.pd-src,.opts small,.vn,
+.chip,.btn.sm,.pd-btn.sm,.bar .seg button,main .seg button,.inst,.rg p,.dh .ctl,.rd-foot-t,
+.cbody>div.lab,.split>div>div.lab,.iss .in,.bnav button{font-size:12px}
+.lab,.ds h4,.side h2,.tri h5,.qres h5,.pd-k{letter-spacing:.07em}
+/* 14: body, controls, navigation */
+body,.p,.ev,.note,.val,.ent .txt,.checks li,.steps li,.opts label,.qres button,.nbrs button,.tri button,
+.btn,.pd-btn,.lnk,.rg a,.side.rd-acc .rg h3,.tabs button,.role span,.search span,.rstrip button,
+.blr,.pl,.bchip,.bst,.btoday,.bneck,.bnone,.trace span,.dlg,.dlg select,.bwhy,.bdec li p,.brg .p,
+.iss .iv,.iss .ib b,.iss .ib strong,.imore summary,.frnote,.pd-sub,.pd-col p,.vv,.pln .lnk,ul.rl li,
+.sheet textarea,.sheet input[type=text],.sheet select,.lnk.sm{font-size:14px}
+/* 16: lead text and item titles */
+.dek,.figline,.sheet .say,.pd-act,.st-evidence>p,.mb-a,.ev-x-lead,.ev-x-sub,.bgh b,.blgh b,.entsel{font-size:16px}
+/* 18 · 24 · 32: headings */
+h3.sub,.pd h4{font-size:18px}
+.dh h2,.sheet h3{font-size:24px}
+
+/* ---------- weight-hierarchy: 400 body, 500 labels and nav, 600 headings ---------- */
+body{font-weight:400}
+.rg a,.tabs button,.chip,.lab{font-weight:500}
+.rg a.on,.tabs button.on,.side.rd-acc .rg h3,.cbody>div.lab,.split>div>div.lab{font-weight:600}
+
+/* ---------- line-length: 65 to 75 characters ---------- */
+.dek{max-width:70ch}
+.note,.figline,.cbody>.p,.bdec li p,.brg .p,.frnote{max-width:75ch}
+
+/* ---------- spacing-scale: multiples of 4 ---------- */
+.cbody>div.lab,.split>div>div.lab{margin:32px 0 12px!important;padding-top:24px}
+.cbody>div.lab:first-child{margin-top:0!important;padding-top:0}
+.rd-foot-t{margin-top:32px;padding-top:24px}
+ol.bdec{gap:12px}
+ol.bdec>li{padding:16px 20px 16px 56px}
+ol.bdec.brl>li,ol.bdec.fcl>li{padding-left:20px}
+ol.bdec>li::before{left:16px;top:16px}
+.blg{margin-bottom:16px}
+.blgh,.blg .blr,.plist .pl{padding:12px 16px}
+.pd-p,.pd-ans{padding:20px 24px}
+.ds{padding:16px 0}
+.ds.rd-acc:not(.rd-open){padding:12px 0}
+.iss{padding:16px 12px}
+
+/* ---------- nav-hierarchy: the steps are primary, the tabs are shortcuts ---------- */
+.tabs button{color:var(--faint)}
+.tabs button.on{color:var(--navy)}
+
+/* ---------- number-tabular, long-token-wrapping ---------- */
+.tp,.bst small,.gf-stat b,.ss-big b,.rstrip button span,.blgh span,.nbrs .rel{font-variant-numeric:tabular-nums}
+.ent .h{word-break:normal;overflow-wrap:anywhere}
+
+/* ---------- hover timing: 150 to 300ms ---------- */
+.btn,.pd-btn,.chip,.rg a,.tabs button,.pal button,.iss,.search,.role,.rstrip button,.tri button,.nbrs button,.qres button,.bcat,.opts label,.rd-t{
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.rd-t::after{transition:transform .2s ease}
+
+@media (min-width:821px){
+  .chead{padding:32px 32px 24px}
+  .cbody{padding:24px 32px 48px}
+  .rg a{height:32px}
+  .tabs::before{content:"Shortcuts";align-self:center;margin:0 8px 0 4px;font:600 12px var(--lab);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+}
+@media (min-width:821px) and (max-width:1240px){
+  .chead{padding:24px 24px 20px}
+  .cbody{padding:20px 24px 48px}
+  h1{font-size:24px}
+}
+/* ---------- touch-target-size: 44px on touch layouts ---------- */
+@media (max-width:820px){
+  .btn,.btn.sm,.chip,.pd-btn,.pd-btn.sm,.dlg select,main .seg{min-height:44px;height:auto}
+  .chip{border-radius:22px;padding:0 16px}
+  .tabs{height:44px}
+  .rd-sec,.rd-foot-t,.ds.rd-acc>h4{min-height:44px}
+  .ds.rd-acc>h4{display:flex;align-items:center}
+  h1{font-size:24px}
+  ol.bdec>li{padding:16px 16px 16px 48px}
+  ol.bdec>li::before{left:12px}
+  ol.bdec.brl>li,ol.bdec.fcl>li{padding-left:16px}
+}
+/* the last sub-12px text */
+.wm small,.lang button,.side.rd-acc .rg h3 em,.side.rd-acc .rg h3 .rd-n,.rg a .n,.rg h3 em{font-size:12px}
+
+/* ==========================================================================
+   v5 · style and navigation pass from ui-ux-pro-max.
+   Style match: data-dense-dashboard (56px bar, 240px sidebar, sticky group headers).
+   Rules: elevation-consistent, primary-action, state-clarity, skip-links,
+   back-behavior, focus-on-route-change, persistent-nav.
+   ========================================================================== */
+
+/* ---------- elevation-consistent: three levels only ---------- */
+:root{
+  --e1:0 1px 2px rgba(5,28,44,.06);
+  --e2:0 4px 12px -2px rgba(5,28,44,.12),0 1px 2px rgba(5,28,44,.06);
+  --e3:0 24px 56px -16px rgba(5,28,44,.40),0 2px 6px rgba(5,28,44,.10);
+  --shadow:var(--e2);
+}
+ol.bdec>li,.blg,.plist,.pd-p,.rstrip button,.pal,.rd-pg{box-shadow:var(--e1)}   /* resting */
+.ev-tip,.toast,.pd-toast{box-shadow:var(--e2)}                                   /* floating */
+.sheet,.qbox{box-shadow:var(--e3)}                                               /* modal */
+
+/* ---------- primary-action: one filled button per screen ---------- */
+.bar .btn.pri{background:var(--pale);border-color:transparent;color:var(--blue);box-shadow:none}
+.bar .btn.pri:hover:not(:disabled){background:var(--pale2)}
+ol.bdec>li:not(:first-child) .btn.pri{background:#fff;border-color:var(--pale2);color:var(--blue);box-shadow:none}
+ol.bdec>li:not(:first-child) .btn.pri:hover:not(:disabled){background:var(--pale)}
+
+/* ---------- state-clarity: hover, pressed, disabled, focus all differ ---------- */
+.rg a:active,.tabs button:active,.chip:active,.tri button:active,.iss:active,.pal button:active,.rd-toc button:active,.rd-pg:active{background:#DDE3EC}
+button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+main:focus{outline:none}
+
+/* ---------- data-dense: group headers stay in view while their rows scroll ---------- */
+.blg{overflow:clip}
+.blgh{position:sticky;top:0;z-index:2;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.rd-sec{scroll-margin-top:16px}
+
+/* ---------- skip-links ---------- */
+.rd-skip{position:fixed;left:12px;top:-64px;z-index:100;height:40px;padding:0 16px;border:0;border-radius:var(--r);background:var(--navy);color:#fff;font:600 14px var(--ui);transition:top .15s ease}
+.rd-skip:focus{top:12px;outline:2px solid #fff;outline-offset:-4px}
+
+/* ---------- on this page ---------- */
+.rd-toc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.rd-toc span{margin-right:4px;font:600 12px var(--lab);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.rd-toc button{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:16px;background:#fff;font:500 12px var(--ui);color:var(--slate);transition:border-color .18s ease,color .18s ease,background-color .18s ease}
+.rd-toc button i{width:20px;height:20px;border-radius:50%;background:var(--surf);font:600 12px/20px var(--mono);font-style:normal;text-align:center}
+.rd-toc button:hover{border-color:var(--blue);color:var(--navy)}
+
+/* ---------- previous and next, in the order of the loop ---------- */
+.rd-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:980px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.rd-pg{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;text-decoration:none;transition:border-color .18s ease,background-color .18s ease}
+.rd-pg small{font:500 12px var(--ui);color:var(--faint)}
+.rd-pg b{font:600 16px/1.3 var(--ui);color:var(--navy)}
+.rd-pg-prev b::before{content:"\2190\00a0";color:var(--faint)}
+.rd-pg-next{align-items:flex-end;text-align:right;border-color:var(--pale2)}
+.rd-pg-next b::after{content:"\00a0\2192";color:var(--blue)}
+.rd-pg:hover{border-color:var(--blue);background:var(--pale)}
+
+/* ---------- data-dense shell: 56px bar, 40px tabs, 240px sidebar ---------- */
+@media (min-width:821px){
+  .bar{height:56px}
+  .tabs{min-height:40px}
+  .tabs button{height:40px}
+  .key{margin:4px 0 4px auto}
+}
+@media (min-width:1241px){
+  .wrap{grid-template-columns:240px minmax(0,1fr) clamp(320px,25vw,384px)}
+  .wrap.nodrawer{grid-template-columns:240px minmax(0,1fr)}
+}
+@media (max-width:820px){
+  .rd-toc button{min-height:44px;border-radius:22px}
+  .rd-pager{grid-template-columns:1fr}
+  .rd-pg-next{align-items:flex-start;text-align:left}
+}
+
+/* icons follow the text colour on toned-down buttons (they are drawn white for filled ones) */
+.bar .btn.pri svg,ol.bdec>li:not(:first-child) .btn.pri svg{stroke:currentColor}
+
+/* wide rows fit their panel instead of being cut off: the last column drops to its own line */
+@media (min-width:1241px) and (max-width:1600px){
+  .blg .blr{grid-template-columns:minmax(150px,1.4fr) 110px minmax(170px,1.6fr) 150px}
+  .blg .blr.sup{grid-template-columns:minmax(150px,1.4fr) 110px minmax(170px,1.6fr)}
+  .blg .blr>:last-child{grid-column:1/-1;justify-self:end}
+  .plist .pl{grid-template-columns:minmax(160px,1.4fr) 200px minmax(150px,1.3fr) 110px}
+  .plist .pl>:last-child{grid-column:1/-1}
+}
+@media (min-width:821px) and (max-width:1240px){
+  .blg .blr,.blg .blr.sup,.plist .pl{grid-template-columns:1fr 1fr;gap:6px 10px}
+  .blg .blr .bln,.blg .blr .bls,.plist .pl .pln,.plist .pl .plb{grid-column:1/-1}
+}
+
+/* ==========================================================================
+   v6 · words stay clear of the drawing.
+   A name under a tile was set for the bare 34px tile; a tile with a ring (a narrow
+   point, or the selected one) is up to 6px taller, so the name ran into the ring.
+   ========================================================================== */
+svg .nd text[text-anchor="middle"]{transform:translateY(2px)}
+/* the selection ring hugs the tile, so it stays off the name below it */
+svg .nd .selring{transform-box:fill-box;transform-origin:center;transform:scale(.87)}
+/* every word in a drawing gets the white edge, so lines and dots never run through it */
+svg .tier,svg .more,svg .ann,svg .annb{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+svg .nd .nm,svg .nd .fg{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+
+/* ==========================================================================
+   v7 · one linear path, and every click says where it leads.
+   The rail no longer folds: all six steps and their pages stay in view, each page
+   numbered (step.page) with a line on what it is for. A bar at the foot of the
+   screen names the result of a click before it is made.
+   ========================================================================== */
+.side.rd-acc .rg h3{cursor:default}
+.side.rd-acc .rg h3:hover{background:none}
+.side.rd-acc .rg:not(.rd-cur)>p{display:none}
+.side.rd-acc .rg{padding-bottom:8px}
+.side.rd-acc .rg a{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:baseline;gap:0 6px;height:auto;min-height:0;margin-left:28px;padding:6px 8px;white-space:normal;line-height:1.3;overflow:visible}
+.side.rd-acc .rg a .ico{display:none}
+.side.rd-acc .rg a::before{content:attr(data-rd-i);font:600 12px var(--mono);color:var(--faint);font-variant-numeric:tabular-nums}
+.side.rd-acc .rg a::after{content:attr(data-rd-d);grid-column:2/-1;font:400 12px/1.35 var(--ui);color:var(--faint)}
+.side.rd-acc .rg a.rd-seen::before{color:var(--navy)}
+.side.rd-acc .rg a.on::before{color:var(--blue)}
+.side.rd-acc .rg a.on::after{color:var(--slate)}
+.side.rd-acc .rg a .n{grid-column:3;grid-row:1}
+
+.rd-railnext{order:9;position:sticky;bottom:0;margin-top:auto;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--pale2);border-radius:var(--r-lg);background:#fff;box-shadow:var(--e2);text-decoration:none;transition:border-color .18s ease,background-color .18s ease}
+.rd-railnext small{font:500 12px var(--ui);color:var(--faint)}
+.rd-railnext b{font:600 14px/1.3 var(--ui);color:var(--navy)}
+.rd-railnext b::after{content:"\00a0\2192";color:var(--blue)}
+.rd-railnext:hover{border-color:var(--blue);background:var(--pale)}
+
+/* a control that leaves this page carries an arrow */
+#canvas .btn[data-go]::after,#canvas .chip[data-go]::after,#canvas .lnk[data-dgo]::after,#drawer [data-dgo]::after{content:"\00a0\2192";color:var(--blue)}
+
+/* the result of a click, shown while pointing at it or tabbing to it */
+.rd-hint{position:fixed;left:50%;bottom:16px;z-index:90;transform:translateX(-50%);max-width:min(680px,92vw);padding:8px 16px;border-radius:999px;background:var(--navy);color:#fff;font:400 13px/1.4 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:var(--e2);opacity:0;pointer-events:none;transition:opacity .12s ease}
+.rd-hint.rd-on{opacity:1}
+.rd-hint b{font-weight:600;margin-right:6px}
+.rd-hint span{opacity:.85}
+@media (max-width:820px){.rd-hint{display:none}}
+/* only the step you are in spells out its pages; the others stay one line each */
+.side.rd-acc .rg:not(.rd-cur) a::after{content:none}
+.side.rd-acc .rg a{padding:5px 8px}
+.side.rd-acc .rg h3{padding-top:5px;padding-bottom:5px}
+.side.rd-acc{padding-bottom:0}
+.rd-railnext{z-index:5}
+
+/* ==========================================================================
+   v8 · small icons. Each rail page keeps its own icon beside its number; a control
+   that opens the right-hand panel carries a panel mark; the hint bar shows the
+   kind of click as an icon.
+   ========================================================================== */
+:root{
+  --i-page:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --i-panel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M15 4v16'/%3E%3C/svg%3E");
+  --i-filter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16l-6 8v6l-4-2v-4z'/%3E%3C/svg%3E");
+  --i-act:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 3L5 14h6l-1 7 8-11h-6z'/%3E%3C/svg%3E");
+  --i-jump:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E");
+  --i-fold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --i-form:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='14' rx='2'/%3E%3Cpath d='M4 9h16M8 13h8'/%3E%3C/svg%3E");
+  --i-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5'/%3E%3C/svg%3E");
+}
+/* rail: number, icon, name */
+.side.rd-acc .rg a{grid-template-columns:26px 16px minmax(0,1fr) auto}
+.side.rd-acc .rg a .ico{display:block;width:14px;height:14px;align-self:center;color:var(--faint)}
+.side.rd-acc .rg a.on .ico{color:var(--blue)}
+.side.rd-acc .rg a::after{grid-column:3/-1}
+.side.rd-acc .rg a .n{grid-column:4}
+
+/* a name that opens the right-hand panel */
+#canvas .lnk[data-sel]::after,#canvas .lnk[data-occ]::after{content:"";display:inline-block;width:12px;height:12px;margin-left:5px;vertical-align:-1px;background:currentColor;opacity:.55;-webkit-mask:var(--i-panel) center/contain no-repeat;mask:var(--i-panel) center/contain no-repeat}
+/* on-this-page chips jump down */
+.rd-toc button::after{content:"";width:12px;height:12px;background:currentColor;opacity:.55;-webkit-mask:var(--i-jump) center/contain no-repeat;mask:var(--i-jump) center/contain no-repeat}
+
+/* hint bar: the kind of click */
+.rd-hint::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:#fff;-webkit-mask:var(--i-act) center/contain no-repeat;mask:var(--i-act) center/contain no-repeat}
+.rd-hint[data-k="page"]::before{-webkit-mask-image:var(--i-page);mask-image:var(--i-page)}
+.rd-hint[data-k="panel"]::before{-webkit-mask-image:var(--i-panel);mask-image:var(--i-panel)}
+.rd-hint[data-k="filter"]::before{-webkit-mask-image:var(--i-filter);mask-image:var(--i-filter)}
+.rd-hint[data-k="jump"]::before{-webkit-mask-image:var(--i-jump);mask-image:var(--i-jump)}
+.rd-hint[data-k="fold"]::before{-webkit-mask-image:var(--i-fold);mask-image:var(--i-fold)}
+.rd-hint[data-k="form"]::before{-webkit-mask-image:var(--i-form);mask-image:var(--i-form)}
+.rd-hint[data-k="search"]::before{-webkit-mask-image:var(--i-search);mask-image:var(--i-search)}
+
+/* ==========================================================================
+   v9 · the rail folds again, one step open at a time; each page has an icon
+   drawn for what the page is about.
+   ========================================================================== */
+.side.rd-acc .rg h3{cursor:pointer}
+.side.rd-acc .rg h3:hover{background:var(--hover)}
+.side.rd-acc .rg.rd-open>p{display:block}
+.side.rd-acc .rg.rd-open a::after{content:attr(data-rd-d)}
+
+/* page icons: the app's glyph is swapped for one that matches the page */
+.side.rd-acc .rg a .ico{background:currentColor;-webkit-mask:var(--pi,var(--i-page)) center/contain no-repeat;mask:var(--pi,var(--i-page)) center/contain no-repeat}
+.side.rd-acc .rg a .ico *{display:none}
+.rg a[href="#home"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5'/%3E%3C/svg%3E")}
+.rg a[href="#ready"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4M5 4h13l-3 4 3 4H5'/%3E%3C/svg%3E")}
+.rg a[href="#rfi"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='5' width='14' height='16' rx='2'/%3E%3Cpath d='M9 3h6v4H9zM9 14l2 2 4-4'/%3E%3C/svg%3E")}
+.rg a[href="#sense"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5'/%3E%3C/svg%3E")}
+.rg a[href="#data"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='6' rx='7' ry='3'/%3E%3Cpath d='M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3'/%3E%3C/svg%3E")}
+.rg a[href="#check"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7l2 2 3-3M4 16l2 2 3-3M13 8h7M13 17h7'/%3E%3C/svg%3E")}
+.rg a[href="#library"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E")}
+.rg a[href="#seats"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Ccircle cx='12' cy='11' r='2.5'/%3E%3Cpath d='M8 17c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4'/%3E%3C/svg%3E")}
+.rg a[href="#dash"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16M7 20v-7M12 20V6M17 20V10'/%3E%3C/svg%3E")}
+.rg a[href="#trade"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16'/%3E%3C/svg%3E")}
+.rg a[href="#map"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='12' r='2'/%3E%3Ccircle cx='19' cy='6' r='2'/%3E%3Ccircle cx='19' cy='18' r='2'/%3E%3Cpath d='M7 12c5 0 5-6 10-6M7 12c5 0 5 6 10 6'/%3E%3C/svg%3E")}
+.rg a[href="#necks"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10M7 20h10M8 4c0 5 8 5 8 16M16 4c0 5-8 5-8 16'/%3E%3C/svg%3E")}
+.rg a[href="#owners"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V5h9v16M14 10h5v11M3 21h18M8 9h3M8 13h3M8 17h3'/%3E%3C/svg%3E")}
+.rg a[href="#issue"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3zM12 10v5M12 17.5v.5'/%3E%3C/svg%3E")}
+.rg a[href="#buy"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h3l2 11h10l2-8H7'/%3E%3Ccircle cx='9' cy='19.5' r='1.3'/%3E%3Ccircle cx='17' cy='19.5' r='1.3'/%3E%3C/svg%3E")}
+.rg a[href="#decide"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M8.5 12l2.5 2.5 4.5-5'/%3E%3C/svg%3E")}
+.rg a[href="#people"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='9' r='3'/%3E%3Cpath d='M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 6a3 3 0 010 6M18 14c2 .8 3 2.8 3 6'/%3E%3C/svg%3E")}
+.rg a[href="#ledger"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v16H6zM9 8h6M9 12h6M9 16h4'/%3E%3C/svg%3E")}
+.rg a[href="#learn"]{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12a7 7 0 107-7H6M9 2L6 5l3 3'/%3E%3C/svg%3E")}
+
+/* ==========================================================================
+   v10 · small motion. A rail step slides down to open and up to close; a record
+   section eases in. Motion runs only on a fold the person asked for (class
+   rd-anim, set for a moment by the script), and never with reduced motion on.
+   ========================================================================== */
+/* closed pages stay in the layout at zero height, so there is something to slide */
+.side.rd-acc .rg:not(.rd-open)>p{display:block}
+.side.rd-acc .rg:not(.rd-open)>a{display:grid}
+.side.rd-acc .rg>p,.side.rd-acc .rg>a{max-height:96px;overflow:hidden}
+.side.rd-acc .rg:not(.rd-open)>p,.side.rd-acc .rg:not(.rd-open)>a{max-height:0;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0;opacity:0;visibility:hidden}
+.side.rd-acc.rd-anim .rg>p,.side.rd-acc.rd-anim .rg>a{transition:max-height .24s ease,padding .24s ease,margin .24s ease,opacity .2s ease,visibility 0s}
+.side.rd-acc.rd-anim .rg:not(.rd-open)>p,.side.rd-acc.rd-anim .rg:not(.rd-open)>a{transition:max-height .2s ease,padding .2s ease,margin .2s ease,opacity .14s ease,visibility 0s .2s}
+.rd-t::after{transition:transform .2s ease}
+
+@keyframes rd-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ds.rd-acc.rd-anim.rd-open>:not(h4){animation:rd-in .22s ease both}
+
+@media (prefers-reduced-motion:reduce){
+  .side.rd-acc .rg>p,.side.rd-acc .rg>a,.rd-t::after{transition:none!important}
+  .ds.rd-acc.rd-anim.rd-open>:not(h4){animation:none}
+}
+
+/* ==========================================================================
+   v11 · motion across the app, so changes ease in. Short (120-300ms), small
+   distances (6-10px), opacity and transform only. All off with reduced motion.
+   ========================================================================== */
+@keyframes rd-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rd-fade{from{opacity:0}to{opacity:1}}
+@keyframes rd-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+/* a new page: header fades, body rises, the first cards follow one by one */
+#canvas.rd-enter .chead{animation:rd-fade .26s ease both}
+#canvas.rd-enter .cbody{animation:rd-up .3s ease both}
+#canvas.rd-enter ol.bdec>li,#canvas.rd-enter .blg{animation:rd-up .32s ease both}
+#canvas.rd-enter ol.bdec>li:nth-child(2),#canvas.rd-enter .blg:nth-of-type(2){animation-delay:.04s}
+#canvas.rd-enter ol.bdec>li:nth-child(3),#canvas.rd-enter .blg:nth-of-type(3){animation-delay:.08s}
+#canvas.rd-enter ol.bdec>li:nth-child(n+4){animation-delay:.12s}
+
+/* a new record in the right-hand panel */
+#drawer.rd-enter>*{animation:rd-up .26s ease both}
+
+/* a section opened in the page */
+.rd-in{animation:rd-in .24s ease both}
+
+/* dialogs, search and messages */
+.sheet,.qbox{animation:rd-pop .2s ease both}
+.toast,.pd-toast{animation:rd-up .22s ease both}
+
+/* controls answer the pointer: lift on hover, settle on press */
+.btn,.pd-btn,.chip,.rd-pg,.rd-railnext,.rd-toc button,.iss,ol.bdec>li,.blg .blr,.plist .pl,.rg a,.tabs button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+.rd-pg:hover,.rd-railnext:hover{transform:translateY(-1px);box-shadow:var(--e2)}
+.btn:active:not(:disabled),.pd-btn:active:not(:disabled),.chip:active,.rd-pg:active,.rd-railnext:active,.rd-toc button:active{transform:scale(.97)}
+ol.bdec>li:hover{box-shadow:var(--e2)}
+svg .nd .tile{transition:filter .18s ease}
+svg .nd:hover .tile{filter:brightness(1.08)}
+.rd-skip,.rd-hint{transition-duration:.16s}
+
+@media (prefers-reduced-motion:reduce){
+  #canvas.rd-enter *,#drawer.rd-enter>*,.rd-in,.sheet,.qbox,.toast,.pd-toast{animation:none!important}
+  .btn,.pd-btn,.chip,.rd-pg,.rd-railnext,.rd-toc button,svg .nd .tile{transition:none!important;transform:none!important}
+}
+
+/* ==========================================================================
+   v12 · a calmer top. Search shrinks to a small widget with its shortcut; it opens
+   quick actions. The seat shortcuts move into that dialog, so the second row
+   holds only the colour key. Desktop only: the phone layout is untouched.
+   ========================================================================== */
+@media (min-width:821px){
+  .bar{gap:12px}
+  .bar .inst{display:none}
+  .bar .search{flex:none;width:auto;min-width:0;max-width:none;height:36px;padding:0 8px 0 10px;gap:8px;margin-left:auto;border:1px solid var(--line);background:#fff}
+  .bar .search:hover{border-color:var(--blue);background:#fff}
+  .bar .search span{display:none}
+  .bar .search kbd{font:600 12px var(--ui);color:var(--slate);background:var(--surf);border:0;border-radius:5px;padding:2px 6px}
+  .tabs{min-height:0;padding-top:4px;padding-bottom:4px}
+  .tabs::before{content:none}
+  .tabs>button[data-go]{display:none}
+  .tabs .key{margin:0}
+}
+
+/* quick actions inside the search dialog */
+.rd-qa{padding:4px 16px 0}
+.rd-qa h5{margin:12px 0 8px;font:600 12px var(--lab);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.rd-qa-row{display:flex;flex-wrap:wrap;gap:8px}
+.rd-qa-b{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font:500 13px var(--ui);color:var(--ink);transition:background-color .18s ease,border-color .18s ease,transform .12s ease}
+.rd-qa-b::before{content:"";width:14px;height:14px;background:var(--blue);-webkit-mask:var(--i-act) center/contain no-repeat;mask:var(--i-act) center/contain no-repeat}
+.rd-qa-b[data-k="page"]::before{-webkit-mask-image:var(--i-page);mask-image:var(--i-page)}
+.rd-qa-b[data-k="form"]::before{-webkit-mask-image:var(--i-form);mask-image:var(--i-form)}
+.rd-qa-b:hover{border-color:var(--blue);background:var(--pale)}
+.rd-qa-b:active{transform:scale(.97)}
+
+/* ==========================================================================
+   v13 · proportion in the top section. One control height (36px), one radius,
+   one gap (8px), equal side padding (20px). The bar lines up with the three
+   columns under it: brand over the rail, filters over the page, tools at the right.
+   ========================================================================== */
+@media (min-width:821px){
+  .bar{gap:8px;padding-left:20px;padding-right:20px}
+  .bar>*{margin-top:0;margin-bottom:0}
+  /* every control: same height, same corner */
+  .bar .seg,.bar .search,.bar .btn,.bar .lang,.bar .role{height:36px;border-radius:var(--r);box-sizing:border-box}
+  .bar .seg,.bar .lang{display:inline-flex;align-items:center;padding:3px}
+  .bar .seg button,.bar .lang button{height:30px;border-radius:6px;font-size:13px}
+  .bar .lang button{padding:0 10px}
+  .bar .btn{padding:0 14px;font-size:14px}
+  .bar .role{padding:0 10px 0 4px}
+  .bar .role .av{width:28px;height:28px}
+  /* search joins the tools at the right instead of floating in the middle */
+  .bar .search{margin:0 0 0 auto;padding:0 8px 0 12px}
+  .bar .seg{margin-left:0}
+  .bar .role{margin-left:8px}
+  .bar .role::before{left:-8px}
+  .tabs{min-height:40px;padding:6px 20px;align-items:center}
+  .tabs .key{height:28px;box-sizing:border-box;align-items:center}
+}
+@media (min-width:1241px){
+  /* brand spans the rail (240px); filters and the colour key start on the page's text edge (272px) */
+  .bar .brand{flex:none;width:220px}
+  .bar .seg{margin-left:24px}
+  .tabs{padding-left:272px}
+}
+
+/* v14 · step names are longer and plainer; the RFI reference sits under the name */
+.side.rd-acc .rg h3 em{display:none}
+.side.rd-acc .rg p[data-rd-ref]::before{content:attr(data-rd-ref) " \00b7 ";font:500 12px var(--mono);color:var(--slate)}
+.side.rd-acc .rg h3{white-space:normal;line-height:1.25}
+.side.rd-acc .rg h3::after{margin-left:auto}
+.side.rd-acc .rg h3:has(em)::after{margin-left:auto}
+.side.rd-acc .rg h3 .rd-n{margin-left:auto}
+.side.rd-acc .rg h3:has(.rd-n)::after{margin-left:8px}
+
+/* ==========================================================================
+   v15 · compact middle column. Same content, less wheel: tighter spacing,
+   rows that use their width, two-up step cards, a list that scrolls in place.
+   Nothing is hidden or cut by these rules.
+   ========================================================================== */
+@media (min-width:821px){
+  #canvas .chead{padding:16px 32px 12px}
+  #canvas .chead h1{font-size:25px;line-height:1.2;margin-bottom:4px}
+  #canvas .chead .dek{font-size:15px;line-height:1.45;max-width:none}
+  #canvas .chead .edit{margin-top:8px}
+  #canvas .chead .rd-toc{margin-top:10px}
+  #canvas .cbody{padding:12px 32px 20px}
+  .cbody>div.lab,.split>div>div.lab{margin:16px 0 8px!important;padding-top:12px}
+  .cbody>div.lab:first-child{margin-top:0!important}
+  #canvas .rd-foot-t{padding-top:12px}
+  #canvas .rd-pager{padding-top:12px}
+  #canvas .cbody .note,#canvas .cbody .p{margin-top:4px;margin-bottom:8px}
+
+  /* step cards: tighter, text uses the full card */
+  #canvas ol.bdec>li{padding:10px 14px 10px 46px;margin-bottom:8px}
+  #canvas ol.bdec>li p{margin-bottom:2px;font-size:14px;line-height:1.45;max-width:none}
+  #canvas ol.bdec .row{padding-top:6px}
+
+  /* buy list: part, cost, date and action on one line; suppliers flow across under it */
+  #canvas .blist .blg{margin-bottom:10px}
+  #canvas .blg .blgh{padding:8px 14px}
+  #canvas .blg .blr,#canvas .blg .blr.sup{grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 16px;padding:8px 14px;align-items:center}
+  #canvas .blg .blr .bln{grid-column:1;grid-row:1}
+  #canvas .blg .blr .blc{grid-row:1}
+  #canvas .blg .blr .blt{grid-row:1}
+  #canvas .blg .blr .bla{grid-column:auto;grid-row:1;justify-self:end}
+  #canvas .blg .blr .bls{grid-column:1/-1;grid-row:2;flex-direction:row;flex-wrap:wrap;gap:0 14px;align-items:center}
+  #canvas .blg .blr .bls>*{width:auto;flex:none;max-width:100%}
+
+  /* people list: four even columns, hiring on one line */
+  #canvas .plist .pl{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:4px 16px;padding:8px 14px;align-items:start}
+  #canvas .plist .pl .pln,#canvas .plist .pl .plb{grid-column:auto}
+  #canvas .plist .pl .plc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+  #canvas .plist .pl .plc .tk,#canvas .plist .pl .plc .plh{display:inline;margin:0}
+
+  /* library: the list of use cases scrolls in place beside the open one */
+  #canvas .split{gap:20px}
+  #canvas .split>.tri{position:sticky;top:8px;max-height:calc(100vh - 150px);overflow:auto;overscroll-behavior:contain}
+  #canvas .tri button{padding:6px 10px}
+  #canvas .tri h5{margin-top:10px}
+}
+@media (min-width:1241px){
+  /* step cards two-up */
+  #canvas ol.bdec:not(.fcl):not(.brl):not(.vchain){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  #canvas ol.bdec:not(.fcl):not(.brl):not(.vchain)>li{margin:0}
+}
+
+/* ==========================================================================
+   v16 · workspace switch (Standard | Galaxy). Galaxy is the Supply Chain
+   Galaxy map from the project's GitHub repository, shown in the middle column.
+   ========================================================================== */
+.rd-ws{display:none}
+@media (min-width:821px){
+  .tabs{display:flex}
+  .rd-ws{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font:500 12px var(--ui);color:var(--slate)}
+  .rd-ws-seg{display:inline-flex;padding:2px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+  .rd-ws button{height:24px;padding:0 10px;border:0;border-radius:6px;background:none;font:600 12px var(--ui);color:var(--slate);cursor:pointer}
+  .rd-ws button:hover{color:var(--ink)}
+  .rd-ws button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:var(--e1)}
+  .rd-ws button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+  .rd-gx{position:fixed;z-index:4;background:#fff;border-left:1px solid var(--line);border-right:1px solid var(--line);display:none;flex-direction:column}
+  .rd-gx.rd-on{display:flex;animation:rd-fade .2s ease both}
+  .rd-gx-h{display:flex;align-items:center;gap:12px;padding:6px 16px;border-bottom:1px solid var(--line);font:500 12px var(--ui);color:var(--slate)}
+  .rd-gx-h b{color:var(--navy);font-weight:600}
+  .rd-gx-h a{margin-left:auto;color:var(--blue);text-decoration:none;font-weight:600}
+  .rd-gx-h a:hover{text-decoration:underline}
+  .rd-gx iframe{flex:1;width:100%;border:0;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.rd-gx.rd-on{animation:none}}
+/* narrow desktop: the middle column is too slim for one-line rows, so rows stack in two columns */
+@media (min-width:821px) and (max-width:1240px){
+  #canvas .blg .blr,#canvas .blg .blr.sup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}
+  #canvas .blg .blr .bln,#canvas .blg .blr .bls{grid-column:1/-1;grid-row:auto}
+  #canvas .blg .blr .blc,#canvas .blg .blr .blt{grid-column:auto;grid-row:auto}
+  #canvas .blg .blr .bla{grid-column:1/-1;grid-row:auto;justify-self:end}
+  #canvas .plist .pl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #canvas .plist .pl .pln,#canvas .plist .pl .plb{grid-column:1/-1}
+}
+
+/* v17 · folding lists: Buy list groups and Workforce rows open on click */
+#canvas .blgh.rd-grp{display:flex;align-items:center;gap:12px}
+#canvas .blgh.rd-grp:hover{background:var(--hover)}
+#canvas .blgh.rd-grp[aria-expanded=false]{border-bottom:0}
+#canvas .blgh>[data-rd-late]:not([data-rd-late=""])::after{content:attr(data-rd-late);margin-left:8px;padding:1px 7px;border-radius:999px;background:#FDECEF;color:var(--red);font:600 11px var(--ui)}
+#canvas .blgh.rd-grp::after{margin-left:0}
+#canvas .blgh.rd-grp>:last-child{margin-left:auto}
+.rd-all{display:block;margin:0 0 8px auto;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font:600 12px var(--ui);color:var(--navy);cursor:pointer}
+.rd-all:hover{background:var(--hover)}
+.rd-row-t{display:inline-flex;align-items:center;gap:8px;margin-left:auto;height:24px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:#fff;font:600 11.5px var(--ui);color:var(--slate)}
+.rd-row-t:hover{background:var(--hover);color:var(--ink)}
+.rd-all:focus-visible,.rd-row-t:focus-visible,.blgh.rd-grp:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media (min-width:1241px){
+  /* a closed Workforce row is one line: role, then the gap figure across the rest */
+  #canvas .plist .pl:has(>.plr.rd-hide) .plb{grid-column:2/-1}
+  #canvas .plist .pl:has(>.plr.rd-hide){align-items:center}
+}
+
+/* ==========================================================================
+   v18 · graph first. The drawing shows whole on one screen; the summary,
+   lists and cards open on request. Nothing is cut: every fold has a control.
+   ========================================================================== */
+@media (min-width:821px){
+  #canvas .chead .dek.rd-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #canvas .chead .rd-dek-t,#canvas .chead .rd-fit-t{display:inline-flex;align-items:center;gap:8px;height:24px;margin:6px 8px 0 0;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:#fff;font:600 11.5px var(--ui);color:var(--slate);cursor:pointer}
+  #canvas .chead .rd-dek-t:hover,#canvas .chead .rd-fit-t:hover{background:var(--hover);color:var(--ink)}
+  #canvas .chead .rd-fit-t::after{content:none}
+  #canvas .chead .rd-dek-t:focus-visible,#canvas .chead .rd-fit-t:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+  #canvas .cbody svg.rd-fit{display:block;width:auto!important;height:auto!important;max-width:100%;margin-left:auto;margin-right:auto}
+  #canvas .gwrap:has(>svg.rd-fit),#canvas .gwrap:has(svg.rd-fit)>div{height:auto!important;min-height:0!important}
+  #canvas iframe.tradefr{height:calc(100vh - 330px);min-height:360px}
+  .cbody>div.lab,.split>div>div.lab{margin:8px 0 0!important;padding:10px 0}
+  .cbody>div.lab[aria-expanded=true],.split>div>div.lab[aria-expanded=true]{margin-bottom:8px!important}
+}
+.rd-map{margin:0 0 4px;padding:0}
+.rd-map figcaption{font:600 11px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.rd-map svg{display:block;max-width:100%;height:auto;overflow:visible}
+.rd-map-l{fill:none;stroke:var(--line);stroke-width:1.5}
+.rd-map-n circle{fill:var(--blue);stroke:#fff;stroke-width:2}
+.rd-map-n.d0 circle,.rd-map-n.d1 circle{fill:var(--navy)}
+.rd-map-n.al circle{fill:var(--red)}
+.rd-map-n text{font:500 13px var(--ui);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.rd-map-n.d0 text,.rd-map-n.d1 text{font-weight:600;fill:var(--navy)}
+.rd-map-n[role=button]{cursor:pointer}
+.rd-map-n[role=button]:hover circle{stroke:var(--pale2);stroke-width:5}
+.rd-map-n[role=button]:hover text{fill:var(--blue)}
+.rd-map-n[role=button]:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+/* v19 · Seats and Dashboards fit one screen: chart first, text on request */
+.rd-blk{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:600 12px/1.3 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--navy);cursor:pointer}
+.rd-blk:hover{color:var(--blue)}
+.rd-blk:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media (min-width:821px){
+  #canvas .dashhost{display:flex;flex-direction:column}
+  #canvas .dashhost>.pd-fit{order:-1;margin-bottom:8px}
+  #canvas .dashhost .ev-x{margin:0}
+  #canvas .dpick{margin-top:0;padding-top:10px;border-top:1px solid var(--line)}
+  #canvas .dpick .p br{display:none}
+  #canvas .dpick .p{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;margin:6px 0 0}
+  #canvas .dpick .p>span{margin-right:14px}
+  #canvas ol.slist>li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-top:6px;padding-bottom:6px}
+  #canvas ol.slist>li>span{flex:0 0 100%}
+  #canvas ol.slist>li>.rd-row-t{margin-left:auto}
+  #canvas .scol>.p{margin-bottom:6px}
+}
+@media (min-width:821px){
+  #canvas ol.slist>li{flex-wrap:wrap}
+  #canvas ol.slist>li>.lnk{flex:1 1 0;min-width:0;text-align:left}
+  #canvas ol.slist>li>.rd-row-t{flex:none;margin-left:0}
+}
+@media (min-width:821px){
+  #canvas ol.slist>li{flex-direction:row}
+}
+
+/* v20 · Back button in the page header; zoom controls on large drawings */
+.rd-back{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:26px;margin:0 0 8px;padding:0 10px 0 8px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font:600 12px var(--ui);color:var(--navy);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-back::before{content:"\2190";font-size:14px;line-height:1;color:var(--blue)}
+.rd-back:hover{background:var(--hover)}
+.rd-back:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.rd-zhost{position:relative}
+.rd-zoom{position:absolute;top:6px;right:6px;z-index:3;display:inline-flex;align-items:center;gap:2px;padding:2px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--e1)}
+.rd-zoom button{min-width:28px;height:26px;padding:0 8px;border:0;border-radius:6px;background:none;font:600 14px var(--ui);color:var(--navy);cursor:pointer}
+.rd-zoom button[data-z="reset"]{font-size:12px}
+.rd-zoom button:hover:not(:disabled){background:var(--hover)}
+.rd-zoom button:disabled{opacity:.4;cursor:default}
+.rd-zoom button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.rd-zoom span{min-width:42px;text-align:center;font:500 12px var(--mono);color:var(--slate)}
+#canvas .cbody svg.rd-zoomed{cursor:grab;touch-action:none}
+#canvas .cbody svg.rd-panning{cursor:grabbing}
+@media (max-width:820px){.rd-zoom{position:static;margin:0 0 6px}}
+.nd .selring{display:none}.nd.sel .selring{display:inline}

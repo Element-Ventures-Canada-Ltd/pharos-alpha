@@ -1,0 +1,495 @@
+{
+ "handling": "Unclassified — working",
+ "model": "TP-MLV-REF",
+ "version": "0.2.2",
+ "date": "2026-11-10",
+ "note": "Public copy. Company-neutral, notional reference; not a design. Carries no supply status, supplier, critical mark, basis or manufacturing route (decision record 0007; owner ruling 8 Nov 2026). Those are held outside this repository.",
+ "lines": [
+  {
+   "tp": "TP-000",
+   "name": "Turbopump assembly",
+   "fam": "Assembly",
+   "kind": "assembly",
+   "chg": "Carried",
+   "fn": "Turns hot gas from the gas generator into pumping power for both propellants.",
+   "mat": "Multiple"
+  },
+  {
+   "tp": "TP-100",
+   "name": "Fuel pump assembly (methane default, kerosene variant)",
+   "fam": "Fuel pump",
+   "kind": "assembly",
+   "chg": "Renamed",
+   "fn": "Raises fuel from tank pressure to engine feed pressure.",
+   "mat": "Multiple"
+  },
+  {
+   "tp": "TP-110",
+   "name": "Fuel inducer",
+   "fam": "Fuel pump",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Spiral blades at the pump inlet that keep the fuel from boiling as pressure drops.",
+   "mat": "Titanium alloy"
+  },
+  {
+   "tp": "TP-120",
+   "name": "Fuel impeller (shrouded)",
+   "fam": "Fuel pump",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Spinning wheel that throws fuel outward to raise its pressure.",
+   "mat": "Titanium alloy"
+  },
+  {
+   "tp": "TP-130",
+   "name": "Fuel volute and centre housing",
+   "fam": "Fuel pump",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Collects fuel leaving the impeller, holds pressure and carries the bearings and seals.",
+   "mat": "Nickel alloy or aluminium casting alloy"
+  },
+  {
+   "tp": "TP-140",
+   "name": "Wear rings and diffuser",
+   "fam": "Fuel pump",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Close-fitting rings that limit leakage around the impeller.",
+   "mat": "Bronze or stainless steel"
+  },
+  {
+   "tp": "TP-200",
+   "name": "LOX pump assembly",
+   "fam": "LOX pump",
+   "kind": "assembly",
+   "chg": "Carried",
+   "fn": "Raises liquid oxygen from tank pressure to engine feed pressure.",
+   "mat": "Multiple"
+  },
+  {
+   "tp": "TP-210",
+   "name": "LOX inducer",
+   "fam": "LOX pump",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Spiral blades at the oxygen inlet that suppress boiling at low inlet pressure.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-220",
+   "name": "LOX impeller",
+   "fam": "LOX pump",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Spinning wheel that raises oxygen pressure.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-230",
+   "name": "LOX volute and housing",
+   "fam": "LOX pump",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Collects oxygen leaving the impeller and holds pressure.",
+   "mat": "Stainless steel or nickel alloy"
+  },
+  {
+   "tp": "TP-240",
+   "name": "LOX-cooled custom motor",
+   "fam": "Retired",
+   "kind": "part",
+   "chg": "Retired",
+   "fn": "Electric motor of the 5 kN test unit; no MLV equivalent. Number not reused.",
+   "mat": "n/a"
+  },
+  {
+   "tp": "TP-300",
+   "name": "Turbine assembly",
+   "fam": "Turbine",
+   "kind": "assembly",
+   "chg": "Carried",
+   "fn": "Extracts shaft power from gas-generator exhaust.",
+   "mat": "Multiple"
+  },
+  {
+   "tp": "TP-310",
+   "name": "Turbine blisk",
+   "fam": "Turbine",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "One-piece bladed wheel driven by hot gas.",
+   "mat": "Nickel superalloy"
+  },
+  {
+   "tp": "TP-320",
+   "name": "Turbine nozzle ring",
+   "fam": "Turbine",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Fixed vanes that speed up and aim hot gas at the wheel.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-330",
+   "name": "Turbine manifold and exhaust housing",
+   "fam": "Turbine",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Feeds hot gas around the nozzle ring and ducts the exhaust away.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-400",
+   "name": "Rotor, bearing and seal system",
+   "fam": "Rotor, bearings and seals",
+   "kind": "assembly",
+   "chg": "Carried",
+   "fn": "Carries the spinning parts and keeps the two propellants apart.",
+   "mat": "Multiple"
+  },
+  {
+   "tp": "TP-410",
+   "name": "Main shaft",
+   "fam": "Rotor, bearings and seals",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Carries torque from the turbine to both pumps.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-420",
+   "name": "Cryogenic bearings",
+   "fam": "Rotor, bearings and seals",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Support the shaft; cooled by propellant.",
+   "mat": "Ceramic balls, steel races"
+  },
+  {
+   "tp": "TP-430",
+   "name": "Dynamic seals",
+   "fam": "Rotor, bearings and seals",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Seal the gap between the spinning shaft and the fixed housing.",
+   "mat": "Carbon, metal"
+  },
+  {
+   "tp": "TP-440",
+   "name": "Balance piston",
+   "fam": "Rotor, bearings and seals",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Cancels the axial push of the pumps on the shaft.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-450",
+   "name": "High-speed rotor balancing (service)",
+   "fam": "Services",
+   "kind": "service",
+   "chg": "Carried",
+   "fn": "Balances the assembled rotor so it runs smoothly at speed.",
+   "mat": "n/a"
+  },
+  {
+   "tp": "TP-460",
+   "name": "Inter-propellant seal package with purge",
+   "fam": "Rotor, bearings and seals",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Keeps oxygen and fuel-rich gas apart on a shared shaft, with an inert-gas purge between them.",
+   "mat": "Carbon, metal"
+  },
+  {
+   "tp": "TP-470",
+   "name": "Speed sensor",
+   "fam": "Instrumentation",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Measures shaft speed.",
+   "mat": "Electronics"
+  },
+  {
+   "tp": "TP-480",
+   "name": "Accelerometers",
+   "fam": "Instrumentation",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Measure vibration on the housings.",
+   "mat": "Electronics"
+  },
+  {
+   "tp": "TP-500",
+   "name": "Gas generator assembly",
+   "fam": "Gas generator and start",
+   "kind": "assembly",
+   "chg": "Carried",
+   "fn": "Burns a small share of the propellants to make turbine drive gas.",
+   "mat": "Multiple"
+  },
+  {
+   "tp": "TP-510",
+   "name": "Gas generator injector",
+   "fam": "Gas generator and start",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Mixes the propellants entering the gas generator.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-520",
+   "name": "Gas generator chamber",
+   "fam": "Gas generator and start",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Small combustion chamber feeding the turbine manifold.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-530",
+   "name": "Gas generator igniter",
+   "fam": "Gas generator and start",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Lights the gas generator.",
+   "mat": "Multiple",
+   "was": "TP-540 in model v0.2"
+  },
+  {
+   "tp": "TP-550",
+   "name": "Turbine start system",
+   "fam": "Gas generator and start",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Spins the turbine up before the gas generator lights.",
+   "mat": "Multiple",
+   "was": "TP-530 in model v0.2 (clash: master TP-530 is the igniter)"
+  },
+  {
+   "tp": "TP-600",
+   "name": "Electric drive (test phases)",
+   "fam": "Retired",
+   "kind": "assembly",
+   "chg": "Retired",
+   "fn": "Motor drive used to spin the 5 kN unit on a test rig.",
+   "mat": "n/a"
+  },
+  {
+   "tp": "TP-610",
+   "name": "High-speed motor",
+   "fam": "Retired",
+   "kind": "part",
+   "chg": "Retired",
+   "fn": "Electric motor of the 5 kN test drive.",
+   "mat": "n/a"
+  },
+  {
+   "tp": "TP-620",
+   "name": "Inverter and motor controller",
+   "fam": "Retired",
+   "kind": "part",
+   "chg": "Retired",
+   "fn": "Power electronics of the 5 kN test drive.",
+   "mat": "n/a"
+  },
+  {
+   "tp": "TP-700",
+   "name": "Propellant and gas generator valves",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Start, stop and meter flow to the gas generator.",
+   "mat": "Stainless steel, polymer seats"
+  },
+  {
+   "tp": "TP-710",
+   "name": "Instrumentation",
+   "fam": "Instrumentation",
+   "kind": "assembly",
+   "chg": "Carried",
+   "fn": "Sensors on the pump; detailed at this scale as TP-470 and TP-480.",
+   "mat": "Electronics"
+  },
+  {
+   "tp": "TP-720",
+   "name": "Inlet ducts and feed lines",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Bring propellant to the pump inlets and to the gas generator.",
+   "mat": "Stainless steel or nickel alloy"
+  },
+  {
+   "tp": "TP-730",
+   "name": "Bearing coolant line",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Routes a small propellant flow to cool the bearings.",
+   "mat": "Stainless steel"
+  },
+  {
+   "tp": "TP-740",
+   "name": "Heat exchanger (optional)",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Uses turbine exhaust heat to warm tank pressurising gas.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-750",
+   "name": "Hydraulic tap-off (optional)",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Bleeds high-pressure fuel to power engine steering actuators.",
+   "mat": "Stainless steel"
+  },
+  {
+   "tp": "TP-760",
+   "name": "Turbine heat shield",
+   "fam": "Turbine",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Protects bearings and seals from turbine heat.",
+   "mat": "Nickel alloy sheet"
+  },
+  {
+   "tp": "TP-770",
+   "name": "Seal leakage drains and vents to overboard",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Carry leakage from both sides of the inter-propellant seal overboard.",
+   "mat": "To verify"
+  },
+  {
+   "tp": "TP-780",
+   "name": "Chill-down bleeds (oxidiser; fuel for the methane default)",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Cool the pumps to propellant temperature before start.",
+   "mat": "To verify"
+  },
+  {
+   "tp": "TP-790",
+   "name": "Inert purge-gas supply interface",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "New",
+   "fn": "Connects the engine's purge-gas supply to the inter-propellant seal.",
+   "mat": "To verify"
+  },
+  {
+   "tp": "TP-800",
+   "name": "Fasteners and locking",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Bolted joints between housings.",
+   "mat": "High-strength alloy",
+   "was": "TP-490 in model v0.2 (duplicate of master TP-800)"
+  },
+  {
+   "tp": "TP-810",
+   "name": "Static seals",
+   "fam": "Valves, ducts and lines",
+   "kind": "part",
+   "chg": "Carried",
+   "fn": "Seal the fixed joints between housings.",
+   "mat": "Metal, polymer",
+   "was": "TP-710 in model v0.2 (clash: master TP-710 is instrumentation)"
+  },
+  {
+   "tp": "TP-910",
+   "name": "Nickel alloy powder for printing",
+   "fam": "Materials",
+   "kind": "material",
+   "chg": "Carried",
+   "fn": "Feedstock for printed nickel parts.",
+   "mat": "Nickel alloy powder"
+  },
+  {
+   "tp": "TP-920",
+   "name": "Titanium alloy powder",
+   "fam": "Materials",
+   "kind": "material",
+   "chg": "Carried",
+   "fn": "Feedstock for printed titanium parts.",
+   "mat": "Titanium alloy powder"
+  },
+  {
+   "tp": "TP-930",
+   "name": "Nickel alloy bar and forging stock",
+   "fam": "Materials",
+   "kind": "material",
+   "chg": "Carried",
+   "fn": "Feedstock for shafts, wheels and machined parts.",
+   "mat": "Nickel alloy"
+  },
+  {
+   "tp": "TP-940",
+   "name": "Titanium billet and bar",
+   "fam": "Materials",
+   "kind": "material",
+   "chg": "Carried",
+   "fn": "Feedstock for machined titanium parts.",
+   "mat": "Titanium alloy",
+   "was": "In the master list; missing from model v0.2"
+  },
+  {
+   "tp": "TP-950",
+   "name": "Stainless and bearing steels",
+   "fam": "Materials",
+   "kind": "material",
+   "chg": "Carried",
+   "fn": "Feedstock for housings, races and machined parts.",
+   "mat": "Stainless and bearing steel",
+   "was": "In the master list; missing from model v0.2"
+  },
+  {
+   "tp": "TP-960",
+   "name": "Aluminium casting alloy",
+   "fam": "Materials",
+   "kind": "material",
+   "chg": "Carried",
+   "fn": "Feedstock for cast housings.",
+   "mat": "Aluminium alloy"
+  },
+  {
+   "tp": "TP-970",
+   "name": "Ceramic bearing ball blanks",
+   "fam": "Materials",
+   "kind": "material",
+   "chg": "Carried",
+   "fn": "Feedstock for the bearing balls.",
+   "mat": "Ceramic",
+   "was": "In the master list; missing from model v0.2"
+  },
+  {
+   "tp": "TP-980",
+   "name": "Rare-earth permanent magnets",
+   "fam": "Retired",
+   "kind": "material",
+   "chg": "Retired",
+   "fn": "Magnets for the 5 kN electric drive; drops out with it.",
+   "mat": "n/a"
+  },
+  {
+   "tp": "TP-990",
+   "name": "Test and qualification (service)",
+   "fam": "Services",
+   "kind": "service",
+   "chg": "Carried",
+   "fn": "Water-flow, cryogenic and hot-fire testing of the pump.",
+   "mat": "n/a"
+  }
+ ],
+ "numbering": "v0.2.1 numbering of record (PR #181, confirmed by the owner 11 Nov 2026) plus TP-770, TP-780, TP-790, clash-checked 10 Nov 2026 (see CLASH-CHECK.md).",
+ "basis": "Architecture after NASA SP-8107 (1974); NASA TM-1998-207922 and AIAA 2000-3898 (Fastrac / MC-1); a public launch-vehicle payload user's guide. No design data taken from them."
+}

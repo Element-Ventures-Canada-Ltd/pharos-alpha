@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHAROS trade web</title>
+<meta name="claude:search" content="An enhanced, reverse-engineered economic complexity view for Canada: the product space of 1,247 traded products, product and economic complexity indices recomputed from open Harvard Atlas data, and a bet builder that shows how investing in a part or supply chain line moves the firm, the region and Canada's complexity rank, chokepoints, partners and the people needed. Seven decision seats each get their own question and action. OEC and Atlas-style, light Element Ventures design.">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{color-scheme:light;--navy:#051C2C;--ink:#222;--slate:#4D4D4D;--blue:#2251FF;--bright:#00A9F4;--pale:#E8F1FD;--pale2:#C9D6FF;--mark:#8FB0FF;--surf:#F0F0F0;--line:#D9D9D9;--grey:#B3B3B3;--ox:#8C1D2C;--rose:#E0697B;--neck:#D0021B}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff}
+body{margin:0;color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--blue)}
+.lab{font:600 12px/1.2 "Sofia Sans Condensed",sans-serif;letter-spacing:.02em;color:var(--slate)}
+.num{font-family:"IBM Plex Mono",monospace;font-size:.92em}
+header{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:6;flex-wrap:wrap}
+header img{width:30px;height:30px}
+header b{font-weight:700;color:var(--navy);letter-spacing:.02em}
+header .crumb{color:var(--slate)}
+header .sp{flex:1}
+.meta{font-size:13px;color:var(--slate)}
+select,#q{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:16px;background:#fff;min-height:44px}
+#q{width:min(300px,100%)}
+select:focus,#q:focus{outline:2px solid var(--blue);outline-offset:1px}
+#hits{position:absolute;top:58px;right:20px;width:min(420px,92vw);background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(5,28,44,.08);max-height:60vh;overflow:auto;display:none;z-index:9}
+#hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--surf)}
+#hits button:hover,#hits button:focus{background:var(--pale)}
+#hits small{color:var(--slate);display:block;font-size:12px}
+.seatq{background:var(--pale);border-bottom:1px solid var(--pale2);padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.seatq .q{font:500 19px/1.3 Newsreader,serif;color:var(--navy);flex:1;min-width:260px}
+.seatq .q b{font-family:"Schibsted Grotesk",sans-serif;font-weight:600;font-size:13px;color:var(--blue);display:block;letter-spacing:.02em}
+.intro{padding:22px 20px 8px;max-width:1240px}
+.intro h1{font:700 clamp(25px,3.2vw,38px)/1.1 "Schibsted Grotesk",sans-serif;color:var(--navy);margin:0 0 10px}
+.intro p{font:400 17px/1.5 Newsreader,serif;margin:0;max-width:74ch}
+.intro p em{font-style:normal;color:var(--blue);font-weight:500}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);border-top:1px solid var(--line);margin-top:12px}
+#spacewrap{border-right:1px solid var(--line);position:relative}
+#space{display:block;width:100%;touch-action:manipulation}
+.toggles{position:absolute;left:14px;top:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.toggles button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.toggles button[aria-pressed=true]{border-color:var(--blue);background:var(--pale);color:var(--navy)}
+.skey{position:absolute;left:14px;bottom:10px;font-size:12.5px;color:var(--slate);display:flex;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,.9);padding:4px 6px;border-radius:4px}
+.skey i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+#panel{padding:16px 20px 30px;position:sticky;top:58px;max-height:calc(100vh - 58px);overflow:auto}
+#panel h2{font:700 23px/1.15 "Schibsted Grotesk",sans-serif;color:var(--navy);margin:2px 0 6px}
+#panel h3{font:600 15px/1.3 "Schibsted Grotesk",sans-serif;color:var(--navy);margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+#panel p{margin:4px 0;font-size:15px}
+.ser{font-family:Newsreader,serif;font-size:16.5px}
+.gauge{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.8em;gap:8px;align-items:center;font-size:13.5px;margin:5px 0}
+.gauge .t{height:10px;background:var(--surf);position:relative;border-radius:1px}
+.gauge .t span{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--blue)}
+.gauge .t em{position:absolute;top:0;bottom:0;background:var(--pale2)}
+.gauge .v{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:32px}
+.chips button:hover,.chips button:focus-visible{border-color:var(--blue);color:var(--blue)}
+.act{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:10px 14px;cursor:pointer;min-height:44px;font-weight:600}
+.act.sec{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.act:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.basis{font-size:12.5px;color:var(--slate);margin-top:6px}
+section.band{border-top:1px solid var(--line);padding:20px 20px 26px}
+section.band h2{font:700 clamp(21px,2.4vw,28px)/1.15 "Schibsted Grotesk",sans-serif;color:var(--navy);margin:0 0 6px;max-width:60ch}
+section.band > p{margin:0 0 10px;font-family:Newsreader,serif;font-size:16.5px;max-width:78ch}
+section.band > p em{font-style:normal;color:var(--blue);font-weight:500}
+.betbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+.bet{border:1px solid var(--blue);background:var(--pale);border-radius:16px;padding:4px 6px 4px 12px;font-size:13.5px;display:inline-flex;gap:6px;align-items:center}
+.bet button{border:0;background:none;cursor:pointer;font-size:16px;line-height:1;padding:4px 6px;color:var(--navy)}
+svg text{font-family:"Schibsted Grotesk",sans-serif}
+.cap{font:600 12px "Sofia Sans Condensed",sans-serif;fill:var(--slate);letter-spacing:.03em}
+.nd{cursor:pointer}
+.nd:focus{outline:none}
+.loading{padding:40px 20px;color:var(--slate)}
+#ledger{font-size:13px;color:var(--slate);margin-top:8px}
+#ledger div{padding:5px 0;border-top:1px solid var(--surf)}
+footer{border-top:1px solid var(--line);padding:14px 20px 30px;font-size:12.5px;color:var(--slate);display:flex;gap:14px;align-items:flex-start}
+footer img{width:22px;height:22px;flex:none}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}#panel{position:static;max-height:none;border-top:1px solid var(--line)}#spacewrap{border-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img alt="Element Ventures" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIj48ZyB0cmFuc2Zvcm09InJvdGF0ZSgwIDE1MCAxNTApIj48cGF0aCBkPSJNODQgNjZRMTUwIC02IDIxNiA2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjNCM0IzIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNiIgcj0iMTQiIGZpbGw9IiNCM0IzQjMiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMTUwIDE1MCkiPjxwYXRoIGQ9Ik05NyA1NFExNTAgMCAyMDMgNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0IzQjNCMyIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iMjYiIHI9IjE0IiBmaWxsPSIjQjNCM0IzIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxNTAgMTUwKSI+PHBhdGggZD0iTTk3IDU0UTE1MCAwIDIwMyA1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjNCM0IzIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNiIgcj0iMTQiIGZpbGw9IiNCM0IzQjMiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjcwIDE1MCAxNTApIj48cGF0aCBkPSJNOTcgNTRRMTUwIDAgMjAzIDU0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCM0IzQjMiIHN0cm9rZS13aWR0aD0iMTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjI2IiByPSIxNCIgZmlsbD0iI0IzQjNCMyIvPjwvZz48cmVjdCB4PSIxMjUiIHk9IjY3IiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjMDBBOUY0IiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAxNTAgOTIpIi8+PHJlY3QgeD0iNjciIHk9IjEyNSIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0iIzIyNTFGRiIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgOTIgMTUwKSIvPjxyZWN0IHg9IjE4MyIgeT0iMTI1IiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjOEZCMEZGIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAyMDggMTUwKSIvPjxyZWN0IHg9IjEyNSIgeT0iMTgzIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjMDUxQzJDIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAxNTAgMjA4KSIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE1MCIgcj0iMTYiIGZpbGw9IiNCM0IzQjMiLz48L3N2Zz4=">
+  <b>PHAROS</b><span class="crumb">Trade web · Complexity · <a href="chain.html">Supply chain</a></span>
+  <span class="meta">Trade web 0.3 · 20 Dec 2026 · trade year 2024</span>
+  <span class="sp"></span>
+  <label class="meta" for="seat">Seat</label>
+  <select id="seat" aria-label="Decision seat"></select>
+  <input id="q" type="search" placeholder="Find a product or part" aria-label="Find a product or part" autocomplete="off">
+  <div id="hits" role="listbox"></div>
+</header>
+<div class="seatq" id="seatq"></div>
+<div class="intro">
+  <h1 id="title">Canada's economic complexity</h1>
+  <p id="lead"></p>
+</div>
+<div class="loading" id="loading">Loading the product space…</div>
+<main id="main" hidden>
+  <div id="spacewrap">
+    <div class="toggles" role="group" aria-label="Colour the product space by">
+      <button data-mode="canada" aria-pressed="true">What Canada makes</button>
+      <button data-mode="bills" aria-pressed="false">Space bills</button>
+      <button data-mode="pci" aria-pressed="false">Complexity</button>
+    </div>
+    <svg id="space" role="img" aria-label="Product space: 1,247 traded products linked by how often countries make them together"></svg>
+    <div class="skey" id="skey"></div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<section class="band" id="betband" hidden>
+  <h2 id="bettitle">The bet</h2>
+  <p id="betlead"></p>
+  <div class="betbar" id="betbar"></div>
+  <svg id="betflow" role="img" aria-label="What the bet does for the firm, the region and Canada" style="width:100%;display:block"></svg>
+  <svg id="ladder" role="img" aria-label="Canada's complexity rank among peers, before and after the bet" style="width:100%;display:block;margin-top:10px"></svg>
+  <div class="betbar"><button class="act" id="propose">Propose this bet</button><span class="basis" id="approver"></span></div>
+  <div id="ledger"></div>
+  <div class="basis" id="betbasis"></div>
+</section>
+<section class="band" id="peopleband" hidden>
+  <h2 id="ptitle">People</h2>
+  <p id="plead"></p>
+  <svg id="gap" role="img" aria-label="Launch workforce needed and supplied, 2026 to 2035" style="width:100%;display:block"></svg>
+  <div class="basis" id="pbasis"></div>
+</section>
+<section class="band" id="rankband" hidden>
+  <h2 id="rtitle">Complexity rank</h2>
+  <p id="rlead"></p>
+  <svg id="ranks" role="img" aria-label="Economic complexity rank, 2000 to 2024, Canada and peers" style="width:100%;display:block"></svg>
+</section>
+<footer>
+  <img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIj48ZyB0cmFuc2Zvcm09InJvdGF0ZSgwIDE1MCAxNTApIj48cGF0aCBkPSJNODQgNjZRMTUwIC02IDIxNiA2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjNCM0IzIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNiIgcj0iMTQiIGZpbGw9IiNCM0IzQjMiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoOTAgMTUwIDE1MCkiPjxwYXRoIGQ9Ik05NyA1NFExNTAgMCAyMDMgNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0IzQjNCMyIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iMjYiIHI9IjE0IiBmaWxsPSIjQjNCM0IzIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxNTAgMTUwKSI+PHBhdGggZD0iTTk3IDU0UTE1MCAwIDIwMyA1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjNCM0IzIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNiIgcj0iMTQiIGZpbGw9IiNCM0IzQjMiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjcwIDE1MCAxNTApIj48cGF0aCBkPSJNOTcgNTRRMTUwIDAgMjAzIDU0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCM0IzQjMiIHN0cm9rZS13aWR0aD0iMTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjI2IiByPSIxNCIgZmlsbD0iI0IzQjNCMyIvPjwvZz48cmVjdCB4PSIxMjUiIHk9IjY3IiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjMDBBOUY0IiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAxNTAgOTIpIi8+PHJlY3QgeD0iNjciIHk9IjEyNSIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0iIzIyNTFGRiIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgOTIgMTUwKSIvPjxyZWN0IHg9IjE4MyIgeT0iMTI1IiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjOEZCMEZGIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAyMDggMTUwKSIvPjxyZWN0IHg9IjEyNSIgeT0iMTgzIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjMDUxQzJDIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAxNTAgMjA4KSIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE1MCIgcj0iMTYiIGZpbGw9IiNCM0IzQjMiLz48L3N2Zz4=">
+  <div id="foot">Source: Growth Lab at Harvard University, The Atlas of Economic Complexity (CC0 1.0): HS 1992 4-digit exports of every country, 2014 and 2024; Atlas ECI 2000–2024. Product space, PCI, ECI, distance and opportunity gain recomputed by Element Ventures with the Hidalgo–Hausmann method; they match the Atlas at r = <span id="chk"></span>. Workforce: Element Ventures launch workforce model (17 Dec 2026, tier S) and Brynjolfsson, Chandar and Chen, Canaries in the Coal Mine (Stanford Digital Economy Lab, 2025–26). Bet effects use Element Ventures planning rules (tier S), stated beside each figure; not a determination. © 2026 Element Ventures (Canada) Ltd.</div>
+</footer>
+<script src="../js/vendor/d3.min.js"></script>
+<script src="cx.js"></script>
+</body>
+</html>

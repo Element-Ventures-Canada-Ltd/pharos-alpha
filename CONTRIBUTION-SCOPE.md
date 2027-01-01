@@ -25,6 +25,8 @@ Technical data about how a component or system is designed, made, tested, or
 performs, including drawings and CAD, dimensions and tolerances, process
 parameters, simulation inputs or outputs, test results, and performance curves.
 
+Exception, by owner ruling of 20 Dec 2026: the TP-MLV-REF reference turbopump drawing set, 3D viewer and parts list in `beta/` are public drafts built from public data. The exception covers those files only.
+
 This applies **even if you believe the information is publicly available**.
 Public availability does not settle whether information is controlled, and the
 project does not need it. If in doubt, leave it out and ask a maintainer.
