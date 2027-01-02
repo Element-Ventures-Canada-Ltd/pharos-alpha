@@ -12,12 +12,29 @@
   let GV; const gov = c => { if (!GV) { GV = {}; REG.o.forEach(o => { if (o.t === 'company') { const k = ORGX.key(o.n); GV[k] = GV[k] || o.c; } }); } return c[1] === 'un' ? null : c[1] === 'ca' ? 'CA' : c[1] === 'us' ? 'US' : GV[ORGX.key(c[0])] || c[0]; };
   const D = window.DECIDE = { co, gov, govs: r => new Set(co(r).map(gov).filter(Boolean)) };
   // [control, supply, reason]
-  D.read = r => { const i = r.l.id, k = r.l.k, c = CTL[k] || 'none', F = co(r), G = D.govs(r);
+  // The reach mark: a state that can compel a source, read from where it is on file. It is not control. When it is on, it can warn and never clears a line.
+  D.mark = !/[?&]reach=0/.test(location.search); // ?reach=0 shows the colours without it
+  const warn = r => { const k = r.l.loc; if (!/^(us|of)$/.test(k || '') || k === r.l.k) return null; const F = co(r).map(c => [c[0], c.loc || c[1], c[2]]), G = new Set(F.map(gov).filter(Boolean));
+    if (!F.length || (G.size === 1 && G.has('CA'))) return null; // nobody named, or our records disagree
+    // an address is the weakest link, so on its own it warns and never stops; a registration or a plant read at its source counts in full
+    const full = F.every(c => D.plants.has(c[0]));
+    if (k === 'of') return [full ? 'stop' : 'wait', G.size > 1 ? 'go' : 'wait', 'A state that is not an ally can reach today’s source'];
+    return G.size > 1 ? ['wait', 'go', 'The United States can reach today’s source, and another supplier is elsewhere'] : ['wait', full ? 'stop' : 'wait', 'The United States can reach every supplier on record']; };
+  // suppliers whose registration, or plant for the supplied item, has been read at its source
+  // SpaceX: "a Texas corporation", Form S-1/A no. 2, 3 June 2026. Honeywell International and Honeywell Aerospace: both Delaware, information statement, 15 June 2026
+  // Héroux-Devtek: bought by "an affiliate of Platinum Equity, LLC" (shareholder circular, 2 August 2024), and Platinum Equity, LLC is organized in Delaware (share-ownership filing, 13 February 2025). The layer between them is not named
+  // Sinclair Interplanetary is not here: its place in Rocket Lab's list of subsidiaries is not confirmed
+  D.plants = new Set(['SpaceX', 'Honeywell International Inc.', 'Héroux-Devtek']);
+  D.warn = warn;
+  D.read = r => { const a = read(r); if (!D.mark || EX[r.l.id] || (a[0] !== 'none' && a[1] !== 'none') || a[1] === 'stop') return a; return warn(r) || a; };
+  const read = r => { const i = r.l.id, k = r.l.k, c = CTL[k] || 'none', F = co(r), G = D.govs(r);
     if (EX[i]) return EX[i];
     if (bn(r, 'Large engine test')) return [c, 'stop', 'Nobody can do it today'];
     if (c === 'none') return ['none', F.length ? 'wait' : 'none', 'Who controls it is not known'];
     if (bn(r)) return [c, 'wait', 'It waits on money or crew'];
     if (!F.length) return ['none', 'none', 'No supplier on record'];
+    // a supplier whose controller is not known cannot be counted as foreign: not known is never red
+    if ((k === 'us' || k === 'of') && F.some(c => c[1] === 'un') && G.size < 2) return ['none', 'none', 'Who controls the other suppliers is not known'];
     if (k !== 'ca' && k !== 'al' && G.size === 1 && G.has('CA')) return ['none', 'none', 'Our records disagree on who controls it'];
     if (k === 'of') return ['stop', G.size > 1 ? 'go' : 'wait', 'Another country controls today’s source'];
     if (k === 'us') return G.size > 1 ? ['wait', 'go', 'US control, with a supplier under another government'] : ['wait', 'stop', 'Every supplier on record is under US control'];

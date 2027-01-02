@@ -104,13 +104,13 @@
       terms.push(['Lead time on record (weeks in the registry), ' + top.n.replace(/ \(TP-\d+\)/, '').slice(0, 30), lead]); }
     else { lead = rule.months; basis = rule.basis; basisText = (rule.basis === 'planning rule' ? 'Planning rule' : 'By rule') + ': ' + rule.name.toLowerCase() + ', ' + rule.months + ' months, the ' + rule.how + '.';
       terms.push([rule.name + ' (' + (rule.basis === 'planning rule' ? 'planning' : 'class rule') + ')', lead]); }
-    const homeNamed = l.cd.some(x => (x[1] === 'ca' || x[1] === 'al') && x[2] === 'company');
-    if ((l.k === 'us' || l.k === 'of') && !homeNamed) terms.push(['Only named source outside Canada and its allies', FOREIGN]);
+    const homeNamed = l.cd.some(x => ((x.loc || x[1]) === 'ca' || (x.loc || x[1]) === 'al') && x[2] === 'company');
+    if (((l.loc || l.k) === 'us' || (l.loc || l.k) === 'of') && !homeNamed) terms.push(['Only named source outside Canada and its allies', FOREIGN]);
     if (run && run.rs.some(x => x.id === 'permit')) terms.push(['US export permit rule fired', PERMIT]);
     const leadTot = terms.reduce((s, t) => s + t[1], 0);
     let qual = 0, qualWhy = !run ? 'No new source to qualify: no rule fired, so no case is open on this line.' : run.cleared ? 'No new source to qualify: the agent cleared this case.' : 'No new source to qualify: the call is to buy from a source.';
     const verb = run && !run.cleared ? run.call[0] : null;
-    if (verb === 'Build' || verb === 'Partner' || l.k === 'un') { const build = verb === 'Build' || (!verb && l.k === 'un'); qual = QUAL[rule.q][build ? 1 : 0];
+    if (verb === 'Build' || verb === 'Partner' || (l.loc || l.k) === 'un') { const build = verb === 'Build' || (!verb && (l.loc || l.k) === 'un'); qual = QUAL[rule.q][build ? 1 : 0];
       qualWhy = qual ? (build ? 'A new source is built and qualified (' + qual + ' months)' : 'A named partner is qualified (' + qual + ' months)') + (verb ? ', because the call is ' + verb : ', because no source is on record') + '.' : 'No qualification applies to this kind of line.'; }
     const nr = needRule(l), need = ms.t + nr[0], order_by = need - leadTot - qual, slack = r1(order_by - TODAY);
     const status = slack < 0 ? 'late' : slack <= 6 ? 'order now' : 'on time';

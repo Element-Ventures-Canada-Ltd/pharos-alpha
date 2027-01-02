@@ -8,7 +8,7 @@
   const el = document.createElement('section'); el.id = 'six'; el.setAttribute('aria-label', 'Money, time, risk, first, Monday and lenses for this screen'); document.body.appendChild(el);
   const on = () => layGeo().A && !OFF[cur()[0]] && !(window.SB && cur()[0] in SB && SB.full !== cur()[0]) && !(cur()[0] === 'products' && PRD.mode === 'one'); window.SIXH = () => on() ? HT : 0;
   const own = () => OWN[cur()[0]] || (cur()[0] === 'watchtower' && WTB.mode === 'risk');
-  const fm = v => 'C$' + (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M';
+  const fm = v => 'C$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : (v < 10 ? v.toFixed(1) : Math.round(v)) + 'M');
   function draw() {
     if (!on()) { el.style.display = 'none'; return; } const g = layGeo(), T = THR.read(), L = T.here, n = L.length;
     el.style.cssText = `position:fixed;z-index:7;left:${g.L}px;right:${g.R}px;bottom:0;height:${HT}px;box-sizing:border-box;border-top:1px solid #DAD5C8;background:#fff;display:flex;align-items:center;gap:0;padding:0 14px;font:500 13px 'Schibsted Grotesk',sans-serif;color:${NAVY};overflow:hidden`;

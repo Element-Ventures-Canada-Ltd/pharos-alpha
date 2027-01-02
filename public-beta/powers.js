@@ -69,7 +69,7 @@
   window.atPowers = () => cur()[0] === 'home' && GAME.lvl !== 'ca' && !GAME.seat;
   // what each seat answers for, in the order of the value waiting on it
   const SEATS = [['Legal and regulatory', 'Ownership, control and export permits'], ['Humans and Productivity', 'Crews, roles and training to 2035'], ['Capital and commercial', 'Cost per flight, capital to first orbit'], ['Operations and supply chain', 'Narrow points and second sources'], ['Science and engineering', 'Qualify parts before they gate a flight'], ['Trade and cooperation', 'Allied sources, exposure by product'], ['Governance and project management', 'Legislation, investment gates and awards to 2030']];
-  const money = v => 'C$' + Math.round(v) + 'M', count = n => n + (n === 1 ? ' decision' : ' decisions');
+  const money = v => 'C$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : Math.round(v) + 'M'), count = n => n + (n === 1 ? ' decision' : ' decisions');
   // the problems that need a person: red first, then amber, then green, and inside a colour the most value first. The threads panel on Home lists the same ones.
   window.NEEDS = () => SGN.order(issuesAll().filter(i => i.cases.length));
   // ---- Home is a board of cards. Each card is one thing on record: a decision, a seat, a tier. Click a card and that thing opens.
